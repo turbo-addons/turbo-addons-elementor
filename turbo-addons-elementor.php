@@ -1,0 +1,224 @@
+<?php
+/**
+ * Plugin Name: Turbo Addons Elementor
+ * Plugin URI: https://turbo-addons.com/turbo-addons
+ * Description: Turbo-Addons is towards limitless Elementor Addons with 15+ Elementor Free & Pro Widgets Coming for easy Customization.
+ * Version: 1.0.0
+ * Author: Turbo Addons
+ * Author URI: https://turbo-addons.com/
+ * License: GPLv3
+ * License URI: https://opensource.org/licenses/GPL-3.0
+ * Text Domain: turbo-addons-elementor
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * Main Plugin Class
+ * @since 1.0.0
+ */
+final class TRAD_Turbo_Addons {
+
+    const TRAD_TURBO_ADDONS_PLUGIN_VERSION = '1.0.0';
+    const TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION = '3.0.0';
+    const TRAD_TURBO_ADDONS_MIN_PHP_VERSION = '7.4';
+    
+    private static $_instance = null;
+
+    /**
+     * Singleton Instance Method
+     * @since 1.0.0
+     */
+    public static function instance() {
+        if ( is_null( self::$_instance ) ) {
+            self::$_instance = new self();
+        }
+        return self::$_instance;
+    }
+
+    /**
+     * Constructor
+     * @since 1.0.0
+     */
+    public function __construct() {
+        $this->define_constants();
+        add_action( 'wp_enqueue_scripts', [ $this, 'trad_enqueue_scripts_styles' ] );
+        add_action( 'init', [ $this, 'trad_load_textdomain' ] );
+        add_action( 'plugins_loaded', [ $this, 'init' ] );
+    }
+
+    /**
+     * Define Plugin Constants
+     * @since 1.0.0
+     */
+    private function define_constants() {
+        define( 'TRAD_TURBO_ADDONS_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
+        define( 'TRAD_TURBO_ADDONS_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
+    }
+
+    /**
+     * Enqueue Scripts & Styles
+     * @since 1.0.0
+     */
+    public function trad_enqueue_scripts_styles() {   
+        // custom all css style//
+        wp_enqueue_style( 'turbo-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/style.css' ), 'all' );
+
+        //section-shape-divider css
+        wp_enqueue_style( 'section-divider-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/section-shape-divider.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/section-shape-divider.css' ), 'all' );
+      
+      
+      
+        // min.js for textanimation widget//
+        wp_enqueue_script( 'typed-js', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/typed.min.js', [], '2.0.12', true );
+        // Enqueue jquery JS
+        wp_enqueue_script( 'animated-text-effect', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/animated_text_effects.js', [ 'jquery', 'typed-js' ], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+    }
+
+    /**
+     * Load Text Domain for Translations
+     * @since 1.0.0
+     */
+    public function trad_load_textdomain() {
+        load_plugin_textdomain( 'turbo-addons', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    }
+
+    /**
+     * Initialize the plugin
+     * @since 1.0.0
+     */
+    public function init() {
+        if ( ! did_action( 'elementor/loaded' ) ) {
+            add_action( 'admin_notices', [ $this, 'trad_admin_notice_missing_main_plugin' ] );
+            return;
+        }
+
+        if ( ! version_compare( ELEMENTOR_VERSION, self::TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION, '>=' ) ) {
+            add_action( 'admin_notices', [ $this, 'trad_admin_notice_minimum_elementor_version' ] );
+            return;
+        }
+
+        if ( ! version_compare( PHP_VERSION, self::TRAD_TURBO_ADDONS_MIN_PHP_VERSION, '>=' ) ) {
+            add_action( 'admin_notices', [ $this, 'trad_admin_notice_minimum_php_version' ] );
+            return;
+        }
+
+        add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
+        add_action( 'elementor/widgets/widgets_registered', [ $this, 'trad_init_widgets' ] );
+    }
+
+    /**
+     * Initialize Widgets
+     * @since 1.0.0
+     */
+    public function trad_init_widgets() {
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/contact-info.php';            // contact info widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/Heading.php';                 // Heading Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/popular-post.php';            // Popular Post Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/preview-card.php';            // Preview card widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/pricing-table.php';           // Pricing Table Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/animated_text_effects.php';   // Animated Text Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/icon-button.php';             // Section shape divider
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/section-shape-divider.php';   // section Shap Divider Widget
+    }
+
+    /**
+     * Initialize Category Section
+     * @since 1.0.0
+     */
+    public function trad_init_category() {
+        Elementor\Plugin::instance()->elements_manager->add_category(
+            'turbo-addons',
+            [
+                'title' => esc_html__( 'Turbo Addons', 'turbo-addons' )
+            ]
+        );
+    }
+
+    /**
+     * Admin Notice for Missing Elementor
+     * @since 1.0.0
+     */
+    public function trad_admin_notice_missing_main_plugin() {
+        if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'turbo_addons_activate_nonce' ) ) {
+            return; // Nonce verification failed
+        }
+
+        if ( isset( $_GET['activate'] ) ) {
+            unset( $_GET['activate'] );
+        }
+
+        printf(
+            '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
+            wp_kses_post( sprintf(
+                /* translators: 1: Plugin name (Turbo Addons), 2: Dependency name (Elementor) */
+                esc_html__( '"%1$s" requires %2$s to be installed and activated. Please install and activate %2$s to use all features of %1$s.', 'turbo-addons' ),
+                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons' ) . '</strong>',
+                '<strong>' . esc_html__( 'Elementor', 'turbo-addons' ) . '</strong>'
+            ) )
+        );
+     }
+
+    /**
+     * Admin Notice for Minimum Elementor Version
+     * @since 1.0.0
+     */
+    public function trad_admin_notice_minimum_elementor_version() {
+        if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
+            return; // Nonce verification failed
+        }
+
+        if ( isset( $_GET['activate'] ) ) {
+            unset( $_GET['activate'] );
+        }
+
+        printf(
+            '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
+            wp_kses_post( sprintf(
+                /* translators: 1: Plugin name (Turbo Addons), 2: Dependency name (Elementor), 3: Minimum required Elementor version */
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-addons' ),
+                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons' ) . '</strong>',
+                '<strong>' . esc_html__( 'Elementor', 'turbo-addons' ) . '</strong>',
+                esc_html( self::TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION )
+            ) )
+        );
+    }
+
+    /**
+     * Admin Notice for Minimum PHP Version
+     * @since 1.0.0
+     */
+    public function trad_admin_notice_minimum_php_version() {
+        if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
+            return; // Nonce verification failed
+        }
+
+        if ( isset( $_GET['activate'] ) ) {
+            unset( $_GET['activate'] );
+        }
+
+        printf(
+            '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
+            wp_kses_post( sprintf(
+                /* translators: 1: Plugin name (Turbo Addons), 2: Software name (PHP), 3: Minimum required PHP version */
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-addons' ),
+                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons' ) . '</strong>',
+                '<strong>' . esc_html__( 'PHP', 'turbo-addons' ) . '</strong>',
+                esc_html( self::TRAD_TURBO_ADDONS_MIN_PHP_VERSION )
+            ) )
+        );
+
+    }
+}
+
+/**
+ * Initializes the Plugin
+ * @since 1.0.0
+ */
+function trad_turbo_addons() {
+    return TRAD_Turbo_Addons::instance();
+}
+
+trad_turbo_addons();
