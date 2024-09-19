@@ -1,5 +1,5 @@
 === Turbo Addons Elementor ===
-Contributors: TurboAddons, himel2017
+Contributors: TurboAddons, himel2017, sharifok, wpanik
 Tags: elementor, widgets, addons
 Requires at least: 3.0
 Tested up to: 6.6

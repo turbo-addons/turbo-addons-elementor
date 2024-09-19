@@ -381,7 +381,7 @@ class TRAD_Icon_Button extends Widget_Base {
         ?>
         
         <div class="trad-custom-button-container">
-            <a <?php echo esc_attr( $this->get_render_attribute_string( 'button' ) ); ?> style="display: inline-flex; align-items: center;">
+            <a <?php echo $this->get_render_attribute_string( 'button' ); ?> style="display: inline-flex; align-items: center;">
                 <?php if ( 'left' === $icon_position && $icon_html ) : ?>
                     <span class="icon-wrapper"><?php echo $icon_html; ?></span>
                 <?php endif; ?>
