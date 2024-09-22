@@ -122,6 +122,7 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/animated_text_effects.php';   // Animated Text Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/icon-button.php';             // Section shape divider
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/section-shape-divider.php';   // section Shap Divider Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/most-top-bar.php';   // section Shap Divider Widget
     }
 
     /**

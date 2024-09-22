@@ -287,3 +287,23 @@
 .trad-custom-button{
     padding: 10px 15px;
 }
+
+
+/* ==========================most top bar======================// */
+.trad-most-top-bar-left-side{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row-reverse;
+}
+.trad-most-topbar-right-side{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.trad-most-top-bar-icon-wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 10px;
+}

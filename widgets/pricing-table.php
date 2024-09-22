@@ -296,18 +296,17 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 
 	protected function _content_template() {
 		?>
-		<#
+		<# 
 		view.addInlineEditingAttributes( 'header_title', 'none' );
 		view.addInlineEditingAttributes( 'header_description', 'none' );
 		view.addInlineEditingAttributes( 'header_badge_text', 'none' );
 		view.addInlineEditingAttributes( 'pricing_price', 'none' );
 		view.addInlineEditingAttributes( 'pricing_duration', 'none' );
 		view.addInlineEditingAttributes( 'button_text', 'none' );
-
+	
 		var button_url = settings.button_link.url ? settings.button_link.url : '#';
 		var button_target = settings.button_link.is_external ? ' target="_blank"' : '';
 		var button_nofollow = settings.button_link.nofollow ? ' rel="nofollow"' : '';
-
 		#>
 		<div class="trad-pricing-table">
 			<div class="trad-pricing-table-header">
@@ -327,12 +326,9 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 					<div>{{{ item.feature_text }}}</div>
 				<# }); #>
 			</div>
-
 			<div class="trad-pricing-table-action">
-				<a 
-					href="<?php echo esc_url( $button_url ); ?>"<?php echo esc_attr( $button_target ); ?>
-					<?php echo esc_attr( $button_nofollow ); ?> class="button button-pricing-action">
-					<?php echo esc_html( $settings['button_text'] ); ?>
+				<a href="{{ button_url }}"{{ button_target }}{{ button_nofollow }} class="button button-pricing-action">
+					{{{ settings.button_text }}}
 				</a>
 			</div>
 		</div>
