@@ -81,8 +81,11 @@ final class TRAD_Turbo_Addons {
         // countdown-timer JS
         wp_enqueue_script( 'countdown-timer-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/countdown-timer.js', [], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
-        // countdown-timer css
+        // social bar css
         wp_enqueue_style( 'social-bar-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/social-bar.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/social-bar.css' ), 'all' );
+
+        // review star css
+        wp_enqueue_style( 'review-star-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/review-star.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/review-star.css' ), 'all' );
     }
 
     /**
@@ -132,6 +135,7 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/section-shape-divider.php';   // section Shap Divider Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/countdown-timer.php';         // countdown timer Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/social-bar.php';              // social bar Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-star.php';             // review star Widget
     }
 
     /**
