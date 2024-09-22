@@ -136,6 +136,7 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/countdown-timer.php';         // countdown timer Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/social-bar.php';              // social bar Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-star.php';             // review star Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/most-top-bar.php';   // section Shap Divider Widget
     }
 
     /**
