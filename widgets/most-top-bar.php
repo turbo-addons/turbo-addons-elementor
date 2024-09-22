@@ -190,7 +190,7 @@ class TRAD_Top_Bar extends Widget_Base {
             ]
         );
 
-        // Background Color
+        // Background Color (with fallback for default)
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
@@ -255,16 +255,22 @@ class TRAD_Top_Bar extends Widget_Base {
 
     protected function render() {
         $settings = $this->get_settings_for_display();
-
+    
         $left_text = esc_html( $settings['left_text'] );
         $right_text = esc_html( $settings['right_text'] );
-
+    
         $swap_content = $settings['swap_content'] === 'yes';
         $left_side_content = $swap_content ? $right_text : $left_text;
         $right_side_content = $swap_content ? $left_text : $right_text;
-
+    
+        // Check if the user has selected a background color via the background control
+        $background_color = isset( $settings['background_color_background'] ) ? $settings['background_color_background'] : '';
+    
+        // Apply inline style for default background color only if no user background color is selected
+        $background_style = empty( $background_color ) ? 'background-color: #000080;' : '';
+    
         ?>
-        <div class="trad-most-top-bar" style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="trad-most-top-bar" style="<?php echo esc_attr( $background_style ); ?> display: flex; justify-content: space-between; align-items: center;">
             <div class="trad-most-top-bar-left-side">
                 <?php if ( ! $swap_content ) : ?>
                     <?php if ( ! empty( $settings['icons'] ) ) : ?>
@@ -304,6 +310,7 @@ class TRAD_Top_Bar extends Widget_Base {
         </div>
         <?php
     }
+    
 
     protected function _content_template() {
         ?>
@@ -313,9 +320,15 @@ class TRAD_Top_Bar extends Widget_Base {
         var swap_content = settings.swap_content === 'yes';
         var left_side_content = swap_content ? right_text : left_text;
         var right_side_content = swap_content ? left_text : right_text;
-
+    
+        // Get the user-selected background color
+        var background_color = settings.background_color_background ? settings.background_color_background : '';
+    
+        // If no user background is set, apply the default color
+        var background_style = background_color ? '' : 'background-color: #000080;';
         #>
-        <div class="trad-most-top-bar" style="display: flex; justify-content: space-between; align-items: center;">
+        
+        <div class="trad-most-top-bar" style="{{ background_style }} display: flex; justify-content: space-between; align-items: center;">
             <div class="trad-most-top-bar-left-side">
                 <# if ( ! swap_content ) { #>
                     <# _.each( settings.icons, function( icon ) { #>
@@ -339,6 +352,7 @@ class TRAD_Top_Bar extends Widget_Base {
         </div>
         <?php
     }
+    
 }
 
 // Register the widget with Elementor.
