@@ -75,6 +75,11 @@ final class TRAD_Turbo_Addons {
         wp_enqueue_script( 'typed-js', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/typed.min.js', [], '2.0.12', true );
         // Enqueue jquery JS
         wp_enqueue_script( 'animated-text-effect', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/animated_text_effects.js', [ 'jquery', 'typed-js' ], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+
+        // countdown-timer css
+        wp_enqueue_style( 'countdown-timer-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/countdown-timer.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/countdown-timer.css' ), 'all' );
+        // countdown-timer JS
+        wp_enqueue_script( 'countdown-timer-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/countdown-timer.js', [], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
     }
 
     /**
@@ -122,6 +127,7 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/animated_text_effects.php';   // Animated Text Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/icon-button.php';             // Section shape divider
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/section-shape-divider.php';   // section Shap Divider Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/countdown-timer.php';         // countdown timer Widget
     }
 
     /**
@@ -132,7 +138,7 @@ final class TRAD_Turbo_Addons {
         Elementor\Plugin::instance()->elements_manager->add_category(
             'turbo-addons',
             [
-                'title' => esc_html__( 'Turbo Addons', 'turbo-addons' )
+                'title' => esc_html__( 'Turbo Addons', 'turbo-addons-elementor' )
             ]
         );
     }
