@@ -54,7 +54,7 @@ class TRAD_Countdown_Timer extends Widget_Base {
             [
                 'label' => esc_html__('Target Date & Time', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::DATE_TIME,
-                'default' => date('Y-m-d H:i:s', strtotime('+1 week')),
+                'default' => gmdate('Y-m-d H:i:s', strtotime('+1 week')),
                 'picker_options' => ['enableTime' => true],
             ]
         );
@@ -206,7 +206,7 @@ class TRAD_Countdown_Timer extends Widget_Base {
             [
                 'label' => esc_html__('Message Background Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#FFFFFF', // Default color (white)
+                'default' => '#000088', // Default color (white)
                 'selectors' => [
                     '{{WRAPPER}} .trad-countdown-over-message' => 'background-color: {{VALUE}};',
                 ],
@@ -267,7 +267,7 @@ class TRAD_Countdown_Timer extends Widget_Base {
         // Fetch styles for the countdown message
         $message_font_size = !empty($settings['countdown_message_font_size']['size']) ? $settings['countdown_message_font_size']['size'] . 'px' : '18px';
         $message_color = !empty($settings['countdown_message_color']) ? $settings['countdown_message_color'] : '#FF0000';
-        $background_color = !empty($settings['countdown_message_background_color']) ? $settings['countdown_message_background_color'] : '#FFFFFF';
+        $background_color = !empty($settings['countdown_message_background_color']) ? $settings['countdown_message_background_color'] : '#000088';
     
         // Padding
         $padding_top = !empty($settings['countdown_message_padding']['top']) ? $settings['countdown_message_padding']['top'] . $settings['countdown_message_padding']['unit'] : '10px';
@@ -282,18 +282,44 @@ class TRAD_Countdown_Timer extends Widget_Base {
         $border_radius_left = !empty($settings['countdown_message_border_radius']['left']) ? $settings['countdown_message_border_radius']['left'] . $settings['countdown_message_border_radius']['unit'] : '5px';
     
         ?>
-        <div class="trad-countdown-main" data-target-date="<?php echo $target_date; ?>" data-message-when-done="<?php echo $message_when_done; ?>">
-            <div class="trad-countdown">
-                <div style="display: <?php echo $show_months; ?>;"><span class="trad-number trad-months"></span><span><?php echo esc_html__('Months', 'turbo-addons-elementor'); ?></span></div>
-                <div style="display: <?php echo $show_days; ?>;"><span class="trad-number trad-days"></span><span><?php echo esc_html__('Days', 'turbo-addons-elementor'); ?></span></div>
-                <div style="display: <?php echo $show_hours; ?>;"><span class="trad-number trad-hours"></span><span><?php echo esc_html__('Hours', 'turbo-addons-elementor'); ?></span></div>
-                <div style="display: <?php echo $show_minutes; ?>;"><span class="trad-number trad-minutes"></span><span><?php echo esc_html__('Minutes', 'turbo-addons-elementor'); ?></span></div>
-                <div style="display: <?php echo $show_seconds; ?>;"><span class="trad-number trad-seconds"></span><span><?php echo esc_html__('Seconds', 'turbo-addons-elementor'); ?></span></div>
-            </div>
-            <p class="trad-countdown-over-message" id="trad-timer-closed" style="display: none; font-size: <?php echo esc_attr($message_font_size); ?>; color: <?php echo esc_attr($message_color); ?>; background-color: <?php echo esc_attr($background_color); ?>; padding: <?php echo esc_attr($padding_top . ' ' . $padding_right . ' ' . $padding_bottom . ' ' . $padding_left); ?>; border-radius: <?php echo esc_attr($border_radius_top . ' ' . $border_radius_right . ' ' . $border_radius_bottom . ' ' . $border_radius_left); ?>;">
-                <?php echo $message_when_done; ?>
-            </p>
+       <div class="trad-countdown-main" 
+    data-target-date="<?php echo esc_attr( sanitize_text_field( $target_date ) ); ?>" 
+    data-message-when-done="<?php echo esc_attr( sanitize_text_field( $message_when_done ) ); ?>">
+    
+    <div class="trad-countdown">
+        <div style="display: <?php echo esc_attr( $show_months ); ?>;">
+            <span class="trad-number trad-months"></span>
+            <span><?php echo esc_html__( 'Months', 'turbo-addons-elementor' ); ?></span>
         </div>
+        <div style="display: <?php echo esc_attr( $show_days ); ?>;">
+            <span class="trad-number trad-days"></span>
+            <span><?php echo esc_html__( 'Days', 'turbo-addons-elementor' ); ?></span>
+        </div>
+        <div style="display: <?php echo esc_attr( $show_hours ); ?>;">
+            <span class="trad-number trad-hours"></span>
+            <span><?php echo esc_html__( 'Hours', 'turbo-addons-elementor' ); ?></span>
+        </div>
+        <div style="display: <?php echo esc_attr( $show_minutes ); ?>;">
+            <span class="trad-number trad-minutes"></span>
+            <span><?php echo esc_html__( 'Minutes', 'turbo-addons-elementor' ); ?></span>
+        </div>
+        <div style="display: <?php echo esc_attr( $show_seconds ); ?>;">
+            <span class="trad-number trad-seconds"></span>
+            <span><?php echo esc_html__( 'Seconds', 'turbo-addons-elementor' ); ?></span>
+        </div>
+    </div>
+
+    <p class="trad-countdown-over-message" id="trad-timer-closed" 
+        style="display: none; 
+               font-size: <?php echo esc_attr( sanitize_text_field( $message_font_size ) ); ?>; 
+               color: <?php echo esc_attr( sanitize_hex_color( $message_color ) ); ?>; 
+               background-color: <?php echo esc_attr( sanitize_hex_color( $background_color ) ); ?>; 
+               padding: <?php echo esc_attr( sanitize_text_field( $padding_top ) . ' ' . sanitize_text_field( $padding_right ) . ' ' . sanitize_text_field( $padding_bottom ) . ' ' . sanitize_text_field( $padding_left ) ); ?>; 
+               border-radius: <?php echo esc_attr( sanitize_text_field( $border_radius_top ) . ' ' . sanitize_text_field( $border_radius_right ) . ' ' . sanitize_text_field( $border_radius_bottom ) . ' ' . sanitize_text_field( $border_radius_left ) ); ?>;">
+        <?php echo wp_kses_post( $message_when_done ); ?>
+    </p>
+</div>
+
         <?php
     }
     
