@@ -381,15 +381,23 @@ class TRAD_Icon_Button extends Widget_Base {
         ?>
         
         <div class="trad-custom-button-container">
-            <a <?php echo $this->get_render_attribute_string( 'button' ); ?> style="display: inline-flex; align-items: center;">
+            <a <?php echo wp_kses( $this->get_render_attribute_string( 'button' ), array(
+                    'a' => array(
+                        'href' => array(),
+                        'class' => array(),
+                        'id' => array(),
+                        'style' => array(),
+                    )
+                )); ?> style="display: inline-flex; align-items: center;">
+                
                 <?php if ( 'left' === $icon_position && $icon_html ) : ?>
-                    <span class="icon-wrapper"><?php echo $icon_html; ?></span>
+                    <span class="icon-wrapper"><?php echo wp_kses( $icon_html, $allowed_html ); ?></span>
                 <?php endif; ?>
-    
+
                 <span class="text-wrapper"><?php echo esc_html( $button_text ); ?></span>
-    
+
                 <?php if ( 'right' === $icon_position && $icon_html ) : ?>
-                    <span class="icon-wrapper"><?php echo $icon_html; ?></span>
+                    <span class="icon-wrapper"><?php echo wp_kses( $icon_html, $allowed_html ); ?></span>
                 <?php endif; ?>
             </a>
         </div>

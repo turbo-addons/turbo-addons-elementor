@@ -196,9 +196,9 @@ class TRAD_Social_Bar extends Widget_Base {
                 $icon_color = isset($item['icon_color']) ? esc_attr($item['icon_color']) : '#000'; // default color if empty
                 $link_url = isset($item['social_link']['url']) ? esc_url($item['social_link']['url']) : '#'; // default link if empty
             ?>
-                <a class="trad-social-icon" href="<?php echo $link_url; ?>" target="_blank" data-id="<?php echo esc_attr($item['_id']); ?>" 
-                style="color:<?php echo $icon_color; ?>;">
-                    <i class="<?php echo $icon_value; ?>" style="color: <?php echo $icon_color; ?>"></i>
+                <a class="trad-social-icon" href="<?php echo esc_url($link_url); ?>" target="_blank" data-id="<?php echo esc_attr($item['_id']); ?>" 
+                style="color:<?php echo esc_attr($icon_color); ?>;">
+                    <i class="<?php echo esc_attr($icon_value); ?>" style="color: <?php echo esc_attr($icon_color); ?>"></i>
                     <span class="trad-social-title"><?php echo esc_html($item['social_icon']['value']); ?></span>
                 </a>
             <?php endforeach; ?>
