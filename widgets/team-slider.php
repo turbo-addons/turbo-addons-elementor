@@ -32,7 +32,7 @@ class TRAD_Team_Slider extends Widget_Base {
     }
 
     public function get_categories() {
-        return ['basic']; // Change to your desired category
+        return ['turbo-addons']; // Change to your desired category
     }
 
     protected function _register_controls() {
