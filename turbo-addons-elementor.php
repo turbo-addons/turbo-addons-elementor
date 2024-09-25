@@ -93,8 +93,14 @@ final class TRAD_Turbo_Addons {
         // team slider js 
         wp_enqueue_script( 'team-slider-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/team-slider.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
-        // social bar css
+        // fancy card css
         wp_enqueue_style( 'fancy-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/fancy-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/fancy-card.css' ), 'all' );
+
+        // fancy alert css
+        wp_enqueue_style( 'fancy-alert-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/fancy-alert.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/fancy-alert.css' ), 'all' );
+
+        // fancy alert js 
+        wp_enqueue_script( 'fancy-alert-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/fancy-alert.js', [], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
 
     }
@@ -150,6 +156,7 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/most-top-bar.php';            // section Shap Divider Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/team-slider.php';             // team slider Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-card.php';              // fancy card Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-alert.php';              // fancy alert Widget
     }
 
     /**
