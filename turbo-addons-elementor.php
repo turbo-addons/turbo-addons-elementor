@@ -86,6 +86,12 @@ final class TRAD_Turbo_Addons {
 
         // review star css
         wp_enqueue_style( 'review-star-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/review-star.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/review-star.css' ), 'all' );
+
+        // team slider css
+        wp_enqueue_style( 'team-slider-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/team-slider.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/team-slider.css' ), 'all' );
+
+        // team slider js 
+        wp_enqueue_script( 'team-slider-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/team-slider.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
     }
 
     /**
@@ -136,7 +142,8 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/countdown-timer.php';         // countdown timer Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/social-bar.php';              // social bar Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-star.php';             // review star Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/most-top-bar.php';   // section Shap Divider Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/most-top-bar.php';            // section Shap Divider Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/team-slider.php';             // team slider Widget
     }
 
     /**
