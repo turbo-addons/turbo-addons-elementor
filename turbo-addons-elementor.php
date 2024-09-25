@@ -105,6 +105,15 @@ final class TRAD_Turbo_Addons {
         // fancy text css
         wp_enqueue_style( 'fancy-text-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/fancy-text.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/fancy-text.css' ), 'all' );
 
+        // info box css
+        wp_enqueue_style( 'info-box-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/info-box.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/info-box.css' ), 'all' );
+
+        // progress milestone css
+        wp_enqueue_style( 'progress-milestone-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/progress-milestone.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/progress-milestone.css' ), 'all' );
+
+        // progress milestone js
+        wp_enqueue_script( 'progress-milestone-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/progress-milestone.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+
 
     }
 
@@ -160,7 +169,9 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/team-slider.php';             // team slider Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-card.php';              // fancy card Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-alert.php';             // fancy alert Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-text.php';              // fancy text Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-text.php';              // fancy text Widget 
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/info-box.php';                // info box Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/progress-milestone.php';      // progress milestone Widget
     }
 
     /**
