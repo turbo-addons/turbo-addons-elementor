@@ -28,7 +28,7 @@
 
 .trad-fancy-alert-description {
     font-size: 14px;
-    color: inherit; /* Uses the same text color as alert text */
+    color: inherit;
 }
 
 .trad-fancy-alert-close-button {
@@ -39,5 +39,5 @@
 }
 
 .custom-icon-wrapper {
-    display: inline-block; /* Ensure proper sizing */
+    display: inline-block;
 }
