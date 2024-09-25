@@ -74,7 +74,7 @@ class TRAD_Review_Star extends Widget_Base {
             [
                 'label' => esc_html__('Star Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#fff',
+                'default' => '#000',
             ]
         );
 
