@@ -1,22 +1,22 @@
-.team-carousel {
+.trad-team-carousel {
     display: flex;
     overflow: hidden;
     flex-wrap: nowrap;
     gap: 20px;
 }
 
-.team-member {
+.trad-team-member {
     position: relative;
     transition: transform 0.3s ease;
 }
 
-.team-member img {
+.trad-team-member img {
     width: 100%;
     height: auto;
     border-radius: 10px;
 }
 
-.team-info {
+.trad-team-info {
     position: absolute;
     bottom: 20px;
     left: 20px;
@@ -29,17 +29,17 @@
     background-color: rgba(0, 0, 0, 0.6);
 }
 
-.team-title {
+.trad-team-title {
     font-size: 24px;
     color: #FFD700;
 }
 
-.team-description {
+.trad-team-description {
     font-size: 16px;
     color: #f0f0f0;
 }
 
-.team-button {
+.trad-team-button {
     display: inline-block;
     margin-top: 10px;
     padding: 10px 20px;
@@ -50,19 +50,15 @@
     transition: background-color 0.3s ease;
 }
 
-.team-button:hover {
+.trad-team-button:hover {
     background-color: #ff4500;
 }
 
-.team-icon {
+/* .team-icon {
     color: #4CAF50;
     font-size: 24px;
 }
 
 .team-icon:hover {
     color: #FF5722;
-}
-
-.team-member:hover {
-    transform: scale(1.05);
-}
+} */
