@@ -3,24 +3,23 @@
 }
 
 .trad-progress-milestone {
-    background-color: #cedcdf;
+    background-color: #f4f4f5;
     padding: 20px;
     border-radius: 5px;
+}
+.trad-progress-milestone-progress{
+    width: 100%;
+    height: 100%;
+    transition: width .5s ease;
+    position: relative;
 }
 
 .trad-progress-milestone-progress-bar {
     position: relative;
     background: #e0e0e0;
-    height: 20px;
     border-radius: 15px;
     overflow: hidden;
     margin-bottom: 10px;
-}
-
-.trad-progress-milestone-progress {
-    height: 100%;
-    transition: width .5s ease;
-    position: relative;
 }
 
 .trad-progress-milestone-value {
@@ -46,11 +45,6 @@
     margin-bottom: 10px;
 }
 
-.trad-progress-milestone-icon {
-    color: #333; 
-    font-size: 40px; 
-    margin-right: 10px; 
-}
 
 .trad-progress-milestone-info {
     color: #666;
