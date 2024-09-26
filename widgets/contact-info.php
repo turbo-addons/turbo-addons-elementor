@@ -69,7 +69,7 @@ class TRAD_ContactInfo extends Widget_Base {
                 'type'        => Controls_Manager::TEXTAREA,
                 'rows'        => 3,
                 'placeholder' => esc_html__( 'Enter Contact Address', 'turbo-addons-elementor' ),
-                'default'     => esc_html__( 'Akij House, L-02, 198 Bir Uttam Mir Shawkat Sarak, Tejgoan, Dhaka -1208, Bangladesh.', 'turbo-addons-elementor' ),
+                'default'     => esc_html__( 'House, Road, Area, Block, Bangladesh.', 'turbo-addons-elementor' ),
                 'label_block' => true,
             ]
         );
@@ -80,7 +80,7 @@ class TRAD_ContactInfo extends Widget_Base {
                 'label'       => esc_html__( 'Email ID', 'turbo-addons-elementor' ),
                 'type'        => Controls_Manager::TEXT,
                 'placeholder' => esc_html__( 'Enter Email ID', 'turbo-addons-elementor' ),
-                'default'     => esc_html__( 'operation.dm@akij.net', 'turbo-addons-elementor' ),
+                'default'     => esc_html__( 'example@example.com', 'turbo-addons-elementor' ),
                 'label_block' => true,
             ]
         );
@@ -91,7 +91,7 @@ class TRAD_ContactInfo extends Widget_Base {
                 'label'       => esc_html__( 'Secondary Email ID', 'turbo-addons-elementor' ),
                 'type'        => Controls_Manager::TEXT,
                 'placeholder' => esc_html__( 'Enter Secondary Email ID', 'turbo-addons-elementor' ),
-                'default'     => esc_html__( 'technical.dm@akij.net', 'turbo-addons-elementor' ),
+                'default'     => esc_html__( 'example@example.com', 'turbo-addons-elementor' ),
                 'label_block' => true,
             ]
         );
