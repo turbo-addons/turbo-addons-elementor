@@ -78,22 +78,22 @@ class TRAD_Progress_Milestone extends Widget_Base {
                             'library' => 'fa-solid',
                         ],
                     ],
-                    // [
-                    //     'name' => 'milestone_icon_size',
-                    //     'label' => esc_html__( 'Icon Size', 'turbo-addons-elementor' ),
-                    //     'type' => Controls_Manager::SLIDER,
-                    //     'size_units' => [ 'px' ],
-                    //     'range' => [
-                    //         'px' => [
-                    //             'min' => 10,
-                    //             'max' => 100,
-                    //         ],
-                    //     ],
-                    //     'default' => [
-                    //         'unit' => 'px',
-                    //         'size' => 40,
-                    //     ],
-                    // ],
+                    [
+                        'name' => 'milestone_icon_size',
+                        'label' => esc_html__( 'Icon Size', 'turbo-addons-elementor' ),
+                        'type' => Controls_Manager::SLIDER,
+                        'size_units' => [ 'px' ],
+                        'range' => [
+                            'px' => [
+                                'min' => 10,
+                                'max' => 100,
+                            ],
+                        ],
+                        'default' => [
+                            'unit' => 'px',
+                            'size' => 40,
+                        ],
+                    ],
                     [
                         'name' => 'milestone_description',
                         'label' => esc_html__( 'Description', 'turbo-addons-elementor' ),
