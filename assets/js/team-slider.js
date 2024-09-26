@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const slides = document.querySelectorAll('.team-member');
+    const slides = document.querySelectorAll('.trad-team-member');
     let currentIndex = 0;
 
     function showSlide(index) {
