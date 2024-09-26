@@ -408,7 +408,7 @@ class TRAD_Info_Box extends Widget_Base {
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-infobox-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; display: inline-block;', // Ensure the button behaves as an inline-block element
                 ],
             ]
         );
@@ -547,12 +547,15 @@ class TRAD_Info_Box extends Widget_Base {
         $settings = $this->get_settings_for_display();
         ?>
     
-        <div class="trad-info-box" style="padding: ">
+        <div class="trad-info-box" style="<?php echo esc_attr($settings['box_background'] ?? ''); ?>">
             <!-- Icon Rendering -->
             <?php if ( ! empty( $settings['icon']['value'] ) ) : ?>
                 <div class="trad-infobox-icon-wrapper">
                     <div class="elementor-icon trad-infobox-icon">
-                        <?php Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                        <?php
+                        // Render the icon with proper sanitization
+                        Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' ] );
+                        ?>
                     </div>
                 </div>
             <?php endif; ?>
@@ -574,9 +577,13 @@ class TRAD_Info_Box extends Widget_Base {
             <!-- Button Rendering -->
             <?php if ( ! empty( $settings['button_text'] ) && ! empty( $settings['button_url']['url'] ) ) : ?>
                 <div class="trad-infobox-button-wrapper">
-                    <a class="trad-infobox-button" href="<?php echo esc_url( $settings['button_url']['url'] ); ?>" 
-                       <?php echo $settings['button_url']['is_external'] ? 'target="_blank"' : ''; ?>
-                       <?php echo $settings['button_url']['nofollow'] ? 'rel="nofollow"' : ''; ?>>
+                    <a class="trad-infobox-button" href="<?php echo esc_url( $settings['button_url']['url'] ); ?>"
+                       <?php if ( isset( $settings['button_url']['is_external'] ) && $settings['button_url']['is_external'] ) : ?>
+                           target="_blank"
+                       <?php endif; ?>
+                       <?php if ( isset( $settings['button_url']['nofollow'] ) && $settings['button_url']['nofollow'] ) : ?>
+                           rel="nofollow"
+                       <?php endif; ?>>
                         <?php echo esc_html( $settings['button_text'] ); ?>
                     </a>
                 </div>
@@ -585,6 +592,7 @@ class TRAD_Info_Box extends Widget_Base {
     
         <?php
     }
+    
     }
 
 // Register widget
