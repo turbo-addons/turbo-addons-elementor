@@ -114,20 +114,9 @@ final class TRAD_Turbo_Addons {
         // progress milestone js
         wp_enqueue_script( 'progress-milestone-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/progress-milestone.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
-        // flip box css
-        wp_enqueue_style( 'flip-box-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/flip-box.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/flip-box.css' ), 'all' );
-
         // business hour css
         wp_enqueue_style( 'business-hour-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/business-hour.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/business-hour.css' ), 'all' );
 
-        // sahre button css
-        wp_enqueue_style( 'share-button-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/share-button.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/share-button.css' ), 'all' );
-
-        // dropdown button css
-        wp_enqueue_style( 'dropdown-button-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/dropdown-button.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/dropdown-button.css' ), 'all' );
-
-        // dropdown button js
-        wp_enqueue_script( 'dropdown-button-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/dropdown-button.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
 
     }
@@ -187,10 +176,8 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-text.php';              // fancy text Widget 
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/info-box.php';                // info box Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/progress-milestone.php';      // progress milestone Widget 
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/flip-box.php';                // flip box Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/business-hour.php';           // business hour Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/share-button.php';            // share button Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/dropdown-button.php';         // dropdown button Widget
+       
     }
 
     /**
