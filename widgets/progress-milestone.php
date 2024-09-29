@@ -438,11 +438,11 @@ class TRAD_Progress_Milestone extends Widget_Base {
                         <?php echo esc_html( $milestone_description ); ?>
                     </div>
                 </div>
-                <div class="trad-progress-milestone-progress-bar" style="height: <?php echo $progress_bar_height; ?>px;">
-    <div class="trad-progress-milestone-progress" style="width: <?php echo esc_attr( $milestone_value ); ?>%; background-color: <?php echo esc_attr( $milestone_color ); ?>;">
-        <span class="trad-progress-milestone-value"><?php echo esc_html( $milestone_value ); ?>%</span>
-    </div>
-</div>
+                <div class="trad-progress-milestone-progress-bar" style="height: <?php echo esc_attr($progress_bar_height); ?>px;">
+            <div class="trad-progress-milestone-progress" style="width: <?php echo esc_attr( $milestone_value ); ?>%; background-color: <?php echo esc_attr( $milestone_color ); ?>;">
+                <span class="trad-progress-milestone-value"><?php echo esc_html( $milestone_value ); ?>%</span>
+            </div>
+        </div>
             </div>
         </div>
         <?php

@@ -1,76 +1,98 @@
-=== Turbo Addons Elementor ===
+=== Turbo Addons for Elementor ===  
 Contributors: TurboAddons, siraji2017, sharifok, wpanik  
-Tags: elementor, widgets, addons  
+Tags: elementor, widgets, addons, turbo addons, elementor widgets, elementor add-ons, WordPress widgets, page builder, turbo plugins  
 Requires at least: 3.0  
 Tested up to: 6.6  
 Requires PHP: 7.4  
-Stable tag: 1.1.0  
+Stable tag: 1.2.0  
 License: GPLv3  
-License URI: https://opensource.org/licenses/GPL-3.0
+License URI: https://opensource.org/licenses/GPL-3.0  
 
-# Turbo Addons Elementor
+# Turbo Addons for Elementor - The Ultimate Elementor Widget Library
 
-**Turbo Addons Elementor** is a powerful collection of advanced widgets for Elementor, a popular WordPress page builder.
+**Turbo Addons for Elementor** is a comprehensive collection of advanced widgets designed to enhance the Elementor page builder, helping you create professional, interactive websites easily. Boost your site's functionality with our powerful and versatile Elementor widgets.
 
-## Features
+## Why Choose Turbo Addons for Elementor?
 
-Turbo Addons Elementor includes the following widgets:
+Turbo Addons is your go-to solution if you are looking for extra widgets to enhance your Elementor-powered website. Our widgets are fast, lightweight, and fully customizable, helping you create stunning web pages without touching a line of code. Best of all, they work perfectly with both the free and Pro versions of Elementor.
 
-1. **Pricing Table** - Switch between monthly and yearly pricing with toggles and highlight the most popular plans.
-2. **Animated Text Effects** - Multiple text animation styles and dynamic content integration.
-3. **Contact Info** - Website Contact info.
-4. **Heading** - Design Section Heading paragram heading.
-5. **Popular Post** - Popular Post widget gives a list of all posts in any section where needed.
-6. **Preview Card** - This card allows users to add an image, heading, text, and button.
-7. **Icon Button** - Create buttons with customizable icons.
-8. **Section Divider** - Add stylish dividers between sections.
-9. **Social Bar** - Display social media icons for easy access.
-10. **Most Top Bar** - Add an info bar at the top of the page with contact details, offers, etc.
-11. **Review Star** - Add customizable star ratings for reviews.
-12. **Count Down Timer** - Display a countdown timer for events or offers.
+## Key Features of Turbo Addons for Elementor
 
-## Installation
+Turbo Addons includes **19 highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+
+1. **Pricing Table** – Create attractive pricing tables with monthly/yearly toggle switches and highlighted popular plans.
+2. **Animated Text Effects** – Apply stunning text animations to enhance your website’s typography and engage visitors.
+3. **Contact Info** – Add a beautifully designed block for contact details such as address, phone number, and email.
+4. **Heading** – Customize your headings with different styles for sections or paragraphs.
+5. **Popular Post** – Display popular blog posts or news dynamically anywhere on your website.
+6. **Preview Card** – Showcase content with images, headings, descriptions, and action buttons.
+7. **Icon Button** – Add buttons with icons to increase the call-to-action appeal.
+8. **Section Divider** – Stylish dividers to separate content between sections and enhance visual aesthetics.
+9. **Social Bar** – Display social media links for better engagement and social proof.
+10. **Most Top Bar** – Add a top bar to show offers, contact details, or notifications.
+11. **Review Star** – Showcase ratings and reviews using customizable stars.
+12. **Count Down Timer** – Use timers for promotions, events, and countdowns on your site.
+13. **Fancy Card** – Create beautiful card designs with flexible layouts and unique hover effects.
+14. **Fancy Alert** – Add responsive and customizable alert boxes to grab user attention.
+15. **Info Box** – Combine icons, headings, and descriptions for modern and stylish content boxes.
+16. **Progress Milestones** – Showcase project progress or achievements using progress bars and milestones.
+17. **Team Slider** – Introduce your team members with an attractive slider layout, including social media profiles.
+18. **Top Bar** – Easily add a sticky top information bar with customizable content, links, and buttons.
+19. **Business Hour** – Show your business operating hours in a clear and visually appealing way.
+
+## Installation Guide
+
+Follow these steps to install Turbo Addons for Elementor on your WordPress website:
 
 1. **Download the Plugin:**
-   - Download the `turbo-addons-elementor.zip` file from the https://wordpress.org/plugins/turbo-addons-elementor/ or the WordPress plugin repository.
+   - Download the `turbo-addons-elementor.zip` file from the [WordPress plugin repository](https://wordpress.org/plugins/turbo-addons-elementor/).
 
 2. **Upload the Plugin:**
-   - Go to your WordPress admin dashboard.
+   - Log into your WordPress admin dashboard.
    - Navigate to `Plugins` > `Add New`.
-   - Click `Upload Plugin` and choose the `turbo-addons-elementor.zip` file you downloaded.
+   - Click `Upload Plugin` and select the `turbo-addons-elementor.zip` file.
 
 3. **Activate the Plugin:**
-   - After the installation is complete, click `Activate` to enable the plugin.
+   - Once the installation is complete, click `Activate` to enable the plugin.
 
-## Usage
+## How to Use Turbo Addons for Elementor
 
 1. **Add a Widget:**
-   - Go to any post or page editor where Elementor is active.
-   - Open the Elementor editor by clicking `Edit with Elementor`.
-   - Find the Turbo Addons Elementor widgets under the `Turbo Addons` category in the Elementor widget panel.
-   - Drag and drop the desired widget onto your page.
+   - Open any post or page in the Elementor editor.
+   - In the Elementor widget panel, locate the **Turbo Addons** category.
+   - Drag and drop the desired widget to your section.
 
 2. **Customize Widget Settings:**
-   - Click on the widget to open its settings panel.
-   - Customize the widget’s appearance, content, and functionality as needed.
+   - Click on the widget to open its customization panel.
+   - Adjust design, layout, and functionality options as needed.
 
 3. **Publish or Update:**
-   - Once you are satisfied with your page or post, click `Publish` or `Update` to save your changes.
+   - After making the desired changes, click `Publish` or `Update` to save.
 
 ## Frequently Asked Questions (FAQ)
 
-### Q: Do I need Elementor Pro to use Turbo Addons Elementor?
-**A:** No, Turbo Addons Elementor works with the free version of Elementor. However, some features may be enhanced with Elementor Pro.
+### Q: Is Elementor Pro required to use Turbo Addons?
+**A:** No, you can use all the Turbo Addons widgets with the free version of Elementor. Some advanced features may work better with Elementor Pro.
 
-### Q: How do I get support for Turbo Addons Elementor?
-**A:** For support, please visit https://turbo-addons.com/contact/ or contact us through the WordPress support forum.
+### Q: Where can I get support for Turbo Addons for Elementor?
+**A:** For assistance, please visit [our support page](https://turbo-addons.com/contact/) or ask questions via the WordPress support forum.
 
-### Q: Can I use Turbo Addons Elementor on multiple sites?
-**A:** Yes, Turbo Addons Elementor is licensed under GPL v2 or later, allowing you to use it on multiple sites.
+### Q: Can I use Turbo Addons on multiple websites?
+**A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
 
-### 1.1.0
+### Version 1.2.0  
+* Added 7 new widgets:
+  1. Fancy Card
+  2. Fancy Alert
+  3. Info Box
+  4. Progress Milestones
+  5. Team Slider
+  6. Top Bar
+  7. Business Hour
+
+### Version 1.1.0  
 * Added 6 new widgets:
   1. Icon Button
   2. Section Divider
@@ -79,9 +101,9 @@ Turbo Addons Elementor includes the following widgets:
   5. Review Star
   6. Count Down Timer
 
-### 1.0.0
+### Version 1.0.0  
 * Initial release with 6 advanced widgets for Elementor.
 
 ## License
 
-Turbo Addons Elementor is licensed under the GNU General Public License v2 or later. See the [LICENSE](https://www.gnu.org/licenses/gpl-2.0.html) for more details.
+Turbo Addons for Elementor is licensed under the [GNU General Public License v2 or later](https://www.gnu.org/licenses/gpl-2.0.html).

@@ -114,7 +114,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
                 'condition' => ['style_row' => 'yes'],
 				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .tme-business-day' => 'color: {{VALUE}};'
+					'{{WRAPPER}} {{CURRENT_ITEM}} .trad-business-day' => 'color: {{VALUE}};'
 				]
 			]
 		);
@@ -126,7 +126,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
                 'condition' => ['style_row' => 'yes'],
 				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .tme-business-time' => 'color: {{VALUE}};'
+					'{{WRAPPER}} {{CURRENT_ITEM}} .trad-business-time' => 'color: {{VALUE}};'
 				]
 			]
 		);
@@ -221,7 +221,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::COLOR, 
 				'selectors' => [
-					'{{WRAPPER}} .tme-business-hours-title' => 'color: {{VALUE}};'
+					'{{WRAPPER}} .trad-business-hours-title' => 'color: {{VALUE}};'
 				]
 			]
 		);
@@ -232,7 +232,7 @@ class TRAD_Business_Hour extends Widget_Base {
                 'label' => esc_html__( 'Typography', 'turbo-addons-elementor' ),
 				'name' => 'title_typography',
 				
-				'selector' => '{{WRAPPER}} .tme-business-hours-title',
+				'selector' => '{{WRAPPER}} .trad-business-hours-title',
 			]
 		);
 
@@ -257,7 +257,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				],
 				'default' => '',
 				'selectors' => [
-					'{{WRAPPER}} .tme-business-hours-title' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .trad-business-hours-title' => 'text-align: {{VALUE}};',
 				],
 			]
 		);
@@ -268,7 +268,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'name' => 'title_bg',
 				'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
 				'types' => [ 'classic', 'gradient' ],
-				'selector' => '{{WRAPPER}} .tme-business-hours-title',
+				'selector' => '{{WRAPPER}} .trad-business-hours-title',
 			]
 		);
         
@@ -284,7 +284,7 @@ class TRAD_Business_Hour extends Widget_Base {
 			[
 				'name' => 'title_border',
 				'label' => esc_html__( 'Border', 'turbo-addons-elementor' ),
-				'selector' => '{{WRAPPER}} .tme-business-hours-title'
+				'selector' => '{{WRAPPER}} .trad-business-hours-title'
 			]
 		);
         
@@ -295,7 +295,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'rem' ],
 				'selectors' => [
-					'{{WRAPPER}} .tme-business-hours-title' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};'
+					'{{WRAPPER}} .trad-business-hours-title' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};'
 				]
 			]
 		);
@@ -305,7 +305,7 @@ class TRAD_Business_Hour extends Widget_Base {
 			[
 				'name' => 'title_border_shadow',
 				'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-				'selector' => '{{WRAPPER}} .tme-business-hours-title'
+				'selector' => '{{WRAPPER}} .trad-business-hours-title'
 			]
 		);
         
@@ -323,7 +323,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem' ],
 				'selectors' => [
-                    '{{WRAPPER}} .tme-business-hours-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                    '{{WRAPPER}} .trad-business-hours-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
 				],
 			]
 		);
@@ -335,7 +335,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem' ],
 				'selectors' => [
-                    '{{WRAPPER}} .tme-business-hours-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                    '{{WRAPPER}} .trad-business-hours-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
 				],
 			]
 		);
@@ -357,7 +357,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem' ],
 				'selectors' => [
-                    '{{WRAPPER}} .tme-business-hour' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                    '{{WRAPPER}} .trad-business-hour' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
 				],
 			]
 		);
@@ -375,7 +375,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'label' => esc_html__( 'Border Color', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::COLOR, 
 				'selectors' => [
-					'{{WRAPPER}} .tme-business-hour' => 'border-bottom-color: {{VALUE}};'
+					'{{WRAPPER}} .trad-business-hour' => 'border-bottom-color: {{VALUE}};'
 				]
 			]
 		);
@@ -397,7 +397,7 @@ class TRAD_Business_Hour extends Widget_Base {
 					'size' => 0,
 				],
 				'selectors' => [
-                    '{{WRAPPER}} .tme-business-hour' => 'border-bottom-width: {{SIZE}}{{UNIT}};'
+                    '{{WRAPPER}} .trad-business-hour' => 'border-bottom-width: {{SIZE}}{{UNIT}};'
 				],
 			]
 		);
@@ -415,7 +415,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				],
 				'default' => 'solid',
                 'selectors' => [
-                    '{{WRAPPER}} .tme-business-hour' => 'border-bottom-style: {{VALUE}};'
+                    '{{WRAPPER}} .trad-business-hour' => 'border-bottom-style: {{VALUE}};'
 				],
 			]
 		);
@@ -447,8 +447,8 @@ class TRAD_Business_Hour extends Widget_Base {
 					'size' => 50,
 				],
 				'selectors' => [
-                    '{{WRAPPER}} .tme-business-day' => 'width: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .tme-business-time' => 'width: calc(100% - {{SIZE}}{{UNIT}});'
+                    '{{WRAPPER}} .trad-business-day' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-business-time' => 'width: calc(100% - {{SIZE}}{{UNIT}});'
 				],
 			]
 		);
@@ -459,7 +459,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'label' => esc_html__( 'Day Color', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::COLOR, 
 				'selectors' => [
-					'{{WRAPPER}} .tme-business-day' => 'color: {{VALUE}};'
+					'{{WRAPPER}} .trad-business-day' => 'color: {{VALUE}};'
 				]
 			]
 		);
@@ -470,7 +470,7 @@ class TRAD_Business_Hour extends Widget_Base {
                 'label' => esc_html__( 'Day Typography', 'turbo-addons-elementor' ),
 				'name' => 'day_typography',
 				
-				'selector' => '{{WRAPPER}} .tme-business-day',
+				'selector' => '{{WRAPPER}} .trad-business-day',
 			]
 		);
         
@@ -495,7 +495,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				],
                 'default' => 'left',
 				'selectors' => [
-					'{{WRAPPER}} .tme-business-day' => 'text-align: {{VALUE}};'
+					'{{WRAPPER}} .trad-business-day' => 'text-align: {{VALUE}};'
 				],
 				'toggle' => false
 			]
@@ -514,7 +514,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'label' => esc_html__( 'Time Color', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::COLOR, 
 				'selectors' => [
-					'{{WRAPPER}} .tme-business-time' => 'color: {{VALUE}};'
+					'{{WRAPPER}} .trad-business-time' => 'color: {{VALUE}};'
 				]
 			]
 		);
@@ -525,7 +525,7 @@ class TRAD_Business_Hour extends Widget_Base {
                 'label' => esc_html__( 'Time Typography', 'turbo-addons-elementor' ),
 				'name' => 'time_typography',
 				
-				'selector' => '{{WRAPPER}} .tme-business-time',
+				'selector' => '{{WRAPPER}} .trad-business-time',
 			]
 		);
         
@@ -550,7 +550,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				],
                 'default' => 'right',
 				'selectors' => [
-					'{{WRAPPER}} .tme-business-time' => 'text-align: {{VALUE}};'
+					'{{WRAPPER}} .trad-business-time' => 'text-align: {{VALUE}};'
 				],
 				'toggle' => false
 			]
@@ -563,16 +563,17 @@ class TRAD_Business_Hour extends Widget_Base {
     protected function render() {
 		$settings = $this->get_settings_for_display(); ?>
 		<?php if ( $settings['title'] ) {
-			echo '<' . $settings['html_tag'] . ' class="tme-business-hours-title">' . esc_html($settings['title']) . '</' . $settings['html_tag'] . '>';
+			// echo '<' . $settings['html_tag'] . ' class="trad-business-hours-title">' . esc_html($settings['title']) . '</' . $settings['html_tag'] . '>';
+			echo '<' . esc_attr($settings['html_tag']) . ' class="trad-business-hours-title">' . esc_html($settings['title']) . '</' . esc_attr($settings['html_tag']) . '>';
 		} ?>
 		<?php if ( $settings['list'] ) { ?>
-        <div class="tme-business-hours">
+        <div class="trad-business-hours">
             <?php foreach ( $settings['list'] as $item ) { ?> 
-            <div class="tme-business-hour elementor-repeater-item-<?php echo $item['_id']; ?>">
-                <div class="tme-business-day">
+            <div class="trad-business-hour elementor-repeater-item-<?php echo esc_html($item['_id']); ?>">
+                <div class="trad-business-day">
                     <?php echo esc_html($item['day']); ?>
                 </div>
-                <div class="tme-business-time">
+                <div class="trad-business-time">
                      <?php echo esc_html($item['time']); ?>
                 </div>
             </div>
