@@ -3,7 +3,7 @@
  * Plugin Name: Turbo Addons Elementor
  * Plugin URI: https://turbo-addons.com/turbo-addons
  * Description: Turbo-Addons is towards limitless Elementor Addons with 15+ Elementor Free & Pro Widgets Coming for easy Customization.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: Turbo Addons
  * Author URI: https://turbo-addons.com/
  * License: GPLv3
@@ -103,7 +103,7 @@ final class TRAD_Turbo_Addons {
         wp_enqueue_script( 'fancy-alert-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/fancy-alert.js', [], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
         // fancy text css
-        wp_enqueue_style( 'fancy-text-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/fancy-text.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/fancy-text.css' ), 'all' );
+        wp_enqueue_style( 'dual-header-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/dual-header.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/dual-header.css' ), 'all' );
 
         // info box css
         wp_enqueue_style( 'info-box-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/info-box.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/info-box.css' ), 'all' );
@@ -114,21 +114,11 @@ final class TRAD_Turbo_Addons {
         // progress milestone js
         wp_enqueue_script( 'progress-milestone-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/progress-milestone.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
-        // flip box css
-        wp_enqueue_style( 'flip-box-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/flip-box.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/flip-box.css' ), 'all' );
-
         // business hour css
         wp_enqueue_style( 'business-hour-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/business-hour.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/business-hour.css' ), 'all' );
 
-        // sahre button css
-        wp_enqueue_style( 'share-button-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/share-button.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/share-button.css' ), 'all' );
 
-        // dropdown button css
-        wp_enqueue_style( 'dropdown-button-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/dropdown-button.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/dropdown-button.css' ), 'all' );
-
-        // dropdown button js
-        wp_enqueue_script( 'dropdown-button-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/dropdown-button.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
-
+        
 
     }
 
@@ -184,13 +174,12 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/team-slider.php';             // team slider Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-card.php';              // fancy card Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-alert.php';             // fancy alert Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-text.php';              // fancy text Widget 
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/dual-header.php';              // fancy text Widget 
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/info-box.php';                // info box Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/progress-milestone.php';      // progress milestone Widget 
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/flip-box.php';                // flip box Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/business-hour.php';           // business hour Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/share-button.php';            // share button Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/dropdown-button.php';         // dropdown button Widget
+       
+
     }
 
     /**

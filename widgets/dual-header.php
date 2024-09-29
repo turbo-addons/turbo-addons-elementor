@@ -6,14 +6,14 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-class TRAD_Fancy_Text extends Widget_Base {
+class TRAD_Dual_Header extends Widget_Base {
 
     public function get_name() {
-        return 'trad-fancy-text';
+        return 'trad-dual-header';
     }
 
     public function get_title() {
-        return esc_html__( 'Fancy Text', 'turbo-addons-elementor' );
+        return esc_html__( 'Dual Header', 'turbo-addons-elementor' );
     }
 
     public function get_icon() {
@@ -250,4 +250,4 @@ class TRAD_Fancy_Text extends Widget_Base {
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Fancy_Text() );
+\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Dual_Header() );

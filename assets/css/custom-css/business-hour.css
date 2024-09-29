@@ -1,4 +1,5 @@
-.tme-business-hours .tme-business-hour {
+.trad-business-hours 
+.trad-business-hour {
 	display: table;
 	table-layout: fixed;
 	width: 100%;
@@ -6,13 +7,17 @@
 	border-bottom: 0 solid transparent
 }
 
-.tme-business-hours .tme-business-hour:last-child {
+.trad-business-hours 
+.trad-business-hour:last-child {
 	border-bottom: none !important
 }
 
-.tme-business-hours .tme-business-hour .tme-business-day,
-.tme-business-hours .tme-business-hour .tme-business-time {
+.trad-business-day
+.trad-business-hours, 
+.trad-business-hour 
+.trad-business-time {
 	display: table-cell;
 	width: 50%;
-	vertical-align: middle
+	vertical-align: middle;
+	
 }
