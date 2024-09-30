@@ -118,8 +118,16 @@ final class TRAD_Turbo_Addons {
         wp_enqueue_style( 'business-hour-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/business-hour.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/business-hour.css' ), 'all' );
 
 
-        
+        wp_enqueue_style( 'owl-carousel', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/css/owl.carousel.min.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/vendor/owl/owl.carousel.min.css' ), 'all' );
+        wp_enqueue_style( 'owl-carousel-theme', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/css/owl.theme.default.min.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/vendor/owl/owl.theme.default.min.css' ), 'all' );
+        wp_enqueue_style( 'custom-carousel-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/carousel.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/carousel.css' ), 'all' );
 
+        // Enqueue jQuery and Owl Carousel script
+        wp_enqueue_script('jquery');
+        wp_enqueue_script( 'owl-carousel', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/js/owl.carousel.min.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+                
+        // Enqueue custom JS
+        wp_enqueue_script( 'custom-carousel-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/carousel.js', [ 'jquery', 'owl-carousel'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
     }
 
     /**
@@ -178,6 +186,7 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/info-box.php';                // info box Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/progress-milestone.php';      // progress milestone Widget 
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/business-hour.php';           // business hour Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/carousel.php';                // carousel Widget
        
     }
 
