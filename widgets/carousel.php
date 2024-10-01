@@ -53,15 +53,15 @@ class Turbo_Carousel_Widget extends Widget_Base {
                     ],
                     [
                         'breakpoint' => '600',
-                        'items' => 3,
+                        'items' => 1,
                     ],
                     [
                         'breakpoint' => '1024',
-                        'items' => 3,
+                        'items' => 1,
                     ],
                     [
                         'breakpoint' => '1366',
-                        'items' => 3,
+                        'items' => 1,
                     ],
                 ],
                 'fields' => [
@@ -139,8 +139,8 @@ class Turbo_Carousel_Widget extends Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'unit' => 'px',
-                    'size' => 30,
+                    'unit' => '%',
+                    'size' => 34,
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .owl-nav button' => 'top: {{SIZE}}{{UNIT}};',
@@ -156,7 +156,7 @@ class Turbo_Carousel_Widget extends Widget_Base {
                 'size_units' => ['px', 'em', '%'],
                 'default' => [
                     'unit' => 'px',
-                    'size' => -15, // Default value
+                    'size' => -7, // Default value
                 ],
                 'range' => [
                     'px' => [
