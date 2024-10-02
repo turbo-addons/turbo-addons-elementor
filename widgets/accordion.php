@@ -79,8 +79,8 @@ class TR_Accordion_Widget extends Widget_Base {
                 'type' => Controls_Manager::COLOR,
                 'default' => '#ffffff',
                 'selectors' => [
-                    '{{WRAPPER}} .accordion-icon i' => 'color: {{VALUE}};',
-                    '{{WRAPPER}} .accordion-icon svg' => 'fill: {{VALUE}};',
+                    '{{WRAPPER}} .trad-accordion-icon i' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-accordion-icon svg' => 'fill: {{VALUE}};',
                 ],
             ]
         );
@@ -101,8 +101,8 @@ class TR_Accordion_Widget extends Widget_Base {
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .accordion-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .accordion-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-accordion-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-accordion-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -143,7 +143,7 @@ class TR_Accordion_Widget extends Widget_Base {
                 'type' => Controls_Manager::COLOR,
                 'default' => '#1C3389',
                 'selectors' => [
-                    '{{WRAPPER}} .accordion' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .trad-accordion' => 'background-color: {{VALUE}}',
                 ],
             ]
         );
@@ -156,7 +156,7 @@ class TR_Accordion_Widget extends Widget_Base {
                 'type' => Controls_Manager::COLOR,
                 'default' => '#fff',
                 'selectors' => [
-                    '{{WRAPPER}} .accordion-title' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .trad-accordion-title' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -167,7 +167,7 @@ class TR_Accordion_Widget extends Widget_Base {
             [
                 'name' => 'title_typography',
                 'label' => esc_html__( 'Title Typography', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .accordion-title',
+                'selector' => '{{WRAPPER}} .trad-accordion-title',
             ]
         );
 
@@ -186,7 +186,7 @@ class TR_Accordion_Widget extends Widget_Base {
                     'unit' => 'px',   // Default unit
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .accordion-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-accordion-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -233,7 +233,7 @@ class TR_Accordion_Widget extends Widget_Base {
                 'type' => Controls_Manager::COLOR,
                 'default' => '#eee',
                 'selectors' => [
-                    '{{WRAPPER}} .accordion-content' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .trad-accordion-content' => 'background-color: {{VALUE}}',
                 ],
             ]
         );
@@ -245,7 +245,7 @@ class TR_Accordion_Widget extends Widget_Base {
                 'label' => esc_html__( 'Content Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .accordion-content p' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .trad-accordion-content p' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -256,7 +256,7 @@ class TR_Accordion_Widget extends Widget_Base {
             [
                 'name' => 'content_typography',
                 'label' => esc_html__( 'Content Typography', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .accordion-content p',
+                'selector' => '{{WRAPPER}} .trad-accordion-content p',
             ]
         );
 
@@ -282,7 +282,7 @@ class TR_Accordion_Widget extends Widget_Base {
                 ],
                 'default' => 'left',
                 'selectors' => [
-                    '{{WRAPPER}} .accordion-content' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .trad-accordion-content' => 'text-align: {{VALUE}};',
                 ],
             ]
         );
@@ -302,7 +302,7 @@ class TR_Accordion_Widget extends Widget_Base {
                     'unit' => 'px',   // Default unit
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .accordion-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-accordion-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -315,17 +315,17 @@ class TR_Accordion_Widget extends Widget_Base {
         $settings = $this->get_settings_for_display();
     
         // Render accordion items
-        echo '<div class="accordion-container">';
+        echo '<div class="trad-accordion-container">';
     
         foreach ( $settings['accordion_items'] as $index => $item ) {
             $is_open = $index == 0 && $settings['first_open'] === 'yes' ? 'is-open' : '';
     
-            echo '<div class="accordion ' . esc_attr($is_open) . '" data-index="' . esc_attr($index) . '">';
-            echo '<span class="accordion-title">' . esc_html( $item['title'] );
+            echo '<div class="trad-accordion ' . esc_attr($is_open) . '" data-index="' . esc_attr($index) . '">';
+            echo '<span class="trad-accordion-title">' . esc_html( $item['title'] );
     
             // Render the icon using Elementor's Icons_Manager
             if ( ! empty( $item['icon'] ) ) {
-                echo '<span class="accordion-icon" style="color: ' . esc_attr( $item['icon_color'] ) . '; font-size: ' . esc_attr( $item['icon_size']['size'] ) . 'px;">';
+                echo '<span class="trad-accordion-icon" style="color: ' . esc_attr( $item['icon_color'] ) . '; font-size: ' . esc_attr( $item['icon_size']['size'] ) . 'px;">';
                 Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] );
                 echo '</span>';
             }
@@ -333,7 +333,7 @@ class TR_Accordion_Widget extends Widget_Base {
             echo '</span>'; // Close the accordion title
             echo '</div>'; // Close the accordion
     
-            echo '<div class="accordion-content ' . esc_attr($is_open) . '">';
+            echo '<div class="trad-accordion-content ' . esc_attr($is_open) . '">';
             echo '<p>' . esc_html( $item['content'] ) . '</p>';
             echo '</div>';
         }
@@ -346,18 +346,18 @@ class TR_Accordion_Widget extends Widget_Base {
     jQuery(document).ready(function($) {
         // Function to initialize accordion behavior
         function initAccordion() {
-            $('.accordion-title').off('click').on('click', function(event) {
+            $('.trad-accordion-title').off('click').on('click', function(event) {
                 event.preventDefault(); // Prevent default behavior
 
                 // Get the parent accordion
-                var accordion = $(this).closest('.accordion');
-                var content = accordion.next('.accordion-content');
+                var accordion = $(this).closest('.trad-accordion');
+                var content = accordion.next('.trad-accordion-content');
 
                 // Toggle current accordion content
                 content.slideToggle();
 
                 // Close other accordions
-                $('.accordion-content').not(content).slideUp();
+                $('.trad-accordion-content').not(content).slideUp();
             });
         }
 
