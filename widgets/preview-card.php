@@ -293,6 +293,8 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 		$this->end_controls_section();
 	}
 
+	// ====================Box Style Tab
+	// ====================================================//
 	protected function trad_register_card_style_controls() {
 		// Style Controls
 		$this->start_controls_section(
@@ -335,6 +337,8 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			]
 		);
 
+
+
 		// Add the typography control for the title
 
 		$this->add_group_control(
@@ -366,15 +370,15 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
                 'options' => [
                     'left' => [
                         'title' => __('Left', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-left',
+                        'icon' => 'eicon-text-align-left',
                     ],
                     'center' => [
                         'title' => __('Center', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-center',
+                        'icon' => 'eicon-text-align-center',
                     ],
                     'right' => [
                         'title' => __('Right', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-right',
+                        'icon' => 'eicon-text-align-right',
                     ],
                 ],
                 'default' => 'left',
@@ -413,15 +417,15 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
                 'options' => [
                     'left' => [
                         'title' => __('Left', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-left',
+                        'icon' => 'eicon-text-align-left',
                     ],
                     'center' => [
                         'title' => __('Center', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-center',
+                        'icon' => 'eicon-text-align-center',
                     ],
                     'right' => [
                         'title' => __('Right', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-right',
+                        'icon' => 'eicon-text-align-right',
                     ],
                 ],
                 'default' => 'left',

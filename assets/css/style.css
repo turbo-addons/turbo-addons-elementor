@@ -32,9 +32,10 @@
     z-index: 10;
 }
 .trad-preview-card-content{
-    padding: 0 20px;
+    padding: 0;
 }
 .trad-preview-card-title h2 {
+    padding-top: 20px;
     font-family: 'Ubuntu', sans-serif;
     font-size: 23px;
     font-weight: 500;
