@@ -14,7 +14,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__('TR Call to Action', 'turbo-addons-elementor');
+        return esc_html__('Call to Action', 'turbo-addons-elementor');
     }
 
     public function get_icon() {
