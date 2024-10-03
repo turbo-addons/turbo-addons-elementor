@@ -131,6 +131,8 @@ final class TRAD_Turbo_Addons {
 
         // business hour css
         wp_enqueue_style( 'call-to-action-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/call-to-action.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/call-to-action.css' ), 'all' );
+        // floating image
+        wp_enqueue_style( 'floating-image', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/trad-floating-effect.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/trad-floating-effect.css' ), 'all' );
     }
 
     /**
@@ -191,7 +193,8 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/business-hour.php';           // business hour Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/carousel.php';                // carousel Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/call-to-action.php';          // call to action Widget
-       
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/floating-effect.php';          // image floating effect
+     
     }
 
     /**
