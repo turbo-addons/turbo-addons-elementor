@@ -120,8 +120,8 @@ class Trad_Tooltip extends Widget_Base {
         $tooltip_text = !empty($settings['tooltip_text']) ? esc_html($settings['tooltip_text']) : '';
     
         ?>
-        <div class="trad-tooltip-container" data-position="<?php echo $tooltip_position; ?>">
-            <span class="trad-tooltip-target"><?php echo $tooltip_target_html; ?></span>
+        <div class="trad-tooltip-container" data-position="<?php echo esc_attr( $tooltip_position ); ?>">
+            <span class="trad-tooltip-target"><?php echo wp_kses_post( $tooltip_target_html ); ?></span>
             <span class="trad-tooltip" style="
                 <?php if ($tooltip_text_color) : ?>
                     color: <?php echo esc_attr($tooltip_text_color); ?>;
