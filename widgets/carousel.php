@@ -259,7 +259,7 @@ class Turbo_Carousel_Widget extends Widget_Base {
                     foreach ($settings['carousel_items'] as $item) {
                         $image_url = $item['carousel_image']['url'];
                         ?>
-                        <div class="item">
+                        <div class="trad-basic-carousel-item">
                             <img src="<?php echo esc_url($image_url); ?>" alt="Carousel Image">
                         </div>
                         <?php
