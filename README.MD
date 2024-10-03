@@ -1,10 +1,10 @@
 === Turbo Addons for Elementor ===  
 Contributors: TurboAddons, siraji2017, sharifok, wpanik  
-Tags: elementor, widgets, addons, turbo addons, elementor widgets, elementor add-ons, WordPress widgets, page builder, turbo plugins  
+Tags: elementor, widgets, addons, turbo addons, elementor widgets, turbo plugins  
 Requires at least: 3.0  
 Tested up to: 6.6  
 Requires PHP: 7.4  
-Stable tag: 1.2.0  
+Stable tag: 1.3.0  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -39,6 +39,12 @@ Turbo Addons includes **19 highly customizable widgets** for Elementor, each des
 17. **Team Slider** – Introduce your team members with an attractive slider layout, including social media profiles.
 18. **Top Bar** – Easily add a sticky top information bar with customizable content, links, and buttons.
 19. **Business Hour** – Show your business operating hours in a clear and visually appealing way.
+20. **Turbo Carousel** – Create responsive and highly customizable carousels for your images or content.
+21. **Call To Action** – Create compelling call-to-action boxes that drive user engagement.
+22. **Turbo Accordion** – Display collapsible content sections in an organized manner using accordions.
+23. **Turbo Tooltip** – Add informative tooltips that appear on hover or click to provide more context to users.
+24. **3D Flip Box** – Add interactive 3D flip animations to content boxes, providing a modern touch.
+25. **Image Floating Effect** – Apply floating effects to images to make your content stand out with subtle animations.
 
 ## Installation Guide
 
@@ -81,6 +87,15 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.3.0  
+* Added 6 new widgets:
+   1. Turbo Carousel
+   2. Call To Action
+   3. Turbo Accordion
+   4. Turbo Tooltip
+   5. 3D Filp Box
+   6. Image Floating Effect
 
 ### Version 1.2.0  
 * Added 7 new widgets:
