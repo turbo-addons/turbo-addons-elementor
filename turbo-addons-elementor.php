@@ -138,6 +138,7 @@ final class TRAD_Turbo_Addons {
 
         // tooltip css 
         wp_enqueue_style( 'tooltip-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/tooltip.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/tooltip.css' ), 'all' );
+        wp_enqueue_style( 'flip-box-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/flip-box.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/flip-box.css' ), 'all' );
     }
 
     /**
@@ -200,6 +201,7 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/call-to-action.php';          // call to action Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/accordion.php';               // accordion Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/tooltip.php';                 // tooltip Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/flip-box.php';                // flip box Widget
        
     }
 

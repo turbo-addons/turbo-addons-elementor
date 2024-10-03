@@ -18,7 +18,7 @@ class Trad_Tooltip extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-tooltip'; // Choose an appropriate icon
+        return 'eicon-info-circle'; // Choose an appropriate icon
     }
 
     public function get_categories() {
