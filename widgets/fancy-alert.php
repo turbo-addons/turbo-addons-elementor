@@ -91,7 +91,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
             [
                 'label' => esc_html__('Alert Description', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::TEXTAREA,
-                'default' => esc_html__('This is an alert description. You can add more details here.', 'turbo-addons-elementor'),
+                'default' => esc_html__('Alert description goes to here.', 'turbo-addons-elementor'),
                 'placeholder' => esc_html__('Enter alert description', 'turbo-addons-elementor'),
             ]
         );
