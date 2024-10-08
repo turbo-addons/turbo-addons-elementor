@@ -1,0 +1,600 @@
+/**
+Template - 1
+*/
+.vpn-card {
+    max-width: 300px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 20px;
+    margin: auto;
+}
+.vpn-card-logo img {
+    max-width: 80px;
+    margin: 0 auto;
+}
+.vpn-name {
+    font-size: 22px;
+    color: #333;
+    margin: 10px 0;
+}
+
+.trad-template-one-star-filled {
+    color: #2acf2a;
+}
+.trad-template-one-star-empty{
+    color: #CCCCCC;
+}
+.vpn-features {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.vpn-card-action {
+    margin-top: 20px;
+}
+.vpn-btn {
+    display: inline-block;
+    background-color: #6a33d8;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 16px;
+}
+.vpn-terms {
+    margin-top: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .vpn-card {
+        max-width: 100%;
+    }
+}
+
+/**
+Template - 2
+*/
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 100%;
+}
+
+.icon-section {
+    margin-right: 20px;
+}
+
+.icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+}
+
+.content-section {
+    flex: 1;
+}
+
+.title {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.rating {
+    margin-bottom: 10px;
+}
+
+.stars {
+    color: #6c00ff;
+    font-size: 1.2rem;
+}
+
+.description {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+@media (max-width: 768px) {
+    .card-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .icon-section {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+}
+
+/**
+Template - 3
+*/
+
+.container-review-star {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.container-review-star .pricing-card {
+   box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    max-width: 1100px;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.container-review-star .icon-section {
+    display: flex;
+    align-items: center;
+}
+
+.container-review-star .icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+.container-review-star .divider {
+    width: 1px;
+    height: 100px;
+    background-color: #ddd;
+    margin: 0 20px;
+}
+
+.container-review-star .price-section {
+    text-align: center;
+}
+
+.container-review-star .money-back {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 0px !important;
+}
+
+.container-review-star .price {
+    font-size: 2rem;
+    color: #000;
+    font-weight: bold;
+    margin: 0px !important;
+}
+
+.container-review-star .save {
+    color: #00aaff;
+    font-weight: bold;
+    margin: 0px !important;
+}
+
+.container-review-star .secure {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0px !important;
+}
+
+.container-review-star .rating-section {
+    text-align: center;
+}
+
+.container-review-star .stars {
+    color: #6c00ff;
+    font-size: 1.5rem;
+}
+
+.container-review-star .rating-number {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.container-review-star .terms {
+    font-size: 0.9rem;
+    color: #999;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.container-review-star .action-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.container-review-star .btn {
+    padding: 10px 20px;
+    text-align: center;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.container-review-star .visit {
+    background-color: #00aaff;
+    color: #fff;
+}
+
+.container-review-star .read-review {
+    background-color: #e0e9ff;
+    color: #6c00ff;
+}
+
+@media (max-width: 768px) {
+    .container-review-star .pricing-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+    }
+
+    .container-review-star .divider {
+        display: none;
+    }
+
+    .container-review-star .price-section, .rating-section, .action-section {
+        margin-top: 20px;
+    }
+}
+
+/**
+Template - 4
+*/
+
+/* General card styling */
+.trad-card {
+    width: 100%;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    font-family: Arial, sans-serif;
+    transition: box-shadow 0.3s;
+    margin: auto;
+}
+
+.trad-card:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.trad-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.trad-card-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.trad-card-info {
+    text-align: center;
+    padding: 0 15px;
+}
+
+.trad-card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+/* Rating Stars */
+.trad-card-rating {
+    margin-top: 5px;
+}
+
+.trad-rating-stars {
+    font-size: 1.25rem;
+    color: #7B61FF;
+}
+
+.trad-star-filled {
+    color: #7B61FF;
+}
+
+.trad-star-empty {
+    color: #ccc;
+}
+
+/* Card description */
+.trad-card-description {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 20px 0;
+}
+
+/* Buttons */
+/* .trad-card-footer {
+    display: flex;
+    justify-content: space-between;
+} */
+
+.trad-card-btn {
+    padding: 7px 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    width: 30%;
+    text-align: center;
+}
+
+.trad-read-review {
+    background-color: #ECE6FF;
+    color: #7B61FF;
+}
+
+.trad-visit {
+    background-color: #3B8AF2;
+    color: #fff;
+}
+
+.trad-card-btn:hover {
+    opacity: 0.9;
+}
+
+/* Terms and Conditions */
+.trad-terms {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 15px;
+}
+
+/* Responsive styling */
+@media (max-width: 600px) {
+    .trad-card {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .trad-card-footer {
+        flex-direction: column;
+    }
+
+    .trad-card-btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .trad-terms {
+        font-size: 0.7rem;
+    }
+}
+
+/**
+Template - 5
+*/
+
+/* Card container */
+.trad-template-five-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f0f6fb;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Left section */
+.trad-template-five-left-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.trad-template-five-icon-wrapper {
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.trad-template-five-icon {
+    width: 35px;
+    height: 35px;
+}
+
+.trad-template-five-service-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Middle section */
+.trad-template-five-middle-section {
+    text-align: left;
+}
+
+.trad-template-five-money-back {
+    font-size: 14px;
+    color: #808080;
+}
+
+.trad-template-five-price {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.trad-template-five-price-value {
+    color: #000000;
+}
+
+.trad-template-five-save {
+    font-size: 14px;
+    color: #ff6464;
+}
+
+.trad-template-five-devices {
+    font-size: 14px;
+    color: #808080;
+}
+
+/* Right section */
+.trad-template-five-right-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Rating and review section */
+.trad-template-five-rating-review {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.trad-template-five-rating-star {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    color: #7b4fe8;
+}
+
+.trad-template-five-star {
+    font-size: 20px;
+    margin-right: 5px;
+}
+
+.trad-template-five-rating-value {
+    font-weight: bold;
+}
+
+.trad-template-five-review-link {
+    font-size: 14px;
+    color: #7b4fe8;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+/* Visit button and terms section */
+.trad-template-five-visit-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.trad-template-five-visit-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #00aaff;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 5px;
+    box-shadow: 0px 0px 10px rgba(0, 170, 255, 0.4);
+}
+
+.trad-template-five-visit-btn:hover {
+    background-color: #008ecc;
+}
+
+.trad-template-five-terms {
+    font-size: 12px;
+    color: #808080;
+    margin-top: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .trad-template-five-left-section {
+        display: flex;
+        flex-direction: column; /* Stack the icon and service name vertically */
+        align-items: center; /* Center the items */
+        text-align: center; /* Center the text */
+        gap: 10px; /* Add some space between the icon and service name */
+    }
+
+    .trad-template-five-service-name {
+        margin-top: 10px; /* Optional: You can adjust this spacing as needed */
+    }
+
+    .trad-template-five-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .trad-template-five-middle-section,
+    .trad-template-five-right-section {
+        width: 100%;
+        text-align: center;
+    }
+
+    .trad-template-five-middle-section {
+        margin: 10px 0;
+    }
+
+    .trad-template-five-visit-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .trad-template-five-middle-section, .trad-template-five-right-section {
+        width: 80%;
+    }
+}
+
+@media (max-width: 480px) {
+    .trad-template-five-price {
+        font-size: 20px;
+    }
+
+    .trad-template-five-visit-btn {
+        padding: 8px 15px;
+    }
+}
+
+:root {
+    --star-size: 60px;
+    --star-color: #fff;
+    --star-background: #fc0;
+}
+
+.trad-template-stars {
+    --percent: calc(var(--rating) / 5 * 100%);
+    
+    display: inline-block;
+    font-size: var(--star-size);
+    font-family: Times; /* Ensure ★ appears correctly */
+    line-height: 1;
+}
+
+.trad-template-stars::before {
+    content: attr(data-stars);
+    background: linear-gradient(90deg, var(--star-background) var(--percent), var(--star-color) var(--percent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.trad-template-stars-hover:hover {
+    --star-color: rgba(142, 141, 141, 0.444)!important;
+}
+
