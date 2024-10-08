@@ -339,15 +339,15 @@ Template - 4
     text-align: center;
 }
 
-.trad-read-review {
+/* .trad-read-review {
     background-color: #ECE6FF;
     color: #7B61FF;
-}
+} */
 
-.trad-visit {
+/* .trad-visit {
     background-color: #3B8AF2;
     color: #fff;
-}
+} */
 
 .trad-card-btn:hover {
     opacity: 0.9;
@@ -361,7 +361,7 @@ Template - 4
 }
 
 /* Responsive styling */
-@media (max-width: 600px) {
+@media (max-width: 991px) {
     .trad-card {
         max-width: 100%;
         padding: 15px;
@@ -378,6 +378,15 @@ Template - 4
 
     .trad-terms {
         font-size: 0.7rem;
+    }
+
+    .trad-template-three-review-btn {
+        width: 100%!important;
+        display: block!important;
+    }
+    .trad-template-three-visit-btn {
+        width: 100%!important;
+        display: block!important;
     }
 }
 

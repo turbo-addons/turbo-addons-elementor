@@ -583,7 +583,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 'label' => __( 'Button', 'turbo-addons-elementor' ),
                 'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
                 'condition' => [
-                    'template_select' => ['template-1', 'template-3'],
+                    'template_select' => ['template-1', 'template-3', 'template-4'],
                 ],
             ]
         );
@@ -621,7 +621,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 'label' => __( 'Terms & Condition', 'turbo-addons-elementor' ),
                 'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
                 'condition' => [
-                    'template_select' => ['template-1', 'template-3'],
+                    'template_select' => ['template-1', 'template-3', 'template-4'],
                 ],
             ]
         );
@@ -649,7 +649,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 'default' => __( 'T&Cs Apply', 'turbo-addons-elementor' ),
                 'placeholder' => __( 'Enter term and condition text', 'turbo-addons-elementor' ),
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -664,7 +664,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     'url' => '#',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1056,7 +1056,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 'label' => __( 'Button Style', 'turbo-addons-elementor' ),
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
                 'condition' => [
-                    'template_select' => ['template-1', 'template-3'],
+                    'template_select' => ['template-1', 'template-3', 'template-4'],
                 ],
             ]
         );
@@ -1199,7 +1199,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-visit-btn' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1215,7 +1215,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-visit-btn' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1247,7 +1247,42 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-visit-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_three_button_width',
+            [
+                'label' => __( 'Width', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'em' ],
+                'range' => [
+                    'px' => [
+                        'min' => 1,
+                        'max' => 1000,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 1,
+                        'max' => 100,
+                    ],
+                    'em' => [
+                        'min' => 1,
+                        'max' => 50,
+                        'step' => 0.1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 16,
+                    'unit' => '%',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-three-visit-btn' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
                 ],
             ]
         );
@@ -1278,7 +1313,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-visit-btn' => 'border-radius: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1293,7 +1328,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-visit-btn:hover' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1308,7 +1343,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-visit-btn:hover' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1325,7 +1360,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-review-btn' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1341,7 +1376,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-review-btn' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1373,7 +1408,42 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-review-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_three_review_button_width',
+            [
+                'label' => __( 'Width', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'em' ],
+                'range' => [
+                    'px' => [
+                        'min' => 1,
+                        'max' => 1000,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 1,
+                        'max' => 100,
+                    ],
+                    'em' => [
+                        'min' => 1,
+                        'max' => 50,
+                        'step' => 0.1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 16,
+                    'unit' => '%',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-three-review-btn' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
                 ],
             ]
         );
@@ -1404,7 +1474,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-review-btn' => 'border-radius: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1419,7 +1489,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-review-btn:hover' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1434,7 +1504,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-review-btn:hover' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1447,7 +1517,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 'label' => __( 'Terms & Condition', 'turbo-addons-elementor' ),
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
                 'condition' => [
-                    'template_select' => ['template-1', 'template-3'],
+                    'template_select' => ['template-1', 'template-3', 'template-4'],
                 ],
             ]
         );
@@ -1487,7 +1557,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Terms Typography', 'turbo-addons-elementor' ),
                 'selector' => '{{WRAPPER}} .trad-template-three-terms',
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );
@@ -1503,7 +1573,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-terms' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => 'template-3',
+                    'template_select' => ['template-3', 'template-4'],
                 ],
             ]
         );

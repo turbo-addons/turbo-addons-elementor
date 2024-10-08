@@ -23,9 +23,9 @@
             <?php echo esc_html( $dynamic_content ); ?>
         </p>
         <div class="trad-card-footer">
-            <a href="#" class="trad-card-btn trad-read-review">Read Review</a>
-            <a href="#" class="trad-card-btn trad-visit">Visit</a>
+            <a href="#" class="trad-card-btn trad-template-three-review-btn">Read Review</a>
+            <a href="#" class="trad-card-btn trad-template-three-visit-btn">Visit</a>
         </div>
-        <p class="trad-terms">T&Cs Apply</p>
+        <p class="trad-terms"><a href="<?php echo esc_url($link_url); ?>" class="trad-template-three-terms"><?php echo esc_html( $template_three_tc_text ); ?></a></p>
     </div>
 </div>
