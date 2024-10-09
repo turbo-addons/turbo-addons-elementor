@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Turbo Addons Elementor
  * Plugin URI: https://turbo-addons.com/turbo-addons
- * Description: Turbo-Addons is towards limitless Elementor Addons with 15+ Elementor Free & Pro Widgets Coming for easy Customization.
+ * Description: Turbo-Addons is towards limitless Elementor Addons with 25+ Elementor Free & Pro Widgets Coming for easy Customization.
  * Version: 1.4.0
  * Author: Turbo Addons
  * Author URI: https://turbo-addons.com/
