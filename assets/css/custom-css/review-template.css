@@ -1,7 +1,7 @@
 /**
 Template - 1
 */
-.vpn-card {
+.trad-review-archive {
     max-width: 300px;
     background: #fff;
     border-radius: 10px;
@@ -10,11 +10,11 @@ Template - 1
     padding: 20px;
     margin: auto;
 }
-.vpn-card-logo img {
+.trad-review-archive-logo img {
     max-width: 80px;
     margin: 0 auto;
 }
-.vpn-name {
+.trad-review-archive-name {
     font-size: 22px;
     color: #333;
     margin: 10px 0;
@@ -26,15 +26,15 @@ Template - 1
 .trad-template-one-star-empty{
     color: #CCCCCC;
 }
-.vpn-features {
+.trad-review-archive-features {
     color: #666;
     font-size: 14px;
     line-height: 1.5;
 }
-.vpn-card-action {
+.trad-review-archive-action {
     margin-top: 20px;
 }
-.vpn-btn {
+.trad-review-archive-btn {
     display: inline-block;
     background-color: #6a33d8;
     color: #fff;
@@ -43,13 +43,13 @@ Template - 1
     text-decoration: none;
     font-size: 16px;
 }
-.vpn-terms {
+.trad-review-archive-terms {
     margin-top: 10px;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .vpn-card {
+    .trad-review-archive {
         max-width: 100%;
     }
 }
@@ -58,7 +58,7 @@ Template - 1
 Template - 2
 */
 
-.card-container {
+.trad-review-archive-container {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -69,7 +69,7 @@ Template - 2
     width: 100%;
 }
 
-.icon-section {
+.trad-review-archive-image-section {
     margin-right: 20px;
 }
 
@@ -79,7 +79,7 @@ Template - 2
     border-radius: 10px;
 }
 
-.content-section {
+.trad-review-archive-template-two-content-section {
     flex: 1;
 }
 
@@ -103,12 +103,12 @@ Template - 2
 }
 
 @media (max-width: 768px) {
-    .card-container {
+    .trad-review-archive-container {
         flex-direction: column;
         text-align: center;
     }
 
-    .icon-section {
+    .trad-review-archive-image-section {
         margin-right: 0;
         margin-bottom: 15px;
     }
@@ -118,14 +118,14 @@ Template - 2
 Template - 3
 */
 
-.container-review-star {
+.trad-review-archive-template-three-container {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
 
-.container-review-star .pricing-card {
+.trad-review-archive-template-three-container .trad-review-archive-template-three-logo-image {
    box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -133,87 +133,88 @@ Template - 3
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     padding: 20px;
-    max-width: 1100px;
     width: 100%;
     justify-content: space-between;
 }
 
-.container-review-star .icon-section {
+.trad-review-archive-template-three-container .icon-section {
     display: flex;
     align-items: center;
 }
 
-.container-review-star .icon {
+.trad-review-archive-template-three-container .icon {
     width: 60px;
     height: 60px;
     border-radius: 50%;
 }
 
-.container-review-star .divider {
+.trad-review-archive-template-three-container .trad-review-archive-template-three-divider {
     width: 1px;
     height: 100px;
     background-color: #ddd;
     margin: 0 20px;
 }
 
-.container-review-star .price-section {
+.trad-review-archive-template-three-container .trad-review-archive-template-three-price-section {
     text-align: center;
 }
 
-.container-review-star .money-back {
+.trad-review-archive-template-three-container .trad-review-archive-template-three-money-back {
     font-size: 0.8rem;
     color: #999;
     margin: 0px !important;
 }
 
-.container-review-star .price {
+.trad-review-archive-template-three-container .trad-review-archive-template-three-price-value {
     font-size: 2rem;
     color: #000;
     font-weight: bold;
     margin: 0px !important;
 }
 
-.container-review-star .save {
+.trad-review-archive-template-three-container .trad-review-archive-template-three-save-value {
     color: #00aaff;
     font-weight: bold;
     margin: 0px !important;
 }
 
-.container-review-star .secure {
+.trad-review-archive-template-three-container .trad-review-archive-template-three-secure-value {
     font-size: 0.9rem;
     color: #555;
     margin: 0px !important;
 }
 
-.container-review-star .rating-section {
+.trad-review-archive-template-three-container .trad-review-archive-template-three-trad-review-archive-template-three-trad-review-archive-template-three-rating-section {
     text-align: center;
 }
 
-.container-review-star .stars {
+.trad-review-archive-template-three-container .stars {
     color: #6c00ff;
     font-size: 1.5rem;
 }
 
-.container-review-star .rating-number {
+.trad-review-archive-template-three-container .trad-review-archive-template-three-rating-number {
     font-size: 1.2rem;
     font-weight: bold;
     margin-top: 5px;
+    text-align: center;
 }
 
-.container-review-star .terms {
+.trad-review-archive-template-three-container .trad-template-three-terms {
     font-size: 0.9rem;
     color: #999;
     text-decoration: underline;
     cursor: pointer;
+    text-align: center;
 }
 
-.container-review-star .action-section {
+.trad-review-archive-template-three-container .trad-review-archive-template-three-action-section {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.container-review-star .btn {
+.trad-review-archive-template-three-container .btn {
     padding: 10px 20px;
     text-align: center;
     border-radius: 5px;
@@ -221,28 +222,28 @@ Template - 3
     text-decoration: none;
 }
 
-.container-review-star .visit {
+.trad-review-archive-template-three-container .visit {
     background-color: #00aaff;
     color: #fff;
 }
 
-.container-review-star .read-review {
+.trad-review-archive-template-three-container .read-review {
     background-color: #e0e9ff;
     color: #6c00ff;
 }
 
 @media (max-width: 768px) {
-    .container-review-star .pricing-card {
+    .trad-review-archive-template-three-container .trad-review-archive-template-three-logo-image {
         flex-direction: column;
         text-align: center;
         padding: 30px;
     }
 
-    .container-review-star .divider {
+    .trad-review-archive-template-three-container .trad-review-archive-template-three-divider {
         display: none;
     }
 
-    .container-review-star .price-section, .rating-section, .action-section {
+    .trad-review-archive-template-three-container .trad-review-archive-template-three-price-section, .trad-review-archive-template-three-trad-review-archive-template-three-rating-section, .trad-review-archive-template-three-action-section {
         margin-top: 20px;
     }
 }
@@ -252,7 +253,7 @@ Template - 4
 */
 
 /* General card styling */
-.trad-card {
+.trad-review-archive-template-four-container {
     width: 100%;
     border-radius: 10px;
     background-color: #f9f9f9;
@@ -264,11 +265,11 @@ Template - 4
     margin: auto;
 }
 
-.trad-card:hover {
+.trad-review-archive-template-four-container:hover {
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
 
-.trad-card-header {
+.trad-review-archive-template-four-container-header {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -284,12 +285,12 @@ Template - 4
     margin-right: 10px;
 }
 
-.trad-card-info {
+.trad-review-archive-template-four-container-info {
     text-align: center;
     padding: 0 15px;
 }
 
-.trad-card-title {
+.trad-review-archive-template-four-container-title {
     font-size: 1.2rem;
     font-weight: bold;
     color: #333;
@@ -315,14 +316,14 @@ Template - 4
 }
 
 /* Card description */
-.trad-card-description {
+.trad-review-archive-template-four-container-description {
     font-size: 0.9rem;
     color: #666;
     margin: 20px 0;
 }
 
 /* Buttons */
-/* .trad-card-footer {
+/* .trad-review-archive-template-four-container-footer {
     display: flex;
     justify-content: space-between;
 } */
@@ -354,7 +355,7 @@ Template - 4
 }
 
 /* Terms and Conditions */
-.trad-terms {
+.trad-review-archive-template-four-container-trad-terms {
     font-size: 0.75rem;
     color: #999;
     margin-top: 15px;
@@ -362,13 +363,14 @@ Template - 4
 
 /* Responsive styling */
 @media (max-width: 991px) {
-    .trad-card {
+    .trad-review-archive-template-four-container {
         max-width: 100%;
         padding: 15px;
     }
 
-    .trad-card-footer {
-        flex-direction: column;
+    .trad-review-archive-template-four-container-footer {
+        flex-direction: column !important;
+        width: 100%;
     }
 
     .trad-card-btn {
@@ -376,15 +378,15 @@ Template - 4
         margin-bottom: 10px;
     }
 
-    .trad-terms {
+    .trad-review-archive-template-four-container-trad-terms {
         font-size: 0.7rem;
     }
 
-    .trad-template-three-review-btn {
+    .trad-template-four-review-btn {
         width: 100%!important;
         display: block!important;
     }
-    .trad-template-three-visit-btn {
+    .trad-template-four-visit-btn {
         width: 100%!important;
         display: block!important;
     }
@@ -499,6 +501,7 @@ Template - 5
     color: #7b4fe8;
     text-decoration: none;
     margin-top: 5px;
+    text-align: center;
 }
 
 /* Visit button and terms section */
@@ -578,6 +581,11 @@ Template - 5
 
     .trad-template-five-visit-btn {
         padding: 8px 15px;
+    }
+
+    .trad-template-five-middle-section,
+    .trad-template-five-right-section {
+        flex-direction: column-reverse;
     }
 }
 

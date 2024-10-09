@@ -1,11 +1,11 @@
-<div class="card-container">
-        <div class="icon-section">
+<div class="trad-review-archive-container">
+        <div class="trad-review-archive-image-section">
             <img src="<?php echo esc_url($settings['template_two_card_logo']['url']); ?>" 
                     width="<?php echo esc_attr($settings['template_two_logo_width']['size']); ?>" 
                     height="<?php echo esc_attr($settings['template_two_logo_height']['size']); ?>" 
                     alt="Logo" />
         </div>
-        <div class="content-section">
+        <div class="trad-review-archive-template-two-content-section">
             <h2 class="trad-template-two-title"><?php echo esc_html( $dynamic_title ); ?></h2>
             <!-- <div class="rating">
                 <span class="stars">★★★★☆</span>

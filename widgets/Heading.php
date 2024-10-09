@@ -37,7 +37,7 @@ class TRAD_Heading extends Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return esc_html__( 'TR Heading', 'turbo-addons-elementor' );
+		return esc_html__( 'Heading', 'turbo-addons-elementor' );
 	}
 
 	/**

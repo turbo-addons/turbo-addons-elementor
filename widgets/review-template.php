@@ -1,15 +1,22 @@
 <?php
+use Elementor\Widget_Base;
+use Elementor\Controls_Manager;
+use Elementor\Group_Control_Typography;
+use Elementor\Utils;
+use Elementor\Plugin;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if (!defined('ABSPATH')) {
+    exit; // Exit if accessed directly.
+}
 
-class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
+class TRAD_Review_Archive extends Widget_Base {
 
     public function get_name() {
-        return 'my_custom_widget';
+        return 'trad-review-archive';
     }
 
     public function get_title() {
-        return __( 'Turbo Archive', 'turbo-addons-elementor' );
+        return esc_html__( 'Turbo Review Archive', 'turbo-addons-elementor' );
     }
 
     public function get_icon() {
@@ -17,29 +24,29 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_categories() {
-        return [ 'basic' ];
+        return [ 'turbo-addons' ];
     }
 
     protected function _register_controls() {
         $this->start_controls_section(
             'content_section',
             [
-                'label' => __( 'Content', 'turbo-addons-elementor' ),
-                'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+                'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
 
         $this->add_control(
             'template_select',
             [
-                'label' => __( 'Select Template', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SELECT,
+                'label' => esc_html__( 'Select Template', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SELECT,
                 'options' => [
-                    'template-1' => __( 'Template 1', 'turbo-addons-elementor' ),
-                    'template-2' => __( 'Template 2', 'turbo-addons-elementor' ),
-                    'template-3' => __( 'Template 3', 'turbo-addons-elementor' ),
-                    'template-4' => __( 'Template 4', 'turbo-addons-elementor' ),
-                    'template-5' => __( 'Template 5', 'turbo-addons-elementor' ),
+                    'template-1' => esc_html__( 'Template 1', 'turbo-addons-elementor' ),
+                    'template-2' => esc_html__( 'Template 2', 'turbo-addons-elementor' ),
+                    'template-3' => esc_html__( 'Template 3', 'turbo-addons-elementor' ),
+                    'template-4' => esc_html__( 'Template 4', 'turbo-addons-elementor' ),
+                    'template-5' => esc_html__( 'Template 5', 'turbo-addons-elementor' ),
                 ],
                 'default' => 'template-1',
             ]
@@ -47,12 +54,12 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
 
         // For Template - 1 Image
         $this->add_control(
-            'vpn_card_logo',
+            'trad_review_archive_logo',
             [
-                'label' => __( 'Upload Logo', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::MEDIA,
+                'label' => esc_html__( 'Upload Logo', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => 'https://project.mercurytheme.com/012/wp-content/uploads/sites/3/2022/12/logo-11-100x100.png',
+                    'url' => Utils::get_placeholder_image_src(),
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -64,8 +71,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'logo_width',
             [
-                'label' => __( 'Logo Width', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Logo Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -81,10 +88,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 150,
+                    'size' => 80,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-card-logo img' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-logo img' => 'width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -96,8 +103,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'logo_height',
             [
-                'label' => __( 'Logo Height', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Logo Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -113,10 +120,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 150,
+                    'size' => 80,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-card-logo img' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-logo img' => 'height: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -129,8 +136,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'logo_border_radius',
             [
-                'label' => __( 'Logo Border Radius', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Logo Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -145,11 +152,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'unit' => 'px',
-                    'size' => 0,
+                    'unit' => '%',
+                    'size' => 50,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-card-logo img' => 'border-radius: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-logo img' => 'border-radius: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -161,10 +168,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_two_card_logo',
             [
-                'label' => __( 'Upload Logo', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::MEDIA,
+                'label' => esc_html__( 'Upload Logo', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => 'https://project.mercurytheme.com/012/wp-content/uploads/sites/3/2022/12/logo-11-100x100.png',
+                    'url' => Utils::get_placeholder_image_src(),
                 ],
                 'condition' => [
                     'template_select' => ['template-2', 'template-3'],
@@ -176,8 +183,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_two_logo_width',
             [
-                'label' => __( 'Logo Width', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Logo Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -193,10 +200,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 150,
+                    'size' => 80,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .icon-section img' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-image-section img' => 'width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => ['template-2', 'template-3'],
@@ -208,8 +215,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_two_logo_height',
             [
-                'label' => __( 'Logo Height', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Logo Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -225,10 +232,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 150,
+                    'size' => 80,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .icon-section img' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-image-section img' => 'height: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => ['template-2', 'template-3'],
@@ -241,8 +248,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_two_logo_border_radius',
             [
-                'label' => __( 'Logo Border Radius', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Logo Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -257,11 +264,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'unit' => 'px',
-                    'size' => 0,
+                    'unit' => '%',
+                    'size' => 50,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .icon-section img' => 'border-radius: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-image-section img' => 'border-radius: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => ['template-2', 'template-3'],
@@ -275,21 +282,21 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_four_card_logo',
             [
-                'label' => __( 'Upload Logo', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::MEDIA,
+                'label' => esc_html__( 'Upload Logo', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => 'https://project.mercurytheme.com/012/wp-content/uploads/sites/3/2022/12/logo-11-100x100.png',
+                    'url' => Utils::get_placeholder_image_src(),
                 ],
                 'condition' => [
-                    'template_select' => 'template-4',
+                    'template_select' => ['template-4', 'template-5'],
                 ],
             ]
         );
         $this->add_control(
             'template_four_logo_width',
             [
-                'label' => __( 'Logo Width', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Logo Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -305,10 +312,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 150,
+                    'size' => 80,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-card-header img' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-template-four-container-header img' => 'width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-4',
@@ -320,8 +327,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_four_logo_height',
             [
-                'label' => __( 'Logo Height', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Logo Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -337,10 +344,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 150,
+                    'size' => 80,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-card-header img' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-template-four-container-header img' => 'height: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-4',
@@ -352,8 +359,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_four_logo_border_radius',
             [
-                'label' => __( 'Logo Border Radius', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Logo Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -368,14 +375,111 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'unit' => 'px',
-                    'size' => 0,
+                    'unit' => '%',
+                    'size' => 50,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-card-header img' => 'border-radius: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-template-four-container-header img' => 'border-radius: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        // Template - 5
+
+        $this->add_control(
+            'template_five_logo_width',
+            [
+                'label' => esc_html__( 'Logo Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 50,
+                        'max' => 500,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 80,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-icon-wrapper img' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+
+        // Logo Height Control for Template Three
+        $this->add_control(
+            'template_five_logo_height',
+            [
+                'label' => esc_html__( 'Logo Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 50,
+                        'max' => 500,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 80,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-icon-wrapper img' => 'height: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+
+        // Logo Border Radius Control for Template Three
+        $this->add_control(
+            'template_five_logo_border_radius',
+            [
+                'label' => esc_html__( 'Logo Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 50,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-icon-wrapper img' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -387,12 +491,12 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'dynamic_title',
             [
-                'label' => __( 'Title', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => __( 'Title', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter your title', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'Title', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter your title', 'turbo-addons-elementor' ),
                 'condition' => [
-                    'template_select' => ['template-1', 'template-2', 'template-4'],
+                    'template_select' => ['template-1', 'template-2', 'template-4', 'template-5'],
                 ],
             ]
         );
@@ -400,10 +504,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'dynamic_sub_title',
             [
-                'label' => __( 'Sub Title', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => __( 'Title', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter your title', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Sub Title', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'Title', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter your title', 'turbo-addons-elementor' ),
                 'condition' => [
                     'template_select' => ['template-2'],
                 ],
@@ -415,10 +519,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'dynamic_content',
             [
-                'label' => __( 'Dynamic Content', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXTAREA,
-                'default' => __( 'Default content', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter your content', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Dynamic Content', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXTAREA,
+                'default' => esc_html__( 'Default content', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter your content', 'turbo-addons-elementor' ),
                 'condition' => [
                     'template_select' => ['template-1', 'template-2', 'template-4'],
                 ],
@@ -430,12 +534,12 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'money_back_title',
             [
-                'label' => __( 'Guarantee Text', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => __( 'Guarantee Text', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter your guarantee', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Guarantee Text', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'Guarantee Text', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter your guarantee', 'turbo-addons-elementor' ),
                 'condition' => [
-                    'template_select' => ['template-3'],
+                    'template_select' => ['template-3', 'template-5'],
                 ],
             ]
         );
@@ -443,12 +547,12 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_price_title',
             [
-                'label' => __( 'Price Text', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => __( 'Price Text', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter your Price', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Price Text', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'Price Text', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter your Price', 'turbo-addons-elementor' ),
                 'condition' => [
-                    'template_select' => ['template-3'],
+                    'template_select' => ['template-3', 'template-5'],
                 ],
             ]
         );
@@ -456,12 +560,12 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_save_title',
             [
-                'label' => __( 'Save Text', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => __( 'Save Text', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter your Save', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Save Text', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'Save Text', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter your Save', 'turbo-addons-elementor' ),
                 'condition' => [
-                    'template_select' => ['template-3'],
+                    'template_select' => ['template-3', 'template-5'],
                 ],
             ]
         );
@@ -469,12 +573,12 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_secure_title',
             [
-                'label' => __( 'Secure Text', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => __( 'Secure Text', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter your Secure', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Secure Text', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'Secure Text', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter your Secure', 'turbo-addons-elementor' ),
                 'condition' => [
-                    'template_select' => ['template-3'],
+                    'template_select' => ['template-3', 'template-5'],
                 ],
             ]
         );
@@ -485,8 +589,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'review_section',
             [
-                'label' => __( 'Review', 'turbo-addons-elementor' ),
-                'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+                'label' => esc_html__( 'Review', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
 
@@ -494,7 +598,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
             'number_of_stars',
             [
                 'label' => esc_html__('Number of Stars', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::NUMBER,
+                'type' => Controls_Manager::NUMBER,
                 'min' => 1,
                 'max' => 5,  // Maximum of 10 stars
                 'step' => 1,
@@ -507,7 +611,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
             'star_rating',
             [
                 'label' => esc_html__('Star Rating', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [''],
                 'range' => [
                     '' => [
@@ -527,7 +631,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
             'star_background_color',
             [
                 'label' => esc_html__('Review Color', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'type' => Controls_Manager::COLOR,
                 'default' => '#fc0',
             ]
         );
@@ -537,7 +641,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
             'star_color',
             [
                 'label' => esc_html__('Star Color', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'type' => Controls_Manager::COLOR,
                 'default' => '#000',
             ]
         );
@@ -547,7 +651,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
             'star_size',
             [
                 'label' => esc_html__('Star Size', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range' => [
                     'px' => [
@@ -567,7 +671,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
             'enable_hover',
             [
                 'label' => esc_html__('Enable Hover Effect', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'type' => Controls_Manager::SWITCHER,
                 'label_on' => esc_html__('Yes', 'turbo-addons-elementor'),
                 'label_off' => esc_html__('No', 'turbo-addons-elementor'),
                 'default' => 'yes',
@@ -580,10 +684,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'button_section',
             [
-                'label' => __( 'Button', 'turbo-addons-elementor' ),
-                'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+                'label' => esc_html__( 'Button', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_CONTENT,
                 'condition' => [
-                    'template_select' => ['template-1', 'template-3', 'template-4'],
+                    'template_select' => ['template-1', 'template-3', 'template-4', 'template-5'],
                 ],
             ]
         );
@@ -592,24 +696,95 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_text',
             [
-                'label' => __( 'Button Text', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => __( 'Visit', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter button text', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Button Text', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'Visit', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter button text', 'turbo-addons-elementor' ),
                 'condition' => [
-                    'template_select' => ['template-1', 'template-3'],
+                    'template_select' => ['template-1', 'template-3', 'template-4', 'template-5'],
+                ],
+            ]
+        );
+        $this->add_control(
+            'template_one_button_url',
+            [
+                'label' => esc_html__( 'Link', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__( 'https://your-link.com', 'turbo-addons-elementor' ),
+                'default' => [
+                    'url' => '#',
+                ],
+                'condition' => [
+                    'template_select' => 'template-1',
+                ],
+            ]
+        );
+        $this->add_control(
+            'template_three_button_url',
+            [
+                'label' => esc_html__( 'Button Link', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__( 'https://your-link.com', 'turbo-addons-elementor' ),
+                'default' => [
+                    'url' => '#',
+                ],
+                'condition' => [
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_button_url',
+            [
+                'label' => esc_html__( 'Link', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__( 'https://your-link.com', 'turbo-addons-elementor' ),
+                'default' => [
+                    'url' => '#',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
         $this->add_control(
             'button_text_two',
             [
-                'label' => __( 'Review Button', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => __( 'Read Review', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter review text', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Review Button', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'Read Review', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter review text', 'turbo-addons-elementor' ),
+                'condition' => [
+                    'template_select' => ['template-3', 'template-5'],
+                ],
+            ]
+        );
+        $this->add_control(
+            'template_three_review_button_url',
+            [
+                'label' => esc_html__( 'Review Link', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__( 'https://your-link.com', 'turbo-addons-elementor' ),
+                'default' => [
+                    'url' => '#',
+                ],
                 'condition' => [
                     'template_select' => 'template-3',
+                ],
+            ]
+        );
+        $this->add_control(
+            'template_five_button_review_url',
+            [
+                'label' => esc_html__( 'Link', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__( 'https://your-link.com', 'turbo-addons-elementor' ),
+                'default' => [
+                    'url' => '#',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -618,10 +793,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'tc_section',
             [
-                'label' => __( 'Terms & Condition', 'turbo-addons-elementor' ),
-                'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+                'label' => esc_html__( 'Terms & Condition', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_CONTENT,
                 'condition' => [
-                    'template_select' => ['template-1', 'template-3', 'template-4'],
+                    'template_select' => ['template-1', 'template-3', 'template-4', 'template-5'],
                 ],
             ]
         );
@@ -630,10 +805,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'tc_text',
             [
-                'label' => __( 'Terms and Condition Text - 1', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => __( 'T&Cs Apply', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter term and condition text', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Terms and Condition Text', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'T&Cs Apply', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter term and condition text', 'turbo-addons-elementor' ),
                 'condition' => [
                     'template_select' => 'template-1',
                 ],
@@ -644,12 +819,38 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_tc_text',
             [
-                'label' => __( 'Terms and Condition Text', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => __( 'T&Cs Apply', 'turbo-addons-elementor' ),
-                'placeholder' => __( 'Enter term and condition text', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Terms and Condition Text', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'T&Cs Apply', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter term and condition text', 'turbo-addons-elementor' ),
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_tc_text',
+            [
+                'label' => esc_html__( 'Terms and Condition Text', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'T&Cs Apply', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter term and condition text', 'turbo-addons-elementor' ),
+                'condition' => [
+                    'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_terms_condition_text',
+            [
+                'label' => esc_html__( 'Terms and Condition Text', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__( 'Terms and condition apply', 'turbo-addons-elementor' ),
+                'placeholder' => esc_html__( 'Enter term and condition text', 'turbo-addons-elementor' ),
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -657,14 +858,29 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_tc_url',
             [
-                'label' => __( 'Link', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::URL,
-                'placeholder' => __( 'https://your-link.com', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Link', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__( 'https://your-link.com', 'turbo-addons-elementor' ),
                 'default' => [
                     'url' => '#',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_tc_url',
+            [
+                'label' => esc_html__( 'Link', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__( 'https://your-link.com', 'turbo-addons-elementor' ),
+                'default' => [
+                    'url' => '#',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
                 ],
             ]
         );
@@ -674,8 +890,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'card_background_section',
             [
-                'label' => __( 'Background', 'turbo-addons-elementor' ),
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
@@ -683,11 +899,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'vpn_card_bg_color',
             [
-                'label' => __( 'Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#808080',
+                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#fff',
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-card' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -699,11 +915,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'card_container_bg_color',
             [
-                'label' => __( 'Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#808080',
+                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#fff',
                 'selectors' => [
-                    '{{WRAPPER}} .card-container' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-container' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-2',
@@ -714,11 +930,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'container_template_three_bg_color',
             [
-                'label' => __( 'Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#808080',
+                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#fff',
                 'selectors' => [
-                    '{{WRAPPER}} .pricing-card' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-template-three-logo-image' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-3',
@@ -729,14 +945,29 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'container_template_four_bg_color',
             [
-                'label' => __( 'Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#808080',
+                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#fff',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-card' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-template-four-container' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'container_template_five_bg_color',
+            [
+                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#fff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-card' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -746,17 +977,17 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'title_two_style_section',
             [
-                'label' => __( 'Title', 'turbo-addons-elementor' ),
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
         // For Template - 1
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'title_two_text_typography',
                 'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .vpn-name',
+                'selector' => '{{WRAPPER}} .trad-review-archive-name',
                 'condition' => [
                     'template_select' => 'template-1',
                 ],
@@ -767,11 +998,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'title_two_text_color',
             [
-                'label' => __( 'Title Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#808080',
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-name' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-name' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -781,7 +1012,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
 
         // For Template - 2
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'template_two_title_typography',
                 'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
@@ -796,9 +1027,9 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_two_title_text_color',
             [
-                'label' => __( 'Title Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#fff',
+                'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#000',
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-two-title' => 'color: {{VALUE}};',
                 ],
@@ -811,11 +1042,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         // For Template - 3 
         
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'title_three_price_typography',
                 'label' => esc_html__( 'Price', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .price',
+                'selector' => '{{WRAPPER}} .trad-review-archive-template-three-price-value',
                 'condition' => [
                     'template_select' => 'template-3',
                 ],
@@ -826,11 +1057,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'title_three_price_color',
             [
-                'label' => __( 'Price Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Price Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#808080',
                 'selectors' => [
-                    '{{WRAPPER}} .price' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-template-three-price-value' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-3',
@@ -839,11 +1070,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'title_three_save_typography',
                 'label' => esc_html__( 'Save', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .save',
+                'selector' => '{{WRAPPER}} .trad-review-archive-template-three-save-value',
                 'condition' => [
                     'template_select' => 'template-3',
                 ],
@@ -854,11 +1085,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'title_three_save_color',
             [
-                'label' => __( 'Save Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Save Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#808080',
                 'selectors' => [
-                    '{{WRAPPER}} .save' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-template-three-save-value' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-3',
@@ -869,11 +1100,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         // template - 4 
 
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'trad_template_four_title_typography',
                 'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-card-title',
+                'selector' => '{{WRAPPER}} .trad-review-archive-template-four-container-title',
                 'condition' => [
                     'template_select' => 'template-4',
                 ],
@@ -884,14 +1115,101 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'trad_template_four_title_color',
             [
-                'label' => __( 'Title Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#808080',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-card-title' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-template-four-container-title' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+
+        // template - 5
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'trad_template_five_title_typography',
+                'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-template-five-service-name',
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+        
+        // Color Control for Terms Text
+        $this->add_control(
+            'trad_template_five_title_color',
+            [
+                'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#808080',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-service-name' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'title_five_price_typography',
+                'label' => esc_html__( 'Price', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-template-five-price-value',
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+        
+        // Color Control for Terms Text
+        $this->add_control(
+            'title_five_price_color',
+            [
+                'label' => esc_html__( 'Price Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#808080',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-price-value' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'title_five_save_typography',
+                'label' => esc_html__( 'Save', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-template-five-save',
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+        
+        // Color Control for Terms Text
+        $this->add_control(
+            'title_five_save_color',
+            [
+                'label' => esc_html__( 'Save Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#808080',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-save' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -901,17 +1219,17 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'description_style_section',
             [
-                'label' => __( 'Description', 'turbo-addons-elementor' ),
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                'label' => esc_html__( 'Description', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'description_text_typography',
                 'label' => esc_html__( 'Description', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .vpn-features',
+                'selector' => '{{WRAPPER}} .trad-review-archive-features',
                 'condition' => [
                     'template_select' => 'template-1',
                 ],
@@ -922,11 +1240,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'description_text_color',
             [
-                'label' => __( 'Title Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#808080',
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-features' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-features' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -935,7 +1253,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'template_two_description_typography',
                 'label' => esc_html__( 'Description', 'turbo-addons-elementor' ),
@@ -950,9 +1268,9 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_two_description_text_color',
             [
-                'label' => __( 'Description Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#fff',
+                'label' => esc_html__( 'Description Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#000',
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-two-description' => 'color: {{VALUE}};',
                 ],
@@ -963,11 +1281,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'title_three_secure_typography',
                 'label' => esc_html__( 'Secure', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .secure',
+                'selector' => '{{WRAPPER}} .trad-review-archive-template-three-secure-value',
                 'condition' => [
                     'template_select' => 'template-3',
                 ],
@@ -978,11 +1296,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'title_three_secure_color',
             [
-                'label' => __( 'Secure Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Secure Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#808080',
                 'selectors' => [
-                    '{{WRAPPER}} .secure' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-template-three-secure-value' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-3',
@@ -991,11 +1309,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'title_three_money_typography',
                 'label' => esc_html__( 'Money Back', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .money-back',
+                'selector' => '{{WRAPPER}} .trad-review-archive-template-three-money-back',
                 'condition' => [
                     'template_select' => 'template-3',
                 ],
@@ -1006,11 +1324,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'title_three_money_color',
             [
-                'label' => __( 'Money Back Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Money Back Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#808080',
                 'selectors' => [
-                    '{{WRAPPER}} .money-back' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-template-three-money-back' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-3',
@@ -1019,11 +1337,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         ); 
 
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'trad_template_four_description_typography',
                 'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-card-description',
+                'selector' => '{{WRAPPER}} .trad-review-archive-template-four-container-description',
                 'condition' => [
                     'template_select' => 'template-4',
                 ],
@@ -1034,17 +1352,75 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'trad_template_four_description_color',
             [
-                'label' => __( 'Title Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#808080',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-card-description' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-template-four-container-description' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-4',
                 ],
             ]
-        );  
+        );
+        
+        // Teamplate - 5
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'title_five_secure_typography',
+                'label' => esc_html__( 'Secure', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-template-five-devices',
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+        
+        // Color Control for Terms Text
+        $this->add_control(
+            'title_five_secure_color',
+            [
+                'label' => esc_html__( 'Secure Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#808080',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-devices' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'title_five_money_typography',
+                'label' => esc_html__( 'Money Back', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-template-five-money-back',
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+        
+        // Color Control for Terms Text
+        $this->add_control(
+            'title_five_money_color',
+            [
+                'label' => esc_html__( 'Money Back Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#808080',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-money-back' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        ); 
 
 
         $this->end_controls_section();
@@ -1053,10 +1429,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'button_style_section',
             [
-                'label' => __( 'Button Style', 'turbo-addons-elementor' ),
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                'label' => esc_html__( 'Button Style', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
-                    'template_select' => ['template-1', 'template-3', 'template-4'],
+                    'template_select' => ['template-1', 'template-3', 'template-4', 'template-5'],
                 ],
             ]
         );
@@ -1065,11 +1441,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_bg_color',
             [
-                'label' => __( 'Button Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Button Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#6a33d8',
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-btn' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-btn' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -1081,11 +1457,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_text_color',
             [
-                'label' => __( 'Button Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Button Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#ffffff',
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-btn' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-btn' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -1097,8 +1473,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_font_size',
             [
-                'label' => __( 'Button Font Size', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Button Font Size', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em', '%' ],
                 'range' => [
                     'px' => [
@@ -1117,7 +1493,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -1129,8 +1505,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_border_radius',
             [
-                'label' => __( 'Button Border Radius', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Button Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -1148,7 +1524,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-btn' => 'border-radius: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-btn' => 'border-radius: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -1160,10 +1536,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_hover_bg_color',
             [
-                'label' => __( 'Button Hover Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Button Hover Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-btn:hover' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-btn:hover' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -1175,10 +1551,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_hover_text_color',
             [
-                'label' => __( 'Button Hover Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Button Hover Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-btn:hover' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-btn:hover' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -1192,14 +1568,44 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_button_bg_color',
             [
-                'label' => __( 'Button Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Button Background Color - 1', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#6a33d8',
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-three-visit-btn' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_button_bg_color',
+            [
+                'label' => esc_html__( 'Button Background Color - 1', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#6a33d8',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-visit-btn' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_button_bg_color',
+            [
+                'label' => esc_html__( 'Button Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#6a33d8',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-visit-btn' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -1208,14 +1614,59 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_button_text_color',
             [
-                'label' => __( 'Button Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Button Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#ffffff',
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-three-visit-btn' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_button_text_color',
+            [
+                'label' => esc_html__( 'Button Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffffff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-visit-btn' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_button_text_color',
+            [
+                'label' => esc_html__( 'Button Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffffff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-visit-btn' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_button_review_text_color',
+            [
+                'label' => esc_html__( 'Review Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#000',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-review-link' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -1224,8 +1675,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_button_font_size',
             [
-                'label' => __( 'Button Font Size', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Button Font Size', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em', '%' ],
                 'range' => [
                     'px' => [
@@ -1247,16 +1698,109 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-visit-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
                 ],
             ]
         );
 
         $this->add_control(
-            'template_three_button_width',
+            'template_four_button_font_size',
             [
-                'label' => __( 'Width', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Button Font Size', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 50,
+                        'step' => 1,
+                    ],
+                    'em' => [
+                        'min' => 1,
+                        'max' => 5,
+                        'step' => 0.1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 16,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-visit-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_button_font_size',
+            [
+                'label' => esc_html__( 'Button Font Size', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 50,
+                        'step' => 1,
+                    ],
+                    'em' => [
+                        'min' => 1,
+                        'max' => 5,
+                        'step' => 0.1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 16,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-visit-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_review_button_font_size',
+            [
+                'label' => esc_html__( 'Review Font Size', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 50,
+                        'step' => 1,
+                    ],
+                    'em' => [
+                        'min' => 1,
+                        'max' => 5,
+                        'step' => 0.1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 16,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-review-link' => 'font-size: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_button_width',
+            [
+                'label' => esc_html__( 'Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%', 'em' ],
                 'range' => [
                     'px' => [
@@ -1279,7 +1823,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     'unit' => '%',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-template-three-visit-btn' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-template-four-visit-btn' => 'width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-4',
@@ -1291,8 +1835,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_button_border_radius',
             [
-                'label' => __( 'Button Border Radius', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Button Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -1313,7 +1857,67 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-visit-btn' => 'border-radius: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_button_border_radius',
+            [
+                'label' => esc_html__( 'Button Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'size' => 50,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-visit-btn' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_button_border_radius',
+            [
+                'label' => esc_html__( 'Button Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'size' => 50,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-visit-btn' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -1322,13 +1926,41 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_button_hover_bg_color',
             [
-                'label' => __( 'Button Hover Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Button Hover Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-three-visit-btn:hover' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_button_hover_bg_color',
+            [
+                'label' => esc_html__( 'Button Hover Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-visit-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_button_hover_bg_color',
+            [
+                'label' => esc_html__( 'Button Hover Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-visit-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -1337,13 +1969,55 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_button_hover_text_color',
             [
-                'label' => __( 'Button Hover Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Button Hover Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-three-visit-btn:hover' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_button_hover_text_color',
+            [
+                'label' => esc_html__( 'Button Hover Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-visit-btn:hover' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_button_hover_text_color',
+            [
+                'label' => esc_html__( 'Button Hover Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-visit-btn:hover' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_five_review_button_hover_text_color',
+            [
+                'label' => esc_html__( 'Review Hover Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-review-link:hover' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -1353,14 +2027,29 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_review_button_bg_color',
             [
-                'label' => __( 'Review Button Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Review Button Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#6a33d8',
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-three-review-btn' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_review_button_bg_color',
+            [
+                'label' => esc_html__( 'Review Button Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#6a33d8',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-review-btn' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
                 ],
             ]
         );
@@ -1369,14 +2058,29 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_review_button_text_color',
             [
-                'label' => __( 'Review Button Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Review Button Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#ffffff',
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-three-review-btn' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_review_button_text_color',
+            [
+                'label' => esc_html__( 'Review Button Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffffff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-review-btn' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
                 ],
             ]
         );
@@ -1385,8 +2089,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_review_button_font_size',
             [
-                'label' => __( 'Review Button Font Size', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Review Button Font Size', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em', '%' ],
                 'range' => [
                     'px' => [
@@ -1408,16 +2112,47 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-review-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
                 ],
             ]
         );
 
         $this->add_control(
-            'template_three_review_button_width',
+            'template_four_review_button_font_size',
             [
-                'label' => __( 'Width', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Review Button Font Size', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 50,
+                        'step' => 1,
+                    ],
+                    'em' => [
+                        'min' => 1,
+                        'max' => 5,
+                        'step' => 0.1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 16,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-review-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_review_button_width',
+            [
+                'label' => esc_html__( 'Review Button Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%', 'em' ],
                 'range' => [
                     'px' => [
@@ -1440,7 +2175,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     'unit' => '%',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-template-three-review-btn' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-template-four-review-btn' => 'width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-4',
@@ -1452,8 +2187,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_review_button_border_radius',
             [
-                'label' => __( 'Review Button Border Radius', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Review Button Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -1474,7 +2209,37 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .trad-template-three-review-btn' => 'border-radius: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_review_button_border_radius',
+            [
+                'label' => esc_html__( 'Review Button Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'size' => 50,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-review-btn' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
                 ],
             ]
         );
@@ -1483,13 +2248,27 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_review_button_hover_bg_color',
             [
-                'label' => __( 'Review Button Hover Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Review Button Hover Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-three-review-btn:hover' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_review_button_hover_bg_color',
+            [
+                'label' => esc_html__( 'Review Button Hover Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-review-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
                 ],
             ]
         );
@@ -1498,13 +2277,27 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'template_three_review_button_hover_text_color',
             [
-                'label' => __( 'Review Button Hover Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Review Button Hover Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-three-review-btn:hover' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'template_four_review_button_hover_text_color',
+            [
+                'label' => esc_html__( 'Review Button Hover Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-four-review-btn:hover' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
                 ],
             ]
         );
@@ -1514,20 +2307,20 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'tc_style_section',
             [
-                'label' => __( 'Terms & Condition', 'turbo-addons-elementor' ),
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                'label' => esc_html__( 'Terms & Condition', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
-                    'template_select' => ['template-1', 'template-3', 'template-4'],
+                    'template_select' => ['template-1', 'template-3', 'template-4', 'template-5'],
                 ],
             ]
         );
 
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'tc_text_typography',
                 'label' => esc_html__( 'Terms Typography', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .vpn-terms',
+                'selector' => '{{WRAPPER}} .trad-review-archive-terms',
                 'condition' => [
                     'template_select' => 'template-1',
                 ],
@@ -1538,11 +2331,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'tc_text_color',
             [
-                'label' => __( 'Terms Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Terms Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#808080',
                 'selectors' => [
-                    '{{WRAPPER}} .vpn-card-action .vpn-terms' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-action .trad-review-archive-terms' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -1551,13 +2344,13 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'trad_template_three_terms_text_typography',
                 'label' => esc_html__( 'Terms Typography', 'turbo-addons-elementor' ),
                 'selector' => '{{WRAPPER}} .trad-template-three-terms',
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
                 ],
             ]
         );
@@ -1566,14 +2359,70 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'trad_template_three_terms_text_color',
             [
-                'label' => __( 'Terms Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Terms Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#808080',
                 'selectors' => [
                     '{{WRAPPER}} .trad-template-three-terms' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'template_select' => ['template-3', 'template-4'],
+                    'template_select' => 'template-3',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'trad_template_four_terms_text_typography',
+                'label' => esc_html__( 'Terms Typography', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-template-three-terms',
+                'condition' => [
+                    'template_select' => 'template-4',
+                ],
+            ]
+        );
+        
+        // Color Control for Terms Text
+        $this->add_control(
+            'trad_template_four_terms_text_color',
+            [
+                'label' => esc_html__( 'Terms Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#808080',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-three-terms' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-4',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'trad_template_five_terms_text_typography',
+                'label' => esc_html__( 'Terms Typography', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-template-five-terms',
+                'condition' => [
+                    'template_select' => 'template-5',
+                ],
+            ]
+        );
+        
+        // Color Control for Terms Text
+        $this->add_control(
+            'trad_template_five_terms_text_color',
+            [
+                'label' => esc_html__( 'Terms Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#808080',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-template-five-terms' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-5',
                 ],
             ]
         );
@@ -1584,8 +2433,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'divider_style_section',
             [
-                'label' => __( 'Divider Style', 'turbo-addons-elementor' ),
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                'label' => esc_html__( 'Divider Style', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'template_select' => ['template-3', 'template-4'],
                 ],
@@ -1596,8 +2445,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'divider_width',
             [
-                'label' => __( 'Width', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%', 'em' ],
                 'range' => [
                     'px' => [
@@ -1616,11 +2465,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'size' => 100,
+                    'size' => 2,
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .divider' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-template-three-divider' => 'width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-3',
@@ -1632,8 +2481,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'divider_height',
             [
-                'label' => __( 'Height', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em', '%' ],
                 'range' => [
                     'px' => [
@@ -1648,11 +2497,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'size' => 5,
+                    'size' => 78,
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .divider' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-template-three-divider' => 'height: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-3',
@@ -1664,11 +2513,11 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'divider_background_color',
             [
-                'label' => __( 'Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#000000',
                 'selectors' => [
-                    '{{WRAPPER}} .divider' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-template-three-divider' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-3',
@@ -1680,8 +2529,8 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'divider_margin',
             [
-                'label' => __( 'Margin', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em' ],
                 'default' => [
                     'top' => '10',
@@ -1691,7 +2540,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .divider' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-template-three-divider' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-3',
@@ -1699,12 +2548,12 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
             ]
         );
         
-        // Border Width Control for .trad-card-header
+        // Border Width Control for .trad-review-archive-template-four-container-header
         $this->add_control(
             'trad_card_header_border_width',
             [
-                'label' => __( 'Border Width', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'label' => esc_html__( 'Border Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em', '%' ],
                 'range' => [
                     'px' => [
@@ -1728,7 +2577,7 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
                     'size' => 1,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-card-header' => 'border-width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-review-archive-template-four-container-header' => 'border-width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-4',
@@ -1736,15 +2585,15 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
             ]
         );
     
-        // Border Color Control for .trad-card-header
+        // Border Color Control for .trad-review-archive-template-four-container-header
         $this->add_control(
             'trad_card_header_border_color',
             [
-                'label' => __( 'Border Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'label' => esc_html__( 'Border Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'default' => '#000000', // Set a default color
                 'selectors' => [
-                    '{{WRAPPER}} .trad-card-header' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-review-archive-template-four-container-header' => 'border-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-4',
@@ -1777,8 +2626,10 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $button_text = isset( $settings['button_text'] ) ? $settings['button_text'] : 'Visit';
         $button_text_two = isset( $settings['button_text_two'] ) ? $settings['button_text_two'] : 'Read Review';
         $tc_text = isset( $settings['tc_text'] ) ? $settings['tc_text'] : 'T&Cs Apply';
-        $template_three_tc_text = isset( $settings['template_three_tc_text'] ) ? $settings['template_three_tc_text'] : 'T&Cs Apply'; 
+        $template_three_tc_text = isset( $settings['template_three_tc_text'] ) ? $settings['template_three_tc_text'] : 'T&Cs Apply';  
+        $template_four_tc_text = isset( $settings['template_four_tc_text'] ) ? $settings['template_four_tc_text'] : 'T&Cs Apply';  
 
+        $template_five_tc_text = isset( $settings['template_five_terms_condition_text'] ) ? $settings['template_five_terms_condition_text'] : 'Terms and Condition';  
         // Template - 3
 
         
@@ -1787,8 +2638,14 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
         $template_three_save_title = isset( $settings['template_three_save_title'] ) ? $settings['template_three_save_title'] : 'Save 85%';
         $template_three_secure_title = isset( $settings['template_three_secure_title'] ) ? $settings['template_three_secure_title'] : 'Secure up to 8 devices';
         $link_url = isset($settings['template_three_tc_url']['url']) ? esc_url($settings['template_three_tc_url']['url']) : '#';
+        $link_url_four = isset($settings['template_four_tc_url']['url']) ? esc_url($settings['template_four_tc_url']['url']) : '#';
+        $link_url_review_five = isset($settings['template_five_button_review_url']['url']) ? esc_url($settings['template_five_button_review_url']['url']) : '#';
+        $link_url_five = isset($settings['template_five_button_url']['url']) ? esc_url($settings['template_five_button_url']['url']) : '#';
+        $link_url_one = isset($settings['template_one_button_url']['url']) ? esc_url($settings['template_one_button_url']['url']) : '#';
+        $link_url_three = isset($settings['template_three_button_url']['url']) ? esc_url($settings['template_three_button_url']['url']) : '#';
+        $link_url_three_review = isset($settings['template_three_review_button_url']['url']) ? esc_url($settings['template_three_review_button_url']['url']) : '#';
 
-
+        
         // Pass the dynamic data to the template
         if ( 'template-1' === $selected_template ) {
             include plugin_dir_path( __FILE__ ) . '../templates/template-1.php';
@@ -1805,4 +2662,4 @@ class Elementor_My_Custom_Widget extends \Elementor\Widget_Base {
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Elementor_My_Custom_Widget() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Review_Archive() );
