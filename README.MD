@@ -1,6 +1,10 @@
 === Turbo Addons for Elementor ===  
 Contributors: TurboAddons, siraji2017, sharifok, wpanik  
+<<<<<<< HEAD
 Tags: elementor plugin, addons, turbo addons, elementor widgets, turbo plugins  
+=======
+Tags: elementor, widgets, turbo addons, elementor widgets, turbo plugins  
+>>>>>>> 23e5b3d79e463299804c5bef8bada250f17439f6
 Requires at least: 3.0  
 Tested up to: 6.6  
 Requires PHP: 7.4  
