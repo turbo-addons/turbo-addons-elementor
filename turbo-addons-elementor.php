@@ -146,6 +146,9 @@ final class TRAD_Turbo_Addons {
         wp_enqueue_style( 'review-template-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/review-template.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/review-template.css' ), 'all' );
         wp_enqueue_script( 'review-template-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/review-template.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
+        // testimonial template
+        wp_enqueue_style( 'testimonial-template-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/testimonial.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/testimonial.css' ), 'all' );
+        wp_enqueue_script( 'testimonial-template-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/testimonial/testimonial.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
     }
 
@@ -212,6 +215,7 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/flip-box.php';                // flip box Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/floating-effect.php';         // image floating Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-template.php';         // review template Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/testimonial.php';             // testimonial Widget
      
     }
 
