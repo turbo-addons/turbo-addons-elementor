@@ -1,12 +1,12 @@
 <div class="trad-turbo-testmonial-slider-template-one-slider">
             <div class="trad-turbo-testmonial-slider-template-one-slides">
                 <?php foreach ( $testimonials as $index => $testimonial ) : ?>
-                    <div class="trad-turbo-testmonial-slider-template-one-content <?php echo $index == 0 ? 'trad-turbo-testmonial-slider-template-one-active' : ''; ?>">
+                    <div class="trad-turbo-testmonial-slider-template-one-content <?php echo $index == 0 ? 'trad-turbo-testmonial-slider-template-one-card-active' : ''; ?>">
                         <div class="trad-turbo-testmonial-slider-template-one-image">
                             <img src="<?php echo esc_url( $testimonial['testimonial_image']['url'] ); ?>" alt="<?php echo esc_attr( $testimonial['testimonial_name'] ); ?>">
                         </div>
                         <h3 class="trad-turbo-testmonial-slider-template-one-name"><?php echo esc_html( $testimonial['testimonial_name'] ); ?></h3>
-                        <span class="trad-turbo-testmonial-slider-template-one-location"><?php echo esc_html( $testimonial['testimonial_location'] ); ?></span>
+                        <p class="trad-turbo-testmonial-slider-template-one-location"><?php echo esc_html( $testimonial['testimonial_location'] ); ?></p>
                         <p class="trad-turbo-testmonial-slider-template-one-text"><?php echo esc_html( $testimonial['testimonial_content'] ); ?></p>
                     </div>
                 <?php endforeach; ?>
@@ -27,7 +27,7 @@
                 speed = <?php echo $settings['slider_speed']; ?>;
 
             function showSlide(index) {
-                $slides.removeClass('trad-turbo-testmonial-slider-template-one-active').eq(index).addClass('trad-turbo-testmonial-slider-template-one-active');
+                $slides.removeClass('trad-turbo-testmonial-slider-template-one-card-active').eq(index).addClass('trad-turbo-testmonial-slider-template-one-card-active');
                 $dots.removeClass('trad-turbo-testmonial-slider-template-one-active').eq(index).addClass('trad-turbo-testmonial-slider-template-one-active');
             }
 

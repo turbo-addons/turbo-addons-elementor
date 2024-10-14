@@ -4,11 +4,15 @@
     /* max-width: 600px; */
     margin: 0 auto;
 }
+.trad-turbo-testmonial-slider-template-one-image {
+    display: flex;                     /* Enable flexbox */
+    justify-content: center;           /* Center horizontally */
+    height: 100%;                      /* Adjust height as needed */
+}
+
 .trad-turbo-testmonial-slider-template-one-image img {
-    border-radius: 50% !important;
-    width: 100px;
-    height: 100px !important;
-    object-fit: cover;
+    max-width: 100%;                   /* Ensure image does not overflow */
+    height: auto;                      /* Maintain aspect ratio */
 }
 .trad-turbo-testmonial-slider-template-one-name {
     font-size: 24px;
@@ -24,7 +28,7 @@
 .trad-turbo-testmonial-slider-template-one-content {
     display: none;
 }
-.trad-turbo-testmonial-slider-template-one-content.trad-turbo-testmonial-slider-template-one-active {
+.trad-turbo-testmonial-slider-template-one-content.trad-turbo-testmonial-slider-template-one-card-active {
     display: block;
 }
 .trad-turbo-testmonial-slider-template-one-controls {
