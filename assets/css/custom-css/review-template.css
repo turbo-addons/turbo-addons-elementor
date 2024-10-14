@@ -83,7 +83,7 @@ Template - 2
     flex: 1;
 }
 
-.title {
+/* .title {
     font-size: 1.5rem;
     margin-bottom: 5px;
 }
@@ -100,7 +100,7 @@ Template - 2
 .description {
     font-size: 0.9rem;
     color: #555;
-}
+} */
 
 @media (max-width: 768px) {
     .trad-review-archive-container {
