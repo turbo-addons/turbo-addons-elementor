@@ -24,7 +24,7 @@ class TRAD_Team_Slider extends Widget_Base {
     }
 
     public function get_title() {
-        return __('Team Slider', 'turbo-addons-elementor');
+        return esc_html__('Team Slider', 'turbo-addons-elementor');
     }
 
     public function get_icon() {
@@ -39,7 +39,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $this->start_controls_section(
             'content_section',
             [
-                'label' => __('Team Members', 'turbo-addons-elementor'),
+                'label' => esc_html__('Team Members', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
@@ -48,7 +48,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'team_member_image',
             [
-                'label' => __('Image', 'turbo-addons-elementor'),
+                'label' => esc_html__('Image', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::MEDIA,
                 'default' => [
                     'url' => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/tard-default-image.png',
@@ -59,36 +59,36 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'team_member_name',
             [
-                'label' => __('Name', 'turbo-addons-elementor'),
+                'label' => esc_html__('Name', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::TEXT,
-                'default' => __('John Doe', 'turbo-addons-elementor'),
+                'default' => esc_html__('John Doe', 'turbo-addons-elementor'),
             ]
         );
 
         $repeater->add_control(
             'team_member_description',
             [
-                'label' => __('Description', 'turbo-addons-elementor'),
+                'label' => esc_html__('Description', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::TEXTAREA,
-                'default' => __('Team Member Description', 'turbo-addons-elementor'),
+                'default' => esc_html__('Team Member Description', 'turbo-addons-elementor'),
             ]
         );
 
         $repeater->add_control(
             'team_member_button_text',
             [
-                'label' => __('Button Text', 'turbo-addons-elementor'),
+                'label' => esc_html__('Button Text', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::TEXT,
-                'default' => __('Read More', 'turbo-addons-elementor'),
+                'default' => esc_html__('Read More', 'turbo-addons-elementor'),
             ]
         );
 
         $repeater->add_control(
             'team_member_button_link',
             [
-                'label' => __('Button Link', 'turbo-addons-elementor'),
+                'label' => esc_html__('Button Link', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::URL,
-                'placeholder' => __('https://your-link.com', 'turbo-addons-elementor'),
+                'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
             ]
         );
 
@@ -96,7 +96,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'info_background_color',
             [
-                'label' => __('Info Background Color', 'turbo-addons-elementor'),
+                'label' => esc_html__('Info Background Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'default' => 'rgba(0, 0, 0, 0.6)',
             ]
@@ -105,7 +105,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'info_border_radius',
             [
-                'label' => __('Info Border Radius', 'turbo-addons-elementor'),
+                'label' => esc_html__('Info Border Radius', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px', 'em', '%'],
                 'range' => [
@@ -124,7 +124,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'name_color',
             [
-                'label' => __('Name Color', 'turbo-addons-elementor'),
+                'label' => esc_html__('Name Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'default' => '#FFD700',
             ]
@@ -133,19 +133,19 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'name_alignment',
             [
-                'label' => __('Name Alignment', 'turbo-addons-elementor'),
+                'label' => esc_html__('Name Alignment', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::CHOOSE,
                 'options' => [
                     'left' => [
-                        'title' => __('Left', 'turbo-addons-elementor'),
+                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
                         'icon' => 'eicon-text-align-left',
                     ],
                     'center' => [
-                        'title' => __('Center', 'turbo-addons-elementor'),
+                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
                         'icon' => 'eicon-text-align-center',
                     ],
                     'right' => [
-                        'title' => __('Right', 'turbo-addons-elementor'),
+                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
                         'icon' => 'eicon-text-align-right',
                     ],
                 ],
@@ -156,7 +156,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'name_font_size',
             [
-                'label' => __('Name Font Size', 'turbo-addons-elementor'),
+                'label' => esc_html__('Name Font Size', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px', 'em', '%'],
                 'range' => [
@@ -175,7 +175,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'name_font_weight',
             [
-                'label' => __('Name Font Weight', 'turbo-addons-elementor'),
+                'label' => esc_html__('Name Font Weight', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SELECT,
                 'options' => [
                     '100' => '100',
@@ -196,7 +196,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'description_color',
             [
-                'label' => __('Description Color', 'turbo-addons-elementor'),
+                'label' => esc_html__('Description Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'default' => '#f0f0f0',
             ]
@@ -205,19 +205,19 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'description_alignment',
             [
-                'label' => __('Description Alignment', 'turbo-addons-elementor'),
+                'label' => esc_html__('Description Alignment', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::CHOOSE,
                 'options' => [
                     'left' => [
-                        'title' => __('Left', 'turbo-addons-elementor'),
+                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
                         'icon' => 'eicon-text-align-left',
                     ],
                     'center' => [
-                        'title' => __('Center', 'turbo-addons-elementor'),
+                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
                         'icon' => 'eicon-text-align-center',
                     ],
                     'right' => [
-                        'title' => __('Right', 'turbo-addons-elementor'),
+                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
                         'icon' => 'eicon-text-align-right',
                     ],
                 ],
@@ -228,7 +228,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'description_font_size',
             [
-                'label' => __('Description Font Size', 'turbo-addons-elementor'),
+                'label' => esc_html__('Description Font Size', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px', 'em', '%'],
                 'range' => [
@@ -247,7 +247,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'description_font_weight',
             [
-                'label' => __('Description Font Weight', 'turbo-addons-elementor'),
+                'label' => esc_html__('Description Font Weight', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SELECT,
                 'options' => [
                     '100' => '100',
@@ -268,7 +268,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'button_text_color',
             [
-                'label' => __('Button Text Color', 'turbo-addons-elementor'),
+                'label' => esc_html__('Button Text Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'default' => '#fff',
             ]
@@ -277,19 +277,19 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'button_alignment',
             [
-                'label' => __('Button Alignment', 'turbo-addons-elementor'),
+                'label' => esc_html__('Button Alignment', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::CHOOSE,
                 'options' => [
                     'left' => [
-                        'title' => __('Left', 'turbo-addons-elementor'),
+                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
                         'icon' => 'eicon-text-align-left',
                     ],
                     'center' => [
-                        'title' => __('Center', 'turbo-addons-elementor'),
+                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
                         'icon' => 'eicon-text-align-center',
                     ],
                     'right' => [
-                        'title' => __('Right', 'turbo-addons-elementor'),
+                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
                         'icon' => 'eicon-text-align-right',
                     ],
                 ],
@@ -300,7 +300,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'button_text_font_size',
             [
-                'label' => __('Button Text Font Size', 'turbo-addons-elementor'),
+                'label' => esc_html__('Button Text Font Size', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px', 'em', '%'],
                 'range' => [
@@ -319,7 +319,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'button_text_font_weight',
             [
-                'label' => __('Button Text Font Weight', 'turbo-addons-elementor'),
+                'label' => esc_html__('Button Text Font Weight', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SELECT,
                 'options' => [
                     '100' => '100',
@@ -339,7 +339,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $repeater->add_control(
             'button_background_color',
             [
-                'label' => __('Button Background Color', 'turbo-addons-elementor'),
+                'label' => esc_html__('Button Background Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'default' => '#ff7f50',
             ]
@@ -348,7 +348,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $this->add_control(
             'team_members',
             [
-                'label' => __('Team Members', 'turbo-addons-elementor'),
+                'label' => esc_html__('Team Members', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
                 'default' => [],

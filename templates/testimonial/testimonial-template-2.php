@@ -1,102 +1,70 @@
-<div class="slider-main-wrapper">
-            <div class="wrapper">
-                <i id="left" class="fa-solid fa-angle-left"></i>
-                <ul class="carousel">
-                    <?php foreach ( $testimonials as $index => $testimonial ) : ?>
-                        <li class="card">
-                            <div class="img">
-                                <img src="<?php echo esc_url( $testimonial['testimonial_image']['url'] ); ?>" alt="<?php echo esc_attr( $testimonial['testimonial_name'] ); ?>" draggable="false">
-                            </div>
-                            <h2><?php echo esc_html( $testimonial['testimonial_name'] ); ?></h2>
-                            <span><?php echo esc_html( $testimonial['testimonial_location'] ); ?></span>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-                <i id="right" class="fa-solid fa-angle-right"></i>
+<main class="trad-testimonial-template-two-main">
+   <div class="trad-testimonial-template-two-slider">
+      <div class="trad-testimonial-template-two-slide-row" id="slide-row">
+         <?php foreach ( $settings['testimonials_list'] as $testimonial ) : ?>
+         <div class="trad-testimonial-template-two-slide-col">
+            <div class="trad-testimonial-template-two-content">
+            <p class="trad-testimonial-template-two-content-description"><?php echo esc_html( $testimonial['testimonial_content'] ); ?></p>
+            <h2 class="trad-testimonial-template-two-content-heading"><?php echo esc_html( $testimonial['testimonial_name'] ); ?></h2>
+            <p class="trad-testimonial-template-two-content-author"><?php echo esc_html( $testimonial['testimonial_location'] ); ?></p>
             </div>
-        </div>
-        <script>
-            // Add your JavaScript code here (use the same JS logic as provided)
-            const wrapper = document.querySelector(".wrapper");
-            const carousel = document.querySelector(".carousel");
-            const firstCardWidth = carousel.querySelector(".card").offsetWidth;
-            const arrowBtns = document.querySelectorAll(".wrapper i");
-            const carouselChildrens = [...carousel.children];
+            <div class="trad-testimonial-template-two-hero">
+                <?php  
+                    $image_url = !empty( $testimonial['testimonial_image']['url'] ) ? $testimonial['testimonial_image']['url'] : esc_url( TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/trad-testimonial.jpg' );
+                ?>
+               <img src="<?php echo $image_url; ?>" alt="<?php echo esc_attr( $testimonial['testimonial_name'] ); ?>">
+            </div>
+         </div>
+         <?php endforeach; ?>
+      </div>
+      <div class="trad-testimonial-template-two-indicator">
+         <?php for ($i = 0; $i < count($settings['testimonials_list']); $i++) : ?>
+            <span class="trad-testimonial-template-two-btn <?php echo esc_attr( $i === 0 ? 'active' : '' ); ?>"></span>
+         <?php endfor; ?>
+      </div>
+   </div>
+</main>
 
-            let isDragging = false,
-                isAutoPlay = true,
-                startX,
-                startScrollLeft,
-                timeoutId;
 
-            let cardPerView = Math.round(carousel.offsetWidth / firstCardWidth);
+<script>
+const tradBtns = document.querySelectorAll(".trad-testimonial-template-two-btn");
+const tradSlideRow = document.getElementById("slide-row");
+const tradMain = document.querySelector(".trad-testimonial-template-two-main");
 
-            carouselChildrens
-                .slice(-cardPerView)
-                .reverse()
-                .forEach((card) => {
-                    carousel.insertAdjacentHTML("afterbegin", card.outerHTML);
-                });
+let tradCurrentIndex = 0;
+let tradAutoSlideInterval = <?php echo esc_js($slider_speed); ?>; // Auto slide every 5 seconds
 
-            carouselChildrens.slice(0, cardPerView).forEach((card) => {
-                carousel.insertAdjacentHTML("beforeend", card.outerHTML);
-            });
+function tradUpdateSlide() {
+  const tradMainWidth = tradMain.offsetWidth;
+  const tradTranslateValue = tradCurrentIndex * -tradMainWidth;
+  tradSlideRow.style.transform = `translateX(${tradTranslateValue}px)`;
 
-            carousel.classList.add("no-transition");
-            carousel.scrollLeft = carousel.offsetWidth;
-            carousel.classList.remove("no-transition");
+  tradBtns.forEach((btn, index) => {
+    btn.classList.toggle("active", index === tradCurrentIndex);
+  });
+}
 
-            arrowBtns.forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    carousel.scrollLeft += btn.id === "left" ? -firstCardWidth : firstCardWidth;
-                });
-            });
+function tradAutoSlide() {
+  tradCurrentIndex = (tradCurrentIndex + 1) % tradBtns.length;
+  tradUpdateSlide();
+}
 
-            const dragStart = (e) => {
-                isDragging = true;
-                carousel.classList.add("dragging");
-                startX = e.pageX;
-                startScrollLeft = carousel.scrollLeft;
-            };
+// Manual navigation
+tradBtns.forEach((btn, index) => {
+  btn.addEventListener("click", () => {
+    tradCurrentIndex = index;
+    tradUpdateSlide();
+    clearInterval(tradSlideTimer); // Stop auto sliding when manually navigated
+    tradSlideTimer = setInterval(tradAutoSlide, tradAutoSlideInterval); // Restart auto sliding
+  });
+});
 
-            const dragging = (e) => {
-                if (!isDragging) return;
-                carousel.scrollLeft = startScrollLeft - (e.pageX - startX);
-            };
+// Update on window resize
+window.addEventListener("resize", () => {
+  tradUpdateSlide();
+});
 
-            const dragStop = () => {
-                isDragging = false;
-                carousel.classList.remove("dragging");
-            };
+// Start auto sliding
+let tradSlideTimer = setInterval(tradAutoSlide, tradAutoSlideInterval);
 
-            const infiniteScroll = () => {
-                if (carousel.scrollLeft === 0) {
-                    carousel.classList.add("no-transition");
-                    carousel.scrollLeft = carousel.scrollWidth - 2 * carousel.offsetWidth;
-                    carousel.classList.remove("no-transition");
-                } else if (
-                    Math.ceil(carousel.scrollLeft) ===
-                    carousel.scrollWidth - carousel.offsetWidth
-                ) {
-                    carousel.classList.add("no-transition");
-                    carousel.scrollLeft = carousel.offsetWidth;
-                    carousel.classList.remove("no-transition");
-                }
-
-                clearTimeout(timeoutId);
-                if (!wrapper.matches(":hover")) autoPlay();
-            };
-
-            const autoPlay = () => {
-                if (window.innerWidth < 800 || !isAutoPlay) return;
-                timeoutId = setTimeout(() => (carousel.scrollLeft += firstCardWidth), 2500);
-            };
-            autoPlay();
-
-            carousel.addEventListener("mousedown", dragStart);
-            carousel.addEventListener("mousemove", dragging);
-            document.addEventListener("mouseup", dragStop);
-            carousel.addEventListener("scroll", infiniteScroll);
-            wrapper.addEventListener("mouseenter", () => clearTimeout(timeoutId));
-            wrapper.addEventListener("mouseleave", autoPlay);
-        </script>
+</script>
