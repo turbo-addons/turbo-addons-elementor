@@ -1,19 +1,22 @@
 <div class="trad-turbo-testmonial-slider-template-one-slider">
             <div class="trad-turbo-testmonial-slider-template-one-slides">
                 <?php foreach ( $testimonials as $index => $testimonial ) : ?>
-                    <div class="trad-turbo-testmonial-slider-template-one-content <?php echo $index == 0 ? 'trad-turbo-testmonial-slider-template-one-active' : ''; ?>">
+                    <div class="trad-turbo-testmonial-slider-template-one-content <?php echo esc_attr( $index == 0 ? 'trad-turbo-testmonial-slider-template-one-card-active' : '' ); ?>">
                         <div class="trad-turbo-testmonial-slider-template-one-image">
-                            <img src="<?php echo esc_url( $testimonial['testimonial_image']['url'] ); ?>" alt="<?php echo esc_attr( $testimonial['testimonial_name'] ); ?>">
+                            <?php  
+                                $image_url = !empty( $testimonial['testimonial_image']['url'] ) ? $testimonial['testimonial_image']['url'] : esc_url( TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/trad-testimonial.jpg' );
+                            ?>
+                            <img src="<?php echo $image_url; ?>" alt="<?php echo esc_attr( $testimonial['testimonial_name'] ); ?>">
                         </div>
                         <h3 class="trad-turbo-testmonial-slider-template-one-name"><?php echo esc_html( $testimonial['testimonial_name'] ); ?></h3>
-                        <span class="trad-turbo-testmonial-slider-template-one-location"><?php echo esc_html( $testimonial['testimonial_location'] ); ?></span>
+                        <p class="trad-turbo-testmonial-slider-template-one-location"><?php echo esc_html( $testimonial['testimonial_location'] ); ?></p>
                         <p class="trad-turbo-testmonial-slider-template-one-text"><?php echo esc_html( $testimonial['testimonial_content'] ); ?></p>
                     </div>
                 <?php endforeach; ?>
             </div>
             <div class="trad-turbo-testmonial-slider-template-one-controls">
                 <?php foreach ( $testimonials as $index => $testimonial ) : ?>
-                    <span class="trad-turbo-testmonial-slider-template-one-dot <?php echo $index == 0 ? 'trad-turbo-testmonial-slider-template-one-active' : ''; ?>" data-slide="<?php echo $index; ?>"></span>
+                    <span class="trad-turbo-testmonial-slider-template-one-dot <?php echo esc_attr( $index == 0 ? 'trad-turbo-testmonial-slider-template-one-active' : '' ); ?>" data-slide="<?php echo esc_attr( $index ); ?>"></span>
                 <?php endforeach; ?>
             </div>
 </div>
@@ -24,10 +27,10 @@
                 $slides = $slider.find('.trad-turbo-testmonial-slider-template-one-content'),
                 $dots = $slider.find('.trad-turbo-testmonial-slider-template-one-dot'),
                 currentIndex = 0,
-                speed = <?php echo $settings['slider_speed']; ?>;
+                speed = <?php echo esc_js($slider_speed); ?>;
 
             function showSlide(index) {
-                $slides.removeClass('trad-turbo-testmonial-slider-template-one-active').eq(index).addClass('trad-turbo-testmonial-slider-template-one-active');
+                $slides.removeClass('trad-turbo-testmonial-slider-template-one-card-active').eq(index).addClass('trad-turbo-testmonial-slider-template-one-card-active');
                 $dots.removeClass('trad-turbo-testmonial-slider-template-one-active').eq(index).addClass('trad-turbo-testmonial-slider-template-one-active');
             }
 
