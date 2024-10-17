@@ -69,8 +69,6 @@ final class TRAD_Turbo_Addons {
         //section-shape-divider css
         wp_enqueue_style( 'section-divider-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/section-shape-divider.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/section-shape-divider.css' ), 'all' );
       
-      
-      
         // min.js for textanimation widget//
         wp_enqueue_script( 'typed-js', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/typed.min.js', [], '2.0.12', true );
         // Enqueue jquery JS
@@ -149,6 +147,10 @@ final class TRAD_Turbo_Addons {
         // testimonial template
         wp_enqueue_style( 'testimonial-template-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/testimonial.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/testimonial.css' ), 'all' );
         wp_enqueue_script( 'testimonial-template-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/testimonial/testimonial.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+        
+        // testimonial template
+        wp_enqueue_style( 'three-d-carousel', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/polygon3Dcarousel.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/polygon3Dcarousel.css' ), 'all' );
+        
 
     }
 
@@ -216,6 +218,8 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/floating-effect.php';         // image floating Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-template.php';         // review template Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/testimonial.php';             // testimonial Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/polygon3Dcarousel.php';        // 3d carousel widget
+
      
     }
 
