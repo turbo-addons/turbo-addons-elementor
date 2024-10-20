@@ -12,7 +12,7 @@
                 <?php  
                     $image_url = !empty( $testimonial['testimonial_image']['url'] ) ? $testimonial['testimonial_image']['url'] : esc_url( TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/trad-testimonial.jpg' );
                 ?>
-               <img src="<?php echo $image_url; ?>" alt="<?php echo esc_attr( $testimonial['testimonial_name'] ); ?>">
+               <img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $testimonial['testimonial_name'] ); ?>">
             </div>
          </div>
          <?php endforeach; ?>
