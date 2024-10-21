@@ -84,7 +84,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'header_section',
 			[
-				'label' => __( 'Header', 'my-elementor-widget' ),
+				'label' => __( 'Header', 'turbo-addons-elementor' ),
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -144,7 +144,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'price_section',
 			[
-				'label' => __( 'Pricing', 'my-elementor-widget' ),
+				'label' => __( 'Pricing', 'turbo-addons-elementor' ),
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -178,7 +178,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'listing_section',
 			[
-				'label' => __( 'Listing', 'my-elementor-widget' ),
+				'label' => __( 'Listing', 'turbo-addons-elementor' ),
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -225,7 +225,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'button_section',
 			[
-				'label' => __( 'Button', 'my-elementor-widget' ),
+				'label' => __( 'Button', 'turbo-addons-elementor' ),
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);

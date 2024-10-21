@@ -69,8 +69,6 @@ final class TRAD_Turbo_Addons {
         //section-shape-divider css
         wp_enqueue_style( 'section-divider-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/section-shape-divider.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/section-shape-divider.css' ), 'all' );
       
-      
-      
         // min.js for textanimation widget//
         wp_enqueue_script( 'typed-js', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/typed.min.js', [], '2.0.12', true );
         // Enqueue jquery JS
@@ -149,6 +147,10 @@ final class TRAD_Turbo_Addons {
         // testimonial template
         wp_enqueue_style( 'testimonial-template-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/testimonial.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/testimonial.css' ), 'all' );
         wp_enqueue_script( 'testimonial-template-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/testimonial/testimonial.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+        
+        // testimonial template
+        wp_enqueue_style( 'three-d-carousel', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/polygon3Dcarousel.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/polygon3Dcarousel.css' ), 'all' );
+        
 
         // timeline story
         wp_enqueue_style( 'timeline-story-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/timeline-story.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/timeline-story.css' ), 'all' );
@@ -220,6 +222,8 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-template.php';         // review template Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/testimonial.php';             // testimonial Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/timeline-story.php';          // timeline story Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/polygon3Dcarousel.php';        // 3d carousel widget
+
      
     }
 
@@ -253,9 +257,9 @@ final class TRAD_Turbo_Addons {
             '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
             wp_kses_post( sprintf(
                 /* translators: 1: Plugin name (Turbo Addons), 2: Dependency name (Elementor) */
-                esc_html__( '"%1$s" requires %2$s to be installed and activated. Please install and activate %2$s to use all features of %1$s.', 'turbo-addons' ),
-                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons' ) . '</strong>',
-                '<strong>' . esc_html__( 'Elementor', 'turbo-addons' ) . '</strong>'
+                esc_html__( '"%1$s" requires %2$s to be installed and activated. Please install and activate %2$s to use all features of %1$s.', 'turbo-addons-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'Elementor', 'turbo-addons-elementor' ) . '</strong>'
             ) )
         );
      }
@@ -277,9 +281,9 @@ final class TRAD_Turbo_Addons {
             '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
             wp_kses_post( sprintf(
                 /* translators: 1: Plugin name (Turbo Addons), 2: Dependency name (Elementor), 3: Minimum required Elementor version */
-                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-addons' ),
-                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons' ) . '</strong>',
-                '<strong>' . esc_html__( 'Elementor', 'turbo-addons' ) . '</strong>',
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-addons-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'Elementor', 'turbo-addons-elementor' ) . '</strong>',
                 esc_html( self::TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION )
             ) )
         );
@@ -302,9 +306,9 @@ final class TRAD_Turbo_Addons {
             '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
             wp_kses_post( sprintf(
                 /* translators: 1: Plugin name (Turbo Addons), 2: Software name (PHP), 3: Minimum required PHP version */
-                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-addons' ),
-                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons' ) . '</strong>',
-                '<strong>' . esc_html__( 'PHP', 'turbo-addons' ) . '</strong>',
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-addons-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'PHP', 'turbo-addons-elementor' ) . '</strong>',
                 esc_html( self::TRAD_TURBO_ADDONS_MIN_PHP_VERSION )
             ) )
         );
