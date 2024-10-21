@@ -152,6 +152,9 @@ final class TRAD_Turbo_Addons {
         wp_enqueue_style( 'three-d-carousel', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/polygon3Dcarousel.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/polygon3Dcarousel.css' ), 'all' );
         
 
+        // timeline story
+        wp_enqueue_style( 'timeline-story-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/timeline-story.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/timeline-story.css' ), 'all' );
+
     }
 
     /**
@@ -218,6 +221,7 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/floating-effect.php';         // image floating Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-template.php';         // review template Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/testimonial.php';             // testimonial Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/timeline-story.php';          // timeline story Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/polygon3Dcarousel.php';        // 3d carousel widget
 
      

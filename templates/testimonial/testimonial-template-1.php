@@ -6,7 +6,7 @@
                             <?php  
                                 $image_url = !empty( $testimonial['testimonial_image']['url'] ) ? $testimonial['testimonial_image']['url'] : esc_url( TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/trad-testimonial.jpg' );
                             ?>
-                            <img src="<?php echo $image_url; ?>" alt="<?php echo esc_attr( $testimonial['testimonial_name'] ); ?>">
+                            <img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $testimonial['testimonial_name'] ); ?>">
                         </div>
                         <h3 class="trad-turbo-testmonial-slider-template-one-name"><?php echo esc_html( $testimonial['testimonial_name'] ); ?></h3>
                         <p class="trad-turbo-testmonial-slider-template-one-location"><?php echo esc_html( $testimonial['testimonial_location'] ); ?></p>
