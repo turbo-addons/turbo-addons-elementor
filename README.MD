@@ -18,7 +18,7 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **29 highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **30 highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
 1. **Pricing Table** – Create attractive pricing tables with monthly/yearly toggle switches and highlighted popular plans.
 2. **Animated Text Effects** – Apply stunning text animations to enhance your website’s typography and engage visitors.
@@ -49,6 +49,7 @@ Turbo Addons includes **29 highly customizable widgets** for Elementor, each des
 27. **Turbo Testimonial Slider** – Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.
 28. **Turbo Timeline** – Turbo Timeline is a powerful widget in the Turbo Addons Plugin where users can add a complete timeline/roadmap in one click.
 29. **3D Carousel** – 3D Carousel is a very attractive 3D carousel slider widget in Turbo Addons, that allows users to fully customize its style.
+30. **Image Overlay Effects** - allow you to add multiple image overlay effect templates.
 
 
 ## Installation Guide
@@ -94,10 +95,11 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 ## Changelog
 
 ### Version 1.5.0  
-* Added 3 new widgets and updated previous widgets, New three widgets are:
+* Added 4 new widgets and updated previous widgets, New three widgets are:
    1. Turbo Testimonial Slider
    2. Turbo Timeline
    3. 3D Carousel
+   4. Image Overlay Effects
 
 ### Version 1.4.0  
 * Added 1 new widgets and other features:

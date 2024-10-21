@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Turbo Addons Elementor
  * Plugin URI: https://turbo-addons.com/turbo-addons
- * Description: Turbo-Addons is towards limitless Elementor Addons with 25+ Elementor Free & Pro Widgets Coming for easy Customization.
+ * Description: Turbo-Addons is towards limitless Elementor Addons with 30+ Elementor Free & Pro Widgets Coming for easy Customization.
  * Version: 1.5.0
  * Author: Turbo Addons
  * Author URI: https://turbo-addons.com/
@@ -155,6 +155,8 @@ final class TRAD_Turbo_Addons {
         // timeline story
         wp_enqueue_style( 'timeline-story-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/timeline-story.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/timeline-story.css' ), 'all' );
 
+        // image overlay effects
+        wp_enqueue_style( 'image-overlay-effects-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image-overlay-effects.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image-overlay-effects.css' ), 'all' );
     }
 
     /**
@@ -222,9 +224,8 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-template.php';         // review template Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/testimonial.php';             // testimonial Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/timeline-story.php';          // timeline story Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/polygon3Dcarousel.php';        // 3d carousel widget
-
-     
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/polygon3Dcarousel.php';       // 3d carousel widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/image-overlay-effects.php';   // image overlay effects widget  
     }
 
     /**
