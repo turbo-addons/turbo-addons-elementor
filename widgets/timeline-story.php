@@ -95,19 +95,19 @@ class TRAD_Timeline_Story extends Widget_Base {
         $repeater->add_control(
             'image_alignment',
             [
-                'label' => __( 'Image Alignment', 'plugin-name' ),
+                'label' => __( 'Image Alignment', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'left' => [
-                        'title' => __( 'Left', 'plugin-name' ),
+                        'title' => __( 'Left', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-left',
                     ],
                     'center' => [
-                        'title' => __( 'Center', 'plugin-name' ),
+                        'title' => __( 'Center', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-center',
                     ],
                     'right' => [
-                        'title' => __( 'Right', 'plugin-name' ),
+                        'title' => __( 'Right', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-right',
                     ],
                 ],
@@ -282,7 +282,7 @@ class TRAD_Timeline_Story extends Widget_Base {
         $this->add_control(
             'border_color',
             [
-                'label' => __( 'Border Color', 'plugin-name' ),
+                'label' => __( 'Border Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
                 'default' => '#1c155c', // Default border color
                 'selectors' => [
@@ -294,7 +294,7 @@ class TRAD_Timeline_Story extends Widget_Base {
         $this->add_control(
             'trad_timeline_story_vertical_line_bg_color',
             [
-                'label' => __( 'Line Color', 'plugin-name' ),
+                'label' => __( 'Line Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
                 'default' => '#1c155c', // Default border color
                 'selectors' => [
@@ -317,7 +317,7 @@ class TRAD_Timeline_Story extends Widget_Base {
         $this->add_control(
             'border_width',
             [
-                'label' => __( 'Border Width', 'plugin-name' ),
+                'label' => __( 'Border Width', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range' => [
@@ -341,19 +341,19 @@ class TRAD_Timeline_Story extends Widget_Base {
         $this->add_control(
             'border_style',
             [
-                'label' => __( 'Border Style', 'plugin-name' ),
+                'label' => __( 'Border Style', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SELECT,
                 'default' => 'solid', // Default border style
                 'options' => [
-                    'none' => __( 'None', 'plugin-name' ),
-                    'solid' => __( 'Solid', 'plugin-name' ),
-                    'dotted' => __( 'Dotted', 'plugin-name' ),
-                    'dashed' => __( 'Dashed', 'plugin-name' ),
-                    'double' => __( 'Double', 'plugin-name' ),
-                    'groove' => __( 'Groove', 'plugin-name' ),
-                    'ridge' => __( 'Ridge', 'plugin-name' ),
-                    'inset' => __( 'Inset', 'plugin-name' ),
-                    'outset' => __( 'Outset', 'plugin-name' ),
+                    'none' => __( 'None', 'turbo-addons-elementor' ),
+                    'solid' => __( 'Solid', 'turbo-addons-elementor' ),
+                    'dotted' => __( 'Dotted', 'turbo-addons-elementor' ),
+                    'dashed' => __( 'Dashed', 'turbo-addons-elementor' ),
+                    'double' => __( 'Double', 'turbo-addons-elementor' ),
+                    'groove' => __( 'Groove', 'turbo-addons-elementor' ),
+                    'ridge' => __( 'Ridge', 'turbo-addons-elementor' ),
+                    'inset' => __( 'Inset', 'turbo-addons-elementor' ),
+                    'outset' => __( 'Outset', 'turbo-addons-elementor' ),
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-timeline-story-line-temp-one .trad-container-story-line-temp-one::after' => 'border-style: {{VALUE}};',
@@ -364,7 +364,7 @@ class TRAD_Timeline_Story extends Widget_Base {
         $this->add_control(
             'trad_left_dot_position',
             [
-                'label' => __( 'Left Dot', 'plugin-name' ),
+                'label' => __( 'Left Dot', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range' => [
@@ -387,7 +387,7 @@ class TRAD_Timeline_Story extends Widget_Base {
         $this->add_control(
             'trad_right_dot_position',
             [
-                'label' => __( 'Right Dot', 'plugin-name' ),
+                'label' => __( 'Right Dot', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range' => [
