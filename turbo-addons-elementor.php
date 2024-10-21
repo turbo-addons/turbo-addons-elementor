@@ -253,9 +253,9 @@ final class TRAD_Turbo_Addons {
             '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
             wp_kses_post( sprintf(
                 /* translators: 1: Plugin name (Turbo Addons), 2: Dependency name (Elementor) */
-                esc_html__( '"%1$s" requires %2$s to be installed and activated. Please install and activate %2$s to use all features of %1$s.', 'turbo-addons' ),
-                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons' ) . '</strong>',
-                '<strong>' . esc_html__( 'Elementor', 'turbo-addons' ) . '</strong>'
+                esc_html__( '"%1$s" requires %2$s to be installed and activated. Please install and activate %2$s to use all features of %1$s.', 'turbo-addons-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'Elementor', 'turbo-addons-elementor' ) . '</strong>'
             ) )
         );
      }
@@ -277,9 +277,9 @@ final class TRAD_Turbo_Addons {
             '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
             wp_kses_post( sprintf(
                 /* translators: 1: Plugin name (Turbo Addons), 2: Dependency name (Elementor), 3: Minimum required Elementor version */
-                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-addons' ),
-                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons' ) . '</strong>',
-                '<strong>' . esc_html__( 'Elementor', 'turbo-addons' ) . '</strong>',
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-addons-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'Elementor', 'turbo-addons-elementor' ) . '</strong>',
                 esc_html( self::TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION )
             ) )
         );
@@ -302,9 +302,9 @@ final class TRAD_Turbo_Addons {
             '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
             wp_kses_post( sprintf(
                 /* translators: 1: Plugin name (Turbo Addons), 2: Software name (PHP), 3: Minimum required PHP version */
-                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-addons' ),
-                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons' ) . '</strong>',
-                '<strong>' . esc_html__( 'PHP', 'turbo-addons' ) . '</strong>',
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-addons-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Addons', 'turbo-addons-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'PHP', 'turbo-addons-elementor' ) . '</strong>',
                 esc_html( self::TRAD_TURBO_ADDONS_MIN_PHP_VERSION )
             ) )
         );
