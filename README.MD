@@ -4,7 +4,7 @@ Tags: elementor plugin, addons, turbo addons, elementor widgets, turbo plugins
 Requires at least: 3.0  
 Tested up to: 6.6  
 Requires PHP: 7.4  
-Stable tag: 1.4.0  
+Stable tag: 1.5.0  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -18,7 +18,7 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **26 highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **29 highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
 1. **Pricing Table** – Create attractive pricing tables with monthly/yearly toggle switches and highlighted popular plans.
 2. **Animated Text Effects** – Apply stunning text animations to enhance your website’s typography and engage visitors.
@@ -45,7 +45,11 @@ Turbo Addons includes **26 highly customizable widgets** for Elementor, each des
 23. **Turbo Tooltip** – Add informative tooltips that appear on hover or click to provide more context to users.
 24. **3D Flip Box** – Add interactive 3D flip animations to content boxes, providing a modern touch.
 25. **Image Floating Effect** – Apply floating effects to images to make your content stand out with subtle animations.
-26. **Turbo Review Archive** – Display a responsive and customizable archive of customer review section.
+26. **Turbo Review Archive** – Multi Template customizable archive display a responsive review section.
+27. **Turbo Testomonial Slider** – Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.
+28. **Turbo Timeline** – Turbo Timeline is an awesome widget in the Turbo Addons Plugin, where users can add a complete timeline/roadmap in one click.
+29. **3D Carousel** – 3D Carousel is a very attractive 3D carousel slider widget in Turbo Addons, allowing users to customize its style.
+
 
 ## Installation Guide
 
@@ -88,6 +92,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.5.0  
+* Added 3 new widgets and update previous widgets, New three widgets are:
+   1. Turbo Testomonial Slider
+   2. Turbo Timeline
+   3. 3D Carousel
 
 ### Version 1.4.0  
 * Added 1 new widgets and other features:

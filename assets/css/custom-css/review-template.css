@@ -73,34 +73,9 @@ Template - 2
     margin-right: 20px;
 }
 
-/* .icon {
-    width: 70px;
-    height: 70px;
-    border-radius: 10px;
-} */
-
 .trad-review-archive-template-two-content-section {
     flex: 1;
 }
-
-/* .title {
-    font-size: 1.5rem;
-    margin-bottom: 5px;
-}
-
-.rating {
-    margin-bottom: 10px;
-}
-
-.stars {
-    color: #6c00ff;
-    font-size: 1.2rem;
-}
-
-.description {
-    font-size: 0.9rem;
-    color: #555;
-} */
 
 @media (max-width: 768px) {
     .trad-review-archive-container {
@@ -125,7 +100,8 @@ Template - 3
     font-family: Arial, sans-serif;
 }
 
-.trad-review-archive-template-three-container .trad-review-archive-template-three-logo-image {
+.trad-review-archive-template-three-container 
+.trad-review-archive-template-three-logo-image {
    box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -137,70 +113,69 @@ Template - 3
     justify-content: space-between;
 }
 
-/* .trad-review-archive-template-three-container .icon-section {
-    display: flex;
-    align-items: center;
-}
-
-.trad-review-archive-template-three-container .icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-} */
-
-.trad-review-archive-template-three-container .trad-review-archive-template-three-divider {
+.trad-review-archive-template-three-container 
+.trad-review-archive-template-three-divider {
     width: 1px;
     height: 100px;
     background-color: #ddd;
     margin: 0 20px;
 }
 
-.trad-review-archive-template-three-container .trad-review-archive-template-three-price-section {
+.trad-review-archive-template-three-container 
+.trad-review-archive-template-three-price-section {
     text-align: center;
 }
 
-.trad-review-archive-template-three-container .trad-review-archive-template-three-money-back {
+.trad-review-archive-template-three-container 
+.trad-review-archive-template-three-money-back {
     font-size: 0.8rem;
     color: #999;
     margin: 0px !important;
 }
 
-.trad-review-archive-template-three-container .trad-review-archive-template-three-price-value {
+.trad-review-archive-template-three-container 
+.trad-review-archive-template-three-price-value {
     font-size: 2rem;
     color: #000;
     font-weight: bold;
     margin: 0px !important;
 }
 
-.trad-review-archive-template-three-container .trad-review-archive-template-three-save-value {
+.trad-review-archive-template-three-container 
+.trad-review-archive-template-three-save-value {
     color: #00aaff;
     font-weight: bold;
     margin: 0px !important;
 }
 
-.trad-review-archive-template-three-container .trad-review-archive-template-three-secure-value {
+.trad-review-archive-template-three-container 
+.trad-review-archive-template-three-secure-value {
     font-size: 0.9rem;
     color: #555;
     margin: 0px !important;
 }
 
-.trad-review-archive-template-three-container .trad-review-archive-template-three-trad-review-archive-template-three-trad-review-archive-template-three-rating-section {
+.trad-review-archive-template-three-container 
+.trad-review-archive-template-three-rating-section {
     text-align: center;
 }
 
-.trad-review-archive-template-three-container .stars {
+.trad-review-archive-template-three-container 
+.stars {
     color: #6c00ff;
     font-size: 1.5rem;
 }
 
-.trad-review-archive-template-three-container .trad-review-archive-template-three-rating-number {
+.trad-review-archive-template-three-container 
+.trad-review-archive-template-three-rating-number {
     font-size: 1.2rem;
     font-weight: bold;
     margin-top: 5px;
     text-align: center;
 }
 
-.trad-review-archive-template-three-container .trad-template-three-terms {
+.trad-review-archive-template-three-container 
+.trad-template-three-terms {
     font-size: 0.9rem;
     color: #999;
     text-decoration: underline;
@@ -208,13 +183,15 @@ Template - 3
     text-align: center;
 }
 
-.trad-review-archive-template-three-container .trad-review-archive-template-three-action-section {
+.trad-review-archive-template-three-container 
+.trad-review-archive-template-three-action-section {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.trad-review-archive-template-three-container .btn {
+.trad-review-archive-template-three-container 
+.trad-achive-template-three-btn {
     padding: 10px 20px;
     text-align: center;
     border-radius: 5px;
@@ -222,28 +199,35 @@ Template - 3
     text-decoration: none;
 }
 
-.trad-review-archive-template-three-container .visit {
+.trad-review-archive-template-three-container 
+.trad-achive-template-three-visit {
     background-color: #00aaff;
     color: #fff;
 }
 
-.trad-review-archive-template-three-container .read-review {
+.trad-review-archive-template-three-container 
+.trad-achive-template-three-read-review {
     background-color: #e0e9ff;
     color: #6c00ff;
 }
 
 @media (max-width: 768px) {
-    .trad-review-archive-template-three-container .trad-review-archive-template-three-logo-image {
+    .trad-review-archive-template-three-container 
+    .trad-review-archive-template-three-logo-image {
         flex-direction: column;
         text-align: center;
         padding: 30px;
     }
 
-    .trad-review-archive-template-three-container .trad-review-archive-template-three-divider {
+    .trad-review-archive-template-three-container 
+    .trad-review-archive-template-three-divider {
         display: none;
     }
 
-    .trad-review-archive-template-three-container .trad-review-archive-template-three-price-section, .trad-review-archive-template-three-trad-review-archive-template-three-rating-section, .trad-review-archive-template-three-action-section {
+    .trad-review-archive-template-three-container 
+    .trad-review-archive-template-three-price-section, 
+    .trad-review-archive-template-three-rating-section, 
+    .trad-review-archive-template-three-action-section {
         margin-top: 20px;
     }
 }
@@ -322,12 +306,6 @@ Template - 4
     margin: 20px 0;
 }
 
-/* Buttons */
-/* .trad-review-archive-template-four-container-footer {
-    display: flex;
-    justify-content: space-between;
-} */
-
 .trad-card-btn {
     padding: 7px 8px;
     border-radius: 5px;
@@ -340,15 +318,6 @@ Template - 4
     text-align: center;
 }
 
-/* .trad-read-review {
-    background-color: #ECE6FF;
-    color: #7B61FF;
-} */
-
-/* .trad-visit {
-    background-color: #3B8AF2;
-    color: #fff;
-} */
 
 .trad-card-btn:hover {
     opacity: 0.9;
@@ -425,10 +394,6 @@ Template - 5
     align-items: center;
 }
 
-/* .trad-template-five-icon {
-    width: 35px;
-    height: 35px;
-} */
 
 .trad-template-five-service-name {
     font-size: 18px;
@@ -569,7 +534,8 @@ Template - 5
         text-align: center;
     }
 
-    .trad-template-five-middle-section, .trad-template-five-right-section {
+    .trad-template-five-middle-section, 
+    .trad-template-five-right-section {
         width: 80%;
     }
 }

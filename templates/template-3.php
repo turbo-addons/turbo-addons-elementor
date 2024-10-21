@@ -36,8 +36,8 @@
         <div class="trad-review-archive-template-three-divider"></div>
 
         <div class="trad-review-archive-template-three-action-section">
-            <a href="<?php echo esc_url($link_url_three); ?>" class="btn visit trad-template-three-visit-btn"><?php echo esc_html( $button_text ); ?></a>
-            <a href="<?php echo esc_url($link_url_three_review); ?>" class="btn read-review trad-template-three-review-btn"><?php echo esc_html( $button_text_two ); ?></a>
+            <a href="<?php echo esc_url($link_url_three); ?>" class="trad-achive-template-three-btn trad-achive-template-three-visit trad-template-three-visit-btn"><?php echo esc_html( $button_text ); ?></a>
+            <a href="<?php echo esc_url($link_url_three_review); ?>" class="trad-achive-template-three-btn trad-achive-template-three-read-review trad-template-three-review-btn"><?php echo esc_html( $button_text_two ); ?></a>
         </div>
     </div>
 </div>
