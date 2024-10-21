@@ -10,7 +10,7 @@ License URI: https://opensource.org/licenses/GPL-3.0
 
 # Turbo Addons for Elementor - The Ultimate Elementor Widget Library
 
-**Turbo Addons for Elementor** is a comprehensive collection of advanced widgets designed to enhance the Elementor page builder, helping you create professional, interactive websites easily.
+**Turbo Addons for Elementor** offers advanced widgets to enhance Elementor, helping you create professional, interactive websites easily and quickly.
 
 ## Why Choose Turbo Addons for Elementor?
 
@@ -46,9 +46,9 @@ Turbo Addons includes **29 highly customizable widgets** for Elementor, each des
 24. **3D Flip Box** – Add interactive 3D flip animations to content boxes, providing a modern touch.
 25. **Image Floating Effect** – Apply floating effects to images to make your content stand out with subtle animations.
 26. **Turbo Review Archive** – Multi Template customizable archive display a responsive review section.
-27. **Turbo Testomonial Slider** – Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.
-28. **Turbo Timeline** – Turbo Timeline is an awesome widget in the Turbo Addons Plugin, where users can add a complete timeline/roadmap in one click.
-29. **3D Carousel** – 3D Carousel is a very attractive 3D carousel slider widget in Turbo Addons, allowing users to customize its style.
+27. **Turbo Testimonial Slider** – Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.
+28. **Turbo Timeline** – Turbo Timeline is a powerful widget in the Turbo Addons Plugin where users can add a complete timeline/roadmap in one click.
+29. **3D Carousel** – 3D Carousel is a very attractive 3D carousel slider widget in Turbo Addons, that allows users to fully customize its style.
 
 
 ## Installation Guide
@@ -94,15 +94,15 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 ## Changelog
 
 ### Version 1.5.0  
-* Added 3 new widgets and update previous widgets, New three widgets are:
-   1. Turbo Testomonial Slider
+* Added 3 new widgets and updated previous widgets, New three widgets are:
+   1. Turbo Testimonial Slider
    2. Turbo Timeline
    3. 3D Carousel
 
 ### Version 1.4.0  
 * Added 1 new widgets and other features:
    1. Turbo Review Archive
-   2. Correction Widget Name and Fix Minor issues
+   2. Corrected widget names and fixed minor issues.
 
 ### Version 1.3.0  
 * Added 6 new widgets:
@@ -110,7 +110,7 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
    2. Call To Action
    3. Turbo Accordion
    4. Turbo Tooltip
-   5. 3D Filp Box
+   5. 3D Flip Box
    6. Image Floating Effect
 
 ### Version 1.2.0  
