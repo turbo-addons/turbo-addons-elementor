@@ -47,6 +47,8 @@ final class TRAD_Turbo_Addons {
         add_action( 'wp_enqueue_scripts', [ $this, 'trad_enqueue_scripts_styles' ] );
         add_action( 'init', [ $this, 'trad_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
+
+        add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'trad_enqueue_panel_scripts' ] );
     }
 
     /**
@@ -157,7 +159,18 @@ final class TRAD_Turbo_Addons {
 
         // image overlay effects
         wp_enqueue_style( 'image-overlay-effects-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image-overlay-effects.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image-overlay-effects.css' ), 'all' );
+        
     }
+    
+    public function trad_enqueue_panel_scripts() {
+		wp_enqueue_script(
+			'turbo-premium-promotion-script',
+			TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/admin/editor.min.js',
+			[ 'jquery'],
+			TRAD_TURBO_ADDONS_PLUGIN_PATH,
+			true
+		);
+	}
 
     /**
      * Load Text Domain for Translations
@@ -189,6 +202,7 @@ final class TRAD_Turbo_Addons {
 
         add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
         add_action( 'elementor/widgets/widgets_registered', [ $this, 'trad_init_widgets' ] );
+        $this->custom_actions();
     }
 
     /**
@@ -228,6 +242,8 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/image-overlay-effects.php';   // image overlay effects widget  
     }
 
+    // Premium Promotions
+
     /**
      * Initialize Category Section
      * @since 1.0.0
@@ -239,6 +255,54 @@ final class TRAD_Turbo_Addons {
                 'title' => esc_html__( 'Turbo Addons', 'turbo-addons-elementor' )
             ]
         );
+
+        // Add Premium Widgets category in panel
+        \Elementor\Plugin::instance()->elements_manager->add_category(
+            'trad-premium-widgets',
+            [
+                'title' => esc_html__( 'Turbo Premium Widgets', 'turbo-addons-elementor' ),
+                'icon' => 'font',
+            ]
+        );
+    }
+
+    public function trad_promote_premium_widgets($config) {
+        $config['promotionWidgets'] = [];
+        $category = 'trad-premium-widgets';
+
+        $promotion_widgets_data = [
+            [
+                'name' => 'trad-data-one',
+                'title' => __('Widget One', 'turbo-addons-elementor'),
+                'icon' => 'eicon-gallery-grid',
+                'categories' => '["' . $category . '"]',
+            ],
+            // Add additional promotion widgets here
+        ];
+
+        $config['promotionWidgets'] = array_merge($config['promotionWidgets'], $promotion_widgets_data);
+
+        // Additional expert widgets
+        $expert_widgets_data = [
+            [
+                'name' => 'trad-data-two',
+                'title' => __('Widget Two', 'turbo-addons-elementor'),
+                'icon' => 'eicon-gallery-grid',
+                'categories' => '["' . $category . '"]',
+            ],
+            // Add additional expert widgets here
+        ];
+
+        $config['promotionWidgets'] = array_merge($config['promotionWidgets'], $expert_widgets_data);
+
+        return $config;
+    }
+
+    protected function custom_actions() {
+        // Promote Premium Widgets
+        if ( current_user_can('administrator') ) {
+            add_filter('elementor/editor/localize_settings', [$this, 'trad_promote_premium_widgets']);
+        }
     }
 
     /**
