@@ -1,0 +1,82 @@
+.turbo-addons-dashboard {
+    display: flex;
+    font-family: Arial, sans-serif;
+}
+
+.turbo-addons-sidebar {
+    width: 20%;
+    background-color: #f5f7fa;
+    padding: 20px;
+}
+
+.turbo-addons-sidebar ul.menu-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.turbo-addons-sidebar ul.menu-list li {
+    margin-bottom: 10px;
+}
+
+.turbo-addons-sidebar ul.menu-list li.active {
+    font-weight: bold;
+}
+
+.turbo-addons-sidebar ul.menu-list li a {
+    color: #333;
+    text-decoration: none;
+}
+
+.turbo-addons-content {
+    width: 80%;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.header-section h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.header-section p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.view-changelog {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #0073aa;
+    color: #ffffff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.widgets-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.widgets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.widget-card {
+    background-color: #f5f7fa;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.widget-card label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.widget-card input[type="checkbox"] {
+    margin-right: 10px;
+}

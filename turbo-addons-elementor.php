@@ -49,6 +49,9 @@ final class TRAD_Turbo_Addons {
         add_action( 'plugins_loaded', [ $this, 'init' ] );
 
         add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'trad_enqueue_panel_scripts' ] );
+        register_activation_hook( __FILE__, [ $this, 'turbo_addons_elementor_activate' ] );
+        // Handle redirect after activation
+        add_action( 'admin_init', [ $this, 'handle_activation_redirect' ] );
     }
 
     /**
@@ -59,6 +62,21 @@ final class TRAD_Turbo_Addons {
         define( 'TRAD_TURBO_ADDONS_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TRAD_TURBO_ADDONS_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
     }
+
+    // Register activation hook to redirect after plugin activation
+    public function turbo_addons_elementor_activate() {
+        // Set a transient to show the redirect
+        set_transient( 'turbo_addons_activation_redirect', true, 30 ); // 30 seconds
+    }
+
+    public function handle_activation_redirect() {
+        if ( get_transient( 'turbo_addons_activation_redirect' ) ) {
+            delete_transient( 'turbo_addons_activation_redirect' ); // Clean up the transient
+            wp_redirect( admin_url( 'admin.php?page=turbo_addons' ) ); // Redirect to the admin homepage
+            exit; // Always exit after redirecting
+        }
+    }
+
 
     /**
      * Enqueue Scripts & Styles
@@ -203,6 +221,10 @@ final class TRAD_Turbo_Addons {
         add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
         add_action( 'elementor/widgets/widgets_registered', [ $this, 'trad_init_widgets' ] );
         $this->custom_actions();
+
+        if (is_admin()) {
+            require_once plugin_dir_path(__FILE__) . 'admin/admin-page.php';
+        }
     }
 
     /**
@@ -227,19 +249,21 @@ final class TRAD_Turbo_Addons {
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-alert.php';             // fancy alert Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/dual-header.php';              // fancy text Widget 
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/info-box.php';                // info box Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/progress-milestone.php';      // progress milestone Widget 
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/business-hour.php';           // business hour Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/carousel.php';                // carousel Widget 
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/call-to-action.php';          // call to action Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/accordion.php';               // accordion Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/tooltip.php';                 // tooltip Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/flip-box.php';                // flip box Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/floating-effect.php';         // image floating Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/image-overlay-effects.php';   // image overlay effects widget 
+
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/flip-box.php';                // flip box Widget
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/progress-milestone.php';      // progress milestone Widget 
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-template.php';         // review template Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/testimonial.php';             // testimonial Widget
         require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/timeline-story.php';          // timeline story Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/polygon3Dcarousel.php';       // 3d carousel widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/image-overlay-effects.php';   // image overlay effects widget  
+        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/polygon3Dcarousel.php';       // 3d carousel widget 
+
     }
 
     // Premium Promotions
@@ -272,9 +296,21 @@ final class TRAD_Turbo_Addons {
 
         $promotion_widgets_data = [
             [
-                'name' => 'trad-data-one',
-                'title' => __('Widget One', 'turbo-addons-elementor'),
-                'icon' => 'eicon-gallery-grid',
+                'name' => 'trad-timeline-story',
+                'title' => __('Turbo Timeline', 'turbo-addons-elementor'),
+                'icon' => 'eicon-post-list',
+                'categories' => '["' . $category . '"]',
+            ],
+            [
+                'name' => 'trad-progress-milestone',
+                'title' => __('Progress Milestones', 'turbo-addons-elementor'),
+                'icon' => 'eicon-skill-bar',
+                'categories' => '["' . $category . '"]',
+            ],
+            [
+                'name' => 'trad-review-archive',
+                'title' => __('Turbo Review Archive', 'turbo-addons-elementor'),
+                'icon' => 'eicon-post-list',
                 'categories' => '["' . $category . '"]',
             ],
             // Add additional promotion widgets here
@@ -285,9 +321,21 @@ final class TRAD_Turbo_Addons {
         // Additional expert widgets
         $expert_widgets_data = [
             [
-                'name' => 'trad-data-two',
-                'title' => __('Widget Two', 'turbo-addons-elementor'),
-                'icon' => 'eicon-gallery-grid',
+                'name' => 'trad_3d_carousel',
+                'title' => __('3D Carousel', 'turbo-addons-elementor'),
+                'icon' => 'eicon-carousel',
+                'categories' => '["' . $category . '"]',
+            ],
+            [
+                'name' => 'trad_testimonial_slider',
+                'title' => __('Turbo Testimonial Slider', 'turbo-addons-elementor'),
+                'icon' => 'eicon-post-slider',
+                'categories' => '["' . $category . '"]',
+            ],
+            [
+                'name' => 'trad-flip-box',
+                'title' => __('3D Flip Box', 'turbo-addons-elementor'),
+                'icon' => 'eicon-flip-box',
                 'categories' => '["' . $category . '"]',
             ],
             // Add additional expert widgets here
