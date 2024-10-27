@@ -1,3 +1,4 @@
+/* Existing Styles */
 .turbo-addons-dashboard {
     display: flex;
     font-family: Arial, sans-serif;
@@ -79,4 +80,35 @@
 
 .widget-card input[type="checkbox"] {
     margin-right: 10px;
+}
+
+/* Tab functionality styling */
+.tab-content {
+    display: none; /* Initially hide all tabs */
+}
+
+.tab-content.active {
+    display: block; /* Show the active tab */
+}
+
+.turbo-addons-sidebar ul.menu-list li.active a {
+    font-weight: bold;
+    color: #0073aa; /* Change color for active tab */
+}
+
+/* Optional enhancements */
+.tab-link a {
+    padding: 10px 15px;
+    display: block;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.tab-link a:hover {
+    background-color: #eee;
+}
+
+.tab-link.active a {
+    background-color: #0073aa;
+    color: #ffffff;
 }
