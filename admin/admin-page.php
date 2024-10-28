@@ -6,63 +6,126 @@ if (!defined('ABSPATH')) {
 
 // Enqueue necessary styles and scripts
 function turbo_addons_admin_enqueue_styles_scripts() {
-    wp_enqueue_style('turbo-addons-admin-style', plugin_dir_url(__FILE__) . 'assets/css/admin-style.css');
-    wp_enqueue_script('turbo-addons-admin-script', plugin_dir_url(__FILE__) . 'assets/js/admin-script.js', array('jquery'), false, true);
+    wp_enqueue_style('turbo-addons-admin-style', plugin_dir_url(__FILE__) . 'assets/css/admin-style.css', array(), '1.0.0');
+    wp_enqueue_script('turbo-addons-admin-script', plugin_dir_url(__FILE__) . 'assets/js/admin-script.js', array('jquery'), '1.0.0', true);
 }
 add_action('admin_enqueue_scripts', 'turbo_addons_admin_enqueue_styles_scripts');
 
 // Function to render the admin page
 function turbo_addons_admin_page() {
     ?>
-    <div class="wrap turbo-addons-dashboard">
-        <div class="turbo-addons-sidebar">
-            <ul class="menu-list">
-                <li class="tab-link active" data-tab="general-tab"><a href="#"><?php esc_html_e('General', 'turbo-addons'); ?></a></li>
-                <li class="tab-link" data-tab="elements-tab"><a href="#"><?php esc_html_e('Elements', 'turbo-addons'); ?></a></li>
-                <li class="tab-link" data-tab="extensions-tab"><a href="#"><?php esc_html_e('Extensions', 'turbo-addons'); ?></a></li>
-                <li class="tab-link" data-tab="tools-tab"><a href="#"><?php esc_html_e('Tools', 'turbo-addons'); ?></a></li>
-                <li class="tab-link" data-tab="integrations-tab"><a href="#"><?php esc_html_e('Integrations', 'turbo-addons'); ?></a></li>
-                <li class="tab-link" data-tab="premium-tab"><a href="#"><?php esc_html_e('Go Premium', 'turbo-addons'); ?></a></li>
-            </ul>
+    <div id="turbo-dashboard-navbar">
+        <div>
+        <img class="turbo-dashboard-navbar-logo" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/turbo-logo.png' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">
         </div>
-        <div class="turbo-addons-content">
+        <div>
+            <input type="checkbox" id="turbo-dashboard-navbar-theme-input">
+            <label for="turbo-dashboard-navbar-theme-input" id="turbo-dashboard-navbar-theme-label">
+                <span>
+                    <img id="turbo-dashboard-navbar-theme-sun" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/sun.png' ); ?>" alt="<?php echo esc_attr( 'sun-icon' ); ?>">
+                </span>
+                <span>
+                    <img id="turbo-dashboard-navbar-theme-moon" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/moon.png' ); ?>" alt="<?php echo esc_attr( 'moon-icon' ); ?>">
+                </span>
+            </label>
+        </div>
+    </div>
+    <div class="trad_wrap turbo-addons-dashboard">
+        <?php 
+            $current_tab = isset($_POST['current_tab']) ? sanitize_text_field(wp_unslash($_POST['current_tab'])) : 'general-tab'; 
+        ?>
+
+        <div class="turbo-addons-sidebar" id="turbo-addons-sidebar-menu">
+            <ul class="menu-list">
+                <li class="trad-tab-link tab-link active" data-tab="general-tab"><a href="#"><?php esc_html_e('General', 'turbo-addons'); ?></a></li>
+                <li class="trad-tab-link tab-link" data-tab="elements-tab"><a href="#"><?php esc_html_e('Elements', 'turbo-addons'); ?></a></li>
+                <li class="trad-tab-link tab-link" data-tab="premium-tab"><a href="#"><?php esc_html_e('Go Premium', 'turbo-addons'); ?></a></li>
+            </ul>
+        </div> 
+        <div class="turbo-addons-content" id="turbo-addons-content-details">
             <!-- General Tab Content -->
-            <div id="general-tab" class="tab-content active">
-                <div class="header-section">
+            <div id="general-tab" class="trad-tab-content tab-content <?php echo $current_tab === 'general-tab' ? 'active' : ''; ?>">
+                <div class="trad-header-section">
                     <h1><?php esc_html_e('What’s New in Turbo Addons?', 'turbo-addons'); ?></h1>
                     <p>New features, improvements, and updates for Turbo Addons.</p>
-                    <a href="#" class="view-changelog"><?php esc_html_e('View Changelog', 'turbo-addons'); ?></a>
                 </div>
 
-                <div class="widgets-section">
+                <div class="trad-widgets-section">
+                    <h2><?php esc_html_e('Basic Uses', 'turbo-addons'); ?></h2>
+                </div>
+            </div>
+
+            <!-- Elements Tab Content -->
+            <div id="elements-tab" class="trad-tab-content tab-content <?php echo $current_tab === 'elements-tab' ? 'active' : ''; ?>">
+                <div class="trad-header-section">
+                    <h1><?php esc_html_e('Elements', 'turbo-addons'); ?></h1>
+                    <p>New features, improvements, and updates for Turbo Addons.</p>
+                </div>
+                <div class="trad-widgets-section">
                     <h2><?php esc_html_e('Manage Widgets', 'turbo-addons'); ?></h2>
                     <form method="post" action="">
                         <?php
+                        wp_nonce_field('save_turbo_addons_widgets', 'turbo_addons_nonce');
                         // Check if the form was submitted
                         if (isset($_POST['save_changes'])) {
-                            $widgets = isset($_POST['widgets']) ? $_POST['widgets'] : [];
+
+                            // Verify nonce to ensure the form submission is secure
+                            if (!isset($_POST['turbo_addons_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['turbo_addons_nonce'])), 'save_turbo_addons_widgets')) {
+                                wp_die(esc_html__('Nonce verification failed. Please try again.', 'turbo-addons'));
+                            }
+            
+                            // Apply your line after nonce verification
+                            $widgets = isset($_POST['widgets']) && is_array($_POST['widgets']) ? array_map('sanitize_text_field', wp_unslash($_POST['widgets'])) : [];
+                        
                             update_option('turbo_addons_widgets', $widgets);
-                            echo '<div class="updated"><p>' . esc_html__('Settings saved.', 'turbo-addons') . '</p></div>';
+                            echo '<div class="trad-alert-updated-div updated">
+                                <p>' . esc_html__('Settings saved.', 'turbo-addons') . '</p>
+                                <button class="trad-alert-dismiss-button" type="button">×</button>
+                            </div>';
+
                         }
 
                         // Retrieve the current widget settings
                         $widgets = get_option('turbo_addons_widgets', []);
+
+                        // If no widgets are saved, default to all widgets being active
+                        if (empty($widgets)) {
+                            $widgets = array_keys($all_widgets); // This sets all widgets as active by default
+                        } 
+
                         $all_widgets = [
-                            'TRAD_Testimonial_Slider' => 'Testimonial Slider',
-                            'flip-box' => 'Flip Box',
-                            'progress-milestone' => 'Progress Milestone',
-                            'review-template' => 'Review Template',
-                            'testimonial' => 'Testimonial',
-                            'timeline-story' => 'Timeline Story',
-                            'polygon3Dcarousel' => '3D Carousel',
+                            'contact-info' => 'Contact Info',            
+                            'Heading' => 'Heading',                        
+                            'popular-post' => 'Popular Posts',            
+                            'preview-card' => 'Preview Card',            
+                            'pricing-table' => 'Basic Pricing Table',          
+                            'animated_text_effects' => 'Text Animation', 
+                            'icon-button' => 'Icon BUtton',              
+                            'section-shape-divider' => 'Section Divider', 
+                            'countdown-timer' => 'Turbo Timer',      
+                            'social-bar' => 'Social Bar',                 
+                            'review-star' => 'Review Star',               
+                            'most-top-bar' => 'Top Bar',             
+                            'team-slider' => 'Team Slider',              
+                            'fancy-card' => 'Fancy Card',                
+                            'fancy-alert' => 'Fancy Alert',             
+                            'dual-header' => 'Dual Header',               
+                            'info-box' => 'Info Box',                     
+                            'business-hour' => 'Business Hour',           
+                            'carousel' => 'Turbo Carousel',                     
+                            'call-to-action' => 'Call To Action',       
+                            'accordion' => 'Turbo Accordion',                 
+                            'tooltip' => 'Turbo Tooltip',                      
+                            'floating-effect' => 'Image Floating Effect',       
+                            'image-overlay-effects' => 'Image Overlay Effects',  
                         ];
 
                         // Display the widgets
-                        echo '<div class="widgets-grid">';
+                        echo '<div class="trad-widgets-grid">';
                         foreach ($all_widgets as $widget_key => $widget_name) {
                             $is_active = in_array($widget_key, $widgets);
                             ?>
-                            <div class="widget-card">
+                            <div class="trad-widget-card">
                                 <label>
                                     <input type="checkbox" name="widgets[]" value="<?php echo esc_attr($widget_key); ?>" <?php checked($is_active); ?> />
                                     <span><?php echo esc_html($widget_name); ?></span>
@@ -72,6 +135,8 @@ function turbo_addons_admin_page() {
                         }
                         echo '</div>';
                         ?>
+                        <input type="hidden" id="current_tab" name="current_tab" value="<?php echo esc_attr(!empty($current_tab) ? $current_tab : 'general-tab'); ?>">
+
                         <p>
                             <input type="submit" name="save_changes" class="button button-primary" value="<?php esc_attr_e('Save Changes', 'turbo-addons'); ?>" />
                         </p>
@@ -79,13 +144,14 @@ function turbo_addons_admin_page() {
                 </div>
             </div>
 
-            <!-- Elements Tab Content -->
-            <div id="elements-tab" class="tab-content">
-                <div class="header-section">
-                    <h1><?php esc_html_e('Elements in Turbo Addons', 'turbo-addons'); ?></h1>
-                    <p><?php esc_html_e('Manage the elements available in Turbo Addons.', 'turbo-addons'); ?></p>
+            <div id="premium-tab" class="trad-tab-content tab-content <?php echo $current_tab === 'premium-tab' ? 'active' : ''; ?>">
+                <div class="trad-header-section">
+                    <h1><?php esc_html_e('Go Premium', 'turbo-addons'); ?></h1>
+                    <p>New features, improvements, and updates for Turbo Addons.</p>
                 </div>
-                <!-- Add your elements management form here -->
+                <div class="trad-widgets-section">
+                    <h2><?php esc_html_e('Go Premium', 'turbo-addons'); ?></h2>
+                </div>
             </div>
 
             <!-- Add other tab contents like 'extensions-tab', 'tools-tab', 'integrations-tab', and 'premium-tab' similarly -->

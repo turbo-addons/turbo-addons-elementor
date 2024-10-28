@@ -232,39 +232,51 @@ final class TRAD_Turbo_Addons {
      * @since 1.0.0
      */
     public function trad_init_widgets() {
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/contact-info.php';            // contact info widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/Heading.php';                 // Heading Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/popular-post.php';            // Popular Post Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/preview-card.php';            // Preview card widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/pricing-table.php';           // Pricing Table Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/animated_text_effects.php';   // Animated Text Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/icon-button.php';             // Section shape divider
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/section-shape-divider.php';   // section Shap Divider Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/countdown-timer.php';         // countdown timer Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/social-bar.php';              // social bar Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-star.php';             // review star Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/most-top-bar.php';            // section Shap Divider Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/team-slider.php';             // team slider Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-card.php';              // fancy card Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/fancy-alert.php';             // fancy alert Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/dual-header.php';              // fancy text Widget 
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/info-box.php';                // info box Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/business-hour.php';           // business hour Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/carousel.php';                // carousel Widget 
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/call-to-action.php';          // call to action Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/accordion.php';               // accordion Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/tooltip.php';                 // tooltip Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/floating-effect.php';         // image floating Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/image-overlay-effects.php';   // image overlay effects widget 
-
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/flip-box.php';                // flip box Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/progress-milestone.php';      // progress milestone Widget 
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/review-template.php';         // review template Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/testimonial.php';             // testimonial Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/timeline-story.php';          // timeline story Widget
-        require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/polygon3Dcarousel.php';       // 3d carousel widget 
-
+        // Retrieve the widget settings from the database
+        $widgets = get_option('turbo_addons_widgets', []);
+    
+        // Define an array to map widget keys to their corresponding file paths
+        $widget_files = [
+            'contact-info' => 'contact-info.php',            // contact info widget
+            'Heading' => 'Heading.php',                        // Heading Widget
+            'popular-post' => 'popular-post.php',            // Popular Post Widget
+            'preview-card' => 'preview-card.php',            // Preview card widget
+            'pricing-table' => 'pricing-table.php',          // Pricing Table Widget
+            'animated_text_effects' => 'animated_text_effects.php', // Animated Text Widget
+            'icon-button' => 'icon-button.php',              // Section shape divider
+            'section-shape-divider' => 'section-shape-divider.php', // Section Shape Divider Widget
+            'countdown-timer' => 'countdown-timer.php',      // Countdown timer Widget
+            'social-bar' => 'social-bar.php',                 // Social bar Widget
+            'review-star' => 'review-star.php',               // Review star Widget
+            'most-top-bar' => 'most-top-bar.php',             // Most top bar Widget
+            'team-slider' => 'team-slider.php',               // Team slider Widget
+            'fancy-card' => 'fancy-card.php',                 // Fancy card Widget
+            'fancy-alert' => 'fancy-alert.php',               // Fancy alert Widget
+            'dual-header' => 'dual-header.php',               // Dual header Widget 
+            'info-box' => 'info-box.php',                     // Info box Widget
+            'business-hour' => 'business-hour.php',           // Business hour Widget
+            'carousel' => 'carousel.php',                     // Carousel Widget 
+            'call-to-action' => 'call-to-action.php',        // Call to action Widget
+            'accordion' => 'accordion.php',                   // Accordion Widget
+            'tooltip' => 'tooltip.php',                       // Tooltip Widget
+            'floating-effect' => 'floating-effect.php',       // Image floating Widget
+            'image-overlay-effects' => 'image-overlay-effects.php', // Image overlay effects widget
+            'flip-box' => 'flip-box.php',                     // Flip box Widget
+            'progress-milestone' => 'progress-milestone.php', // Progress milestone Widget 
+            'review-template' => 'review-template.php',       // Review template Widget
+            'testimonial' => 'testimonial.php',               // Testimonial Widget
+            'timeline-story' => 'timeline-story.php',         // Timeline story Widget
+            'polygon3Dcarousel' => 'polygon3Dcarousel.php',   // 3D carousel widget 
+        ];
+    
+        // Include each widget based on the stored settings
+        foreach ($widget_files as $widget_key => $file) {
+            if (in_array($widget_key, $widgets)) {
+                require_once TRAD_TURBO_ADDONS_PLUGIN_PATH . 'widgets/' . $file;
+            }
+        }
     }
+    
 
     // Premium Promotions
 

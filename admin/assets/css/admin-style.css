@@ -1,7 +1,101 @@
+.toplevel_page_turbo_addons img {
+    padding: 0 0 !important;
+}
+/* Dashboard nav bar */
+#turbo-dashboard-navbar{
+   width: calc(100% +20px);
+   height:60px; 
+   background-color:#ffffff;
+   margin-left:-20px; 
+   padding:10px 40px; 
+   color:#fff;
+   font-size:20px;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.088);
+}
+
+.turbo-dashboard-navbar-logo {
+    width: 200px;
+}
+
+/* Toggle Button */
+
+#turbo-dashboard-navbar-theme-input {
+    display: none;
+}
+
+/* Style the label as the toggle switch */
+#turbo-dashboard-navbar-theme-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 106px;
+    height: 36px;
+    background-color: #f0f0f0;
+    border-radius: 15px;
+    padding: 5px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Style for the toggle knob */
+#turbo-dashboard-navbar-theme-label::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 2px;
+    width: 38px;
+    height: 38px;
+    background-color: #2e3192; /* Sun color */
+    border-radius: 50%;
+    transition: 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Icons */
+#turbo-dashboard-navbar-theme-sun {
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    top: 9px;
+    left: 6px;
+    transition: opacity 0.3s;
+    opacity: 1;
+}
+
+#turbo-dashboard-navbar-theme-moon {
+    width: 25px;
+    height: 25px;
+    position: absolute;
+    top: 10px;
+    right: 7px;
+    transition: opacity 0.3s;
+    opacity: 0;
+}
+
+/* Move the knob and show the moon icon when checked */
+#turbo-dashboard-navbar-theme-input:checked + #turbo-dashboard-navbar-theme-label::before {
+    transform: translateX(74px);
+    background-color: #333; /* Moon color */
+}
+
+#turbo-dashboard-navbar-theme-input:checked + #turbo-dashboard-navbar-theme-label #turbo-dashboard-navbar-theme-sun {
+    opacity: 0;
+}
+
+#turbo-dashboard-navbar-theme-input:checked + #turbo-dashboard-navbar-theme-label #turbo-dashboard-navbar-theme-moon {
+    opacity: 1;
+}
+
+
 /* Existing Styles */
 .turbo-addons-dashboard {
     display: flex;
     font-family: Arial, sans-serif;
+    margin-top: 24px !important;
 }
 
 .turbo-addons-sidebar {
@@ -29,43 +123,33 @@
 }
 
 .turbo-addons-content {
-    width: 80%;
+    width: 74%;
     padding: 20px;
     background-color: #ffffff;
 }
 
-.header-section h1 {
+.trad-header-section h1 {
     font-size: 24px;
     margin-bottom: 10px;
 }
 
-.header-section p {
+.trad-header-section p {
     color: #666;
     margin-bottom: 20px;
 }
 
-.view-changelog {
-    display: inline-block;
-    margin-top: 10px;
-    background-color: #0073aa;
-    color: #ffffff;
-    padding: 10px 20px;
-    text-decoration: none;
-    border-radius: 5px;
-}
-
-.widgets-section h2 {
+.trad-widgets-section h2 {
     font-size: 20px;
     margin-bottom: 20px;
 }
 
-.widgets-grid {
+.trad-widgets-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
-.widget-card {
+.trad-widget-card {
     background-color: #f5f7fa;
     padding: 20px;
     border: 1px solid #ddd;
@@ -73,21 +157,21 @@
     text-align: center;
 }
 
-.widget-card label {
+.trad-widget-card label {
     display: block;
     margin-bottom: 10px;
 }
 
-.widget-card input[type="checkbox"] {
+.trad-widget-card input[type="checkbox"] {
     margin-right: 10px;
 }
 
 /* Tab functionality styling */
-.tab-content {
+.trad-tab-content {
     display: none; /* Initially hide all tabs */
 }
 
-.tab-content.active {
+.trad-tab-content.active {
     display: block; /* Show the active tab */
 }
 
@@ -97,18 +181,40 @@
 }
 
 /* Optional enhancements */
-.tab-link a {
+.trad-tab-link a {
     padding: 10px 15px;
     display: block;
     text-decoration: none;
     transition: all 0.3s;
 }
 
-.tab-link a:hover {
+.trad-tab-link a:hover {
     background-color: #eee;
+    color: #333 !important;
 }
 
-.tab-link.active a {
+.trad-tab-link.active a {
     background-color: #0073aa;
     color: #ffffff;
 }
+.turbo-addons-sidebar ul.menu-list li.active a {
+    color: #ffffff !important;
+}
+
+.trad-alert-updated-div {
+    margin: 5px 2px 11px 1px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.trad-alert-dismiss-button {
+    padding: 3px 4px !important;
+    border: 1px solid #555;
+    background-color: #2e3192;
+    border-radius: 3px;
+    color: #fff;
+    cursor: pointer;
+    
+}
+
