@@ -20,7 +20,7 @@
                 data-stars="<?php echo esc_attr($stars_content); ?>" 
                 aria-label="Rating of this product is <?php echo esc_attr($rating); ?> out of 5.">
             </div>
-            <p class="trad-template-two-description"><strong><?php echo esc_html( $dynamic_sub_title ); ?></strong><br>
-            Support is available 24/7/365 via phone and chat</p>
+            <p class="trad-template-two-description"><strong><?php echo esc_html( $dynamic_sub_title ); ?></strong></p>
+            <p class="trad-template-two-description"><?php echo esc_html( $dynamic_content ); ?></p>
         </div>
 </div>
