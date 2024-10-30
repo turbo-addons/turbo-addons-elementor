@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 class TRAD_3D_Carousel_Widget extends Widget_Base {
 
     public function get_name() {
-        return 'tr_3d_carousel';
+        return 'trad_3d_carousel';
     }
 
     public function get_title() {

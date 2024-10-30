@@ -77,6 +77,10 @@ Template - 2
     flex: 1;
 }
 
+.trad-template-two-description {
+    text-align: left !important;
+}
+
 @media (max-width: 768px) {
     .trad-review-archive-container {
         flex-direction: column;
