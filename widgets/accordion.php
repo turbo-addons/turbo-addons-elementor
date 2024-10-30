@@ -161,7 +161,7 @@ class TR_Accordion_Widget extends Widget_Base {
             ]
         );
 
-        // Title for Content
+        // Title for accordion Content
         $this->add_group_control(
             Group_Control_Typography::get_type(),
             [
