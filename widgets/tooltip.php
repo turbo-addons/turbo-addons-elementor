@@ -30,11 +30,11 @@ class Trad_Tooltip extends Widget_Base {
 		return [
 			'condition' => ! Utils::has_pro(),
 			'image' => esc_url( ELEMENTOR_ASSETS_URL . 'images/go-pro.svg' ),
-			'image_alt' => esc_attr__( 'Upgrade', 'elementor' ),
-			'title' => esc_html__( "Hey Turbo Grab your visitors' attention", 'elementor' ),
-			'description' => esc_html__( 'Get the Video Playlist widget and grow your toolbox with Elementor Pro.', 'elementor' ),
-			'upgrade_url' => esc_url( 'https://turbo-addons.com/' ),
-			'upgrade_text' => esc_html__( 'Upgrade Now', 'elementor' ),
+			'image_alt' => esc_attr__( 'Upgrade', 'turbo-addons-elementor' ),
+			'title' => esc_html__( "Hey Grab your visitors' attention", 'turbo-addons-elementor' ),
+			'description' => esc_html__( 'Get the widget and grow website with Elementor Pro.', 'turbo-addons-elementor' ),
+			'upgrade_url' => esc_url( 'https://turbo-addons.com/pricing/' ),
+			'upgrade_text' => esc_html__( 'Upgrade Now', 'turbo-addons-elementor' ),
 		];
 	}
 
