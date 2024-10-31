@@ -53,7 +53,12 @@ function turbo_addons_admin_page() {
              <div id="general-tab" class="trad-tab-content tab-content trad-dashboard-tab <?php echo $current_tab === 'general-tab' ? 'active' : ''; ?>">
                 <div class="trad-dashboard-tab-general-wraper">
                 <div class="trad-dashboard-tab-general-left" 
-                style="background-image: url('<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/fourcolorbg.png'); ?>')">
+                style=
+                "background-image: url('<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/fourcolorbg.png'); ?>');
+                 background-position:center-center;
+                 background-size:cover;
+                 background-repeat:none;
+                ">
                         <div class="trad-header-section trad-general-p">
                             <h1><?php esc_html_e(" What's New In Turbo Addons in 1.5.0?", 'turbo-addons'); ?></h1>
                             <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Turbo Testimonial Slider"</span>. <a href="https://turbo-addons.com/testimonial-slider/" target="_blank">
@@ -75,7 +80,10 @@ function turbo_addons_admin_page() {
                         </div>
                     </div>
                     <div class="trad-dashboard-tab-general-right">
-                    <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/comming_BANNER.gif'); ?>" alt="<?php echo esc_attr('Banner of coming soon'); ?>">
+                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/comming_BANNER.gif'); ?>" alt="<?php echo esc_attr('Banner of coming soon'); ?>"> 
+                        <a href="https://turbo-addons.com/pricing/" target="blank">
+                            <button class="trad-dashboard-general-tabs-top-btn" >Upgrade To Pro</button> 
+                        </a>
                     </div>
                 </div>
             </div>
@@ -83,8 +91,12 @@ function turbo_addons_admin_page() {
             <!-- ====tab-2============================Elements Tab Content
              ================================================================================ -->
             <div id="elements-tab" class="trad-tab-content tab-content trad-dashboard-elements-tab <?php echo $current_tab === 'elements-tab' ? 'active' : ''; ?>" 
-            style="background-image: url('<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/fourcolorbg.png'); ?>')"
-            >
+            style=
+                "background-image: url('<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/fourcolorbg.png'); ?>');
+                 background-position:center-center;
+                 background-size:cover;
+                 background-repeat:none;
+                ">
                 <div class="trad-header-section">
                     <h1><?php esc_html_e('Elements', 'turbo-addons'); ?></h1>
                     <p>New features, improvements, and updates for Turbo Addons.</p>
@@ -204,13 +216,33 @@ function turbo_addons_admin_page() {
             <!-- ======tab-3/// ========================================Premium tabs=========================
              ====================================================================================================-->
 
-            <div id="premium-tab" class="trad-tab-content tab-content <?php echo $current_tab === 'premium-tab' ? 'active' : ''; ?>">
+            <div id="premium-tab" class="trad-tab-content tab-content trad-dashboard-premium-tab <?php echo $current_tab === 'premium-tab' ? 'active' : ''; ?>"
+            style=
+                "background-image: url('<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/fourcolorbg.png'); ?>');
+                 background-position:center-center;
+                 background-size:cover;
+                 background-repeat:none;
+            ">
                 <div class="trad-header-section">
-                    <h1><?php esc_html_e('Go Premium', 'turbo-addons'); ?></h1>
-                    <p>New features, improvements, and updates for Turbo Addons.</p>
+                    <div class="trad-dashboard-pro-tabs-top">
+                        <h2>
+                            Elevate Your Elementor Experience
+                        </h2>
+                        <h1>
+                            Unlock the power of 30 Advanced widgets Elements <br/> and dive into <span style="color:#aa0088">6 Premium PRO Features</span> <br/> designed to transform your website’s potential.
+                        </h1>
+                        <p>
+                            With Turbo Addons, you’ll gain access to powerful, flexible tools tailored for creatives, marketers, and businesses alike. Supercharge your Elementor toolkit and bring your ideas to life like never before!
+                        </p>
+                        <a href="https://turbo-addons.com/pricing/" target="blank">
+                           <button class="trad-dashboard-pro-tabs-top-btn" >Upgrade To Pro</button> 
+                        </a>
+                    </div>
                 </div>
+
+
                 <div class="trad-widgets-section">
-                    <h2><?php esc_html_e('Go Premium', 'turbo-addons'); ?></h2>
+                    
                 </div>
             </div>
 

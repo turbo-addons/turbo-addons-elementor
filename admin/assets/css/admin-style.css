@@ -24,48 +24,48 @@
 }
 
 /* Toggle Button */
-
 #turbo-dashboard-navbar-theme-input {
     display: none;
 }
 
 /* Style the label as the toggle switch */
 #turbo-dashboard-navbar-theme-label {
+    display: none !important;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 106px;
-    height: 36px;
-    background-color: #f0f0f0;
-    border-radius: 15px;
-    padding: 5px;
+    width: 55px;
+    height: 55px;
+    background-color: #dfd9d9;
+    border-radius: 50px;
+    right: 30px;
     position: relative;
     cursor: pointer;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0px 4px -5px rgba(0, 0, 0, 0.445);
 }
 
 /* Style for the toggle knob */
 #turbo-dashboard-navbar-theme-label::before {
     content: "";
     position: absolute;
-    top: 4px;
-    left: 2px;
-    width: 38px;
-    height: 38px;
-    background-color: #2e3192; /* Sun color */
-    border-radius: 50%;
+    top: 0px;
+    left: 0px;
+    width: 55px;
+    height: 55px;
+    background-color: #c7c7c7a4; /* Sun color */
+    border-radius: 100%;
     transition: 0.3s;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0px 4px -5px rgba(0, 0, 0, 0.445);
 }
 
 /* Icons */
 #turbo-dashboard-navbar-theme-sun {
-    width: 30px;
-    height: 30px;
+    width: 27px;
+    height: 27px;
     position: absolute;
-    top: 9px;
-    left: 6px;
-    transition: opacity 0.3s;
+    top: 15px;
+    left: 14px;
+    /* transition: opacity 0.3s; */
     opacity: 1;
 }
 
@@ -73,14 +73,15 @@
     width: 25px;
     height: 25px;
     position: absolute;
-    top: 10px;
-    right: 7px;
+    top: 15px;
+    right: 15px;
     transition: opacity 0.3s;
     opacity: 0;
 }
 
 /* Move the knob and show the moon icon when checked */
 #turbo-dashboard-navbar-theme-input:checked + #turbo-dashboard-navbar-theme-label::before {
+    display: none;
     transform: translateX(74px);
     background-color: #333; /* Moon color */
 }
@@ -100,52 +101,6 @@
     font-family: Arial, sans-serif;
     margin-top: 24px !important;
 }
-
-.turbo-addons-sidebar {
-    width: 20%;
-    background-color: #f5f7fa;
-    padding: 20px;
-}
-
-.turbo-addons-sidebar ul.menu-list {
-    list-style-type: none;
-    padding: 0;
-}
-
-.turbo-addons-sidebar ul.menu-list li {
-    margin-bottom: 10px;
-}
-
-.turbo-addons-sidebar ul.menu-list li.active {
-    font-weight: bold;
-}
-
-.turbo-addons-sidebar ul.menu-list li a {
-    color: #333;
-    text-decoration: none;
-}
-
-.turbo-addons-content {
-    width: 74%;
-    padding: 20px;
-    background-color: #ffffff;
-}
-
-.trad-header-section h1 {
-    font-size: 24px;
-    margin-bottom: 10px;
-}
-
-.trad-header-section p {
-    color: #666;
-    margin-bottom: 20px;
-}
-
-.trad-widgets-section h2 {
-    font-size: 20px;
-    margin-bottom: 20px;
-}
-
 .trad-widget-card input[type="checkbox"] {
     margin-right: 10px;
 }
@@ -156,15 +111,9 @@
 }
 
 .trad-tab-content.active {
-    display: block; /* Show the active tab */
+    display: block; 
 }
 
-.turbo-addons-sidebar ul.menu-list li.active a {
-    font-weight: bold;
-    /* color: #0073aa;  */
-}
-
-/* Optional enhancements */
 .trad-tab-link a {
     padding: 10px 15px;
     display: block;
@@ -177,9 +126,6 @@
     color: #333 !important;
 }
 
-.turbo-addons-sidebar ul.menu-list li.active a {
-    color: #ffffff !important;
-}
 
 .trad-alert-updated-div {
     margin: 5px 2px 11px 1px !important;
@@ -189,7 +135,7 @@
 }
 
 .trad-alert-dismiss-button {
-    padding: 3px 4px !important;
+    padding: 3px 8px !important;
     border: 1px solid #555;
     background-color: #2e3192;
     border-radius: 3px;
@@ -245,6 +191,7 @@
     font-size: 18px !important;
     font-weight: 500;
     color: #ddd !important;
+    outline: none;
 }
 .trad-turbo-dashboard-menu-list .trad-tab-link a{
     border-radius: 10px;
@@ -252,6 +199,7 @@
     box-shadow: none !important;
     font-size: 18px !important;
     font-weight: 500;
+    outline: none;
 }
 
 .turbo-addons-content {
@@ -285,17 +233,25 @@
     width: 80%;
     padding: 40px 30px;
     border-radius: 10px;
-    /* background-image: url(./admin/assets/images/fourcolorbg.png) !important; */
+    box-shadow: 0 0 6px 2px hsla(0, 0%, 70%, 0.226);
 }
 .trad-dashboard-tab-general-right{
     background-color: transparent !important;
 }
 .trad-dashboard-tab-general-right img{
     border-radius: 10px;
+    width: 250px;
 }
 .trad-general-p p{
     font-size: 18px;
     color: #757474 !important;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.trad-general-p h1{
+    font-size: 2rem;
+    color: #383737 !important;
     font-weight: 500;
     line-height: 1;
 }
@@ -307,6 +263,20 @@
     font-weight: 500;
     border: none;
     border-radius: 15px;
+    cursor: pointer;
+}
+.trad-dashboard-general-tabs-top-btn{
+    font-size: 1.2rem;
+    background-color: #08007e;
+    border-radius:8px;
+    padding: 10px 20px;
+    color: #eee !important;
+    font-weight: 500;
+    border: none;
+    outline: none;
+    width: 250px;
+    margin-top: 4px;
+    cursor: pointer;
 }
 
 /* =====================Elements Tab sections style
@@ -316,6 +286,7 @@
     width: 90%;
     padding: 40px 30px;
     border-radius: 10px;
+    box-shadow: 0 0 6px 2px hsla(0, 0%, 70%, 0.226);
 }
 
 .trad-widgets-grid {
@@ -367,4 +338,45 @@
     color: #f0f0f0 !important;
     font-size: 18px !important;
     font-weight: 500 !important;
+}
+
+/* =================================Premium sections
+================================================================// */
+.trad-dashboard-premium-tab{
+    background-color: rgb(255, 255, 255) !important;
+    width: 90%;
+    padding: 40px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 6px 2px hsla(0, 0%, 70%, 0.226);
+}
+.trad-dashboard-pro-tabs-top>h2{
+    color: #4b4a4a !important;
+    background-color: #85e6f744;
+    padding: 5px 10px;
+    display: inline-block;
+    border-radius: 10px;
+}
+.trad-dashboard-pro-tabs-top h1{
+    color: #4b4a4a;
+    line-height: 40px;
+    font-size: 2rem;
+    width: auto;
+}
+
+.trad-dashboard-pro-tabs-top p{
+    color: #333;
+    font-size: 1rem !important;
+    padding-top: 20px;
+}
+.trad-dashboard-pro-tabs-top-btn{
+    font-size: 1.2rem;
+    background-color: #08007e;
+    border-radius:8px;
+    padding: 10px 20px;
+    color: #eee !important;
+    font-weight: 500;
+    border: none;
+    outline: none;
+    margin-top: 20px;
+    cursor: pointer;
 }
