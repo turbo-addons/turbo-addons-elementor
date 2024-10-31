@@ -1,6 +1,6 @@
 === Turbo Addons Elementor ===  
 Contributors: TurboAddons, siraji2017, sharifok, wpanik  
-Tags: elementor plugin, addons, turbo addons, elementor widgets, turbo plugins  
+Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins  
 Requires at least: 3.0  
 Tested up to: 6.6  
 Requires PHP: 7.4  
@@ -100,6 +100,7 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
    2. Turbo Timeline
    3. 3D Carousel
    4. Image Overlay Effects
+   5. Added User Dashboard for make it more user friendly.
 
 ### Version 1.4.0  
 * Added 1 new widgets and other features:

@@ -38,9 +38,9 @@ function turbo_addons_admin_page() {
 
         <div class="turbo-addons-sidebar" id="turbo-addons-sidebar-menu">
             <ul class="trad-turbo-dashboard-menu-list">
-                <li class="trad-tab-link tab-link active" data-tab="general-tab"><a href="#"><?php esc_html_e('General', 'turbo-addons'); ?></a></li>
-                <li class="trad-tab-link tab-link" data-tab="elements-tab"><a href="#"><?php esc_html_e('Elements', 'turbo-addons'); ?></a></li>
-                <li class="trad-tab-link tab-link" data-tab="premium-tab"><a href="#"><?php esc_html_e('Go Premium', 'turbo-addons'); ?></a></li>
+                <li class="trad-tab-link tab-link active" data-tab="general-tab"><a href="#"><?php esc_html_e('General', 'turbo-addons-elementor'); ?></a></li>
+                <li class="trad-tab-link tab-link" data-tab="elements-tab"><a href="#"><?php esc_html_e('Elements', 'turbo-addons-elementor'); ?></a></li>
+                <li class="trad-tab-link tab-link" data-tab="premium-tab"><a href="#"><?php esc_html_e('Go Premium', 'turbo-addons-elementor'); ?></a></li>
             </ul>
         </div> 
 
@@ -60,7 +60,7 @@ function turbo_addons_admin_page() {
                  background-repeat:none;
                 ">
                         <div class="trad-header-section trad-general-p">
-                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.5.0?", 'turbo-addons'); ?></h1>
+                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.5.0?", 'turbo-addons-elementor'); ?></h1>
                             <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Turbo Testimonial Slider"</span>. <a href="https://turbo-addons.com/testimonial-slider/" target="_blank">
                                <span style="color:">See Preview</span>
                             </a> </p>
@@ -98,11 +98,11 @@ function turbo_addons_admin_page() {
                  background-repeat:none;
                 ">
                 <div class="trad-header-section">
-                    <h1><?php esc_html_e('Elements', 'turbo-addons'); ?></h1>
+                    <h1><?php esc_html_e('Elements', 'turbo-addons-elementor'); ?></h1>
                     <p>New features, improvements, and updates for Turbo Addons.</p>
                 </div>
                 <div class="trad-widgets-section">
-                    <h2><?php esc_html_e('Manage Widgets', 'turbo-addons'); ?></h2>
+                    <h2><?php esc_html_e('Manage Widgets', 'turbo-addons-elementor'); ?></h2>
                     <form method="post" action="">
                         <?php
                         wp_nonce_field('save_turbo_addons_widgets', 'turbo_addons_nonce');
@@ -111,7 +111,7 @@ function turbo_addons_admin_page() {
 
                             // Verify nonce to ensure the form submission is secure
                             if (!isset($_POST['turbo_addons_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['turbo_addons_nonce'])), 'save_turbo_addons_widgets')) {
-                                wp_die(esc_html__('Nonce verification failed. Please try again.', 'turbo-addons'));
+                                wp_die(esc_html__('Nonce verification failed. Please try again.', 'turbo-addons-elementor'));
                             }
             
                             // Apply your line after nonce verification
@@ -119,7 +119,7 @@ function turbo_addons_admin_page() {
                         
                             update_option('turbo_addons_widgets', $widgets);
                             echo '<div class="trad-alert-updated-div updated">
-                                <p>' . esc_html__('Settings saved.', 'turbo-addons') . '</p>
+                                <p>' . esc_html__('Settings saved.', 'turbo-addons-elementor') . '</p>
                                 <button class="trad-alert-dismiss-button" type="button">×</button>
                             </div>';
 
@@ -207,7 +207,7 @@ function turbo_addons_admin_page() {
                         <input type="hidden" id="current_tab" name="current_tab" value="<?php echo esc_attr(!empty($current_tab) ? $current_tab : 'general-tab'); ?>">
 
                         <p>
-                            <input type="submit" name="save_changes" class="button trad-dashboard-elements-btn-submit " value="<?php esc_attr_e('Save Changes', 'turbo-addons'); ?>" />
+                            <input type="submit" name="save_changes" class="button trad-dashboard-elements-btn-submit " value="<?php esc_attr_e('Save Changes', 'turbo-addons-elementor'); ?>" />
                         </p>
                     </form>
                 </div>
