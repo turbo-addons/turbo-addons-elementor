@@ -41,9 +41,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // Function to set text color based on background color
     function updateTextColor(element, backgroundColor) {
         if (backgroundColor === "dark") {
-            element.style.color = "#ffffff"; // White text for dark background
+            element.style.color = "#eeeeee"; // White text for dark background
         } else {
-            element.style.color = "#000000"; // Black text for light background
+            element.style.color = "#444444"; // Black text for light background
         }
     }
 
