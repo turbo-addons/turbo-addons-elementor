@@ -50,10 +50,14 @@ final class TRAD_Turbo_Addons {
         add_action( 'init', [ $this, 'trad_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
 
-        add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'trad_enqueue_panel_scripts' ] );
-        register_activation_hook( __FILE__, [ $this, 'turbo_addons_elementor_activate' ] );
-        // Handle redirect after activation
-        add_action( 'admin_init', [ $this, 'handle_activation_redirect' ] );
+        add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'trad_enqueue_panel_scripts' ], 999 );
+        // Check if Elementor is active
+        if ( did_action( 'elementor/loaded' ) ) {
+            register_activation_hook( __FILE__, [ $this, 'turbo_addons_elementor_activate' ] );
+            add_action( 'admin_init', [ $this, 'handle_activation_redirect' ] );
+        } else {
+            add_action( 'admin_notices', [ $this, 'trad_admin_notice_missing_main_plugin' ] );
+        }
     }
 
     /**
@@ -128,7 +132,13 @@ final class TRAD_Turbo_Addons {
         $this->custom_actions();
 
         if (is_admin()) {
-            require_once plugin_dir_path(__FILE__) . 'admin/admin-page.php';
+            if(did_action( 'elementor/loaded' )) {
+                require_once plugin_dir_path(__FILE__) . 'admin/admin-page.php';
+            }else{
+                add_action( 'admin_notices', [ $this, 'trad_admin_notice_missing_main_plugin' ] );
+                return;
+            }
+            
         }
     }
 
@@ -142,6 +152,35 @@ final class TRAD_Turbo_Addons {
     
         // Define an array to map widget keys to their corresponding file paths
         $widget_files = get_widget_lists();
+
+        if (empty($widgets)) {
+            $widgets = [
+                'contact-info',            
+                'Heading',                        
+                'popular-post',            
+                'preview-card',            
+                'pricing-table',          
+                'animated_text_effects', 
+                'icon-button',              
+                'section-shape-divider', 
+                'countdown-timer',      
+                'social-bar',                 
+                'review-star',               
+                'most-top-bar',             
+                'team-slider',              
+                'fancy-card',                
+                'fancy-alert',             
+                'dual-header',               
+                'info-box',                     
+                'business-hour',           
+                'carousel',                     
+                'call-to-action',       
+                'accordion',                 
+                'tooltip',                      
+                'floating-effect',       
+                'image-overlay-effects',  
+            ];
+        }
 
         // Include each widget based on the stored settings
         foreach ($widget_files as $widget_key => $file) {

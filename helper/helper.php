@@ -77,12 +77,6 @@ function get_widget_lists() {
         'tooltip' => 'tooltip.php',                       // Tooltip Widget
         'floating-effect' => 'floating-effect.php',       // Image floating Widget
         'image-overlay-effects' => 'image-overlay-effects.php', // Image overlay effects widget
-        'flip-box' => 'flip-box.php',                     // Flip box Widget
-        'progress-milestone' => 'progress-milestone.php', // Progress milestone Widget 
-        'review-template' => 'review-template.php',       // Review template Widget
-        'testimonial' => 'testimonial.php',               // Testimonial Widget
-        'timeline-story' => 'timeline-story.php',         // Timeline story Widget
-        'polygon3Dcarousel' => 'polygon3Dcarousel.php',   // 3D carousel widget 
     ];
 }
 
