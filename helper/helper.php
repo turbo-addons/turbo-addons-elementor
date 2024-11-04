@@ -124,12 +124,6 @@ function trad_enqueue_scripts_styles() {
     // info box css
     wp_enqueue_style( 'info-box-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/info-box.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/info-box.css' ), 'all' );
 
-    // progress milestone css
-    wp_enqueue_style( 'progress-milestone-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/progress-milestone.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/progress-milestone.css' ), 'all' );
-
-    // progress milestone js
-    wp_enqueue_script( 'progress-milestone-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/progress-milestone.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
-
     // business hour css
     wp_enqueue_style( 'business-hour-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/business-hour.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/business-hour.css' ), 'all' );
 
@@ -154,25 +148,9 @@ function trad_enqueue_scripts_styles() {
 
     // tooltip css 
     wp_enqueue_style( 'tooltip-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/tooltip.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/tooltip.css' ), 'all' );
-    wp_enqueue_style( 'flip-box-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/flip-box.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/flip-box.css' ), 'all' );
     // floating image
     wp_enqueue_style( 'floating-image', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/trad-floating-effect.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/trad-floating-effect.css' ), 'all' );
     
-    // review template
-    wp_enqueue_style( 'review-template-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/review-template.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/review-template.css' ), 'all' );
-    wp_enqueue_script( 'review-template-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/review-template.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
-
-    // testimonial template
-    wp_enqueue_style( 'testimonial-template-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/testimonial.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/testimonial.css' ), 'all' );
-    wp_enqueue_script( 'testimonial-template-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/testimonial/testimonial.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
-    
-    // testimonial template
-    wp_enqueue_style( 'three-d-carousel', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/polygon3Dcarousel.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/polygon3Dcarousel.css' ), 'all' );
-    
-
-    // timeline story
-    wp_enqueue_style( 'timeline-story-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/timeline-story.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/timeline-story.css' ), 'all' );
-
     // image overlay effects
     wp_enqueue_style( 'image-overlay-effects-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image-overlay-effects.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image-overlay-effects.css' ), 'all' );
     

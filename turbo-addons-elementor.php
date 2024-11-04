@@ -15,6 +15,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+// Define the free version's constant
+if ( ! defined( 'TURBO_ADDONS_VERSION' ) ) {
+    define( 'TURBO_ADDONS_VERSION', '1.0.0' ); // Update the version as necessary
+}
+
 /**
  * Main Plugin Class
  * @since 1.0.0
@@ -129,17 +134,30 @@ final class TRAD_Turbo_Addons {
 
         add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
         add_action( 'elementor/widgets/widgets_registered', [ $this, 'trad_init_widgets' ] );
-        $this->custom_actions();
+        
 
         if (is_admin()) {
+            include_once ABSPATH . 'wp-admin/includes/plugin.php';
             if(did_action( 'elementor/loaded' )) {
-                require_once plugin_dir_path(__FILE__) . 'admin/admin-page.php';
+                // Ensure the plugin.php file is included to use is_plugin_active
+                if ( ! $this->is_turbo_addons_elementor_pro_active() ) {
+                    $this->custom_actions();
+                    require_once plugin_dir_path(__FILE__) . 'admin/admin-page.php';
+                }
             }else{
                 add_action( 'admin_notices', [ $this, 'trad_admin_notice_missing_main_plugin' ] );
                 return;
             }
             
         }
+    }
+
+    /**
+     * Check if Turbo Addons Elementor Pro is active
+     * @return bool
+     */
+    private function is_turbo_addons_elementor_pro_active() {
+        return is_plugin_active( 'turbo-addons-elementor-pro/turbo-addons-elementor-pro.php' );
     }
 
     /**
