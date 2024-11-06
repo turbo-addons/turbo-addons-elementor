@@ -35,7 +35,7 @@ Turbo Addons includes **30 highly customizable widgets** for Elementor, each des
 13. **Fancy Card** – Create beautiful card designs with flexible layouts and unique hover effects.
 14. **Fancy Alert** – Add responsive and customizable alert boxes to grab user attention.
 15. **Info Box** – Combine icons, headings, and descriptions for modern and stylish content boxes.
-16. **Progress Milestones** – Showcase project progress or achievements using progress bars and milestones.
+16. **Progress Milestones-Pro** – Showcase project progress or achievements using progress bars and milestones.
 17. **Team Slider** – Introduce your team members with an attractive slider layout, including social media profiles.
 18. **Top Bar** – Easily add a sticky top information bar with customizable content, links, and buttons.
 19. **Business Hour** – Show your business operating hours in a clear and visually appealing way.
@@ -43,12 +43,12 @@ Turbo Addons includes **30 highly customizable widgets** for Elementor, each des
 21. **Call To Action** – Create compelling call-to-action boxes that drive user engagement.
 22. **Turbo Accordion** – Display collapsible content sections in an organized manner using accordions.
 23. **Turbo Tooltip** – Add informative tooltips that appear on hover or click to provide more context to users.
-24. **3D Flip Box** – Add interactive 3D flip animations to content boxes, providing a modern touch.
+24. **3D Flip Box-Pro** – Add interactive 3D flip animations to content boxes, providing a modern touch.
 25. **Image Floating Effect** – Apply floating effects to images to make your content stand out with subtle animations.
-26. **Turbo Review Archive** – Multi Template customizable archive display a responsive review section.
-27. **Turbo Testimonial Slider** – Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.
-28. **Turbo Timeline** – Turbo Timeline is a powerful widget in the Turbo Addons Plugin where users can add a complete timeline/roadmap in one click.
-29. **3D Carousel** – 3D Carousel is a very attractive 3D carousel slider widget in Turbo Addons, that allows users to fully customize its style.
+26. **Turbo Review Archive-Pro** – Multi Template customizable archive display a responsive review section.
+27. **Turbo Testimonial Slider-Pro** – Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.
+28. **Turbo Timeline-Pro** – Turbo Timeline is a powerful widget in the Turbo Addons Plugin where users can add a complete timeline/roadmap in one click.
+29. **3D Carousel-Pro** – 3D Carousel is a very attractive 3D carousel slider widget in Turbo Addons, that allows users to fully customize its style.
 30. **Image Overlay Effects** - allow you to add multiple image overlay effect templates.
 
 
