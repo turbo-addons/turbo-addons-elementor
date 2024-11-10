@@ -5,22 +5,35 @@
             <h4 class="trad-image-overlay-template-one-text-title"><?php echo esc_html( $settings['trad_overlay_image_title'] ); ?></h4>
             <!-- Social Icons Container -->
             <div class="trad-image-overlay-template-one-social-icons">
-                <?php if ( ! empty( $settings['social_icons_list'] ) ) : ?>
-                    <?php foreach ( $settings['social_icons_list'] as $item ): ?>
-                        <?php
-                            $icon_value = isset( $item['trad_overlay_image_social_icon']['value'] ) ? esc_attr( $item['trad_overlay_image_social_icon']['value'] ) : 'fa fa-facebook'; // Default icon
-                            $icon_color = isset( $item['trad_overlay_image_icon_color'] ) ? esc_attr( $item['trad_overlay_image_icon_color'] ) : '#000'; // Default color
-                            $link_url = isset( $item['trad_overlay_image_social_link']['url'] ) ? esc_url( $item['trad_overlay_image_social_link']['url'] ) : '#'; // Default link
-                        ?>
-                        <a class="trad-social-icon" 
-                            href="<?php echo esc_url( $link_url ); ?>" 
-                            target="_blank" 
-                            data-id="<?php echo esc_attr( $item['_id'] ); ?>" 
-                            style="color: <?php echo esc_attr( $icon_color ); ?>;">
-                            <i class="<?php echo esc_attr( $icon_value ); ?>" style="color: <?php echo esc_attr( $icon_color ); ?>"></i>
-                            <span class="trad-social-title"><?php echo esc_html( $icon_value ); ?></span>
-                        </a>
-                    <?php endforeach; ?>
+                <?php if ( ! empty( $settings['icon_list'] ) ) : ?>
+                        <?php foreach ( $settings['icon_list'] as $index => $item ) :
+                            // Generate a unique key for each repeater item
+                            $repeater_setting_key = $this->get_repeater_setting_key( 'icon', 'icon_list', $index );
+
+                            // Set icon color using inline styles if available
+                            $icon_color_style = ! empty( $item['icon_color'] ) ? 'fill: ' . esc_attr( $item['icon_color'] ) . ';' : '';
+                            ?>
+                                <div class="elementor-icon trad-social-icon">
+                                    <?php if ( ! empty( $item['icon']['value'] ) ) :
+                                        $icon_link = $item['icon_link']['url'] ?? '';
+                                        $icon_target = $item['icon_link']['is_external'] ? ' target="_blank"' : '';
+                                        $icon_nofollow = $item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
+                                    ?>
+                                        <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo $icon_target . $icon_nofollow; ?>>
+                                        <?php
+                                                // Render the icon with inline color directly on the icon element
+                                                \Elementor\Icons_Manager::render_icon(
+                                                    $item['icon'],
+                                                    [
+                                                        'aria-hidden' => 'true',
+                                                        'style' => $icon_color_style
+                                                    ]
+                                                );
+                                        ?>
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
+                        <?php endforeach; ?>
                 <?php endif; ?>
             </div>
         </div>

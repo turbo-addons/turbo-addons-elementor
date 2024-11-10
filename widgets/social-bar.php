@@ -1,7 +1,10 @@
 <?php
 use Elementor\Widget_Base;
-use Elementor\Controls_Manager;
+use Elementor\Controls_Manager; 
 use Elementor\Repeater;
+use Elementor\Icons_Manager; 
+use Elementor\Group_Control_Background; 
+use Elementor\Plugin;
 
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
@@ -30,31 +33,25 @@ class TRAD_Social_Bar extends Widget_Base {
     }
 
     protected function _register_controls() {
+        $this->start_controls_section(
+            'social_content',
+            [
+                'label' => esc_html__('Social Bar', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
         // Social Links
         $repeater = new Repeater();
 
         $repeater->add_control(
-            'social_icon',
+            'icon',
             [
-                'label' => esc_html__('Icon', 'turbo-addons-elementor'),
+                'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::ICONS,
                 'default' => [
-                    'value' => 'fa fa-facebook',
-                    'library' => 'fa-solid',
+                    'value' => 'fab fa-facebook-square',
+                    'library' => 'fa-brands',
                 ],
-            ]
-        );
-
-        $repeater->add_control(
-            'social_link',
-            [
-                'label' => esc_html__('Link', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::URL,
-                'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
-                'default' => [
-                    'url' => '#',
-                ],
-                'label_block' => true,
             ]
         );
 
@@ -63,41 +60,84 @@ class TRAD_Social_Bar extends Widget_Base {
             [
                 'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#000',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-social-icon[data-id="{{ID}}"] i' => 'color: {{VALUE}}',
-                ],
+                'default' => '#fff',
             ]
         );
-
-        $this->start_controls_section(
-            'social_content',
+        
+        $repeater->add_control(
+            'icon_link',
             [
-                'label' => esc_html__('Social Links', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_CONTENT,
+                'label' => esc_html__('Icon Link', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
+                'options' => [ 'url', 'is_external', 'nofollow' ],
+                'default' => [
+                    'url' => '',
+                    'is_external' => true,
+                    'nofollow' => true,
+                ],
             ]
         );
 
         $this->add_control(
-            'social_list',
+            'icon_list',
             [
-                'label' => esc_html__('Social Links', 'turbo-addons-elementor'),
+                'label' => esc_html__( 'Icon List', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
                 'default' => [
                     [
-                        'social_icon' => ['value' => 'fas fa-phone', 'library' => 'solid'],
-                        'social_link' => ['url' => '#'],
-                        'icon_color' => '#000',
+                        'icon' => [
+                            'value' => 'fab fa-facebook-square',
+                            'library' => 'fa-brands',
+                        ],
+                    ],
+                    [
+                        'icon' => [
+                            'value' => 'fab fa-instagram',
+                            'library' => 'fa-brands',
+                        ],
+                    ],
+                    [
+                        'icon' => [
+                            'value' => 'fab fa-linkedin',
+                            'library' => 'fa-brands',
+                        ],
                     ],
                 ],
-                'title_field' => '{{{ social_icon.value }}}',
             ]
         );
 
         $this->end_controls_section();
 
         // Icon Style
+        $this->start_controls_section(
+            'social_background_style',
+            [
+                'label' => esc_html__('Background Style', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'background_color',
+                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-social-icons',
+                'fields_options' => [
+                    'background' => [
+                        'default' => 'classic',
+                    ],
+                    'color' => [
+                        'default' => '#2e3192', // Default background color
+                    ]
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
         $this->start_controls_section(
             'icon_style',
             [
@@ -123,7 +163,8 @@ class TRAD_Social_Bar extends Widget_Base {
                     'size' => 30,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-social-icon i' => 'font-size: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .elementor-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
                 ],
             ]
         );
@@ -145,7 +186,7 @@ class TRAD_Social_Bar extends Widget_Base {
                     'size' => 10,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-social-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-social-icon-bar' => 'margin-right: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -157,58 +198,58 @@ class TRAD_Social_Bar extends Widget_Base {
                 'label' => esc_html__('Icon Alignment', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SELECT,
                 'options' => [
-                    'left' => esc_html__('Left', 'turbo-addons-elementor'),
+                    'flex-start' => esc_html__('Left', 'turbo-addons-elementor'),
                     'center' => esc_html__('Center', 'turbo-addons-elementor'),
-                    'right' => esc_html__('Right', 'turbo-addons-elementor'),
+                    'flex-end' => esc_html__('Right', 'turbo-addons-elementor'),
                 ],
-                'default' => 'left',
+                'default' => 'center', // Set default to 'center'
+                'selectors' => [
+                    '{{WRAPPER}} .trad-social-icons' => 'display: flex; justify-content: {{VALUE}};',
+                ],
             ]
-        );      
+        );    
 
         $this->end_controls_section();
     }
 
     protected function render() {
         $settings = $this->get_settings_for_display();
-        
-        // Handle defaults if not provided
-        $social_list = !empty($settings['social_list']) ? $settings['social_list'] : [
-            [
-                'social_icon' => ['value' => 'fa fa-facebook', 'library' => 'fa-solid'],
-                'social_link' => ['url' => '#'],
-                'icon_color' => '#000',
-            ],
-        ];
-
-        $icon_space = isset($settings['icon_space']['size']) ? absint($settings['icon_space']['size']) . 'px' : '10px';
-        // Handling alignment based on user selection
-        $alignment_map = [
-            'left' => 'flex-start',
-            'center' => 'center',
-            'right' => 'flex-end',
-        ];
-        $icon_alignment = isset($settings['icon_alignment']) ? $alignment_map[$settings['icon_alignment']] : 'flex-start';
-
         ?>
-         <div class="trad-social-icons" style="display: flex; justify-content: <?php echo esc_attr($icon_alignment); ?>; gap: <?php echo esc_attr($icon_space); ?>;">
-            <?php foreach ($social_list as $item): 
-                $icon_value = isset($item['social_icon']['value']) ? esc_attr($item['social_icon']['value']) : 'fa fa-facebook'; // default icon if empty
-                $icon_color = isset($item['icon_color']) ? esc_attr($item['icon_color']) : '#000'; // default color if empty
-                $link_url = isset($item['social_link']['url']) ? esc_url($item['social_link']['url']) : '#'; // default link if empty
+         <div class="trad-social-icons">
+        <?php if ( ! empty( $settings['icon_list'] ) ) : ?>
+            <?php foreach ( $settings['icon_list'] as $index => $item ) :
+            // Generate a unique key for each repeater item
+            $repeater_setting_key = $this->get_repeater_setting_key( 'icon', 'icon_list', $index );
+
+            // Set icon color using inline styles if available
+            $icon_color_style = ! empty( $item['icon_color'] ) ? 'fill: ' . esc_attr( $item['icon_color'] ) . ';' : '';
             ?>
-            <a class="trad-social-icon" 
-            href="<?php echo esc_url($link_url); ?>" 
-            target="_blank" 
-            data-id="<?php echo esc_attr($item['_id']); ?>" 
-            style="color: <?php echo esc_attr($icon_color); ?>;">
-                <i class="<?php echo esc_attr($icon_value); ?>" style="color: <?php echo esc_attr($icon_color); ?>"></i>
-                <span class="trad-social-title"><?php echo esc_html($item['social_icon']['value']); ?></span>
+                <div class="elementor-icon trad-social-icon-bar">
+                <?php if ( ! empty( $item['icon']['value'] ) ) :
+                    $icon_link = $item['icon_link']['url'] ?? '';
+                    $icon_target = $item['icon_link']['is_external'] ? ' target="_blank"' : '';
+                    $icon_nofollow = $item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
+                ?>
+            <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo $icon_target . $icon_nofollow; ?>>
+                <?php
+                            // Render the icon with inline color directly on the icon element
+                    Icons_Manager::render_icon(
+                        $item['icon'],
+                            [
+                                'aria-hidden' => 'true',
+                                'style' => $icon_color_style
+                            ]
+                    );
+                ?>
             </a>
+            <?php endif; ?>
+                </div>
             <?php endforeach; ?>
+        <?php endif; ?>
         </div>
         <?php
     }
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Social_Bar());
+Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Social_Bar());

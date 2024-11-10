@@ -9,7 +9,7 @@
     align-items: center;
 }
 
-.trad-social-icon {
+.trad-social-icon-bar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -23,7 +23,7 @@
     color: currentColor; /* Use the color from inline styles or JS */
 }
 
-.trad-social-icon 
+.trad-social-icon-bar
 .trad-social-title {
     display: none; /* Hide title by default */
 }

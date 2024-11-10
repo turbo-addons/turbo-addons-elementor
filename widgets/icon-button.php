@@ -2,8 +2,9 @@
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Icons_Manager;
-use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Box_Shadow; 
 use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Border;
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
@@ -53,8 +54,8 @@ class TRAD_Icon_Button extends Widget_Base {
                 'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::ICONS,
                 'default' => [
-                    'value' => 'fas fa-wallet',
-                    'library' => 'solid',
+                    'value' => 'fas fa-info-circle',
+                    'library' => 'fa-solid',
                 ],
             ]
         );
@@ -165,9 +166,9 @@ class TRAD_Icon_Button extends Widget_Base {
 
         // ============================== Button Style Section ================================
         $this->start_controls_section(
-            'style_section',
+            'button_style_section',
             [
-                'label' => esc_html__( 'Style', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Button Style', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -181,20 +182,6 @@ class TRAD_Icon_Button extends Widget_Base {
                 'default' => '#ffffff',
                 'selectors' => [
                     '{{WRAPPER}} .trad-custom-button' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Icon Color
-        $this->add_control(
-            'icon_color',
-            [
-                'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#ffffff',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-custom-button i' => 'color: {{VALUE}};',
-                    '{{WRAPPER}} .trad-custom-button svg' => 'fill: {{VALUE}};',
                 ],
             ]
         );
@@ -249,6 +236,16 @@ class TRAD_Icon_Button extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .trad-custom-button' => 'border-radius: {{SIZE}}{{UNIT}};',
                 ],
+            ]
+        );
+
+        // Button Border Control
+        $this->add_group_control(
+           Group_Control_Border::get_type(),
+            [
+                'name' => 'button_border',
+                'label' => esc_html__('Button Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-custom-button',
             ]
         );
 
@@ -326,6 +323,55 @@ class TRAD_Icon_Button extends Widget_Base {
         );
 
         $this->end_controls_section();
+
+        $this->start_controls_section(
+            'button_icon_style_section',
+            [
+                'label' => esc_html__( 'Icon Style', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        // Icon Color
+        $this->add_control(
+            'icon_color',
+            [
+                'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffffff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-custom-button i' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-custom-button svg' => 'fill: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'trad_icon_button_top_position',
+            [
+                'label' => __( 'Top Position', 'trad-addon' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 3,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-icon-button-wrapper' => 'position: relative; top: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->end_controls_section();
     }
 
     protected function render() {
@@ -391,46 +437,20 @@ class TRAD_Icon_Button extends Widget_Base {
                 )); ?> style="display: inline-flex; align-items: center;">
                 
                 <?php if ( 'left' === $icon_position && $icon_html ) : ?>
-                    <span class="icon-wrapper"><?php echo wp_kses( $icon_html, $allowed_html ); ?></span>
+                    <span class="trad-icon-button-wrapper"><?php echo wp_kses( $icon_html, $allowed_html ); ?></span>
                 <?php endif; ?>
 
                 <span class="text-wrapper"><?php echo esc_html( $button_text ); ?></span>
 
                 <?php if ( 'right' === $icon_position && $icon_html ) : ?>
-                    <span class="icon-wrapper"><?php echo wp_kses( $icon_html, $allowed_html ); ?></span>
+                    <span class="trad-icon-button-wrapper"><?php echo wp_kses( $icon_html, $allowed_html ); ?></span>
                 <?php endif; ?>
             </a>
         </div>
     
         <?php
     }
-    
 
-    protected function _content_template() {
-        ?>
-        <#
-        var button_text = settings.button_text ? _.escape( settings.button_text ) : '';
-        var button_url = settings.link.url ? settings.link.url : '#';
-        var icon_position = settings.icon_position ? settings.icon_position : 'left';
-        var icon_value = settings.button_icon.value ? settings.button_icon.value : '';
-    
-        #>
-    
-        <div class="trad-custom-button-container">
-            <a href="{{ button_url }}" class="trad-custom-button" style="display: inline-flex; align-items: center;">
-                <# if ( 'left' === icon_position && icon_value ) { #>
-                    <span class="icon-wrapper"><i class="{{ icon_value }}"></i></span>
-                <# } #>
-    
-                <span class="text-wrapper">{{{ button_text }}}</span>
-    
-                <# if ( 'right' === icon_position && icon_value ) { #>
-                    <span class="icon-wrapper"><i class="{{ icon_value }}"></i></span>
-                <# } #>
-            </a>
-        </div>
-        <?php
-    }
 }
 
 // Register the widget with Elementor.
