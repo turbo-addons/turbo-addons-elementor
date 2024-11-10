@@ -307,6 +307,28 @@ class TR_Accordion_Widget extends Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'trad_accordion_top_position',
+            [
+                'label' => __( 'Top Position', 'trad-addon' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => -100,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => -3,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-accordion-icon' => 'position: relative; top: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
         
     }
