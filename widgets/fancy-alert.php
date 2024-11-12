@@ -496,7 +496,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
         $this->add_control(
             'close_button_bg_color',
             [
-                'label' => __( 'Background Color', 'trad-addon' ),
+                'label' => __( 'Background Color', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#5a48ff73',
                 'selectors' => [
@@ -509,7 +509,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
         $this->add_control(
             'close_button_text_color',
             [
-                'label' => __( 'Text Color', 'trad-addon' ),
+                'label' => __( 'Text Color', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#fff',
                 'selectors' => [
@@ -522,7 +522,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
         $this->add_control(
             'close_button_font_size',
             [
-                'label' => __( 'Font Size', 'trad-addon' ),
+                'label' => __( 'Font Size', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em' ],
                 'range' => [
@@ -549,7 +549,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
         $this->add_control(
             'close_button_top_position',
             [
-                'label' => __( 'Top Position', 'trad-addon' ),
+                'label' => __( 'Top Position', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
@@ -576,7 +576,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
         $this->add_control(
             'close_button_left_position',
             [
-                'label' => __( 'Left Position', 'trad-addon' ),
+                'label' => __( 'Left Position', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [

@@ -310,7 +310,7 @@ class TR_Accordion_Widget extends Widget_Base {
         $this->add_control(
             'trad_accordion_top_position',
             [
-                'label' => __( 'Top Position', 'trad-addon' ),
+                'label' => __( 'Top Position', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
