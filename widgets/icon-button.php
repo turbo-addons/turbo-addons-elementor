@@ -349,7 +349,7 @@ class TRAD_Icon_Button extends Widget_Base {
         $this->add_control(
             'trad_icon_button_top_position',
             [
-                'label' => __( 'Top Position', 'trad-addon' ),
+                'label' => __( 'Top Position', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
