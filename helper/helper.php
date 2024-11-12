@@ -139,9 +139,12 @@ function trad_enqueue_scripts_styles() {
     // business hour css
     wp_enqueue_style( 'business-hour-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/business-hour.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/business-hour.css' ), 'all' );
 
+    // Enqueue Owl Carousel CSS
+    wp_enqueue_style( 'owl-carousel', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/css/owl.carousel.min.css', [], '2.3.4', 'all' );
 
-    wp_enqueue_style( 'owl-carousel', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/css/owl.carousel.min.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/vendor/owl/owl.carousel.min.css' ), 'all' );
-    wp_enqueue_style( 'owl-carousel-theme', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/css/owl.theme.default.min.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/vendor/owl/owl.theme.default.min.css' ), 'all' );
+    // Enqueue Owl Carousel theme CSS (depends on the main carousel CSS)
+    wp_enqueue_style( 'owl-carousel-theme', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/css/owl.theme.default.min.css', ['owl-carousel'], '2.3.4', 'all' );
+
     wp_enqueue_style( 'custom-carousel-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/carousel.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/carousel.css' ), 'all' );
 
     // Enqueue jQuery and Owl Carousel script
