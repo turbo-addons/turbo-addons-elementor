@@ -3,8 +3,9 @@ use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Icons_Manager;
 use Elementor\Repeater;
-use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Background; 
 use Elementor\Group_Control_Typography;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
@@ -80,44 +81,47 @@ class TRAD_Top_Bar extends Widget_Base {
                 'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::ICONS,
                 'default' => [
-                    'value' => 'e-font-icon-svg e-fab-facebook',
-                    'library' => 'all',
+                    'value' => 'fas fa-info-circle',
+                    'library' => 'fa-solid',
+                ],
+            ]
+        );
+        
+        $repeater->add_control(
+            'icon_link',
+            [
+                'label' => esc_html__('Icon Link', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
+                'options' => [ 'url', 'is_external', 'nofollow' ],
+                'default' => [
+                    'url' => '',
+                    'is_external' => true,
+                    'nofollow' => true,
                 ],
             ]
         );
 
-        // Icon link
         $repeater->add_control(
-            'icon_link',
+            'icon_color',
             [
-                'label' => esc_html__( 'Link', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::URL,
-                'placeholder' => esc_html__( 'https://your-link.com', 'turbo-addons-elementor' ),
-                'default' => [
-                    'url' => '#',
-                    'is_external' => false,
-                    'nofollow' => false,
-                ],
-                'sanitize_callback' => 'esc_url_raw',
+                'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#fff',
             ]
         );
 
         $this->add_control(
-            'icons',
+            'icon_list',
             [
-                'label' => esc_html__( 'Icons', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Icon List', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
                 'default' => [
                     [
-                        'icon' => [
-                            'value' => 'fas fa-phone',
-                            'library' => 'all',
-                        ],
-                        'icon_link' => [ 'url' => '#' ],
+                        'icon' => 'fas fa-info-circle',
                     ],
                 ],
-                'title_field' => '{{{ elementor.helpers.renderIcon( this, icon, {}, "i", "panel" ) }}}',
             ]
         );
 
@@ -165,20 +169,6 @@ class TRAD_Top_Bar extends Widget_Base {
             ]
         );
 
-        // Icon Color Control
-        $this->add_control(
-            'icon_color',
-            [
-                'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#ffffff',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-most-top-bar .trad-most-top-bar-icon-wrapper i' => 'color: {{VALUE}};',
-                    '{{WRAPPER}} .trad-most-top-bar .trad-most-top-bar-icon-wrapper svg' => 'fill: {{VALUE}};',
-                ],
-            ]
-        );
-
         $this->end_controls_section();
 
         // Style Section
@@ -195,9 +185,17 @@ class TRAD_Top_Bar extends Widget_Base {
             Group_Control_Background::get_type(),
             [
                 'name' => 'background_color',
-                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
-                'types' => [ 'classic', 'gradient' ],
+                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
                 'selector' => '{{WRAPPER}} .trad-most-top-bar',
+                'fields_options' => [
+                    'background' => [
+                        'default' => 'classic',
+                    ],
+                    'color' => [
+                        'default' => '#2e3192', // Default background color
+                    ]
+                ],
             ]
         );
 
@@ -263,27 +261,35 @@ class TRAD_Top_Bar extends Widget_Base {
         $left_side_content = $swap_content ? $right_text : $left_text;
         $right_side_content = $swap_content ? $left_text : $right_text;
     
-        // Check if the user has selected a background color via the background control
-        $background_color = isset( $settings['background_color_background'] ) ? $settings['background_color_background'] : '';
-    
-        // Apply inline style for default background color only if no user background color is selected
-        $background_style = empty( $background_color ) ? 'background-color: #000080;' : '';
-    
         ?>
-        <div class="trad-most-top-bar" style="<?php echo esc_attr( $background_style ); ?> display: flex; justify-content: space-between; align-items: center;">
+        <div class="trad-most-top-bar" style="display: flex; justify-content: space-between; align-items: center;">
             <div class="trad-most-top-bar-left-side">
                 <?php if ( ! $swap_content ) : ?>
-                    <?php if ( ! empty( $settings['icons'] ) ) : ?>
-                        <?php foreach ( $settings['icons'] as $icon ) : ?>
-                            <?php if ( ! empty( $icon['icon'] ) ) : ?>
-                                <div class="trad-most-top-bar-icon-wrapper">
-                                    <?php
-                                    if ( ! empty( $icon['icon']['value'] ) ) {
-                                        Icons_Manager::render_icon( $icon['icon'], [ 'aria-hidden' => 'true' ] );
-                                    }
-                                    ?>
-                                </div>
+                    <?php if ( ! empty( $settings['icon_list'] ) ) : ?>
+                        <?php foreach ( $settings['icon_list'] as $index => $item ) : 
+                           $repeater_setting_key = $this->get_repeater_setting_key( 'icon', 'icon_list', $index ); 
+                           $icon_color_style = ! empty( $item['icon_color'] ) ? 'fill: ' . esc_attr( $item['icon_color'] ) . ';' : '';
+                        ?>
+                        <div class="elementor-icon trad-most-top-bar-icon-wrapper">
+                            <?php if ( ! empty( $item['icon']['value'] ) ) :
+                                $icon_link = $item['icon_link']['url'] ?? '';
+                                $icon_target = $item['icon_link']['is_external'] ? ' target="_blank"' : '';
+                                $icon_nofollow = $item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
+                            ?>
+                                <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo $icon_target . $icon_nofollow; ?>>
+                                <?php
+                                        // Render the icon with inline color directly on the icon element
+                                        Icons_Manager::render_icon(
+                                            $item['icon'],
+                                            [
+                                                'aria-hidden' => 'true',
+                                                'style' => $icon_color_style
+                                            ]
+                                        );
+                                ?>
+                                </a>
                             <?php endif; ?>
+                            </div>
                         <?php endforeach; ?>
                     <?php endif; ?>
                 <?php endif; ?>
@@ -292,17 +298,31 @@ class TRAD_Top_Bar extends Widget_Base {
             <div class="trad-most-topbar-right-side">
                 <span class="trad-topbar-social-before-text"><?php echo esc_html( $right_side_content ); ?></span>
                 <?php if ( $swap_content ) : ?>
-                    <?php if ( ! empty( $settings['icons'] ) ) : ?>
-                        <?php foreach ( $settings['icons'] as $icon ) : ?>
-                            <?php if ( ! empty( $icon['icon'] ) ) : ?>
-                                <div class="trad-most-top-bar-icon-wrapper">
-                                    <?php
-                                    if ( ! empty( $icon['icon']['value'] ) ) {
-                                        Icons_Manager::render_icon( $icon['icon'], [ 'aria-hidden' => 'true' ] );
-                                    }
-                                    ?>
-                                </div>
+                    <?php if ( ! empty( $settings['icon_list'] ) ) : ?>
+                        <?php foreach ( $settings['icon_list'] as $index => $item ) : 
+                           $repeater_setting_key = $this->get_repeater_setting_key( 'icon', 'icon_list', $index ); 
+                           $icon_color_style = ! empty( $item['icon_color'] ) ? 'fill: ' . esc_attr( $item['icon_color'] ) . ';' : '';
+                        ?>
+                        <div class="elementor-icon trad-most-top-bar-icon-wrapper">
+                            <?php if ( ! empty( $item['icon']['value'] ) ) :
+                                $icon_link = $item['icon_link']['url'] ?? '';
+                                $icon_target = $item['icon_link']['is_external'] ? ' target="_blank"' : '';
+                                $icon_nofollow = $item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
+                            ?>
+                                <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo $icon_target . $icon_nofollow; ?>>
+                                <?php
+                                        // Render the icon with inline color directly on the icon element
+                                        Icons_Manager::render_icon(
+                                            $item['icon'],
+                                            [
+                                                'aria-hidden' => 'true',
+                                                'style' => $icon_color_style
+                                            ]
+                                        );
+                                ?>
+                                </a>
                             <?php endif; ?>
+                            </div>
                         <?php endforeach; ?>
                     <?php endif; ?>
                 <?php endif; ?>
@@ -311,49 +331,7 @@ class TRAD_Top_Bar extends Widget_Base {
         <?php
     }
     
-
-    protected function _content_template() {
-        ?>
-        <#
-        var left_text = settings.left_text ? _.escape( settings.left_text ) : '';
-        var right_text = settings.right_text ? _.escape( settings.right_text ) : '';
-        var swap_content = settings.swap_content === 'yes';
-        var left_side_content = swap_content ? right_text : left_text;
-        var right_side_content = swap_content ? left_text : right_text;
-    
-        // Get the user-selected background color
-        var background_color = settings.background_color_background ? settings.background_color_background : '';
-    
-        // If no user background is set, apply the default color
-        var background_style = background_color ? '' : 'background-color: #000080;';
-        #>
-        
-        <div class="trad-most-top-bar" style="{{ background_style }} display: flex; justify-content: space-between; align-items: center;">
-            <div class="trad-most-top-bar-left-side">
-                <# if ( ! swap_content ) { #>
-                    <# _.each( settings.icons, function( icon ) { #>
-                        <div class="trad-most-top-bar-icon-wrapper">
-                            <i class="{{ icon.icon.value }}"></i>
-                        </div>
-                    <# }); #>
-                <# } #>
-                <span>{{{ left_side_content }}}</span>
-            </div>
-            <div class="trad-most-topbar-right-side">
-                <span>{{{ right_side_content }}}</span>
-                <# if ( swap_content ) { #>
-                    <# _.each( settings.icons, function( icon ) { #>
-                        <div class="trad-most-top-bar-icon-wrapper">
-                            <i class="{{ icon.icon.value }}"></i>
-                        </div>
-                    <# }); #>
-                <# } #>
-            </div>
-        </div>
-        <?php
-    }
-    
 }
 
 // Register the widget with Elementor.
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Top_Bar() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Top_Bar() );

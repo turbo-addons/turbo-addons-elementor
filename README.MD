@@ -1,16 +1,17 @@
 === Turbo Addons Elementor ===  
-Contributors: TurboAddons, siraji2017, sharifok, wpanik  
+Contributors: TurboAddons, sharifok, wpanik, siraji2017  
 Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins  
 Requires at least: 3.0  
 Tested up to: 6.6  
 Requires PHP: 7.4  
-Stable tag: 1.5.0  
+Stable tag: 1.5.1  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
-# Turbo Addons for Elementor - The Ultimate Elementor Widget Library
+Turbo Addons for Elementor | The Ultimate Elementor Widget Library
 
-**Turbo Addons for Elementor** offers advanced widgets to enhance Elementor, helping you create professional, interactive websites easily and quickly.
+== Description ==
+Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping you create professional, interactive websites easily and quickly.
 
 ## Why Choose Turbo Addons for Elementor?
 
@@ -18,38 +19,47 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **30 highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **32 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-1. **Pricing Table** – Create attractive pricing tables with monthly/yearly toggle switches and highlighted popular plans.
-2. **Animated Text Effects** – Apply stunning text animations to enhance your website’s typography and engage visitors.
-3. **Contact Info** – Add a beautifully designed block for contact details such as address, phone number, and email.
-4. **Heading** – Customize your headings with different styles for sections or paragraphs.
-5. **Popular Post** – Display popular blog posts or news dynamically anywhere on your website.
-6. **Preview Card** – Showcase content with images, headings, descriptions, and action buttons.
-7. **Icon Button** – Add buttons with icons to increase the call-to-action appeal.
-8. **Section Divider** – Stylish dividers to separate content between sections and enhance visual aesthetics.
-9. **Social Bar** – Display social media links for better engagement and social proof.
-10. **Most Top Bar** – Add a top bar to show offers, contact details, or notifications.
-11. **Review Star** – Showcase ratings and reviews using customizable stars.
-12. **Count Down Timer** – Use timers for promotions, events, and countdowns on your site.
-13. **Fancy Card** – Create beautiful card designs with flexible layouts and unique hover effects.
-14. **Fancy Alert** – Add responsive and customizable alert boxes to grab user attention.
-15. **Info Box** – Combine icons, headings, and descriptions for modern and stylish content boxes.
-16. **Progress Milestones-Pro** – Showcase project progress or achievements using progress bars and milestones.
-17. **Team Slider** – Introduce your team members with an attractive slider layout, including social media profiles.
-18. **Top Bar** – Easily add a sticky top information bar with customizable content, links, and buttons.
-19. **Business Hour** – Show your business operating hours in a clear and visually appealing way.
-20. **Turbo Carousel** – Create responsive and highly customizable carousels for your images or content.
-21. **Call To Action** – Create compelling call-to-action boxes that drive user engagement.
-22. **Turbo Accordion** – Display collapsible content sections in an organized manner using accordions.
-23. **Turbo Tooltip** – Add informative tooltips that appear on hover or click to provide more context to users.
-24. **3D Flip Box-Pro** – Add interactive 3D flip animations to content boxes, providing a modern touch.
-25. **Image Floating Effect** – Apply floating effects to images to make your content stand out with subtle animations.
-26. **Turbo Review Archive-Pro** – Multi Template customizable archive display a responsive review section.
-27. **Turbo Testimonial Slider-Pro** – Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.
-28. **Turbo Timeline-Pro** – Turbo Timeline is a powerful widget in the Turbo Addons Plugin where users can add a complete timeline/roadmap in one click.
-29. **3D Carousel-Pro** – 3D Carousel is a very attractive 3D carousel slider widget in Turbo Addons, that allows users to fully customize its style.
-30. **Image Overlay Effects** - allow you to add multiple image overlay effect templates.
+<h4>24+ FREE ADVANCED WIDGETS:</h4>
+<ul>
+    <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/info-box/"><strong>Info Box –</strong></a> Combine icons, headings, and descriptions for modern and stylish content boxes.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/icon-button/"><strong>Icon Button –</strong></a> Add buttons with icons to increase the call-to-action appeal.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/social-bar/"><strong>Social Bar –</strong></a> Display social media links for better engagement and social proof.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/dual-header/"><strong>Dual Header –</strong></a> Dual Header allows users to add dual headings in a single line with style properties.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/text-animation"><strong>Text Animation –</strong></a> Apply stunning text animations to enhance your website’s typography and engage visitors.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/image-floating-effect/"><strong>Image Floating Effect –</strong></a> Apply floating effects to images to make your content stand out with subtle animations.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/image-overlay-effect/"><strong>Image Overlay Effect –</strong></a> Allow you to add multiple image overlay effect templates.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/accordion"><strong>Accordion –</strong></a> Display collapsible content sections in an organized manner using accordions.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/business-hour/"><strong>Business Hour –</strong></a> Show your business operating hours in a clear and visually appealing way.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/fancy-alert/"><strong>Fancy Alert –</strong></a> Add responsive and customizable alert boxes to grab user attention.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/top-bar/"><strong>Top Bar –</strong></a> Easily add a sticky top information bar with customizable content, links, and buttons.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/call-to-action/"><strong>Call To Action –</strong></a> Create compelling call-to-action boxes that drive user engagement.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/team-slider/"><strong>Team Slider –</strong></a> Introduce your team members with an attractive slider layout, including social media profiles.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/turbo-carousel/"><strong>Turbo Carousel –</strong></a> Create responsive and highly customizable carousels for your images or content.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/review-star/"><strong>Review Star –</strong></a> Showcase ratings and reviews using customizable stars.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/turbo-timer/"><strong>Count Down Timer –</strong></a> Use timers for promotions, events, and countdowns on your site.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/pricing-table/"><strong>Pricing Table –</strong></a> Create attractive pricing tables with monthly/yearly toggle switches and highlighted popular plans.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/contact-info/"><strong>Contact Info –</strong></a> Add a beautifully designed block for contact details such as address, phone number, and email.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/heading/"><strong>Heading –</strong></a> Customize your headings with different styles for sections or paragraphs.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/popular-posts/"><strong>Popular Post –</strong></a> Display popular blog posts or news dynamically anywhere on your website.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/section-divider/"><strong>Section Divider –</strong></a> Stylish dividers to separate content between sections and enhance visual aesthetics.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/turbo-tooltip/"><strong>Turbo Tooltip –</strong></a> Add informative tooltips that appear on hover or click to provide more context to users. Also this tooltip allow you to add html code direactly for add tooltip in your own section or style</li>
+</ul>
+
+<h4>8 Pro Features(more are coming): </h4>
+<ul>
+    <li><strong>Turbo Testimonial Slider Pro –</strong> Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.</li>
+    <li><strong>3D Carousel Pro –</strong> A very attractive 3D carousel slider widget in Turbo Addons, allowing users to fully customize its style.</li>
+    <li><strong>3D Flip Box Pro –</strong> Add interactive 3D flip animations to content boxes, providing a modern touch.</li>
+    <li><strong>Turbo Timeline Pro –</strong> A powerful widget in the Turbo Addons Plugin where users can add a complete timeline/roadmap in one click.</li>
+    <li><strong>Progress Milestones Pro –</strong> Showcase project progress or achievements using progress bars and milestones.</li>
+    <li><strong>Turbo Review Archive Pro –</strong> Display a responsive review section with multiple template options.</li>
+    <li><strong>Local Date Pro –</strong> Display the current date based on the user’s local time and language.</li>
+    <li><strong>Post Date Pro –</strong> Show the publication date of posts or custom post types in a customizable format and support multi language.</li>
+</ul>
 
 
 ## Installation Guide
@@ -93,6 +103,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.5.1  
+
+   1. Updated Elementor Icon for support all version
+   2. Increase Customization Limitation for 5 widgets
+   3. Updated Some Widget UI
 
 ### Version 1.5.0  
 * Added 4 new widgets and updated previous widgets, New three widgets are:

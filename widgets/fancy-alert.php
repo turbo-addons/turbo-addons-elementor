@@ -1,8 +1,11 @@
 <?php
-
 use Elementor\Widget_Base;
-use Elementor\Controls_Manager;
-use Elementor\Icons_Manager;
+use Elementor\Controls_Manager; 
+use Elementor\Icons_Manager; 
+use Elementor\Utils;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -31,7 +34,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
             'content_section',
             [
                 'label' => esc_html__('Content', 'turbo-addons-elementor'),
-                'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+                'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
 
@@ -39,7 +42,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
             'alert_type',
             [
                 'label' => esc_html__('Alert Type', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SELECT,
+                'type' => Controls_Manager::SELECT,
                 'options' => [
                     'icon' => esc_html__('Icon', 'turbo-addons-elementor'),
                     'image' => esc_html__('Image', 'turbo-addons-elementor'),
@@ -52,10 +55,10 @@ class TRAD_Fancy_Alert extends Widget_Base {
             'alert_icon',
             [
                 'label' => esc_html__('Choose Icon', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::ICONS,
+                'type' => Controls_Manager::ICONS,
                 'default' => [
-                    'value' => 'fas fa-bell',
-                    'library' => 'solid',
+                    'value' => 'fas fa-info-circle',
+                    'library' => 'fa-solid',
                 ],
                 'condition' => [
                     'alert_type' => 'icon',
@@ -67,9 +70,9 @@ class TRAD_Fancy_Alert extends Widget_Base {
             'alert_image',
             [
                 'label' => esc_html__('Upload Image', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::MEDIA,
+                'type' => Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    'url' => Utils::get_placeholder_image_src(),
                 ],
                 'condition' => [
                     'alert_type' => 'image',
@@ -81,7 +84,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
             'alert_text',
             [
                 'label' => esc_html__('Alert Title', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::TEXT,
+                'type' => Controls_Manager::TEXT,
                 'default' => esc_html__('This is an alert!', 'turbo-addons-elementor'),
             ]
         );
@@ -90,7 +93,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
             'alert_text_description',
             [
                 'label' => esc_html__('Alert Description', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::TEXTAREA,
+                'type' => Controls_Manager::TEXTAREA,
                 'default' => esc_html__('Alert description goes to here.', 'turbo-addons-elementor'),
                 'placeholder' => esc_html__('Enter alert description', 'turbo-addons-elementor'),
             ]
@@ -100,63 +103,67 @@ class TRAD_Fancy_Alert extends Widget_Base {
         $this->end_controls_section();
 
         $this->start_controls_section(
-            'style_section',
+            'alert_style_section',
             [
-                'label' => esc_html__('Style', 'turbo-addons-elementor'),
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                'label' => esc_html__('Background Style', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
+        // Width Control
         $this->add_control(
-            'alert_width',
+            'container_width',
             [
-                'label' => esc_html__('Alert Width', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px', '%', 'em'],
+                'label' => __( 'Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'vw' ],
                 'range' => [
                     'px' => [
-                        'min' => 100,
+                        'min' => 50,
                         'max' => 1200,
                     ],
                     '%' => [
                         'min' => 10,
                         'max' => 100,
                     ],
-                    'em' => [
-                        'min' => 10,
-                        'max' => 50,
-                    ],
-                ],
-                'default' => [
-                    'unit' => 'px',
-                    'size' => 500,
-                ],
-            ]
-        );
-        
-        $this->add_control(
-            'alert_height',
-            [
-                'label' => esc_html__('Alert Height', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px', '%', 'em'],
-                'range' => [
-                    'px' => [
-                        'min' => 50,
-                        'max' => 600,
-                    ],
-                    '%' => [
+                    'vw' => [
                         'min' => 10,
                         'max' => 100,
                     ],
-                    'em' => [
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 100,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-alert-container' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        // Height Control
+        $this->add_control(
+            'container_height',
+            [
+                'label' => __( 'Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'vh' ],
+                'range' => [
+                    'px' => [
+                        'min' => 50,
+                        'max' => 1000,
+                    ],
+                    'vh' => [
                         'min' => 10,
-                        'max' => 50,
+                        'max' => 100,
                     ],
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 100,
+                    'size' => 85,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-alert-container' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -165,8 +172,8 @@ class TRAD_Fancy_Alert extends Widget_Base {
             'background_color',
             [
                 'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#ffffff',
+                'type' => Controls_Manager::COLOR,
+                'default' => '#2e3192',
                 'selectors' => [
                     '{{WRAPPER}} .trad-fancy-alert-container' => 'background-color: {{VALUE}};',
                 ],
@@ -178,7 +185,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
             'border_radius',
             [
                 'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px', '%', 'em'],
                 'range' => [
                     'px' => [
@@ -204,11 +211,21 @@ class TRAD_Fancy_Alert extends Widget_Base {
             ]
         );
 
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'icor_image_style_section',
+            [
+                'label' => esc_html__('Icon or Image Style', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
         $this->add_control(
             'image_width',
             [
                 'label' => esc_html__('Image Width', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px', '%', 'em'],
                 'range' => [
                     'px' => [
@@ -238,7 +255,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
             'image_height',
             [
                 'label' => esc_html__('Image Height', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px', '%', 'em'],
                 'range' => [
                     'px' => [
@@ -268,28 +285,34 @@ class TRAD_Fancy_Alert extends Widget_Base {
             'icon_color',
             [
                 'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#000000',
-                'condition' => [
-                    'alert_type' => 'icon',
+                'type' => Controls_Manager::COLOR,
+                'default' => '#fff',
+                'selectors' => [
+                    '{{WRAPPER}} .elementor-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .elementor-icon svg' => 'fill: {{VALUE}};', // SVG icons
                 ],
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'icon_size',
             [
                 'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px'],
                 'range' => [
                     'px' => [
-                        'min' => 16,
+                        'min' => 10,
                         'max' => 100,
+                        'step' => 1,
                     ],
                 ],
                 'default' => [
-                    'size' => 24,
-                    'unit' => 'px',
+                    'size' => 30,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .elementor-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
                 ],
                 'condition' => [
                     'alert_type' => 'icon',
@@ -297,59 +320,51 @@ class TRAD_Fancy_Alert extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'title_alignment',
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'alert_title_style_section',
             [
-                'label' => esc_html__('Title Alignment', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'left',
-                'toggle' => true,
+                'label' => esc_html__('Alert Title Style', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
-        $this->add_control(
-            'description_alignment',
+        $this->add_responsive_control(
+            'alert_text_alignment',
             [
-                'label' => esc_html__('Description Alignment', 'turbo-addons-elementor'),
+                'label' => __( 'Title Alignment', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'left' => [
-                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
+                        'title' => __( 'Left', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-left',
                     ],
                     'center' => [
-                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
+                        'title' => __( 'Center', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-center',
                     ],
                     'right' => [
-                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
+                        'title' => __( 'Right', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-right',
                     ],
+                    'justify' => [
+                        'title' => __( 'Justify', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-justify',
+                    ],
                 ],
-                'default' => 'left',
-                'toggle' => true,
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-alert-text' => 'text-align: {{VALUE}};',
+                ],
             ]
-        );        
+        );
 
         $this->add_control(
             'alert_title_font_size',
             [
                 'label' => esc_html__('Alert Title Font Size', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px', '%', 'em'],
                 'range' => [
                     'px' => [
@@ -374,12 +389,64 @@ class TRAD_Fancy_Alert extends Widget_Base {
                 ],
             ]
         );
-        
+
+        $this->add_control(
+            'alert_title_font_color',
+            [
+                'label' => esc_html__('Alert Title Font Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#fff', // Default black color
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-alert-text' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'alert_description_style_section',
+            [
+                'label' => esc_html__('Alert Description Style', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_responsive_control(
+            'description_alignment',
+            [
+                'label' => __( 'Description Alignment', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => __( 'Left', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => __( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => __( 'Right', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                    'justify' => [
+                        'title' => __( 'Justify', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-justify',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-alert-description' => 'text-align: {{VALUE}};',
+                ],
+            ]
+        );      
+      
         $this->add_control(
             'alert_description_font_size',
             [
                 'label' => esc_html__('Alert Description Font Size', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px', '%', 'em'],
                 'range' => [
                     'px' => [
@@ -403,104 +470,181 @@ class TRAD_Fancy_Alert extends Widget_Base {
                     '{{WRAPPER}} .trad-fancy-alert-description' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
             ]
-        );               
-        $this->add_control(
-            'close_button_bg_color',
-            [
-                'label' => esc_html__('Close Button Background Color', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#ff0000', // Default red color
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-alert-close-button' => 'background-color: {{VALUE}};',
-                ],
-            ]
         );
-        
-        $this->add_control(
-            'alert_title_font_color',
-            [
-                'label' => esc_html__('Alert Title Font Color', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#000000', // Default black color
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-alert-text' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-    
         $this->add_control(
             'alert_description_font_color',
             [
                 'label' => esc_html__('Alert Description Font Color', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#000000', // Default black color
+                'type' => Controls_Manager::COLOR,
+                'default' => '#fff', // Default black color
                 'selectors' => [
                     '{{WRAPPER}} .trad-fancy-alert-description' => 'color: {{VALUE}};',
                 ],
             ]
         );
 
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'alert_close_button_style_section',
+            [
+                'label' => esc_html__('Alert Button Style', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+        // Background Color Control
+        $this->add_control(
+            'close_button_bg_color',
+            [
+                'label' => __( 'Background Color', 'trad-addon' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#5a48ff73',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-alert-close-button' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        // Text Color Control
         $this->add_control(
             'close_button_text_color',
             [
-                'label' => esc_html__('Close Button Text Color', 'turbo-addons-elementor'),
+                'label' => __( 'Text Color', 'trad-addon' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#ffffff', // Default white color
+                'default' => '#fff',
                 'selectors' => [
                     '{{WRAPPER}} .trad-fancy-alert-close-button' => 'color: {{VALUE}};',
                 ],
             ]
-        );        
+        );
+
+        // Font Size Control
+        $this->add_control(
+            'close_button_font_size',
+            [
+                'label' => __( 'Font Size', 'trad-addon' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em' ],
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 50,
+                    ],
+                    'em' => [
+                        'min' => 1,
+                        'max' => 3,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 14,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-alert-close-button' => 'font-size: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        // Top Position Control
         $this->add_control(
             'close_button_top_position',
             [
-                'label' => esc_html__('Close Button Top Position', 'turbo-addons-elementor'),
+                'label' => __( 'Top Position', 'trad-addon' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px', '%', 'em'],
+                'size_units' => [ 'px', '%' ],
                 'range' => [
-                    'px' => ['min' => -100, 'max' => 100],
-                    '%' => ['min' => -100, 'max' => 100],
-                    'em' => ['min' => -10, 'max' => 10],
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
                 ],
-                'default' => ['unit' => 'px', 'size' => 2], // Default value
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 1,
+                ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-fancy-alert-close-button' => 'top: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
 
+        // Left Position Control
         $this->add_control(
             'close_button_left_position',
             [
-                'label' => esc_html__('Close Button Left Position', 'turbo-addons-elementor'),
+                'label' => __( 'Left Position', 'trad-addon' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px', '%', 'em'],
+                'size_units' => [ 'px', '%' ],
                 'range' => [
-                    'px' => ['min' => -100, 'max' => 100],
-                    '%' => ['min' => -100, 'max' => 100],
-                    'em' => ['min' => -10, 'max' => 10],
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
                 ],
-                'default' => ['unit' => 'px', 'size' => 44], // Default value
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 41,
+                ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-fancy-alert-close-button' => 'left: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
-        $this->add_control(
-            'close_button_font_size',
+
+        // Button Border Control
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
             [
-                'label' => esc_html__('Close Button Font Size', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'name' => 'close_button_border',
+                'label' => esc_html__('Button Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-fancy-alert-close-button',
+                'fields_options' => [
+                    'border' => [
+                        'default' => 'solid', // Default border style
+                    ],
+                    'width' => [
+                        'default' => [
+                            'top' => '1',
+                            'right' => '1',
+                            'bottom' => '1',
+                            'left' => '1',
+                            'unit' => 'px'
+                        ]
+                    ],
+                    'color' => [
+                        'default' => '#a1a0a06e' // Default border color
+                    ]
+                ]
+            ]
+        );
+
+        $this->add_control(
+            'close_button_border_radius',
+            [
+                'label' => esc_html__('Button Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
-                'range' => [
-                    'px' => ['min' => 10, 'max' => 100],
-                    '%' => ['min' => 10, 'max' => 100],
-                    'em' => ['min' => 1, 'max' => 10],
-                ],
-                'default' => ['unit' => 'px', 'size' => 20], // Default size
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-alert-close-button' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-fancy-alert-close-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
+            ]
+        );
+
+        // Button Box Shadow Control
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'close_button_box_shadow',
+                'label' => esc_html__('Button Box Shadow', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-fancy-alert-close-button',
             ]
         );
 
@@ -508,66 +652,31 @@ class TRAD_Fancy_Alert extends Widget_Base {
     }
     protected function render() {
         $settings = $this->get_settings_for_display();
-        
-        $background_color = !empty($settings['background_color']) ? esc_attr($settings['background_color']) : '#ffffff';
-        $border_radius = isset($settings['border_radius']['size']) ? intval($settings['border_radius']['size']) : 0;
-        $alert_width = isset($settings['alert_width']['size']) ? esc_attr($settings['alert_width']['size']) : 'auto';
-        $alert_width_unit = isset($settings['alert_width']['unit']) ? esc_attr($settings['alert_width']['unit']) : 'px';
-        $alert_height = isset($settings['alert_height']['size']) ? esc_attr($settings['alert_height']['size']) : 'auto';
-        $alert_height_unit = isset($settings['alert_height']['unit']) ? esc_attr($settings['alert_height']['unit']) : 'px';
-        
-        $alert_style = sprintf(
-            'background-color: %s; border-radius: %dpx; width: %s%s; height: %s%s;',
-            $background_color,
-            $border_radius,
-            $alert_width,
-            $alert_width_unit,
-            $alert_height,
-            $alert_height_unit
-        );
-        
-        $title_alignment = sprintf('text-align: %s !important;', esc_attr($settings['title_alignment']));
-        $description_alignment = sprintf('text-align: %s !important;', esc_attr($settings['description_alignment']));
-        
-        $title_font_size = sprintf(
-            'font-size: %s%s !important;',
-            isset($settings['alert_title_font_size']['size']) ? esc_attr($settings['alert_title_font_size']['size']) : '18',
-            isset($settings['alert_title_font_size']['unit']) ? esc_attr($settings['alert_title_font_size']['unit']) : 'px'
-        );
-        
-        $description_font_size = sprintf(
-            'font-size: %s%s !important;',
-            isset($settings['alert_description_font_size']['size']) ? esc_attr($settings['alert_description_font_size']['size']) : '16',
-            isset($settings['alert_description_font_size']['unit']) ? esc_attr($settings['alert_description_font_size']['unit']) : 'px'
-        );
-
         ?>
-        <div class="trad-fancy-alert-container" style="<?php echo esc_attr($alert_style); ?>">
+        <div class="trad-fancy-alert-container">
             <?php if ($settings['alert_type'] === 'image') : ?>
                 <img src="<?php echo esc_url($settings['alert_image']['url']); ?>" 
                     style="width: <?php echo esc_attr($settings['image_width']['size'] . $settings['image_width']['unit']); ?>; 
                             height: <?php echo esc_attr($settings['image_height']['size'] . $settings['image_height']['unit']); ?>;">
             <?php else : ?>
-                <i class="<?php echo esc_attr($settings['alert_icon']['value']); ?>" 
-                style="color: <?php echo esc_attr($settings['icon_color']); ?>; 
-                        font-size: <?php echo esc_attr($settings['icon_size']['size']); ?>px;"></i>
+                <?php if ( ! empty( $settings['alert_icon']['value'] ) ) : ?>
+                    <div class="elementor-icon">
+                        <?php
+                            // Render the icon with proper sanitization
+                            Icons_Manager::render_icon( $settings['alert_icon'], [ 'aria-hidden' => 'true' ] );
+                        ?>
+                    </div>
+                <?php endif; ?>
             <?php endif; ?>
             <div class="trad-fancy-alert-content" style="width: 100%; display: flex; flex-direction: column;">
-                <span class="trad-fancy-alert-text" style="<?php echo esc_attr($title_alignment); ?> <?php echo esc_attr($title_font_size); ?> width: 100%;">
+                <span class="trad-fancy-alert-text" style="width: 100%;">
                     <?php echo esc_html($settings['alert_text']); ?>
                 </span>
-                <p class="trad-fancy-alert-description" style="<?php echo esc_attr($description_alignment); ?> <?php echo esc_attr($description_font_size); ?>">
+                <p class="trad-fancy-alert-description">
                     <?php echo esc_html($settings['alert_text_description']); ?>
                 </p>
             </div>
-            <button class="trad-fancy-alert-close-button" style="
-                    position: relative; 
-                    top: <?php echo isset($settings['close_button_top_position']['size']) ? esc_attr($settings['close_button_top_position']['size']) : '10'; ?>px; 
-                    left: <?php echo isset($settings['close_button_left_position']['size']) ? esc_attr($settings['close_button_left_position']['size']) : '10'; ?>px;
-                    background-color: <?php echo isset($settings['close_button_bg_color']) ? esc_attr($settings['close_button_bg_color']) : '#ffffff'; ?>;
-                    font-size: <?php echo isset($settings['close_button_font_size']['size']) ? esc_attr($settings['close_button_font_size']['size']) : '14'; ?>px; 
-                    color: <?php echo isset($settings['close_button_text_color']) ? esc_attr($settings['close_button_text_color']) : '#000000'; ?>;
-                ">
+            <button class="trad-fancy-alert-close-button" style="position: relative;" id="trad-CloseButtonDataStore">
                 &times;
             </button>
         </div>
@@ -576,4 +685,4 @@ class TRAD_Fancy_Alert extends Widget_Base {
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Fancy_Alert() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Fancy_Alert() );

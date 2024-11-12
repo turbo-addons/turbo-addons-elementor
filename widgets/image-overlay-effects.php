@@ -104,67 +104,52 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
         $repeater = new Repeater();
 
         $repeater->add_control(
-            'trad_overlay_image_social_icon',
+            'icon',
             [
-                'label' => esc_html__('Social Icon', 'turbo-addons-elementor'),
+                'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::ICONS,
                 'default' => [
-                    'value' => 'fas fa-wallet', // Correct FontAwesome Facebook icon class
-                    'library' => 'solid', // Make sure the library matches the default value
+                    'value' => 'fas fa-info-circle',
+                    'library' => 'fa-solid',
                 ],
             ]
         );
-        
+
         $repeater->add_control(
-            'trad_overlay_image_social_link',
-            [
-                'label' => esc_html__('Social Link', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::URL,
-                'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
-                'default' => [
-                    'url' => '#',
-                ],
-            ]
-        );
-        
-        $repeater->add_control(
-            'trad_overlay_image_icon_color', // Updated control name
+            'icon_color',
             [
                 'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#000000', // Default color is black
+                'default' => '#000000',
             ]
         );
         
-        $this->add_control(
-            'social_icons_list',
+        $repeater->add_control(
+            'icon_link',
             [
-                'label' => esc_html__('Social Icons', 'turbo-addons-elementor'),
+                'label' => esc_html__('Icon Link', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
+                'options' => [ 'url', 'is_external', 'nofollow' ],
+                'default' => [
+                    'url' => '',
+                    'is_external' => true,
+                    'nofollow' => true,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'icon_list',
+            [
+                'label' => esc_html__( 'Icon List', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
                 'default' => [
                     [
-                        'trad_overlay_image_social_icon' => [
-                            'value' => 'fas fa-wallet', // Correct FontAwesome Facebook icon class
-                            'library' => 'solid', // Specifying the correct library
-                        ],
-                        'trad_overlay_image_social_link' => [
-                            'url' => '#',
-                        ],
-                        'trad_overlay_image_icon_color' => '#3b5998', // Default Facebook blue
-                    ],
-                    [
-                        'trad_overlay_image_social_icon' => [
-                            'value' => 'fas fa-wallet', // Correct FontAwesome Twitter icon class
-                            'library' => 'solid', // Specifying the correct library
-                        ],
-                        'trad_overlay_image_social_link' => [
-                            'url' => '#',
-                        ],
-                        'trad_overlay_image_icon_color' => '#1da1f2', // Default Twitter blue
+                        'icon' => 'fas fa-info-circle',
                     ],
                 ],
-                'title_field' => '{{{ trad_overlay_image_social_icon.value }}}',
             ]
         );
         
@@ -295,7 +280,8 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                     'size' => 30,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-social-icon i' => 'font-size: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .elementor-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -336,7 +322,6 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
     protected function render() {
         $settings = $this->get_settings_for_display();
         $selected_template_for_testimonial = isset( $settings['template_select'] ) ? $settings['template_select'] : 'template-1';
-        $social_icons = $settings['social_icons_list'];
         $button_url = !empty($settings['trad_overlay_image_button_link']['url']) ? esc_url_raw($settings['trad_overlay_image_button_link']['url']) : '#'; // Sanitize and escape URL
         if ( 'template-1' === $selected_template_for_testimonial ) {
             include plugin_dir_path( __FILE__ ) . '../templates/overlay/overlay-template-one.php';

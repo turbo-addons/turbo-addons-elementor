@@ -47,6 +47,18 @@ function get_expert_widgets_data() {
             'icon' => 'eicon-flip-box',
             'categories' => '["' . $category . '"]',
         ],
+        [
+            'name' => 'turbo-date-time',
+            'title' => __('Local Date', 'turbo-addons-elementor'),
+            'icon' => 'eicon-calendar',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'turbo-post-date',
+            'title' => __('Post Date', 'turbo-addons-elementor'),
+            'icon' => 'eicon-date',
+            'categories' => '["' . $category . '"]',
+        ],
         // Add additional expert widgets here
     ];
 }
