@@ -87,8 +87,9 @@ function get_widget_lists() {
         'call-to-action' => 'call-to-action.php',               // Call to action Widget
         'accordion' => 'accordion.php',                         // Accordion Widget
         'tooltip' => 'tooltip.php',                             // Tooltip Widget
-        'floating-effect' => 'floating-effect.php',             // Image floating Widget
+        'floating-effect' => 'floating-effect.php',             // Image floating Widget 
         'image-overlay-effects' => 'image-overlay-effects.php', // Image overlay effects widget
+        'food-menu' => 'food-menu.php',                         // Food Menu widget
     ];
 }
 
@@ -168,5 +169,7 @@ function trad_enqueue_scripts_styles() {
     
     // image overlay effects
     wp_enqueue_style( 'image-overlay-effects-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image-overlay-effects.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image-overlay-effects.css' ), 'all' );
+    // food menu
+    wp_enqueue_style( 'food-menu-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/food-menu.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/food-menu.css' ), 'all' );
     
 }

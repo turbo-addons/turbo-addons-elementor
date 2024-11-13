@@ -196,7 +196,8 @@ final class TRAD_Turbo_Addons {
                 'accordion',                 
                 'tooltip',                      
                 'floating-effect',       
-                'image-overlay-effects',  
+                'image-overlay-effects', 
+                'food-menu', 
             ];
         }
 

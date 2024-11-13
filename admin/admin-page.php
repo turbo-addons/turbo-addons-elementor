@@ -153,7 +153,8 @@ function turbo_addons_admin_page() {
                                 'accordion',                 
                                 'tooltip',                      
                                 'floating-effect',       
-                                'image-overlay-effects',  
+                                'image-overlay-effects',
+                                'food-menu',
                             ];
                         }
 
@@ -187,6 +188,7 @@ function turbo_addons_admin_page() {
                             'tooltip' => 'Turbo Tooltip',                      
                             'floating-effect' => 'Floating Effect',       
                             'image-overlay-effects' => 'Hover Overlay',  
+                            'food-menu' => 'Food Menu List',
                         ];
 
                         // Display the widgets
