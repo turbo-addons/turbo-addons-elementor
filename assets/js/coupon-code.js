@@ -2,10 +2,7 @@
 const observer = new MutationObserver(() => {
     const copyBtn = document.getElementById("trad_copy_button");
     if (copyBtn) {
-        console.log("HI"); // Confirming the button was found
         copyBtn.addEventListener("click", () => {
-            console.log("HI-2"); // This should be logged on each click
-
             // Perform the copying logic here
             let target = copyBtn.getAttribute('data-target');
             if (target === '3') {
