@@ -23,7 +23,7 @@ class Trad_Food_Menu extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-info-circle'; // Choose an appropriate icon
+        return 'eicon-editor-list-ol'; // Choose an appropriate icon
     }
 
     public function get_categories() {
@@ -49,7 +49,7 @@ class Trad_Food_Menu extends Widget_Base {
                 'dynamic' => [
                     'active' => true,
                 ],
-                'default' => esc_html__( 'Lorem ipsum' , 'turbo-addons-elementor' ),
+                'default' => esc_html__( 'Soft Drink' , 'turbo-addons-elementor' ),
                 'label_block' => true,
             ]
         );
@@ -186,6 +186,14 @@ class Trad_Food_Menu extends Widget_Base {
                 'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
                 'types' => [ 'classic', 'gradient' ],
                 'selector' => '{{WRAPPER}} .trad-menu-list-items',
+                'fields_options' => [
+                    'background' => [
+                        'default' => 'classic',
+                    ],
+                    'color' => [
+                        'default' => '#2e3192',
+                    ],
+                ],
             ]
         );
         $this->end_controls_section();
@@ -281,6 +289,7 @@ class Trad_Food_Menu extends Widget_Base {
             [
                 'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
+                'default' => '#fff',
                 'selectors' => [
                     '{{WRAPPER}} .trad-menu-list-items .trad-menu-list-item' => 'color: {{VALUE}}',
                 ],
@@ -322,7 +331,24 @@ class Trad_Food_Menu extends Widget_Base {
             [
                 'name' => 'line_border',
                 'label' => esc_html__( 'Line Style', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-food-menu-list .trad-menu-list-item:before'
+                'selector' => '{{WRAPPER}} .trad-food-menu-list .trad-menu-list-item:before',
+                'fields_options' => [
+                    'border' => [
+                        'default' => 'dotted',
+                    ],
+                    'width' => [
+                        'default' => [
+                            'top' => '2',
+                            'right' => '2',
+                            'bottom' => '2',
+                            'left' => '2',
+                            'isLinked' => true,
+                        ],
+                    ],
+                    'color' => [
+                        'default' => '#ffffff',
+                    ],
+                ],
             ]
         );
         $this->add_responsive_control(
