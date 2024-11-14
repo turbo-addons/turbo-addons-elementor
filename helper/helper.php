@@ -89,6 +89,7 @@ function get_widget_lists() {
         'tooltip' => 'tooltip.php',                             // Tooltip Widget
         'floating-effect' => 'floating-effect.php',             // Image floating Widget
         'image-overlay-effects' => 'image-overlay-effects.php', // Image overlay effects widget
+        'icon_card' => 'Icon_Card.php',
     ];
 }
 

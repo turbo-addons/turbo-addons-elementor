@@ -154,6 +154,7 @@ function turbo_addons_admin_page() {
                                 'tooltip',                      
                                 'floating-effect',       
                                 'image-overlay-effects',  
+                                'icon_card',  
                             ];
                         }
 
@@ -186,7 +187,8 @@ function turbo_addons_admin_page() {
                             'accordion' => 'Accordion',                 
                             'tooltip' => 'Turbo Tooltip',                      
                             'floating-effect' => 'Floating Effect',       
-                            'image-overlay-effects' => 'Hover Overlay',  
+                            'image-overlay-effects' => 'Hover Overlay', 
+                            'icon_card' => 'Icon Card', 
                         ];
 
                         // Display the widgets

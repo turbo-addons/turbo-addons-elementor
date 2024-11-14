@@ -197,6 +197,7 @@ final class TRAD_Turbo_Addons {
                 'tooltip',                      
                 'floating-effect',       
                 'image-overlay-effects',  
+                'icon_card',  
             ];
         }
 
