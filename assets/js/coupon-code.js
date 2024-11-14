@@ -29,7 +29,7 @@ const observer = new MutationObserver(() => {
             }
         });
 
-        // Stop observing after the button is found and event is attached
+        // Stop observing after the button is found and event is attached 
         observer.disconnect();
     }
 });
