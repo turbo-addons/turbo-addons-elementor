@@ -134,7 +134,6 @@ final class TRAD_Turbo_Addons {
 
         add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
         add_action( 'elementor/widgets/widgets_registered', [ $this, 'trad_init_widgets' ] );
-        
 
         if (is_admin()) {
             include_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -196,7 +195,9 @@ final class TRAD_Turbo_Addons {
                 'accordion',                 
                 'tooltip',                      
                 'floating-effect',       
-                'image-overlay-effects',  
+                'image-overlay-effects', 
+                'food-menu', 
+                'coupon-code',
             ];
         }
 
