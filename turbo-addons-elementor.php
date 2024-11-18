@@ -198,6 +198,7 @@ final class TRAD_Turbo_Addons {
                 'image-overlay-effects', 
                 'food-menu', 
                 'coupon-code',
+                'single-testimonial',
             ];
         }
 

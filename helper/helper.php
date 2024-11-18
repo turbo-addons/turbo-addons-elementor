@@ -90,7 +90,8 @@ function get_widget_lists() {
         'floating-effect' => 'floating-effect.php',             // Image floating Widget 
         'image-overlay-effects' => 'image-overlay-effects.php', // Image overlay effects widget
         'food-menu' => 'food-menu.php',                         // Food Menu widget
-        'coupon-code' => 'coupon-code.php',                     // Coupon Code widget
+        'coupon-code' => 'coupon-code.php',                     // Coupon Code widget 
+        'single-testimonial' => 'single-testimonial.php',       // Single testimonial widget
     ];
 }
 
@@ -175,5 +176,9 @@ function trad_enqueue_scripts_styles() {
     wp_enqueue_style( 'coupon-code-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/coupon-code.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/coupon-code.css' ), 'all' );
 
     wp_enqueue_script( 'trad-coupon-code-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/coupon-code.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+
+    //single testimonial css
+    wp_enqueue_style( 'single-testimonial-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/single-testimonial.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/single-testimonial.css' ), 'all' );
+
     
 }

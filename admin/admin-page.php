@@ -156,6 +156,7 @@ function turbo_addons_admin_page() {
                                 'image-overlay-effects',
                                 'food-menu',
                                 'coupon-code',
+                                'single-testimonial',
                             ];
                         }
 
@@ -191,6 +192,7 @@ function turbo_addons_admin_page() {
                             'image-overlay-effects' => 'Hover Overlay',  
                             'food-menu' => 'Food Menu List',
                             'coupon-code' => 'Coupon Code',
+                            'single-testimonial' => 'Single Testimonial',
                         ];
 
                         // Display the widgets
