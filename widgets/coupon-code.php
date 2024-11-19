@@ -108,7 +108,7 @@ class TRAD_Coupon_Code extends Widget_Base {
          */
         $this->start_controls_section(
             'trad_coupon_code_card_style_settings', [
-                'label' => esc_html__( 'Wrapper Style Settings', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Container Style Settings', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
