@@ -4,7 +4,7 @@ Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins
 Requires at least: 3.0  
 Tested up to: 6.6  
 Requires PHP: 7.4  
-Stable tag: 1.5.1  
+Stable tag: 1.5.2  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -19,9 +19,9 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **32 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **35 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>24+ FREE ADVANCED WIDGETS:</h4>
+<h4>25+ FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -47,6 +47,10 @@ Turbo Addons includes **32 (more are coming) highly customizable widgets** for E
     <li><a target="_blank" href="https://turbo-addons.com/popular-posts/"><strong>Popular Post –</strong></a> Display popular blog posts or news dynamically anywhere on your website.</li>
     <li><a target="_blank" href="https://turbo-addons.com/section-divider/"><strong>Section Divider –</strong></a> Stylish dividers to separate content between sections and enhance visual aesthetics.</li>
     <li><a target="_blank" href="https://turbo-addons.com/turbo-tooltip/"><strong>Turbo Tooltip –</strong></a> Add informative tooltips that appear on hover or click to provide more context to users. Also this tooltip allow you to add html code direactly for add tooltip in your own section or style</li>
+    <li><a target="_blank" href="#"><strong>Food Menu –</strong></a>  Create attractive and customizable food menus for your website. Display menu items with details like name, price, and description in a visually appealing layout. Perfect for restaurants, cafes, or food delivery services.</li>
+    <li><a target="_blank" href="#"><strong>Coupon Code –</strong></a>  Design and display attractive coupon codes on your website to boost engagement and conversions. Customize the appearance, add unique codes, and allow users to copy codes effortlessly with a click. Ideal for promotions, discounts, and special offers to enhance your marketing strategy.</li>
+    <li><a target="_blank" href="#"><strong>Single Testimonial –</strong></a>  Showcase individual testimonials from your satisfied customers in a sleek and professional layout. Customize the design to match your website's theme and highlight key reviews to build trust and credibility with your audience. Perfect for promoting client satisfaction and boosting conversions.</li>
+    
 </ul>
 
 <h4>8 Pro Features(more are coming): </h4>
@@ -103,6 +107,11 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.5.2  
+
+   1. Unlock 3 new widgets
+   2. Improve 5 widgets
 
 ### Version 1.5.1  
 
