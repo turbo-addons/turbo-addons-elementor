@@ -351,10 +351,50 @@ class TRAD_Team_Slider extends Widget_Base {
                 'label' => esc_html__('Team Members', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
-                'default' => [],
+                'default' => [
+                    [
+                        'team_member_image' => [
+                            'url' => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/tard-default-image.png',
+                        ],
+                        'team_member_name' => esc_html__('John Doe', 'turbo-addons-elementor'),
+                        'team_member_description' => esc_html__('Team Member Description', 'turbo-addons-elementor'),
+                        'team_member_button_text' => esc_html__('Read More', 'turbo-addons-elementor'),
+                        'team_member_button_link' => [
+                            'url' => 'https://your-link.com',
+                        ],
+                        'info_background_color' => 'rgba(0, 0, 0, 0.6)',
+                        'info_border_radius' => [
+                            'unit' => 'px',
+                            'size' => 10,
+                        ],
+                        'name_color' => '#FFD700',
+                        'name_alignment' => 'center',
+                        'name_font_size' => [
+                            'unit' => 'px',
+                            'size' => 24,
+                        ],
+                        'name_font_weight' => '700',
+                        'description_color' => '#f0f0f0',
+                        'description_alignment' => 'center',
+                        'description_font_size' => [
+                            'unit' => 'px',
+                            'size' => 16,
+                        ],
+                        'description_font_weight' => '400',
+                        'button_text_color' => '#fff',
+                        'button_alignment' => 'center',
+                        'button_text_font_size' => [
+                            'unit' => 'px',
+                            'size' => 16,
+                        ],
+                        'button_text_font_weight' => '600',
+                        'button_background_color' => '#ff7f50',
+                    ],
+                ],
                 'title_field' => '{{{ team_member_name }}}',
             ]
         );
+        
 
         $this->end_controls_section();
     }

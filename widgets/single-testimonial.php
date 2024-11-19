@@ -889,7 +889,7 @@ class Trad_Single_Testimonial extends Widget_Base {
         $this->add_responsive_control(
             'testimonial_qoute_icon_margin',
             [
-                'label' => esc_html__('Margin', 'plugin-name'),
+                'label' => esc_html__('Margin', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
@@ -902,7 +902,7 @@ class Trad_Single_Testimonial extends Widget_Base {
         $this->add_responsive_control(
             'testimonial_quote_icon_padding',
             [
-                'label' => esc_html__('Padding', 'plugin-name'),
+                'label' => esc_html__('Padding', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
