@@ -22,6 +22,12 @@ function get_promotion_widgets_data() {
             'icon' => 'eicon-post-list',
             'categories' => '["' . $category . '"]',
         ],
+        [
+            'name' => 'trad-resume-builder',
+            'title' => __('Resume Builder', 'turbo-addons-elementor'),
+            'icon' => 'eicon-person',
+            'categories' => '["' . $category . '"]',
+        ],
         // Add additional promotion widgets here
     ];
 }
