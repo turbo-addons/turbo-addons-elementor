@@ -90,7 +90,7 @@ class Trad_Single_Testimonial extends Widget_Base {
                     '5' => esc_html__( '5', 'turbo-addons-elementor' ),
                     'none' => esc_html__( 'None', 'turbo-addons-elementor' )
                 ],
-                'default' => 5
+                'default' => 4
             ]
         );
         $this->add_control(
@@ -161,6 +161,13 @@ class Trad_Single_Testimonial extends Widget_Base {
                 'type' => Controls_Manager::DIMENSIONS,
                 'devices' => [ 'desktop', 'tablet', 'mobile' ],
                 'size_units' => [ 'px', '%', 'em' ],
+                'default'=>[
+                    'top' =>'10',
+                    'left' =>'10',
+                    'right' =>'10',
+                    'bottom' =>'10',
+                    'unit' => 'px',
+                ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-single-testimonial-slider' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
                 ],
@@ -673,22 +680,29 @@ class Trad_Single_Testimonial extends Widget_Base {
             [
                 'label' => esc_html__('Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
+                'default' => '#E4B500',
                 'selectors' => [
                     '{{WRAPPER}} .trad-testimonial-rating .elementor-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
                     '{{WRAPPER}} .trad-testimonial-rating .elementor-icon svg' => 'fill: {{VALUE}};', // SVG icons
                 ],
+               
             ]
         );
-        $this->add_control(
+        $this->add_responsive_control(
             'icon_size',
             [
                 'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'em' ],
                 'range' => [
                     'px' => [
                         'min' => 10,
                         'max' => 100,
                     ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 18,
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-testimonial-rating .elementor-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
