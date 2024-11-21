@@ -1,0 +1,1443 @@
+<?php
+use Elementor\Widget_Base;
+use Elementor\Controls_Manager;
+use Elementor\Scheme_Color;
+use Elementor\Scheme_Typography;
+use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Border;
+use Elementor\Plugin;
+use Elementor\Utils;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
+class Trad_Data_Table extends Widget_Base {
+    public function get_name() {
+        return 'trad-data-table';
+    }
+
+    public function get_title() {
+        return esc_html__('Data Table', 'turbo-addons-elementor');
+    }
+
+    public function get_icon() {
+        return 'eicon-table'; // Choose an appropriate icon
+    }
+
+    public function get_categories() {
+        return ['turbo-addons']; // Change to your desired category
+    }
+
+    protected function register_controls() {
+
+        $repeater = new \Elementor\Repeater();
+        // ---------------------------------------- Data Table Heading ------------------------------
+
+        $this->start_controls_section(
+            'trad_data_table_content_settings',
+            [
+                'label' => esc_html__( 'Data Table Heading', 'turbo-addons-elementor' ),
+            ]
+        ); 
+        $repeater->add_control(
+            'trad_data_table_heading_text', 
+            [
+                'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::TEXT,
+                'dynamic' => [
+                    'active' => true,
+                ],
+                'default' => esc_html__( 'Turbo Addons' , 'turbo-addons-elementor' ),
+                'label_block' => true,
+            ]
+        );
+        $repeater->add_control(
+			'show_icon',
+			[
+				'label' => esc_html__( 'Show Icon', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'Show', 'turbo-addons-elementor' ),
+				'label_off' => esc_html__( 'Hide', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default' => 'no',
+			]
+		);
+        $repeater->add_control(
+            'trad_heading_trad_icon_type',
+            [
+                'label' => esc_html__( 'Icon Type', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'icon',
+                'options' => [
+                    'icon' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+                    'img'  => esc_html__( 'Image', 'turbo-addons-elementor' ),
+                ],
+                'condition'	=>[
+                    'show_icon'  => 'yes'
+                ],
+            ]
+        );
+        $repeater->add_control(
+            'trad_data_table_heading_icon',
+            [
+                'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::ICONS,
+                'default' => [
+                    'value' => 'fas fa-info-circle',
+                    'library' => 'fa-solid',
+                ],
+                'condition'	=>[
+                    'trad_heading_trad_icon_type'  => 'icon',
+                    'show_icon'  => 'yes'
+                ],
+            ]
+        );
+        $repeater->add_control(
+            'trad_dt_heading_image',
+            [
+                'label' => esc_html__( 'Image', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::MEDIA,
+                'dynamic' => [
+                    'active' => true,
+                ],
+                'condition' => [
+                     'trad_heading_trad_icon_type' => 'img' ,
+                     'show_icon'  => 'yes'
+                    ],
+                'default' => [
+                    'url' => \Elementor\Utils::get_placeholder_image_src(),
+                ],
+            ]
+        );
+        $this->add_control(
+            'trad_dt_heading_content_repetable',
+            [
+                'label' => esc_html__( 'Heading Title', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::REPEATER,
+                'fields' => $repeater->get_controls(),
+                'default' => [
+                    [
+                        'trad_data_table_heading_text' => esc_html__( 'Feature', 'turbo-addons-elementor' ),
+                    ],
+                    [
+                        'trad_data_table_heading_text' => esc_html__( 'Turbo Addons Free Version', 'turbo-addons-elementor' ),
+                        
+                    ],
+                    [
+                        'trad_data_table_heading_text' => esc_html__( 'Turbo Addons Premium Version', 'turbo-addons-elementor' ),
+                        
+                    ],
+                       
+                ],
+                'title_field' => '{{{ trad_data_table_heading_text }}}',
+            ]
+        );
+        $this->end_controls_section();
+
+        // ---------------------------------------- Data Table content ------------------------------
+
+        $this->start_controls_section(
+            'trad_table_body_content',
+            [
+                'label'	=> esc_html__('Table Content','turbo-addons-elementor'),
+            ]
+        );
+
+        $trad_repeater = new \Elementor\Repeater();
+
+        $trad_repeater->add_control(
+            'trad_tbody_condition',
+            [
+                'label' => esc_html__( 'Row/Column', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'row',
+                'options' => [
+                    'row' => esc_html__( 'Row', 'turbo-addons-elementor'),
+                    'col' => esc_html__( 'Column', 'turbo-addons-elementor'),
+                    
+                ],
+            ]
+        );
+        $trad_repeater->add_control(
+            'trad_tbody_content_condition',
+            [
+                'label' => esc_html__( 'Select', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'contents',
+                'options' => [
+                    'contents' => esc_html__( 'Content', 'turbo-addons-elementor'),
+                    'btn' => esc_html__( 'Button', 'turbo-addons-elementor'),
+                    
+                ],
+                'condition'=> [
+                    'trad_tbody_condition'	=> 'col'
+                ],
+            ]
+        );
+        $trad_repeater->add_control(
+			'trad_show_icon',
+			[
+				'label' => esc_html__( 'Show Icon', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+                'condition'	=>[
+                    'trad_tbody_content_condition'	=> 'contents',
+                ],
+				'label_on' => esc_html__( 'Show', 'turbo-addons-elementor' ),
+				'label_off' => esc_html__( 'Hide', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default' => 'no',
+			]
+		);
+        $trad_repeater->add_control(
+            'trad_content_title', [
+                'label' => esc_html__( 'Content Title', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::TEXT,
+                'default' => esc_html__( 'Content Title' , 'turbo-addons-elementor' ),
+                'label_block' => true,
+                'condition'	=>[
+
+                    'trad_tbody_content_condition'	=> 'contents',
+                ],
+            ]
+        );
+        $trad_repeater->add_control(
+            'trad_btn_title', [
+                'label' => esc_html__( 'Button Title', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::TEXT,
+                'default' => esc_html__( 'Buy Now' , 'turbo-addons-elementor' ),
+                'label_block' => true,
+                'condition'	=>[
+
+                    'trad_tbody_content_condition'	=> 'btn',
+                ],
+            ]
+        );
+        $trad_repeater->add_control(
+            'trad_btn_links',
+            [
+                'label' => esc_html__( 'Button Link', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::URL,
+                'placeholder' => esc_html__( 'https://your-link.com', 'turbo-addons-elementor' ),
+                'default' => [
+                    'url' => '#',
+                    'is_external' => true,
+                    'nofollow' => true,
+                    'custom_attributes' => '',
+                ],
+                'label_block' => true,
+                'condition'=> [
+                    'trad_tbody_content_condition'=>'btn'
+                ],
+            ]
+        );
+        $trad_repeater->add_control(
+            'trad_icon_type',
+            [
+                'label' => esc_html__( 'Icon Type', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'condition'	=>[
+
+                    'trad_tbody_content_condition'	=> 'contents',
+                    'trad_show_icon'  => 'yes'
+                ],
+                'default' => 'icon',
+                'options' => [
+                    'icon' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+                    'img'  => esc_html__( 'Image', 'turbo-addons-elementor' ),
+                ],
+            ]
+        );
+        $trad_repeater->add_control(
+            'trad_tbody_icon',
+            [
+                'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::ICONS,
+                'default' => [
+                    'value' => 'fas fa-info-circle',
+                    'library' => 'fa-solid',
+                ],
+                'condition'	=>[
+                    'trad_tbody_content_condition'	=> 'contents',
+                    'trad_icon_type'  => 'icon',
+                    'trad_show_icon'  => 'yes'
+                ],
+            ]
+        );
+        $trad_repeater->add_control(
+            'trad_tbody_image',
+            [
+                'label' => esc_html__( 'Image', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::MEDIA,
+                'dynamic' => [
+                    'active' => true,
+                ],
+                'condition' => [
+                     'trad_tbody_content_condition'	=> 'contents',
+                     'trad_icon_type' => 'img' ,
+                     'trad_show_icon'  => 'yes'
+                    ],
+                'default' => [
+                    'url' => \Elementor\Utils::get_placeholder_image_src(),
+                ],
+            ]
+        );
+        $this->add_control(
+            'trad_tbody_list',
+            [
+                'label' => esc_html__( 'Content List', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::REPEATER,
+                'fields' => $trad_repeater->get_controls(),
+                'default'=>[
+                    [
+                        'trad_tbody_condition'=>'col',
+                        'trad_tbody_content_condition'=>'contents',
+                        'trad_content_title'=>esc_html__('Responsive Design','turbo-addons-elementor'),
+                    ],
+                    [
+                        'trad_tbody_condition'=>'col',
+                        'trad_tbody_content_condition'=>'contents',
+                        'trad_content_title'=>esc_html__('All Widgets Optimized','turbo-addons-elementor'),
+                    ],
+                    [
+                        'trad_tbody_condition'=>'col',
+                        'trad_tbody_content_condition'=>'contents',
+                        'trad_content_title'=>esc_html__('All Widgets Optimized','turbo-addons-elementor'),
+                    ],
+                    [
+                        'trad_tbody_condition'=>'row',
+                    ],
+                    [
+                        'trad_tbody_condition'=>'col',
+                        'trad_tbody_content_condition'=>'contents',
+                        'trad_content_title'=>esc_html__('Ease of Use','turbo-addons-elementor'),
+                    ],
+                    
+                    [
+                        'trad_tbody_condition'=>'col',
+                        'trad_tbody_content_condition'=>'contents',
+                        'trad_content_title'=>esc_html__('Simple & Intuitive','turbo-addons-elementor'),
+                    ],
+                    [
+                        'trad_tbody_condition'=>'col',
+                        'trad_tbody_content_condition'=>'contents',
+                        'trad_content_title'=>esc_html__('Advanced Options','turbo-addons-elementor'),
+                    ],
+  
+                ],
+                'title_field' => '{{{ trad_tbody_condition }}}',
+            ]
+        );
+
+        $this->end_controls_section();
+
+        // ---------------------------------------- Data Table Wrapper Style ------------------------------
+
+        $this->start_controls_section(
+            'trad_general_style',
+            [
+                'label' => esc_html__( 'Wrapper Style', 'turbo-addons-elementor'),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_table_width',
+            [
+                'label'      => esc_html__('Width', 'turbo-addons-elementor'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['%', 'px'],
+                'range'      => [
+                    '%'  => [
+                        'min' => 1,
+                        'max' => 100,
+                    ],
+                    'px' => [
+                        'min' => 1,
+                        'max' => 1200,
+                    ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .trad_data_table_container table' => 'max-width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+                [
+                    'name' => 'table_border',
+                    'label' => esc_html__( 'Border', 'turbo-addons-elementor'),
+                    'selector' => '{{WRAPPER}} .trad_data_table_container table ',
+                ]
+        );
+        $this->add_responsive_control(
+            'trad_wrapper_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table ' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_table_margin',
+            [
+                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_table_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'table_shadow',
+                'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad_data_table_container table',
+            ]
+        ); 
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'table_background',
+                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad_data_table_container table',
+            ]
+        );
+
+        $this->end_controls_section();
+
+        // ---------------------------------------- Data Table Heading Style ------------------------------
+
+        $this->start_controls_section(
+            'trad_table_heading_style',
+            [
+                'label' => esc_html__( 'Heading Style', 'turbo-addons-elementor'),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_table_section_header_radius',
+            [
+                'label' => esc_html__( 'Header Border Radius', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'max' => 50,
+                    ],
+                ],
+
+                'selectors' => [ 
+                    '{{WRAPPER}} .trad_data_table_container table thead tr th:first-child' => 'border-radius: {{SIZE}}px 0px 0px 0px;',
+                    '{{WRAPPER}} .trad_data_table_container table thead tr th:last-child' => 'border-radius: 0px {{SIZE}}px 0px 0px;',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_data_table_each_header_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table thead th' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                 'name' => 'data_table_header_title_typography',
+                'selector' => '{{WRAPPER}} .trad_data_table_container table thead tr th',
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Text_Stroke::get_type(),
+            [
+                'name' => 'data_table_header_title_text_stroke',
+                'selector' => '{{WRAPPER}} .trad_data_table_container table thead tr th',
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_heading_icon_position',
+            [
+                'label' => esc_html__( 'Icon Position', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'row' => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-h-align-left',
+                    ],
+                    'column' => [
+                        'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-top',
+                    ],
+                    'column-reverse' => [
+                        'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-bottom',
+                    ],
+                    'row-reverse' => [
+                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-h-align-right',
+                    ],
+                ],
+                'default' => 'row',
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content' => 'flex-direction: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_data_table_header_title_alignment',
+            [
+                'label' => esc_html__( 'Title Alignment', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'label_block' => true,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}}  .trad_data_table_heading_content' => 'justify-content: {{VALUE}}',
+                ]
+                
+            ]
+        );
+        $this->start_controls_tabs('data_table_header_title_clrbg');
+
+        $this->start_controls_tab( 
+            'trad_data_table_header_title_normal',
+            [
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor') 
+            ] 
+        );
+        $this->add_control(
+            'trad_data_table_header_title_color',
+            [
+                'label' => esc_html__( 'Color', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#fff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table thead tr th' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->add_control(
+            'trad_data_table_header_title_bg_color',
+            [
+                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#2e3192',
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table thead' => 'background-color: {{VALUE}};'
+                ],
+            ]
+        );
+        $this->end_controls_tab();
+
+        $this->start_controls_tab( 
+            'trad_data_table_header_title_hover',
+            [
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor') 
+            ]
+        );
+        $this->add_control(
+            'trad_data_table_header_title_hover_color',
+            [
+                'label' => esc_html__( 'Color', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#fff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table thead tr th:hover' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->add_control(
+            'trad_data_table_header_title_hover_cell_bg_color',
+            [
+                'label' => esc_html__( 'Cell Background Color', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table thead tr th:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
+
+        /**
+         * Style Tab
+         * ------------------------------ Data Table Heading  Icon Style Settings ------------------------------
+         *
+         */
+        $this->start_controls_section(
+            'trad_data_table_header_icon_settings', [
+                'label' => esc_html__( 'Header Icon Style', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+        $this->start_controls_tabs( 'tab_infobox_icon' );
+        //  Controls tab For Normal
+        $this->start_controls_tab(
+            'trad_data_table_header_normal',
+            [
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'trad_data_table_header_icon_color',
+            [
+                'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#fff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content .elementor-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad_data_table_heading_content .elementor-icon svg' => 'fill: {{VALUE}};', // SVG icons
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_data_table_header_icon_size',
+            [
+                'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 25, 
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content .elementor-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad_data_table_heading_content .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_data_table_header_icon_margin',
+            [
+                'label' => esc_html__('Icon Margin', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'devices' => ['desktop', 'tablet', 'mobile'],
+                'default' => [
+                    'top' => '4',
+                    'right' => '4',
+                    'bottom' => '4',
+                    'left' => '4',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content .elementor-icon' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_data_table_header_icon_padding',
+            [
+                'label' => esc_html__('Icon Padding', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'devices' => ['desktop', 'tablet', 'mobile'],
+                'default' => [
+                    'top' => '0',
+                    'right' => '0',
+                    'bottom' => '10',
+                    'left' => '0',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content .elementor-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab(); // End Controls tab
+
+        //  Controls tab For Hover
+        $this->start_controls_tab(
+            'trad_data_table_header_icon_hover',
+            [
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'trad_data_table_header_icon_hover_color',
+            [
+                'label' => esc_html__('Icon Hover Color', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#CFCECE',
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content .elementor-icon:hover i' => 'color: {{VALUE}};', // Font-based icons on hover
+                    '{{WRAPPER}} .trad_data_table_heading_content .elementor-icon:hover svg' => 'fill: {{VALUE}};', // SVG icons on hover
+                ],
+            ]
+        );
+        $this->end_controls_tab(); // End Controls tab
+        $this->end_controls_tabs(); //  end controls tabs section
+        $this->end_controls_section();
+
+         /**
+         * Style Tab
+         * ----------------------------- Table Heading Icon Image Style Settings ------------------------------
+         *
+         */
+
+         $this->start_controls_section(
+            'trad_table_header_img_icon_settings', [
+                'label' => esc_html__( 'Heading Image Style', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_table_header_img_width',
+            [
+                'label' => esc_html__( 'Image Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => '',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content img' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_table_header_img_height',
+            [
+                'label' => esc_html__( 'Image Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => '',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content img' => 'height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        ); 
+        $this->add_responsive_control(
+            'trad_table_header_img_margin',
+            [
+                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content img' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_table_header_img_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'trad_table_header_img_border',
+                'label' => esc_html__( 'Border', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad_data_table_heading_content img',
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_table_header_img_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_heading_content img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->end_controls_section();
+
+        // ---------------------------------------- Data Table Content Style ------------------------------
+        $this->start_controls_section(
+            'section_data_table_content_style_settings',
+            [
+                'label' => esc_html__( 'Table Content Style', 'turbo-addons-elementor'),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                 'name' => 'trad_data_table_content_typography',
+                'selector' => '{{WRAPPER}} .trad_data_table_content',
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+                [
+                    'name' => 'trad_data_table_cell_border',
+                    'label' => esc_html__( 'Border', 'turbo-addons-elementor'),
+                    'selector' => '{{WRAPPER}} .trad_data_table_container table tbody td',
+                ]
+        );
+        $this->add_responsive_control(
+            'trad_data_table_each_cell_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em' ],
+                'selectors' => [
+                         '{{WRAPPER}} .trad_data_table_container table tbody td' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                 ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_content_icon_position',
+            [
+                'label' => esc_html__( 'Icon Position', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'row' => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-h-align-left',
+                    ],
+                    'column' => [
+                        'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-top',
+                    ],
+                    'column-reverse' => [
+                        'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-bottom',
+                    ],
+                    'row-reverse' => [
+                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-h-align-right',
+                    ],
+                ],
+                'default' => 'row',
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content' => 'flex-direction: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_data_table_content_alignment',
+            [
+                'label' => esc_html__( 'Content Alignment', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'label_block' => true,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content' => 'justify-content: {{VALUE}}',
+                ]
+                
+            ]
+        );
+        $this->start_controls_tabs(
+            'style_tabs'
+        );
+
+        $this->start_controls_tab(
+            'style_normal_tab',
+            [
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'trad_content_text_color',
+            [
+                'label' => esc_html__( 'Color', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table tbody td' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+        $this->add_control(
+            'trad_odd_main_bg_color_heading',
+            [
+                'label' => esc_html__( 'Odd Row Background', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::HEADING,
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'odd_background',
+                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad_data_table_container table tbody tr',
+            ]
+        ); 
+        $this->add_control(
+            'trad_even_main_bg_color_heading',
+            [
+                'label' => esc_html__( 'Even Row Background', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::HEADING,
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'trad_even_background',
+                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad_data_table_container table tbody tr:nth-child(even)',
+            ]
+        );
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'style_hover_tab',
+            [
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'trad_even_text_hover_color',
+            [
+                'label' => esc_html__( 'Hover Color', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table tbody td:hover' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+        $this->add_control(
+            'trad_even_bg_hover_color_heading',
+            [
+                'label' => esc_html__( 'Row Hover Background', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::HEADING,
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'even_bg_hover_color',
+                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad_data_table_container table tbody tr:hover',
+            ]
+        );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
+
+        /**
+         * Style Tab
+         * ------------------------------ Data Table Content Icon Style Settings ------------------------------
+         *
+         */
+        $this->start_controls_section(
+            'trad_table_content_icon_settings', [
+                'label' => esc_html__( 'Content Icon Style', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+        $this->start_controls_tabs( 'trad_tab_table_content_icon' );
+        //  Controls tab For Normal
+        $this->start_controls_tab(
+            'trad_table_content_header_normal',
+            [
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'trad_table_content_icon_color',
+            [
+                'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#000',
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content .elementor-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad_data_table_content .elementor-icon svg' => 'fill: {{VALUE}};', // SVG icons
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_table_content_icon_size',
+            [
+                'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 25, 
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content .elementor-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad_data_table_content .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_data_table_content_icon_margin',
+            [
+                'label' => esc_html__('Icon Margin', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'devices' => ['desktop', 'tablet', 'mobile'],
+                'default' => [
+                    'top' => '4',
+                    'right' => '4',
+                    'bottom' => '4',
+                    'left' => '4',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content .elementor-icon' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_data_table_content_icon_padding',
+            [
+                'label' => esc_html__('Icon Padding', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'devices' => ['desktop', 'tablet', 'mobile'],
+                'default' => [
+                    'top' => '0',
+                    'right' => '0',
+                    'bottom' => '10',
+                    'left' => '0',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content .elementor-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->end_controls_tab(); // End Controls tab
+
+        //  Controls tab For Hover
+        $this->start_controls_tab(
+            'trad_table_content_icon_hover',
+            [
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'trad_table_content_icon_hover_color',
+            [
+                'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#CFCECE',
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content .elementor-icon:hover i' => 'color: {{VALUE}};', // Font-based icons on hover
+                    '{{WRAPPER}} .trad_data_table_content .elementor-icon:hover svg' => 'fill: {{VALUE}};', // SVG icons on hover
+                ],
+            ]
+        );
+
+        $this->end_controls_tab(); // End Controls tab
+        $this->end_controls_tabs(); //  end controls tabs section
+        $this->end_controls_section();
+
+        /**
+         * Style Tab
+         * ----------------------------- Table Content Icon Image Style Settings ------------------------------
+         *
+         */
+
+         $this->start_controls_section(
+            'trad_table_content_img_icon_settings', [
+                'label' => esc_html__( 'Content Image Style', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_img_icon_width',
+            [
+                'label' => esc_html__( 'Image Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => '',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content img' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_img_icon_height',
+            [
+                'label' => esc_html__( 'Image Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => '',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content img' => 'height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        ); 
+        $this->add_responsive_control(
+            'trad_img_icon_margin',
+            [
+                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content img' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_img_icon_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'trad_img_icon_wrapper_border',
+                'label' => esc_html__( 'Border', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad_data_table_content img',
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_img_icon_wrapper_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_content img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->end_controls_section();
+
+        // ---------------------------------------- Data Table Button Style ------------------------------
+
+        $this->start_controls_section(
+            'trad_table_cell_button_style',
+            [
+                'label' => esc_html__( 'Button Style', 'turbo-addons-elementor' ),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'trad_table_cell_button_title_typography',
+                'selector' => '{{WRAPPER}} .trad_data_table_container table a.trad_data_table_custom_btn',
+            ]
+        );
+        $this->add_control(
+            'trad_table_cell_button_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table a.trad_data_table_custom_btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'trad_table_cell_button_border',
+                'label' => esc_html__( 'Border', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad_data_table_container table a.trad_data_table_custom_btn',
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_table_cell_button_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 30,
+                        'step' => 1,
+                    ]
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 4,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table a.trad_data_table_custom_btn' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_control(
+            'trad_table_cell_button_hr',
+            [
+                'type' => \Elementor\Controls_Manager::DIVIDER,
+            ]
+        );
+        $this->start_controls_tabs(
+            'trad_table_cell_button_tabs',
+        );
+        $this->start_controls_tab(
+            'trad_table_cell_button_normal',
+            [
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'trad_table_cell_button_color',
+            [
+                'label' => esc_html__( 'Color', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table a.trad_data_table_custom_btn' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+        $this->add_control(
+            'trad_table_cell_button_bg',
+            [
+                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table a.trad_data_table_custom_btn' => 'background: {{VALUE}}',
+                ],
+            ]
+        );
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'trad_table_cell_button_tab_hover',
+            [
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'trad_table_cell_button_hover_color',
+            [
+                'label' => esc_html__( 'Color', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table a.trad_data_table_custom_btn:hover' => 'color: {{VALUE}}',
+                ],
+            ]
+        );	
+        $this->add_control(
+            'trad_table_cell_button_hover_bg',
+            [
+                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table a.trad_data_table_custom_btn:hover' => 'background: {{VALUE}}',
+                ],
+            ]
+        );	
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
+	}
+
+    protected function render() {
+        // Get settings
+        $settings = $this->get_settings_for_display();
+        
+        ?>
+        <div class="trad_data_table_container">
+            <table>
+                <thead>
+                    <tr>
+                        <?php
+                        if (!empty($settings['trad_dt_heading_content_repetable'])) {
+                            foreach ($settings['trad_dt_heading_content_repetable'] as $item) {
+                                $altText     = \Elementor\Control_Media::get_image_alt( $item['trad_dt_heading_image'] );
+                                if( !empty( $item['trad_data_table_heading_text'] || $item['trad_data_table_heading_icon']  ) || $item['trad_dt_heading_image'] )  {
+                                    echo "<th><div class='trad_data_table_heading_content'>";
+                                        if ( 'yes' === $item['show_icon'] ) {
+                                            if( $item['trad_heading_trad_icon_type'] != 'img' ) {
+                                                echo "<div class='elementor-icon trad_heading_icon_mp'>";
+                                                \Elementor\Icons_Manager::render_icon($item['trad_data_table_heading_icon'], ['aria-hidden' => 'true']);
+                                                echo "</div>";
+                                            }
+                                            else {
+                                                echo '<img src="'.esc_url( $item['trad_dt_heading_image']['url'] ).'" class="trad_data_table_heading_image" alt="'.esc_attr( $altText ).'">';
+                                            }
+                                        }   
+                                        echo  esc_html( $item['trad_data_table_heading_text']);
+                                    echo "</div></th>"; 
+                                }
+                            }
+                        }
+                        ?>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    if (!empty($settings['trad_tbody_list'])) {
+                        echo "<tr>";
+                        foreach ($settings['trad_tbody_list'] as $item) {
+                            
+                            if ($item['trad_tbody_content_condition'] === 'contents') {
+                                // Render content cells
+                                $altText     = \Elementor\Control_Media::get_image_alt( $item['trad_tbody_image'] );
+                                if( !empty( $item['trad_content_title'] || $item['trad_tbody_icon']  ) || $item['trad_tbody_image'] ) {
+                                    echo "<th><div class='trad_data_table_content'>";
+                                        if ( 'yes' === $item['trad_show_icon'] ) {
+                                            if( $item['trad_icon_type'] != 'img' ) {
+                                                echo "<div class='elementor-icon'>";
+                                                \Elementor\Icons_Manager::render_icon($item['trad_tbody_icon'], ['aria-hidden' => 'true']);
+                                                echo "</div>";
+                                            }
+                                            else {
+                                                echo '<img src="'.esc_url( $item['trad_tbody_image']['url'] ).'" class="ea-table-image" alt="'.esc_attr( $altText ).'">';
+                                            }
+                                        }   
+                                        echo  esc_html( $item['trad_content_title']);
+                                    echo "</div></th>"; 
+                                }
+                            } elseif ($item['trad_tbody_content_condition'] === 'btn') {
+                                // Render button cells
+                                if( !empty( $item['trad_btn_title'] && $item['trad_btn_links']) ) {
+                                    $link_target = $item['trad_btn_links']['is_external'] ? ' target="_blank"' : ''; // Check if "open in new tab" is selected
+                                    $link_nofollow = $item['trad_btn_links']['nofollow'] ? ' rel="nofollow"' : ''; // Check if "nofollow" is selected
+                                    
+                                    echo "<td><div class='trad_data_table_content'><a href='" . esc_url( $item['trad_btn_links']['url'] ) . "' class='btn trad_data_table_custom_btn'{$link_target}{$link_nofollow}>" . esc_html( $item['trad_btn_title'] ) . "</a></div></td>";
+                                }
+                            }
+                            // Close row if condition is 'row'
+                            if ($item['trad_tbody_condition'] === 'row') {
+                                echo "</tr><tr>";
+                            }
+                        }
+                        echo "</tr>";
+                    }
+                    ?>
+                </tbody>
+            </table>
+        </div>
+        <?php
+    }
+    
+}
+// Register the widget with Elementor.
+Plugin::instance()->widgets_manager->register_widget_type( new Trad_Data_Table() );

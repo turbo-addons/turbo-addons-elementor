@@ -22,6 +22,12 @@ function get_promotion_widgets_data() {
             'icon' => 'eicon-post-list',
             'categories' => '["' . $category . '"]',
         ],
+        [
+            'name' => 'trad-resume-builder',
+            'title' => __('Resume Builder', 'turbo-addons-elementor'),
+            'icon' => 'eicon-person',
+            'categories' => '["' . $category . '"]',
+        ],
         // Add additional promotion widgets here
     ];
 }
@@ -65,33 +71,34 @@ function get_expert_widgets_data() {
 
 function get_widget_lists() {
     return [
-        'contact-info' => 'contact-info.php',                   // contact info widget
-        'Heading' => 'Heading.php',                             // Heading Widget
-        'popular-post' => 'popular-post.php',                   // Popular Post Widget
-        'preview-card' => 'preview-card.php',                   // Preview card widget
-        'pricing-table' => 'pricing-table.php',                 // Pricing Table Widget
-        'animated_text_effects' => 'animated_text_effects.php', // Animated Text Widget
-        'icon-button' => 'icon-button.php',                     // Section shape divider
-        'section-shape-divider' => 'section-shape-divider.php', // Section Shape Divider Widget
-        'countdown-timer' => 'countdown-timer.php',             // Countdown timer Widget
-        'social-bar' => 'social-bar.php',                       // Social bar Widget
-        'review-star' => 'review-star.php',                     // Review star Widget
-        'most-top-bar' => 'most-top-bar.php',                   // Most top bar Widget
-        'team-slider' => 'team-slider.php',                     // Team slider Widget
-        'fancy-card' => 'fancy-card.php',                       // Fancy card Widget
-        'fancy-alert' => 'fancy-alert.php',                     // Fancy alert Widget
-        'dual-header' => 'dual-header.php',                     // Dual header Widget 
-        'info-box' => 'info-box.php',                           // Info box Widget
-        'business-hour' => 'business-hour.php',                 // Business hour Widget
-        'carousel' => 'carousel.php',                           // Carousel Widget 
-        'call-to-action' => 'call-to-action.php',               // Call to action Widget
-        'accordion' => 'accordion.php',                         // Accordion Widget
-        'tooltip' => 'tooltip.php',                             // Tooltip Widget
-        'floating-effect' => 'floating-effect.php',             // Image floating Widget 
-        'image-overlay-effects' => 'image-overlay-effects.php', // Image overlay effects widget
-        'food-menu' => 'food-menu.php',                         // Food Menu widget
-        'coupon-code' => 'coupon-code.php',                     // Coupon Code widget 
-        'single-testimonial' => 'single-testimonial.php',       // Single testimonial widget
+        'contact-info'                => 'contact-info.php',                   // contact info widget
+        'Heading'                     => 'Heading.php',                             // Heading Widget
+        'popular-post'                => 'popular-post.php',                   // Popular Post Widget
+        'preview-card'                => 'preview-card.php',                   // Preview card widget
+        'pricing-table'               => 'pricing-table.php',                 // Pricing Table Widget
+        'animated_text_effects'       => 'animated_text_effects.php', // Animated Text Widget
+        'icon-button'                 => 'icon-button.php',                     // Section shape divider
+        'section-shape-divider'       => 'section-shape-divider.php', // Section Shape Divider Widget
+        'countdown-timer'             => 'countdown-timer.php',             // Countdown timer Widget
+        'social-bar'                  => 'social-bar.php',                       // Social bar Widget
+        'review-star'                 => 'review-star.php',                     // Review star Widget
+        'most-top-bar'                => 'most-top-bar.php',                   // Most top bar Widget
+        'team-slider'                 => 'team-slider.php',                     // Team slider Widget
+        'fancy-card'                  => 'fancy-card.php',                       // Fancy card Widget
+        'fancy-alert'                 => 'fancy-alert.php',                     // Fancy alert Widget
+        'dual-header'                 => 'dual-header.php',                     // Dual header Widget 
+        'info-box'                    => 'info-box.php',                           // Info box Widget
+        'business-hour'               => 'business-hour.php',                 // Business hour Widget
+        'carousel'                    => 'carousel.php',                           // Carousel Widget 
+        'call-to-action'              => 'call-to-action.php',               // Call to action Widget
+        'accordion'                   => 'accordion.php',                         // Accordion Widget
+        'tooltip'                     => 'tooltip.php',                             // Tooltip Widget
+        'floating-effect'             => 'floating-effect.php',             // Image floating Widget 
+        'image-overlay-effects'       => 'image-overlay-effects.php', // Image overlay effects widget
+        'food-menu'                   => 'food-menu.php',                         // Food Menu widget
+        'coupon-code'                 => 'coupon-code.php',                     // Coupon Code widget 
+        'single-testimonial'          => 'single-testimonial.php',       // Single testimonial widget
+        'data-table'                  => 'data-table.php',
     ];
 }
 
@@ -179,6 +186,9 @@ function trad_enqueue_scripts_styles() {
 
     //single testimonial css
     wp_enqueue_style( 'single-testimonial-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/single-testimonial.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/single-testimonial.css' ), 'all' );
+
+    // Data Table
+    wp_enqueue_style( 'data-table-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/data-table.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/data-table.css' ), 'all' );
 
     
 }

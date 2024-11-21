@@ -19,7 +19,7 @@ class Trad_Single_Testimonial extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-info-circle'; // Choose an appropriate icon
+        return 'eicon-testimonial'; // Choose an appropriate icon
     }
 
     public function get_categories() {

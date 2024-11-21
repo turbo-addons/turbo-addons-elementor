@@ -199,6 +199,7 @@ final class TRAD_Turbo_Addons {
                 'food-menu', 
                 'coupon-code',
                 'single-testimonial',
+                'data-table',
             ];
         }
 
