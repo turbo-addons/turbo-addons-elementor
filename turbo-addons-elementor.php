@@ -3,7 +3,7 @@
  * Plugin Name: Turbo Addons Elementor
  * Plugin URI: https://turbo-addons.com/turbo-addons
  * Description: Turbo-Addons is towards limitless Elementor Addons with 30+ Elementor Free & Pro Widgets Coming for easy Customization.
- * Version: 1.5.1
+ * Version: 1.5.2
  * Author: Turbo Addons
  * Author URI: https://turbo-addons.com/
  * License: GPLv3
@@ -134,7 +134,6 @@ final class TRAD_Turbo_Addons {
 
         add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
         add_action( 'elementor/widgets/widgets_registered', [ $this, 'trad_init_widgets' ] );
-        
 
         if (is_admin()) {
             include_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -196,8 +195,12 @@ final class TRAD_Turbo_Addons {
                 'accordion',                 
                 'tooltip',                      
                 'floating-effect',       
-                'image-overlay-effects',  
-                'icon_card',  
+                'image-overlay-effects', 
+                'food-menu', 
+                'coupon-code',
+                'single-testimonial',
+                'data-table',
+                'icon_card', 
             ];
         }
 

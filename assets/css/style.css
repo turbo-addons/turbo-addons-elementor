@@ -32,7 +32,7 @@
     z-index: 10;
 }
 .trad-preview-card-content{
-    padding: 0;
+    padding: 10px;
 }
 .trad-preview-card-title h2 {
     padding-top: 20px;
@@ -310,8 +310,17 @@
     padding-left: 10px;
 }
 
+.trad-most-top-bar-left-side .elementor-icon{
+    font-size: 16px !important;
+}
+
+.trad-most-top-bar {
+    padding: 5px;
+}
 
 /* icon card css/// */
 .trad-icon-card{
     border:1px solid #562dd4;
 }
+
+

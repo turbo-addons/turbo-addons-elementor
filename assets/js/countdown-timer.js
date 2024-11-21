@@ -1,17 +1,18 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const countdownContainers = document.querySelectorAll('.trad-countdown-main');
-
-    countdownContainers.forEach(function (container) {
+    const initializeCountdown = function (container) {
         // Get target date and message (already sanitized on the server side)
         const targetDate = new Date(container.getAttribute('data-target-date')).getTime();
         const messageWhenDone = container.getAttribute('data-message-when-done');
 
-        // Create a new <p> element for the message
-        const messageP = document.createElement('p');
-        messageP.className = 'trad-countdown-over-message';
-        messageP.style.display = 'none'; // Hide it initially
-        messageP.textContent = messageWhenDone;
-        container.appendChild(messageP); // Add it to the container
+        // Check if the messageP already exists to avoid duplicates
+        let messageP = container.querySelector('.trad-countdown-over-message');
+        if (!messageP) {
+            messageP = document.createElement('p');
+            messageP.className = 'trad-countdown-over-message';
+            messageP.style.display = 'none'; // Hide it initially
+            messageP.textContent = messageWhenDone;
+            container.appendChild(messageP); // Add it to the container
+        }
 
         // Set up the countdown interval
         const countdownInterval = setInterval(function () {
@@ -37,7 +38,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 clearInterval(countdownInterval);
 
                 // Hide the countdown and show the message
-                container.querySelector('.trad-countdown').style.display = 'none';
+                const countdownElement = container.querySelector('.trad-countdown');
+                if (countdownElement) {
+                    countdownElement.style.display = 'none';
+                }
+
                 messageP.style.display = 'block';
 
                 // Apply the padding and border-radius from the countdown over message
@@ -48,5 +53,30 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         }, 1000);
+    };
+
+    const initializeCountdowns = function () {
+        const countdownContainers = document.querySelectorAll('.trad-countdown-main');
+        countdownContainers.forEach(function (container) {
+            // Initialize countdown for each container
+            initializeCountdown(container);
+        });
+    };
+
+    // Observe DOM changes
+    const observer = new MutationObserver(() => {
+        const countdownContainers = document.querySelectorAll('.trad-countdown-main');
+        countdownContainers.forEach((container) => {
+            if (!container.dataset.initialized) {
+                initializeCountdown(container);
+                container.dataset.initialized = true; // Mark as initialized
+            }
+        });
     });
+
+    // Start observing the document for changes
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    // Initialize countdowns on DOMContentLoaded
+    initializeCountdowns();
 });
