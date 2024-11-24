@@ -4,7 +4,7 @@ Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins
 Requires at least: 3.0  
 Tested up to: 6.6  
 Requires PHP: 7.4  
-Stable tag: 1.5.2  
+Stable tag: 1.5.3  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -50,6 +50,8 @@ Turbo Addons includes **35 (more are coming) highly customizable widgets** for E
     <li><a target="_blank" href="#"><strong>Food Menu –</strong></a>  Create attractive and customizable food menus for your website. Display menu items with details like name, price, and description in a visually appealing layout. Perfect for restaurants, cafes, or food delivery services.</li>
     <li><a target="_blank" href="#"><strong>Coupon Code –</strong></a>  Design and display attractive coupon codes on your website to boost engagement and conversions. Customize the appearance, add unique codes, and allow users to copy codes effortlessly with a click. Ideal for promotions, discounts, and special offers to enhance your marketing strategy.</li>
     <li><a target="_blank" href="#"><strong>Single Testimonial –</strong></a>  Showcase individual testimonials from your satisfied customers in a sleek and professional layout. Customize the design to match your website's theme and highlight key reviews to build trust and credibility with your audience. Perfect for promoting client satisfaction and boosting conversions.</li>
+    <li><a target="_blank" href="#"><strong>Data Table –</strong></a> A dynamic and customizable table widget that allows users to efficiently organize and display data in table format with ease. Perfect for showcasing structured information in a clean, professional layout.</li>
+    <li><a target="_blank" href="#"><strong>Icon Card –</strong></a> The Icon Card Widget lets you create customizable cards with icons, titles, descriptions, and buttons, offering flexible design options and responsive controls.</li>
     
 </ul>
 
@@ -107,6 +109,11 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.5.3 
+
+   1. Add 2 new widgets - Dta Table, and Icon Card
+   2. Bug fixed and ui improve on single testimonial widgets.
 
 ### Version 1.5.2  
 
