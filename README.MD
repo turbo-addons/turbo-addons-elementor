@@ -2,7 +2,7 @@
 Contributors: TurboAddons, sharifok, wpanik, siraji2017  
 Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins  
 Requires at least: 3.0  
-Tested up to: 6.6  
+Tested up to: 6.7  
 Requires PHP: 7.4  
 Stable tag: 1.5.3  
 License: GPLv3  

@@ -371,26 +371,32 @@ class Trad_Food_Menu extends Widget_Base {
         $settings = $this->get_settings_for_display();
 
         ?>
-        <div class="trad-food-menu-list">
-            <div class="trad-menu-list-items">
-                <?php 
-                if( !empty( $settings['menu_list'] ) ) {
-                    foreach( $settings['menu_list'] as $list ) {
-                        $link = $list['link']['url'];
-                        $is_link = $list['is_link'] === 'yes';
-                        $link_open = '';
-                        $link_close = '';
-                        if ( $is_link && ! empty( $link ) ) {
-                            $link_open = '<a href="' . esc_url( $link ) . '" target="' . ( $list['link']['is_external'] ? '_blank' : '_self' ) . '" rel="' . ( $list['link']['nofollow'] ? 'nofollow' : '' ) . '">';
-                            $link_close = '</a>';
-                        }
-                        echo $link_open;
-                            echo '<span class="trad-menu-list-item" data-page="'.esc_attr( $list['price'] ).'">'.esc_html( $list['title'] ).'</span>';
-                        echo $link_close;
+       <div class="trad-food-menu-list">
+        <div class="trad-menu-list-items">
+            <?php 
+            if( !empty( $settings['menu_list'] ) && is_array($settings['menu_list']) ) {
+                foreach( $settings['menu_list'] as $list ) {
+                    // Initialize default values
+                    $link = isset($list['link']['url']) ? esc_url($list['link']['url']) : '';
+                    $is_link = isset($list['is_link']) && $list['is_link'] === 'yes';
+                    $target = isset($list['link']['is_external']) && $list['link']['is_external'] ? ' target="_blank"' : ' target="_self"';
+                    $rel = isset($list['link']['nofollow']) && $list['link']['nofollow'] ? ' rel="nofollow"' : '';
+                    
+                    $link_open = '';
+                    $link_close = '';
+                    
+                    if ( $is_link && !empty($link) ) {
+                        $link_open = '<a href="' . $link . '"' . $target . $rel . '>';
+                        $link_close = '</a>';
                     }
-                }
-                ?>
-            </div>
+
+                    echo wp_kses_post($link_open);
+                        echo '<span class="trad-menu-list-item" data-page="' . esc_attr( isset($list['price']) ? $list['price'] : '' ) . '">' . esc_html( isset($list['title']) ? $list['title'] : '' ) . '</span>';
+                    echo wp_kses_post($link_close);
+                      }
+                 }
+              ?>
+             </div>
         </div>
         <?php
     }
