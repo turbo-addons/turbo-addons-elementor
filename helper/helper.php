@@ -98,7 +98,8 @@ function get_widget_lists() {
         'food-menu'                   => 'food-menu.php',                         // Food Menu widget
         'coupon-code'                 => 'coupon-code.php',                     // Coupon Code widget 
         'single-testimonial'          => 'single-testimonial.php',       // Single testimonial widget
-        'data-table'                  => 'data-table.php',
+        'data-table'                  => 'data-table.php',                       // data table widget
+        'icon_card'                   => 'Icon_Card.php',                         // icon card widget
     ];
 }
 
