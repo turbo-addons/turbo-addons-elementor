@@ -1,7 +1,4 @@
 <?php
-
-namespace TurboAddons\Widgets;
-
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
@@ -800,4 +797,4 @@ class TRAD_Icon_Card extends Widget_Base {
 
 }
 
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type(new \TurboAddons\Widgets\TRAD_Icon_Card());
+\Elementor\Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Icon_Card());

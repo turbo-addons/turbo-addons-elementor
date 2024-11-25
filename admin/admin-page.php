@@ -158,7 +158,8 @@ function turbo_addons_admin_page() {
                                 'coupon-code',
                                 'single-testimonial',
                                 'data-table',
-                                'icon_card', 
+                                'icon_card',
+                                'image_icon_card' 
                             ];
                         }
 
@@ -196,7 +197,8 @@ function turbo_addons_admin_page() {
                             'coupon-code'              => 'Coupon Code',
                             'single-testimonial'       => 'Single Testimonial',
                             'data-table'               => 'Data Table',
-                            'icon_card' => 'Icon Card', 
+                            'icon_card'                => 'Icon Card', 
+                            'image_icon_card'          => 'Image Icon Card',
                         ];
 
                         // Display the widgets

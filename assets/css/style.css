@@ -333,4 +333,14 @@ background:linear-gradient(180deg, #CC81FB 0%, #8F76FA 100%)
     background:linear-gradient(180deg, #2E3192 0%, #4549c7 100%)
 }
 
-    
+/* image icon card// */
+.eagrid-item {
+    display: flex; /* Ensures justify-content works */
+}
+.eaapp-icon-image {
+    display: flex;
+    align-items: center; /* Optional: For vertical alignment */
+}
+.eaapp-icon-image {
+    text-align: center;
+}
