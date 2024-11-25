@@ -1421,7 +1421,16 @@ class Trad_Data_Table extends Widget_Base {
                                     $link_target = $item['trad_btn_links']['is_external'] ? ' target="_blank"' : ''; // Check if "open in new tab" is selected
                                     $link_nofollow = $item['trad_btn_links']['nofollow'] ? ' rel="nofollow"' : ''; // Check if "nofollow" is selected
                                     
-                                    echo "<td><div class='trad_data_table_content'><a href='" . esc_url( $item['trad_btn_links']['url'] ) . "' class='btn trad_data_table_custom_btn'{$link_target}{$link_nofollow}>" . esc_html( $item['trad_btn_title'] ) . "</a></div></td>";
+                                    //echo "<td><div class='trad_data_table_content'><a href='" . esc_url( $item['trad_btn_links']['url'] ) . "' class='btn trad_data_table_custom_btn'{$link_target}{$link_nofollow}>" . esc_html( $item['trad_btn_title'] ) . "</a></div></td>";
+                                    
+                                    echo sprintf(
+                                        "<td><div class='trad_data_table_content'><a href='%s' class='btn trad_data_table_custom_btn'%s%s>%s</a></div></td>",
+                                        esc_url( $item['trad_btn_links']['url'] ),
+                                        !empty( $link_target ) ? ' ' . esc_attr( $link_target ) : '',
+                                        !empty( $link_nofollow ) ? ' ' . esc_attr( $link_nofollow ) : '',
+                                        esc_html( $item['trad_btn_title'] )
+                                    );
+                                    
                                 }
                             }
                             // Close row if condition is 'row'
