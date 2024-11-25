@@ -200,6 +200,7 @@ final class TRAD_Turbo_Addons {
                 'coupon-code',
                 'single-testimonial',
                 'data-table',
+                'photo-stack',
             ];
         }
 

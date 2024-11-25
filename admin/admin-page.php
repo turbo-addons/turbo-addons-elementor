@@ -158,6 +158,7 @@ function turbo_addons_admin_page() {
                                 'coupon-code',
                                 'single-testimonial',
                                 'data-table',
+                                'photo-stack',
                             ];
                         }
 
@@ -195,6 +196,7 @@ function turbo_addons_admin_page() {
                             'coupon-code'              => 'Coupon Code',
                             'single-testimonial'       => 'Single Testimonial',
                             'data-table'               => 'Data Table',
+                            'photo-stack'              => 'Photo Stack',
                         ];
 
                         // Display the widgets
