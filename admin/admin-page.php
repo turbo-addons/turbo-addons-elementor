@@ -159,7 +159,8 @@ function turbo_addons_admin_page() {
                                 'single-testimonial',
                                 'data-table',
                                 'icon_card',
-                                'image_icon_card' 
+                                'image_icon_card' ,
+                                'copy-right-footer' ,
                             ];
                         }
 
@@ -199,6 +200,7 @@ function turbo_addons_admin_page() {
                             'data-table'               => 'Data Table',
                             'icon_card'                => 'Icon Card', 
                             'image_icon_card'          => 'Image Icon Card',
+                            'copy-right-footer'        => 'Copy Right ',
                         ];
 
                         // Display the widgets
