@@ -1062,7 +1062,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
                     <?php
                     //----------------Image
                     if( !empty( $settings['image']['url'] ) ) {
-                        echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' );
+                        echo wp_kses_post(Group_Control_Image_Size::get_attachment_image_html($settings, 'thumbnail', 'image'));
                     }
                      ?>
                 </div>
