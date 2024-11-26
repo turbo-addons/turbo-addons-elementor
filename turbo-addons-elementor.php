@@ -200,7 +200,8 @@ final class TRAD_Turbo_Addons {
                 'coupon-code',
                 'single-testimonial',
                 'data-table',
-                'icon_card', 
+                'icon_card',
+                'image_icon_card',
             ];
         }
 

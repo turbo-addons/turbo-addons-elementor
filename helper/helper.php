@@ -99,7 +99,8 @@ function get_widget_lists() {
         'coupon-code'                 => 'coupon-code.php',                     // Coupon Code widget 
         'single-testimonial'          => 'single-testimonial.php',       // Single testimonial widget
         'data-table'                  => 'data-table.php',                       // data table widget
-        'icon_card'                   => 'Icon_Card.php',                         // icon card widget
+        'icon_card'                   => 'Icon_Card.php',  
+        'image_icon_card'             => 'image_icon_card.php',                       // icon card widget
     ];
 }
 
@@ -191,5 +192,11 @@ function trad_enqueue_scripts_styles() {
     // Data Table
     wp_enqueue_style( 'data-table-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/data-table.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/data-table.css' ), 'all' );
 
+    //icon card
+    wp_enqueue_style( 'Icon_Card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/Icon_Card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/Icon_Card.css' ), 'all' );
+    
+    //image-icon-card
+
+    wp_enqueue_style( 'image_icon_card_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image_icon_card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image_icon_card.css' ), 'all' );
     
 }
