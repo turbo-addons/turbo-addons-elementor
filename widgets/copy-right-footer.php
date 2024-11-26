@@ -142,7 +142,7 @@ class TRAD_Copy_Right extends Widget_Base {
         $rights_text = !empty($settings['rights_text']) ? $settings['rights_text'] : esc_html__('All Rights Reserved.', 'turbo-addons-elementor');
         ?>
         <div class="trad-footer-copy-right">
-            &copy; <?php echo esc_html(date('Y')); ?> <?php echo esc_html($company_name); ?>. <?php echo esc_html($rights_text); ?>
+            &copy; <?php echo esc_html(gmdate('Y')); ?> <?php echo esc_html($company_name); ?>. <?php echo esc_html($rights_text); ?>
         </div>
         <?php
     }
