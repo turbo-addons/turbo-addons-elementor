@@ -160,6 +160,7 @@ function turbo_addons_admin_page() {
                                 'data-table',
                                 'photo-stack',
                                 'debit-card',
+                                'visitor-track',
                             ];
                         }
 
@@ -199,6 +200,7 @@ function turbo_addons_admin_page() {
                             'data-table'               => 'Data Table',
                             'photo-stack'              => 'Photo Stack',
                             'debit-card'               => 'Banking Card',
+                            'visitor-track'            => 'Visitor Track',
                         ];
 
                         // Display the widgets

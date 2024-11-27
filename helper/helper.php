@@ -101,6 +101,7 @@ function get_widget_lists() {
         'data-table'                  => 'data-table.php',                      // Data Table Widget
         'photo-stack'                 => 'photo-stack.php',                     // Photo Stack Widget
         'debit-card'                  => 'debit-card.php',                      // Debit Card Widget
+        'visitor-track'               => 'visitor-track.php',                       // Visitor Track Widget
     ];
 }
 
@@ -196,6 +197,6 @@ function trad_enqueue_scripts_styles() {
     wp_enqueue_style( 'photo-stack-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/photo-stack.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/photo-stack.css' ), 'all' );
     // Debit Card
     wp_enqueue_style( 'debit-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/debit-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/debit-card.css' ), 'all' );
-
-    
+    // Visitor Track
+    wp_enqueue_style( 'visitor-track-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/visitor-track.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/visitor-track.css' ), 'all' );  
 }

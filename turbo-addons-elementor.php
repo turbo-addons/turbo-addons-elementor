@@ -63,6 +63,9 @@ final class TRAD_Turbo_Addons {
         } else {
             add_action( 'admin_notices', [ $this, 'trad_admin_notice_missing_main_plugin' ] );
         }
+
+        // Hook for visitor count tracking
+        add_action('wp_head', [$this, 'trad_track_visitor_count']);
     }
 
     /**
@@ -202,6 +205,7 @@ final class TRAD_Turbo_Addons {
                 'data-table',
                 'photo-stack',
                 'debit-card',
+                'visitor-track',
             ];
         }
 
@@ -260,6 +264,48 @@ final class TRAD_Turbo_Addons {
         }
     }
 
+    // Method to track visitor count
+    public function trad_track_visitor_count() {
+        // Track visitor count for single post/page
+        if ( is_single() || is_page() ) {
+            $post_id = get_the_ID();
+    
+            // Check if the cookie for this post is set
+            if (!isset($_COOKIE['trad_visited_' . $post_id])) {
+                $visitor_count = get_post_meta( $post_id, 'trad_visitor_count', true );
+    
+                // Initialize visitor count if it's not set
+                if ( !$visitor_count ) {
+                    $visitor_count = 0;
+                }
+    
+                // Increment the visitor count
+                $visitor_count++;
+    
+                // Update the visitor count in post meta
+                update_post_meta( $post_id, 'trad_visitor_count', $visitor_count );
+    
+                // Set a cookie for this visit (12 hours duration)
+                setcookie('trad_visited_' . $post_id, '1', time() + 43200, COOKIEPATH, COOKIE_DOMAIN);
+            }
+        }
+    
+        // Track total site visitor count
+        if (!isset($_COOKIE['trad_visited_site'])) {
+            // Get the current total number of visitors
+            $total_visitors = get_option('trad_total_website_visitors', 0);
+    
+            // Increment the visitor count
+            $total_visitors++;
+    
+            // Update the total visitor count in WordPress options
+            update_option('trad_total_website_visitors', $total_visitors);
+    
+            // Set a cookie for this visit (12 hours duration)
+            setcookie('trad_visited_site', '1', time() + 43200, COOKIEPATH, COOKIE_DOMAIN);
+        }
+    }
+    
     /**
      * Admin Notice for Missing Elementor
      * @since 1.0.0
