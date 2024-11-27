@@ -90,16 +90,17 @@ function get_widget_lists() {
         'info-box'                    => 'info-box.php',                           // Info box Widget
         'business-hour'               => 'business-hour.php',                 // Business hour Widget
         'carousel'                    => 'carousel.php',                           // Carousel Widget 
-        'call-to-action'              => 'call-to-action.php',               // Call to action Widget
-        'accordion'                   => 'accordion.php',                         // Accordion Widget
-        'tooltip'                     => 'tooltip.php',                             // Tooltip Widget
-        'floating-effect'             => 'floating-effect.php',             // Image floating Widget 
-        'image-overlay-effects'       => 'image-overlay-effects.php', // Image overlay effects widget
-        'food-menu'                   => 'food-menu.php',                         // Food Menu widget
+        'call-to-action'              => 'call-to-action.php',                  // Call to action Widget
+        'accordion'                   => 'accordion.php',                       // Accordion Widget
+        'tooltip'                     => 'tooltip.php',                         // Tooltip Widget
+        'floating-effect'             => 'floating-effect.php',                 // Image floating Widget 
+        'image-overlay-effects'       => 'image-overlay-effects.php',           // Image overlay effects widget
+        'food-menu'                   => 'food-menu.php',                       // Food Menu widget
         'coupon-code'                 => 'coupon-code.php',                     // Coupon Code widget 
-        'single-testimonial'          => 'single-testimonial.php',       // Single testimonial widget
-        'data-table'                  => 'data-table.php',               // Data Table Widget
-        'photo-stack'                 => 'photo-stack.php',              // Photo Stack Widget
+        'single-testimonial'          => 'single-testimonial.php',              // Single testimonial widget
+        'data-table'                  => 'data-table.php',                      // Data Table Widget
+        'photo-stack'                 => 'photo-stack.php',                     // Photo Stack Widget
+        'debit-card'                  => 'debit-card.php',                      // Debit Card Widget
     ];
 }
 
@@ -193,6 +194,8 @@ function trad_enqueue_scripts_styles() {
 
     // Photo Stack
     wp_enqueue_style( 'photo-stack-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/photo-stack.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/photo-stack.css' ), 'all' );
+    // Debit Card
+    wp_enqueue_style( 'debit-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/debit-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/debit-card.css' ), 'all' );
 
     
 }

@@ -159,6 +159,7 @@ function turbo_addons_admin_page() {
                                 'single-testimonial',
                                 'data-table',
                                 'photo-stack',
+                                'debit-card',
                             ];
                         }
 
@@ -197,6 +198,7 @@ function turbo_addons_admin_page() {
                             'single-testimonial'       => 'Single Testimonial',
                             'data-table'               => 'Data Table',
                             'photo-stack'              => 'Photo Stack',
+                            'debit-card'               => 'Banking Card',
                         ];
 
                         // Display the widgets

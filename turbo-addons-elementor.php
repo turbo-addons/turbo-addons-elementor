@@ -201,6 +201,7 @@ final class TRAD_Turbo_Addons {
                 'single-testimonial',
                 'data-table',
                 'photo-stack',
+                'debit-card',
             ];
         }
 
