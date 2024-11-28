@@ -108,7 +108,7 @@ class TRAD_Fancy_Card extends Widget_Base {
                 'label' => esc_html__( 'Button URL', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::URL,
                 'default' => [
-                    'url' => '',
+                    'url' => '#',
                 ],
             ]
         );

@@ -1,21 +1,31 @@
-.trad-single-testimonial.trad-testimonial-style--default .trad-testimonial-thumb {
-    margin-bottom: 25px;
+.trad-single-testimonial-slider{
+    background-color: #e2e2e2;
+    padding: 20px;
 }
-.trad-single-testimonial.trad-testimonial-style--default .trad-testimonial-text p {
+.trad-testimonial-thumb {
+    margin-bottom: 5px;
+    border-radius: 50%;
+}
+.trad-single-testimonial
+.trad-testimonial-style--default 
+.trad-testimonial-text p {
     color: #424242; 
     font-size: 18px; 
     line-height: 32px; 
     font-style: italic;
 }
-.trad-single-testimonial.trad-testimonial-style--default .trad-testimonial-thumb {
+.trad-single-testimonial
+.trad-testimonial-style--default 
+.trad-testimonial-thumb {
     display: inline-block;
     margin-bottom: 20px;
 }
-.trad-single-testimonial.trad-testimonial-style--default .trad-testimonial-thumb img {
+.trad-single-testimonial
+.trad-testimonial-style--default .trad-testimonial-thumb img {
     width: 80px;
     height: 80px;
     display: block;
-    border-radius: 50%;
+    border-radius: 50% !important;
 }
 .trad-single-testimonial.trad-testimonial-style--default .trad-testimonial-author {
     margin: 20px 0;
@@ -26,7 +36,6 @@
 }
 .trad-single-testimonial.trad-testimonial-style--default .trad-testimonial-rating {
     font-size: 12px; 
-    color: #ff4312; 
     margin-bottom: 15px;
 }
 .trad-single-testimonial.trad-testimonial-style--default .trad-author-name span {
@@ -56,22 +65,21 @@
 .trad-author-location {
     display: block;
 }
-.trad-testimonial-rating {
-    display: flex; /* Use flexbox to align items horizontally */
-    justify-content: center; /* Optional: Aligns the stars to the center */
-}
-
-.trad-testimonial-star, svg {
-    display: inline-block !important; /* Ensures the stars display horizontally */
+.trad-testimonial-rating>.elementor-icon {
+    display: flex;
+    justify-content: center; 
 }
 
 .trad-testimonial-star {
-    font-size: 24px; /* Optional: Adjust size of the stars */
-    color: #f39c12; /* Optional: Change color of stars */
+    font-size: 20px; 
+    color: #f39c12; 
 }
 
-.trad-testimonial-text > .elementor-icon i, .elementor-icon svg {
-    display: inline-block;
+.trad-testimonial-text> .elementor-icon{
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
 
 

@@ -161,6 +161,10 @@ function turbo_addons_admin_page() {
                                 'photo-stack',
                                 'debit-card',
                                 'visitor-track',
+                                'icon_card',
+                                'image_icon_card' ,
+                                'copy-right-footer' ,
+                                'read-more',
                             ];
                         }
 
@@ -200,7 +204,11 @@ function turbo_addons_admin_page() {
                             'data-table'               => 'Data Table',
                             'photo-stack'              => 'Photo Stack',
                             'debit-card'               => 'Banking Card',
-                            'visitor-track'            => 'Visitor Track',
+                            'visitor-track'            => 'Visitor Counter',
+                            'icon_card'                => 'Icon Card', 
+                            'image_icon_card'          => 'Image Icon Card',
+                            'copy-right-footer'        => 'Copy Right ',
+                            'read-more'                => 'Read More',
                         ];
 
                         // Display the widgets

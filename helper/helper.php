@@ -22,12 +22,6 @@ function get_promotion_widgets_data() {
             'icon' => 'eicon-post-list',
             'categories' => '["' . $category . '"]',
         ],
-        [
-            'name' => 'trad-resume-builder',
-            'title' => __('Resume Builder', 'turbo-addons-elementor'),
-            'icon' => 'eicon-person',
-            'categories' => '["' . $category . '"]',
-        ],
         // Add additional promotion widgets here
     ];
 }
@@ -76,8 +70,8 @@ function get_widget_lists() {
         'popular-post'                => 'popular-post.php',                   // Popular Post Widget
         'preview-card'                => 'preview-card.php',                   // Preview card widget
         'pricing-table'               => 'pricing-table.php',                 // Pricing Table Widget
-        'animated_text_effects'       => 'animated_text_effects.php', // Animated Text Widget
-        'icon-button'                 => 'icon-button.php',                     // Section shape divider
+        'animated_text_effects'       => 'animated_text_effects.php',         // Animated Text Widget
+        'icon-button'                 => 'icon-button.php',                  // Section shape divider
         'section-shape-divider'       => 'section-shape-divider.php', // Section Shape Divider Widget
         'countdown-timer'             => 'countdown-timer.php',             // Countdown timer Widget
         'social-bar'                  => 'social-bar.php',                       // Social bar Widget
@@ -102,6 +96,10 @@ function get_widget_lists() {
         'photo-stack'                 => 'photo-stack.php',                     // Photo Stack Widget
         'debit-card'                  => 'debit-card.php',                      // Debit Card Widget
         'visitor-track'               => 'visitor-track.php',                       // Visitor Track Widget
+        'icon_card'                   => 'Icon_Card.php',                          //icon card Widget
+        'image_icon_card'             => 'image_icon_card.php',                   // icon card widget
+        'copy-right-footer'           => 'copy-right-footer.php',          //Copy Right Footer Widget
+        'read-more'                    => 'read-more.php'                          //Read More Widget
     ];
 }
 
@@ -199,4 +197,14 @@ function trad_enqueue_scripts_styles() {
     wp_enqueue_style( 'debit-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/debit-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/debit-card.css' ), 'all' );
     // Visitor Track
     wp_enqueue_style( 'visitor-track-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/visitor-track.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/visitor-track.css' ), 'all' );  
+    //icon card
+    wp_enqueue_style( 'Icon_Card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/Icon_Card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/Icon_Card.css' ), 'all' );
+    
+    //image-icon-card
+    wp_enqueue_style( 'image_icon_card_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image_icon_card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image_icon_card.css' ), 'all' );
+
+    // Read More
+    wp_enqueue_style( 'trad-read-more_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/read-more.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/read-more.css' ), 'all' );
+    wp_enqueue_script( 'trad-read-more-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/readMore.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+    
 }
