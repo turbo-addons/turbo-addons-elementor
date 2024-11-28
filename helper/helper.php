@@ -22,12 +22,6 @@ function get_promotion_widgets_data() {
             'icon' => 'eicon-post-list',
             'categories' => '["' . $category . '"]',
         ],
-        [
-            'name' => 'trad-resume-builder',
-            'title' => __('Resume Builder', 'turbo-addons-elementor'),
-            'icon' => 'eicon-person',
-            'categories' => '["' . $category . '"]',
-        ],
         // Add additional promotion widgets here
     ];
 }
@@ -90,15 +84,18 @@ function get_widget_lists() {
         'info-box'                    => 'info-box.php',                           // Info box Widget
         'business-hour'               => 'business-hour.php',                 // Business hour Widget
         'carousel'                    => 'carousel.php',                           // Carousel Widget 
-        'call-to-action'              => 'call-to-action.php',               // Call to action Widget
-        'accordion'                   => 'accordion.php',                         // Accordion Widget
-        'tooltip'                     => 'tooltip.php',                             // Tooltip Widget
-        'floating-effect'             => 'floating-effect.php',              // Image floating Widget 
-        'image-overlay-effects'       => 'image-overlay-effects.php', // Image overlay effects widget
-        'food-menu'                   => 'food-menu.php',                         // Food Menu widget
+        'call-to-action'              => 'call-to-action.php',                  // Call to action Widget
+        'accordion'                   => 'accordion.php',                       // Accordion Widget
+        'tooltip'                     => 'tooltip.php',                         // Tooltip Widget
+        'floating-effect'             => 'floating-effect.php',                 // Image floating Widget 
+        'image-overlay-effects'       => 'image-overlay-effects.php',           // Image overlay effects widget
+        'food-menu'                   => 'food-menu.php',                       // Food Menu widget
         'coupon-code'                 => 'coupon-code.php',                     // Coupon Code widget 
-        'single-testimonial'          => 'single-testimonial.php',       // Single testimonial widget
-        'data-table'                  => 'data-table.php',                       // data table widget
+        'single-testimonial'          => 'single-testimonial.php',              // Single testimonial widget
+        'data-table'                  => 'data-table.php',                      // Data Table Widget
+        'photo-stack'                 => 'photo-stack.php',                     // Photo Stack Widget
+        'debit-card'                  => 'debit-card.php',                      // Debit Card Widget
+        'visitor-track'               => 'visitor-track.php',                       // Visitor Track Widget
         'icon_card'                   => 'Icon_Card.php',                          //icon card Widget
         'image_icon_card'             => 'image_icon_card.php',                   // icon card widget
         'copy-right-footer'           => 'copy-right-footer.php',          //Copy Right Footer Widget
@@ -194,6 +191,12 @@ function trad_enqueue_scripts_styles() {
     // Data Table
     wp_enqueue_style( 'data-table-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/data-table.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/data-table.css' ), 'all' );
 
+    // Photo Stack
+    wp_enqueue_style( 'photo-stack-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/photo-stack.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/photo-stack.css' ), 'all' );
+    // Debit Card
+    wp_enqueue_style( 'debit-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/debit-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/debit-card.css' ), 'all' );
+    // Visitor Track
+    wp_enqueue_style( 'visitor-track-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/visitor-track.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/visitor-track.css' ), 'all' );  
     //icon card
     wp_enqueue_style( 'Icon_Card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/Icon_Card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/Icon_Card.css' ), 'all' );
     

@@ -4,7 +4,7 @@ Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins
 Requires at least: 3.0  
 Tested up to: 6.7  
 Requires PHP: 7.4  
-Stable tag: 1.5.3  
+Stable tag: 1.5.4  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -19,9 +19,9 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **37 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **42 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>29 FREE ADVANCED WIDGETS:</h4>
+<h4>34 FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -52,7 +52,11 @@ Turbo Addons includes **37 (more are coming) highly customizable widgets** for E
     <li><a target="_blank" href="#"><strong>Single Testimonial –</strong></a>  Showcase individual testimonials from your satisfied customers in a sleek and professional layout. Customize the design to match your website's theme and highlight key reviews to build trust and credibility with your audience. Perfect for promoting client satisfaction and boosting conversions.</li>
     <li><a target="_blank" href="#"><strong>Data Table –</strong></a> A dynamic and customizable table widget that allows users to efficiently organize and display data in table format with ease. Perfect for showcasing structured information in a clean, professional layout.</li>
     <li><a target="_blank" href="#"><strong>Icon Card –</strong></a> The Icon Card Widget lets you create customizable cards with icons, titles, descriptions, and buttons, offering flexible design options and responsive controls.</li>
-    
+    <li><a target="_blank" href="#"><strong>Photo Stack –</strong></a> The Photo Stack Widget enables you to display stunning images with creative hover effects, captions, and customizable layouts, making it perfect for portfolios and galleries</li>
+    <li><a target="_blank" href="#"><strong>Image Icon Card –</strong></a> The Image Icon Card Widget combines images with icons to create visually appealing cards, allowing you to add titles, descriptions, and buttons for interactive and engaging content</li>
+    <li><a target="_blank" href="#"><strong>Read More –</strong></a>  The Read More Widget lets you display text previews with a "Read More" button, ideal for managing lengthy content with collapsible or expandable sections</li>
+    <li><a target="_blank" href="#"><strong>Copy Right –</strong></a> The Copy Right Widget provides an easy way to add copyright notices to your website, with options for styling and dynamic year update </li>
+    <li><a target="_blank" href="#"><strong>Visitor Counter –</strong></a> The Visitor Counter Widget tracks and displays the number of visitors to your website in a stylish counter, with customizable layouts and animation effects</li>
 </ul>
 
 <h4>8 Pro Features(more are coming): </h4>
@@ -110,9 +114,18 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ## Changelog
 
+### Version 1.5.4
+
+   1. Add 5 new widgets 
+      - Photo Stack, 
+      - Image Icon Card, 
+      - Read More, 
+      - Copy Right and 
+      - Visitor Counter
+
 ### Version 1.5.3 
 
-   1. Add 2 new widgets - Dta Table, and Icon Card
+   1. Add 2 new widgets - Data Table, and Icon Card
    2. Bug fixed and ui improve on single testimonial widgets.
 
 ### Version 1.5.2  
