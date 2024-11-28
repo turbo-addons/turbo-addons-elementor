@@ -202,7 +202,8 @@ final class TRAD_Turbo_Addons {
                 'data-table',
                 'icon_card',
                 'image_icon_card',
-                'copy-right-footer'
+                'copy-right-footer',
+                'read-more',
             ];
         }
 
