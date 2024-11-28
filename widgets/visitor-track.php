@@ -224,6 +224,34 @@ class Trad_Visitor_Track extends Widget_Base {
             ]
         );
 
+        // Text Align Control for Total Website Visitor Text
+        $this->add_control(
+            'trad_total_website_visitor_text_align',
+            [
+                'label' => __('Text Alignment', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => __('Left', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => __('Center', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => __('Right', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center', // Default alignment
+                'selectors' => [
+                    '{{WRAPPER}} .trad-total-website-visitor' => 'text-align: {{VALUE}};',
+                ],
+            ]
+        );
+
+
         // Margin Control for Total Website Visitor Text
         $this->add_control(
             'trad_total_website_visitor_margin',
@@ -291,6 +319,33 @@ class Trad_Visitor_Track extends Widget_Base {
             [
                 'name' => 'trad_total_page_visitor_typography',
                 'selector' => '{{WRAPPER}} .trad-total-page-visitor', // Targeting the class
+            ]
+        );
+
+        // Text Align Control for Total Page Visitor Text
+        $this->add_control(
+            'trad_total_page_visitor_text_align',
+            [
+                'label' => __('Text Alignment', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => __('Left', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => __('Center', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => __('Right', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center', // Default alignment
+                'selectors' => [
+                    '{{WRAPPER}} .trad-total-page-visitor' => 'text-align: {{VALUE}};',
+                ],
             ]
         );
 
