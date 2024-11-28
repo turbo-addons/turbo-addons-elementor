@@ -19,9 +19,9 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **42+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **40+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>35 FREE ADVANCED WIDGETS:</h4>
+<h4>34 FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -57,7 +57,6 @@ Turbo Addons includes **42+ (more are coming) highly customizable widgets** for 
     <li><a target="_blank" href="#"><strong>Read More –</strong></a>  The Read More Widget lets you display text previews with a "Read More" button, ideal for managing lengthy content with collapsible or expandable sections</li>
     <li><a target="_blank" href="#"><strong>Copy Right –</strong></a> The Copy Right Widget provides an easy way to add copyright notices to your website, with options for styling and dynamic year update </li>
     <li><a target="_blank" href="#"><strong>Banking Card –</strong></a> The Banking card widgets designed for showing virtual Debit Credit Card like Master, Visa, Paypal etc</li>
-    <li><a target="_blank" href="#"><strong>Visitor Counter –</strong></a> The Visitor Counter Widget tracks and displays the number of visitors to your website in a stylish counter, with customizable layouts and animation effects</li>
 </ul>
 
 <h4>8 Pro Features(more are coming): </h4>
@@ -117,13 +116,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ### Version 1.5.4
 
-   1. Add 6 new widgets 
+   1. Add 5 new widgets 
       - Photo Stack, 
       - Image Icon Card, 
       - Read More,
       - Banking Card, 
-      - Copy Right and 
-      - Visitor Counter
+      - Copy Right
 
 ### Version 1.5.3 
 
