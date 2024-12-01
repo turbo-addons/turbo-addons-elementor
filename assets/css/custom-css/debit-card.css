@@ -19,12 +19,9 @@
     border-radius: 15px;
   }
 
-  /* .trad-banking-debit-card-animation-rotate {
-    animation: rotate 10s infinite;
-  } */
   
-  .trad-banking-debit-card .trad-banking-debit-face {
-    position: absolute;
+.trad-banking-debit-face {
+    position: relative;
     top: 0;
     left: 0;
     width: 100%;
@@ -35,114 +32,47 @@
     backdrop-filter: preserve-3d;
     transition: 1s;
   }
+  .trad-bank-card-header{
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    top: 20px;
+    flex-direction: row-reverse;
+    margin-bottom: 30px;
+}
   
-  /* .trad-banking-debit-card .trad-banking-debit-face.trad-banking-debit-front:before {
-    content: "";
-    position: absolute;
-    bottom: 40px;
-    right: 40px;
-    width: 60px;
-    height: 60px;
-    background: #e00d0d;
-    border-radius: 50%;
-    opacity: 0.5;
+  .trad-debit-chip-num-exp{
+    position: relative;
+    width: 100%;
+    align-items:start;
+    justify-content: start;
+    flex-direction: row;
+    padding-left: 20px;
+  
   }
   
-  .trad-banking-debit-card .trad-banking-debit-face.trad-banking-debit-front:after {
-    content: "";
-    position: absolute;
-    bottom: 40px;
-    right: 80px;
-    width: 60px;
-    height: 60px;
-    background: #ffce00;
-    border-radius: 50%;
-    opacity: 0.7;
-  } */
-  
-  /* .trad-banking-debit-card .trad-banking-debit-face.trad-banking-debit-front .trad-banking-debit-debit {
-    position: absolute;
-    left: 20px;
-    top: 30px;
-    color: white;
-    font-weight: 500;
+  .trad-banking-debit-chip {
+   position: relative;
   }
   
-  .trad-banking-debit-card .trad-banking-debit-face.trad-banking-debit-front .trad-banking-debit-bank {
-    position: absolute;
-    right: 40px;
-    top: 30px;
-    color: #fff;
-    font-weight: 700;
-    font-style: italic;
-    font-size: 24px;
-  } */
-  
-  .trad-banking-debit-card .trad-banking-debit-face.trad-banking-debit-front .trad-banking-debit-chip {
-    position: absolute;
-    top: 81px;
-    left: 24px;
-    max-width: 60px;
-  }
-
-  /* .trad-banking-debit-chip-animation-texture {
-    animation: texture 7s infinite alternate;
-  } */
-  
-  .trad-banking-debit-card .trad-banking-debit-face.trad-banking-debit-front .trad-banking-debit-number {
-    position: absolute;
-    bottom: 120px;
-    left: 24px;
-    color: white;
-    font-weight: 500;
-    letter-spacing: 3px;
-    font-size: 18px;
-    text-shadow: 0 2px 1px #0a0a0a;
-    font-family: "Orbitron", sans-serif;
+  .trad-banking-debit-number {
+    position: relative;
+    top: -20px;
   }
 
   .trad-banking-debit-valid-text {
-    position: absolute;
-    bottom: 92px;
-    left: 26px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    font-weight: 300;
-    line-height: 1em;
-    text-align: right;
-  }
+    position: relative;
+    top: -30px;
+     }
   
   .trad-banking-debit-valid {
-    position: absolute;
-    bottom: 71px;
-    left: 26px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    font-weight: 300;
-    line-height: 1em;
-    text-align: right;
+   position: relative;
+   top: -55px;
   }
-  
-  .trad-banking-debit-valid span:last-child {
-    margin-left: 20px;
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: 2px;
-  }
-  
-  .trad-banking-debit-card .trad-banking-debit-face.trad-banking-debit-front .trad-banking-debit-cardHolder {
-    position: absolute;
-    bottom: 40px;
-    left: 26px;
-    color: white;
-    font-weight: 400;
-    font-size: 16px;
-    letter-spacing: 2px;
-  }
+
 
 /* Animation */
 @keyframes rotate {
@@ -183,24 +113,15 @@
 	}
 }
 
-.trad-bank-card-header{
-    width: 100%;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    top: 20px;
-    flex-direction: row-reverse;
-}
+
 
 .trad-bank-card-footer{
-  width: 100%;
-  position: relative;
+  position: absolute;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   padding: 0 20px;
-  top: 20px;
-  flex-direction: row;
+  width: 100%;
+  bottom:0px;
+ 
 }

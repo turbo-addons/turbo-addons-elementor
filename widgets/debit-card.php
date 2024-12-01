@@ -313,7 +313,7 @@ class Trad_Debit_Card extends Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 180,
+                    'size' => 0,
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-banking-debit-cardHolder' => 'transform: translateY({{SIZE}}{{UNIT}});',
@@ -341,7 +341,7 @@ class Trad_Debit_Card extends Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 160,
+                    'size' => 0,
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-banking-debit-card-logo' => 'transform: translate({{trad_bank_debit_logo_horizontal_position.SIZE}}{{trad_bank_debit_logo_horizontal_position.UNIT}}, {{SIZE}}{{UNIT}});',
@@ -369,7 +369,7 @@ class Trad_Debit_Card extends Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 417,
+                    'size' => 0,
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-banking-debit-card-logo' => 'transform: translate({{SIZE}}{{UNIT}}, {{trad_bank_debit_logo_vertical_position.SIZE}}{{trad_bank_debit_logo_vertical_position.UNIT}});',
@@ -396,10 +396,10 @@ class Trad_Debit_Card extends Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 81, // Default top position
+                    'size' => 0, // Default top position
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-banking-debit-chip' => 'top: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-debit-chip-num-exp img' => 'top: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -423,10 +423,10 @@ class Trad_Debit_Card extends Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 24, // Default left position
+                    'size' => 0, // Default left position
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-banking-debit-chip' => 'left: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-debit-chip-num-exp img' => 'left: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -437,7 +437,7 @@ class Trad_Debit_Card extends Widget_Base {
         $this->start_controls_section(
                 'bank_style_section',
                 [
-                    'label' => esc_html__( 'Bank', 'turbo-addons-elementor' ),
+                    'label' => esc_html__( 'Bank Name', 'turbo-addons-elementor' ),
                     'tab' => Controls_Manager::TAB_STYLE,
                 ]
         );
@@ -470,6 +470,13 @@ class Trad_Debit_Card extends Widget_Base {
                 'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em' ],
+                'default'=>[
+                    'unit' => "px",
+                    'top'=>0,
+                    'right'=>0,
+                    'bottom'=>0,
+                    'left'=>0,
+                ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-banking-debit-bank' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
@@ -493,7 +500,7 @@ class Trad_Debit_Card extends Widget_Base {
         $this->start_controls_section(
             'card_style_section',
             [
-                'label' => esc_html__( 'Card', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Card Name', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -526,6 +533,13 @@ class Trad_Debit_Card extends Widget_Base {
                 'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em' ],
+                'default'=>[
+                    'unit' => "px",
+                    'top'=>0,
+                    'right'=>0,
+                    'bottom'=>0,
+                    'left'=>0,
+                ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-banking-debit-debit' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
@@ -723,7 +737,7 @@ class Trad_Debit_Card extends Widget_Base {
         $this->start_controls_section(
             'card_holder_style_section',
             [
-                'label' => esc_html__( 'Card Holder', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Card Holder Name', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
