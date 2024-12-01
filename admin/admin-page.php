@@ -181,7 +181,7 @@ function turbo_addons_admin_page() {
                             'animated_text_effects'    => 'Text Animation', 
                             'icon-button'              => 'Icon Button',              
                             'section-shape-divider'    => 'Shape Divider', 
-                            'countdown-timer'          => 'Turbo Timer',      
+                            'countdown-timer'          => 'Count Down',      
                             'social-bar'               => 'Social Bar',                 
                             'review-star'              => 'Review Star',               
                             'most-top-bar'             => 'Top Bar',             
