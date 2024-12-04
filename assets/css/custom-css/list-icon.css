@@ -1,0 +1,27 @@
+.trad-icon-list-container .trad-icon-list-content {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+.trad-icon-list-container .trad-icon-list-content li,
+.trad-icon-list-container .trad-icon-list-content li a {
+    display: flex;
+    align-items: center;
+    line-height: 1.2;
+}
+.trad-icon-list-container .trad-icon-list-content .trad-icon-list-style {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 8px;
+    color: #E22B5D;
+}
+.trad-icon-list-container .trad-icon-list-content .trad-icon-list-title {
+    font-size: 20px;
+    color: #000000;
+}
+
+.trad-icon-list-style-number {
+    position: relative;
+}
