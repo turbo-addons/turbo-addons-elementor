@@ -164,7 +164,6 @@ function turbo_addons_admin_page() {
                                 'image_icon_card' ,
                                 'copy-right-footer' ,
                                 'read-more',
-                                'list-icon',
                             ];
                         }
 
@@ -208,7 +207,6 @@ function turbo_addons_admin_page() {
                             'image_icon_card'          => 'Image Icon Card',
                             'copy-right-footer'        => 'Copy Right ',
                             'read-more'                => 'Read More',
-                            'list-icon'                => 'Icon List',
                         ];
 
                         // Display the widgets
