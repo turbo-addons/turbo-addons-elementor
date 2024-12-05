@@ -57,6 +57,18 @@ function get_expert_widgets_data() {
             'icon' => 'eicon-date',
             'categories' => '["' . $category . '"]',
         ],
+        [
+            'name' => 'category-post-count',
+            'title' => __('Post Count', 'turbo-addons-elementor'),
+            'icon' => 'eicon-my-account',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'list-icon',
+            'title' => __('List Icon', 'turbo-addons-elementor'),
+            'icon' => 'eicon-checkbox',
+            'categories' => '["' . $category . '"]',
+        ],
         // Add additional expert widgets here
     ];
 }
@@ -97,7 +109,7 @@ function get_widget_lists() {
         'image_icon_card'             => 'image_icon_card.php',                   // icon card widget
         'copy-right-footer'           => 'copy-right-footer.php',          //Copy Right Footer Widget
         'read-more'                   => 'read-more.php',                          //Read More Widget
-        'list-icon'                   => 'list-icon.php',                          //Read More Widget
+      
     ];
 }
 
@@ -203,6 +215,5 @@ function trad_enqueue_scripts_styles() {
     // Read More
     wp_enqueue_style( 'trad-read-more_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/read-more.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/read-more.css' ), 'all' );
     wp_enqueue_script( 'trad-read-more-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/readMore.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
-    //list icon
-    wp_enqueue_style( 'trad-list-icon_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/list-icon.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/list-icon.css' ), 'all' );
+    
 }
