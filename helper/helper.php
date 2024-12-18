@@ -69,6 +69,36 @@ function get_expert_widgets_data() {
             'icon' => 'eicon-checkbox',
             'categories' => '["' . $category . '"]',
         ],
+        [
+            'name' => 'advance-featured-card',
+            'title' => __('Advance Fatured Card', 'turbo-addons-elementor'),
+            'icon' => 'eicon-background',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'post-list',
+            'title' => __('Post List', 'turbo-addons-elementor'),
+            'icon' => 'eicon-posts-masonry',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'post-filter',
+            'title' => __('Advance Post Filter', 'turbo-addons-elementor'),
+            'icon' => 'eicon-filter',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'image-auto-scrolling',
+            'title' => __('Image Auto Scroll', 'turbo-addons-elementor'),
+            'icon' => 'eicon-slideshow',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'pricing-table-pro',
+            'title' => __('Pricing Table Pro', 'turbo-addons-elementor'),
+            'icon' => 'eicon-price-table',
+            'categories' => '["' . $category . '"]',
+        ],
         // Add additional expert widgets here
     ];
 }
@@ -109,6 +139,7 @@ function get_widget_lists() {
         'image_icon_card'             => 'image_icon_card.php',                   // icon card widget
         'copy-right-footer'           => 'copy-right-footer.php',          //Copy Right Footer Widget
         'read-more'                   => 'read-more.php',                          //Read More Widget
+        'google-map'                  => 'google-map.php',                 // Google Map
       
     ];
 }
@@ -216,4 +247,7 @@ function trad_enqueue_scripts_styles() {
     wp_enqueue_style( 'trad-read-more_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/read-more.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/read-more.css' ), 'all' );
     wp_enqueue_script( 'trad-read-more-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/readMore.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
     
+    // Google Map
+    wp_enqueue_style( 'trad-google-map_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/google-map.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/google-map.css' ), 'all' );
+    wp_enqueue_script( 'trad-google-map-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/google-map.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 }
