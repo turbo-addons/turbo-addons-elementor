@@ -4,7 +4,7 @@ Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins
 Requires at least: 3.0  
 Tested up to: 6.7  
 Requires PHP: 7.4  
-Stable tag: 1.5.4  
+Stable tag: 1.5.5  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -19,9 +19,9 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **40+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **50 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>34 FREE ADVANCED WIDGETS:</h4>
+<h4>35 FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -57,9 +57,11 @@ Turbo Addons includes **40+ (more are coming) highly customizable widgets** for 
     <li><a target="_blank" href="#"><strong>Read More –</strong></a>  The Read More Widget lets you display text previews with a "Read More" button, ideal for managing lengthy content with collapsible or expandable sections</li>
     <li><a target="_blank" href="#"><strong>Copy Right –</strong></a> The Copy Right Widget provides an easy way to add copyright notices to your website, with options for styling and dynamic year update </li>
     <li><a target="_blank" href="#"><strong>Banking Card –</strong></a> The Banking card widgets designed for showing virtual Debit Credit Card like Master, Visa, Paypal etc</li>
+    <li><a target="_blank" href="#"><strong>Google Map –</strong></a> The Google Map Widget allows you to embed fully interactive maps into your website, with options for zoom levels, and responsive design.</li>
+
 </ul>
 
-<h4>8 Pro Features(more are coming): </h4>
+<h4>15 Pro Features(more are coming): </h4>
 <ul>
     <li><strong>Turbo Testimonial Slider Pro –</strong> Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.</li>
     <li><strong>3D Carousel Pro –</strong> A very attractive 3D carousel slider widget in Turbo Addons, allowing users to fully customize its style.</li>
@@ -69,6 +71,13 @@ Turbo Addons includes **40+ (more are coming) highly customizable widgets** for 
     <li><strong>Turbo Review Archive Pro –</strong> Display a responsive review section with multiple template options.</li>
     <li><strong>Local Date Pro –</strong> Display the current date based on the user’s local time and language.</li>
     <li><strong>Post Date Pro –</strong> Show the publication date of posts or custom post types in a customizable format and support multi language.</li>
+    <li><strong>Post List Pro –</strong> Display posts or products with clean and professional layouts, perfect for e-commerce or service listings, with advanced filtering options.</li>
+   <li><strong>List Icon Widget Pro –</strong> Create visually appealing bullet lists using custom icons and unique styling, enhancing readability and design.</li>
+   <li><strong>Polygon 3D Carousel Pro –</strong> Add a stunning polygon-shaped 3D carousel for images or content, fully customizable for creative presentations.</li>
+   <li><strong>Image Auto Scrolling Pro –</strong> Enable smooth, automatic image scrolling for banners or galleries, enhancing user engagement with dynamic visuals.</li>
+   <li><strong>Category Post Counter Pro –</strong> Dynamically display post counts within categories, helping users navigate content more effectively.</li>
+   <li><strong>Advanced Featured Card Pro –</strong> Highlight features or services using visually rich, animated cards with modern designs and flexible customization options.</li>
+   <li><strong>Advanced Pricing Table Pro –</strong> Create engaging, modern pricing tables with advanced customization features and interactive designs.</li>
 </ul>
 
 
@@ -113,6 +122,11 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.5.5
+
+   1. Add new widgets & New Features Update
+   2. Bug fixed and ui improve
 
 ### Version 1.5.4
 
