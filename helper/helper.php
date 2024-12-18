@@ -69,6 +69,36 @@ function get_expert_widgets_data() {
             'icon' => 'eicon-checkbox',
             'categories' => '["' . $category . '"]',
         ],
+        [
+            'name' => 'advance-featured-card',
+            'title' => __('Advance Fatured Card', 'turbo-addons-elementor'),
+            'icon' => 'eicon-background',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'post-list',
+            'title' => __('Post List', 'turbo-addons-elementor'),
+            'icon' => 'eicon-posts-masonry',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'post-filter',
+            'title' => __('Advance Post Filter', 'turbo-addons-elementor'),
+            'icon' => 'eicon-filter',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'image-auto-scrolling',
+            'title' => __('Image Auto Scroll', 'turbo-addons-elementor'),
+            'icon' => 'eicon-slideshow',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'pricing-table-pro',
+            'title' => __('Pricing Table Pro', 'turbo-addons-elementor'),
+            'icon' => 'eicon-price-table',
+            'categories' => '["' . $category . '"]',
+        ],
         // Add additional expert widgets here
     ];
 }
