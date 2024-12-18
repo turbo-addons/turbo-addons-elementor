@@ -109,6 +109,7 @@ function get_widget_lists() {
         'image_icon_card'             => 'image_icon_card.php',                   // icon card widget
         'copy-right-footer'           => 'copy-right-footer.php',          //Copy Right Footer Widget
         'read-more'                   => 'read-more.php',                          //Read More Widget
+        'google-map'                  => 'google-map.php',                 // Google Map
       
     ];
 }
@@ -216,4 +217,7 @@ function trad_enqueue_scripts_styles() {
     wp_enqueue_style( 'trad-read-more_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/read-more.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/read-more.css' ), 'all' );
     wp_enqueue_script( 'trad-read-more-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/readMore.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
     
+    // Google Map
+    wp_enqueue_style( 'trad-google-map_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/google-map.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/google-map.css' ), 'all' );
+    wp_enqueue_script( 'trad-google-map-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/google-map.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 }

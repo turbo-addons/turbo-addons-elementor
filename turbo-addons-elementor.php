@@ -206,6 +206,7 @@ final class TRAD_Turbo_Addons {
                 'image_icon_card',
                 'copy-right-footer',
                 'read-more',
+                'google-map',
 
             ];
         }
