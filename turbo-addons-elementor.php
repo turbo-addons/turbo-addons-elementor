@@ -207,7 +207,7 @@ final class TRAD_Turbo_Addons {
                 'copy-right-footer',
                 'read-more',
                 'google-map',
-
+                'google-event-calender',
             ];
         }
 

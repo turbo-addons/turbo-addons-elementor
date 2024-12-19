@@ -135,12 +135,12 @@ function get_widget_lists() {
         'data-table'                  => 'data-table.php',                      // Data Table Widget
         'photo-stack'                 => 'photo-stack.php',                     // Photo Stack Widget
         'debit-card'                  => 'debit-card.php',                      // Debit Card Widget
-        'icon_card'                   => 'Icon_Card.php',                          //icon card Widget
-        'image_icon_card'             => 'image_icon_card.php',                   // icon card widget
-        'copy-right-footer'           => 'copy-right-footer.php',          //Copy Right Footer Widget
-        'read-more'                   => 'read-more.php',                          //Read More Widget
-        'google-map'                  => 'google-map.php',                 // Google Map
-      
+        'icon_card'                   => 'Icon_Card.php',                       //icon card Widget
+        'image_icon_card'             => 'image_icon_card.php',                 // icon card widget
+        'copy-right-footer'           => 'copy-right-footer.php',               //Copy Right Footer Widget
+        'read-more'                   => 'read-more.php',                       //Read More Widget
+        'google-map'                  => 'google-map.php',                      // Google Map
+        'google-event-calender'       => 'google-event-calender.php',           // Google Event Calender
     ];
 }
 
@@ -249,5 +249,8 @@ function trad_enqueue_scripts_styles() {
     
     // Google Map
     wp_enqueue_style( 'trad-google-map_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/google-map.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/google-map.css' ), 'all' );
-    wp_enqueue_script( 'trad-google-map-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/google-map.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+
+    // Google Event Calender
+    wp_enqueue_style( 'trad-google-event-calender_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/google-event-calender.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/google-event-calender.css' ), 'all' );
+    wp_enqueue_script( 'trad-google-event-calender-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/google-event-calender.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 }
