@@ -1,0 +1,12 @@
+[
+    {
+        "id": "page-1",
+        "title": "Hero Page",
+        "preview": "http://example.com/path-to-preview.jpg"
+    },
+    {
+        "id": "page-2",
+        "title": "Feature Page",
+        "preview": "http://example.com/path-to-preview.jpg"
+    }
+]

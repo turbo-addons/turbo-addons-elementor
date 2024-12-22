@@ -1,0 +1,12 @@
+[
+    {
+        "id": "block-1",
+        "title": "Hero Block",
+        "preview": "http://wp-turbo.local/wp-content/plugins/turbo-addons-elementor/library/templates/blocks/block-1-preview.jpg"
+    },
+    {
+        "id": "block-2",
+        "title": "Feature Block",
+        "preview": "http://wp-turbo.local/wp-content/plugins/turbo-addons-elementor/library/templates/blocks/block-2-preview.jpg"
+    }
+]
