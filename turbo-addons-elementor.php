@@ -103,7 +103,8 @@ final class TRAD_Turbo_Addons {
 			[ 'jquery'],
 			TRAD_TURBO_ADDONS_PLUGIN_PATH,
 			true
-		);
+		);  
+
         // Enqueue the editor.js script for Elementor Editor
         wp_enqueue_script(
             'trad-add-template-script',
@@ -119,61 +120,19 @@ final class TRAD_Turbo_Addons {
             'tradAddonsData',
             [
                 'pluginURL' => TRAD_TURBO_ADDONS_PLUGIN_URL, // Base URL of your plugin
-                'iconURL' => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/turbo-icon.png'
+                'iconURL' => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/icon.png'
             ]
         );
 
         // Enqueue the custom CSS file for styling
+
         wp_enqueue_style(
             'trad-add-template-style',
             TRAD_TURBO_ADDONS_PLUGIN_URL . 'library/assets/editor.css', // CSS file path
             [],
             TURBO_ADDONS_VERSION // Version for cache busting
-        );  
+        );
 	}
-
-    // public function trad_add_turbo_icon() {
-    //     // Path to your custom PNG icon
-    //     $src = esc_url( trailingslashit( TRAD_TURBO_ADDONS_PLUGIN_URL ) . 'assets/images/turbo-icon.png' );
-    //     var_dump($src);
-    //     // Inline CSS for the custom icon
-    //     $css = "
-    //         .elementor-add-new-section .elementor-turbo-addons-template-button {
-    //             background-image: url({$src});
-    //             background-size: contain;
-    //             background-repeat: no-repeat;
-    //             background-position: center;
-    //             background-color: #ffffff;
-    //             border: 1px solid #ddd;
-    //             border-radius: 6px;
-    //             padding: 12px;
-    //             width: 50px;
-    //             height: 50px;
-    //             display: inline-block;
-    //             transition: background-color 0.3s ease, transform 0.3s ease;
-    //         }
-    
-    //         .elementor-add-new-section .elementor-turbo-addons-template-button:hover {
-    //             background-color: #01824c;
-    //             transform: scale(1.1);
-    //         }
-    
-    //         .elementor-add-new-section .elementor-turbo-addons-template-button > i {
-    //             display: none; /* Hide default icon, if any */
-    //         }
-    
-    //         body .elementor-add-new-section .elementor-add-section-area-button {
-    //             margin-right: 10px;
-    //         }";
-    
-    //     // Add the inline CSS to Elementor icons style
-    //     wp_add_inline_style(
-    //         'elementor-icons',
-    //         $css
-    //     );
-    // }
-    
-    
 
     /**
      * Load Text Domain for Translations

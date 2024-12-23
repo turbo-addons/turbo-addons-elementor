@@ -1,12 +1,16 @@
 [
     {
         "id": "page-1",
-        "title": "Hero Page",
-        "preview": "http://example.com/path-to-preview.jpg"
+        "cat": "Page-A",
+        "title": "Hero Page One",
+        "preview": "https://picsum.photos/seed/picsum/200/300",
+        "iframe":  "https://library.elementor.com/blocks/live-music-venue-404/?utm_source=template-library&utm_medium=wp-dash&utm_campaign=preview"
     },
     {
         "id": "page-2",
-        "title": "Feature Page",
-        "preview": "http://example.com/path-to-preview.jpg"
+        "cat": "Page-B",
+        "title": "Feature Page Two",
+        "preview": "https://picsum.photos/200/300?grayscale",
+        "iframe":  "https://library.elementor.com/blocks/live-music-venue-404/?utm_source=template-library&utm_medium=wp-dash&utm_campaign=preview"
     }
 ]

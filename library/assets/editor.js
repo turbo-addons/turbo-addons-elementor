@@ -1,73 +1,51 @@
-// jQuery(window).on('elementor:init', function () {
-//     if (typeof elementor === 'undefined') {
-//         return;
-//     }
-
-//     // Modify the Add Section Template
-//     const templateAddSection = jQuery('#tmpl-elementor-add-section');
-
-//     if (templateAddSection.length > 0) {
-//         let oldTemplateButton = templateAddSection.html();
-
-//         // Add custom button for Turbo Addons
-//         const customButton = `
-//             <div class="elementor-add-section-area-button elementor-turbo-addons-template-button" title="Turbo Addons">
-//                 <img src="${tradAddonsData.iconURL}" alt="Turbo Addons" style="width: 24px; height: 24px;" />
-//             </div>
-//         `;
-
-//         // Inject the custom button
-//         oldTemplateButton = oldTemplateButton.replace(
-//             '<div class="elementor-add-section-drag-title',
-//             customButton + '<div class="elementor-add-section-drag-title'
-//         );
-
-//         templateAddSection.html(oldTemplateButton);
-//     }
-
-//     // Handle Preview Loaded Event
-//     elementor.on('preview:loaded', function () {
-//         jQuery(elementor.$previewContents[0].body).on(
-//             'click',
-//             '.elementor-turbo-addons-template-button',
-//             function (event) {
-//                 // event.preventDefault();
-//                 $e.route( 'library/templates/my-templates' );
-//                 // Debugging: Show an alert
-//                 // alert('Turbo Addons Template Button Clicked!');
-//             }
-//         );
-//     });
-// });
-
-jQuery(window).on('elementor:init', function () {
-    if (typeof elementor === 'undefined') {
-        return;
+jQuery(document).ready(function () {
+    if (typeof elementor !== 'undefined' && typeof elementor.dialogsManager !== 'undefined') {
+        console.log("Elementor dependencies loaded.");
+        initializeTurboAddons();
+    } else {
+        console.error("Elementor is not loaded. Ensure it is active and the page uses Elementor.");
     }
+
     let turboAddonsModal;
-    console.log('Plugin URL:', tradAddonsData.pluginURL); // Debug plugin URL
-
     // Modify the Add Section Template
-    const templateAddSection = jQuery('#tmpl-elementor-add-section');
 
-    if (templateAddSection.length > 0) {
-        let oldTemplateButton = templateAddSection.html();
-
-        // Add custom button for Turbo Addons
-        const customButton = `
-            <div class="elementor-add-section-area-button elementor-turbo-addons-template-button" title="Turbo Addons">
-                <img src="${tradAddonsData.iconURL}" alt="Turbo Addons" style="width: 24px; height: 24px;" />
+    function initializeTurboAddons() {
+        const templateAddSection = jQuery('#tmpl-elementor-add-section');
+        // Start Add Icon on Editor
+        if (templateAddSection.length > 0) {
+            let oldTemplateButton = templateAddSection.html();
+            // Add custom button for Turbo Addons
+            const customButton = `
+            <div 
+                class="elementor-add-section-area-button elementor-turbo-addons-template-button" 
+                title="Turbo Addons"
+                style="
+                    width: 40px; 
+                    height: 40px; 
+                    background-image: url('${tradAddonsData.iconURL}'); 
+                    background-size: cover; 
+                    background-position: center; 
+                    background-repeat: no-repeat;
+                    transition: opacity 0.3s ease; /* Smooth transition for hover effect */
+                "
+                onmouseover="this.style.opacity='0.5'"
+                onmouseout="this.style.opacity='1'"
+            >
             </div>
         `;
-
-        // Inject the custom button
-        oldTemplateButton = oldTemplateButton.replace(
-            '<div class="elementor-add-section-drag-title',
-            customButton + '<div class="elementor-add-section-drag-title'
-        );
-
-        templateAddSection.html(oldTemplateButton);
+    
+            // Inject the custom button
+            oldTemplateButton = oldTemplateButton.replace(
+                '<div class="elementor-add-section-drag-title',
+                customButton + '<div class="elementor-add-section-drag-title'
+            );
+    
+            templateAddSection.html(oldTemplateButton);
+        }
     }
+
+    // End Add Icon on Editor
+    
     // Handle Preview Loaded Event
     elementor.on('preview:loaded', function () {
         jQuery(elementor.$previewContents[0].body).on(
@@ -93,15 +71,7 @@ jQuery(window).on('elementor:init', function () {
             
                     <!-- Controls -->
                     <div class="template-controls">
-                        <select class="template-category-dropdown">
-                            <option value="all">Category</option>
-                            <option value="hero">Hero Sections</option>
-                            <option value="about">About Sections</option>
-                            <option value="contact">Contact Sections</option>
-                        </select>
-                        <label class="template-favorites">
-                            <input type="checkbox" id="favorites-checkbox" /> My Favorites
-                        </label>
+                        <select class="template-category-dropdown"></select>
                         <input type="text" class="template-search" placeholder="Search" />
                     </div>
             
@@ -128,14 +98,15 @@ jQuery(window).on('elementor:init', function () {
                 // Bind tab click
                 jQuery('.template-tab-button').on('click', function () {
                     const category = jQuery(this).data('category');
-                    console.log('category',category);
                     jQuery('.template-tab-button').removeClass('active');
                     jQuery(this).addClass('active');
-                    loadTemplates(category);
+                    // loadTemplates(category);
+                    updateDropdownOptions(category);
                 });
 
                 // Default: Load Blocks
-                loadTemplates('blocks');
+                // loadTemplates('blocks');
+                updateDropdownOptions('blocks');
             }
         );
     });
@@ -143,45 +114,134 @@ jQuery(window).on('elementor:init', function () {
     // Add close button functionality
     jQuery(document).on('click', '.template-close-button', function () {
         if (turboAddonsModal) {
-            console.log("HI");
             turboAddonsModal.hide(); // Hide the modal
         }
     });
 
-    // Load templates from folder structure
-    function loadTemplates(category) {
+    // Update dropdown options based on the selected tab
+    function updateDropdownOptions(category) {
+        const dropdown = jQuery('.template-category-dropdown');
+        dropdown.empty();
+
+        if (category === 'blocks') {
+            dropdown.append(`
+                <option value="all">All Categories</option>
+                <option value="Block-A">Block A</option>
+                <option value="Block-B">Block B</option>
+            `);
+        } else if (category === 'pages') {
+            dropdown.append(`
+                <option value="all">All Categories</option>
+                <option value="Page-A">Page A</option>
+                <option value="Page-B">Page B</option>
+            `);
+        }
+
+        // Load templates based on the default option
+        loadTemplatesByCategory(category, 'all');
+    }
+
+    // Handle dropdown change event
+    jQuery(document).on('change', '.template-category-dropdown', function () {
+        const selectedCategory = jQuery(this).val();
+        const activeTab = jQuery('.template-tab-button.active').data('category');
+        loadTemplatesByCategory(activeTab, selectedCategory);
+    });
+
+    // Load templates dynamically based on category and dropdown selection
+    function loadTemplatesByCategory(tabCategory, selectedCategory) {
         const templateList = jQuery('.template-list');
         templateList.html('<p>Loading templates...</p>');
-    
-        const requestUrl = `${tradAddonsData.pluginURL}library/templates/${category}/index.json`;
-    
+
+        const requestUrl = `${tradAddonsData.pluginURL}library/templates/${tabCategory}/index.json`;
         jQuery.ajax({
             url: requestUrl,
             type: 'GET',
             dataType: 'json',
             success: function (templates) {
-                if (templates.length === 0) {
+                const filteredTemplates = templates.filter(template =>
+                    selectedCategory === 'all' || template.cat === selectedCategory
+                );
+
+                if (filteredTemplates.length === 0) {
                     templateList.html('<p>No templates available for this category.</p>');
                     return;
                 }
-    
+
                 let templateHTML = '<div class="template-items">';
-                templates.forEach((template) => {
+                filteredTemplates.forEach((template) => {
                     templateHTML += `
                         <div class="template-item" data-id="${template.id}">
                             <img src="${template.preview}" alt="${template.title}" />
                             <h4>${template.title}</h4>
                             <div class="template-actions">
-                                <button class="preview-template" data-id="${template.id}" data-category="${category}">Preview</button>
-                                <button class="insert-template" data-id="${template.id}" data-category="${category}">Insert</button>
+                                <button class="preview-template" data-id="${template.id}" data-category="${tabCategory}">Preview</button>
+                                <button class="insert-template" data-id="${template.id}" data-category="${tabCategory}">Insert</button>
                             </div>
                         </div>
                     `;
                 });
                 templateHTML += '</div>';
                 templateList.html(templateHTML);
+
+                bindTemplateActions(tabCategory);
+            },
+            error: function () {
+                templateList.html('<p>Error loading templates. Please try again.</p>');
+            },
+        });
+    }
+
+    // Add event listener to handle search
+    jQuery(document).on('input', '.template-search', function () {
+        const searchTerm = jQuery(this).val().toLowerCase(); // Get the search input value
+        const activeTab = jQuery('.template-tab-button.active').data('category'); // Get the active tab category
+
+        // Fetch the templates and filter based on the search term
+        loadTemplatesBySearch(activeTab, searchTerm);
+    });
+
+    // Load templates dynamically based on search input
+    function loadTemplatesBySearch(tabCategory, searchTerm) {
+        const templateList = jQuery('.template-list');
+        templateList.html('<p>Searching templates...</p>');
+
+        const requestUrl = `${tradAddonsData.pluginURL}library/templates/${tabCategory}/index.json`;
+        jQuery.ajax({
+            url: requestUrl,
+            type: 'GET',
+            dataType: 'json',
+            success: function (templates) {
+                // Filter templates based on searchTerm (check both `cat` and `title`)
+                const filteredTemplates = templates.filter(template =>
+                    template.cat.toLowerCase().includes(searchTerm) ||
+                    template.title.toLowerCase().includes(searchTerm)
+                );
+
+                if (filteredTemplates.length === 0) {
+                    templateList.html('<p>No templates match your search.</p>');
+                    return;
+                }
+
+                // Render the filtered templates
+                let templateHTML = '<div class="template-items">';
+                filteredTemplates.forEach((template) => {
+                    templateHTML += `
+                        <div class="template-item" data-id="${template.id}">
+                            <img src="${template.preview}" alt="${template.title}" />
+                            <h4>${template.title}</h4>
+                            <div class="template-actions">
+                                <button class="preview-template" data-id="${template.id}" data-category="${tabCategory}">Preview</button>
+                                <button class="insert-template" data-id="${template.id}" data-category="${tabCategory}">Insert</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                templateHTML += '</div>';
+                templateList.html(templateHTML);
+
                 // Bind actions to dynamically added content
-                bindTemplateActions(category);
+                bindTemplateActions(tabCategory);
             },
             error: function () {
                 templateList.html('<p>Error loading templates. Please try again.</p>');
@@ -207,35 +267,46 @@ jQuery(window).on('elementor:init', function () {
         const templateList = jQuery('.template-list');
         templateList.html('<p>Loading preview...</p>');
     
-        const requestUrl = `${tradAddonsData.pluginURL}library/templates/${category}/${templateId}.json`;
-        console.log(`Fetching Preview: ${requestUrl}`);
-    
+        const requestUrl = `${tradAddonsData.pluginURL}library/templates/${category}/index.json`;
         jQuery.ajax({
             url: requestUrl,
             type: 'GET',
             dataType: 'json',
             success: function (templateData) {
-                // Replace template list with the preview layout
-                templateList.html(`
-                    <div class="template-preview">
-                        <h3>Preview: ${templateData.title}</h3>
-                        <img src="${templateData.preview}" alt="${templateData.title}" />
-                        <div class="template-preview-actions">
-                            <button class="back-to-templates">Back</button>
-                            <button class="insert-template" data-id="${templateId}" data-category="${category}">Insert</button>
+                // Find the matching template by ID
+                const template = templateData.find(item => item.id === templateId);
+    
+                if (template) {
+                    // If template is found, display the iframe instead of the image
+                    templateList.html(`
+                        <div class="template-preview">
+                            <h3>Preview: ${template.title}</h3>
+                            <iframe 
+                                src="${template.iframe}" 
+                                width="100%" 
+                                height="400" 
+                                style="border: none;"
+                            ></iframe>
+                            <div class="template-preview-actions">
+                                <button class="back-to-templates">Back</button>
+                                <button class="insert-template" data-id="${templateId}" data-category="${category}">Insert</button>
+                            </div>
                         </div>
-                    </div>
-                `);
+                    `);
     
-                // Bind Back button
-                jQuery('.back-to-templates').on('click', function () {
-                    loadTemplates(category); // Reload the templates
-                });
+                    // Bind Back button
+                    jQuery('.back-to-templates').on('click', function () {
+                        loadTemplatesByCategory(category, 'all'); // Reload the templates
+                    });
     
-                // Bind Insert button
-                jQuery('.insert-template').on('click', function () {
-                    insertTemplate(templateId, category);
-                });
+                    // Bind Insert button
+                    jQuery('.insert-template').on('click', function () {
+                        insertTemplate(templateId, category);
+                    });
+                } else {
+                    // If no matching template is found
+                    templateList.html('<p>Template not found. Please try again.</p>');
+                }
             },
             error: function () {
                 templateList.html('<p>Error loading preview. Please try again.</p>');
@@ -243,18 +314,15 @@ jQuery(window).on('elementor:init', function () {
         });
     }
     
+    
 
     function insertTemplate(templateId, category) {
         const requestUrl = `${tradAddonsData.pluginURL}library/templates/${category}/${templateId}.json`;
-        console.log(`Fetching Template for Insert: ${requestUrl}`);
-    
         jQuery.ajax({
             url: requestUrl,
             type: 'GET',
             dataType: 'json',
-            success: function (templateData) {
-                console.log('Inserting Template:', templateData);
-    
+            success: function (templateData) { 
                 $e.run('document/elements/import', {
                     model: window.elementor.elementsModel,
                     data: templateData,
@@ -273,10 +341,3 @@ jQuery(window).on('elementor:init', function () {
     }
     
 });
-
-
-
-
-
-
-

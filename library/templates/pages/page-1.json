@@ -1,0 +1,141 @@
+{
+    "content": [
+      {
+        "id": "458442d2",
+        "settings": [],
+        "elements": [
+          {
+            "id": "6574daa7",
+            "settings": {
+              "left_text": "Follow Us: ",
+              "right_text": "Contact email: support@turbo-addons.com",
+              "icon_list": [
+                {
+                  "_id": "826c261"
+                }
+              ]
+            },
+            "elements": [],
+            "isInner": false,
+            "widgetType": "top_bar_widget",
+            "elType": "widget"
+          }
+        ],
+        "isInner": false,
+        "elType": "container"
+      },
+      {
+        "id": "63544b13",
+        "settings": {
+          "flex_direction": "row",
+          "flex_gap": {
+            "unit": "px",
+            "size": 0,
+            "column": "0",
+            "row": "0"
+          }
+        },
+        "elements": [
+          {
+            "id": "2ef6b831",
+            "settings": {
+              "flex_direction": "column",
+              "content_width": "full",
+              "width": {
+                "unit": "%",
+                "size": "50"
+              }
+            },
+            "elements": [
+              {
+                "id": "486c7439",
+                "settings": {
+                  "list": [
+                    {
+                      "day": "Monday",
+                      "time": "08:00 - 19:00",
+                      "_id": "9f42aee"
+                    },
+                    {
+                      "day": "Tuesday",
+                      "time": "08:00 - 19:00",
+                      "_id": "8b962d9"
+                    },
+                    {
+                      "day": "Wednesday",
+                      "time": "08:00 - 19:00",
+                      "_id": "9589bf0"
+                    },
+                    {
+                      "day": "Thursday",
+                      "time": "08:00 - 19:00",
+                      "_id": "95ff671"
+                    },
+                    {
+                      "day": "Friday",
+                      "time": "08:00 - 19:00",
+                      "_id": "5482faa"
+                    },
+                    {
+                      "day": "Saturday",
+                      "time": "08:00 - 19:00",
+                      "_id": "582ebf3"
+                    },
+                    {
+                      "day": "Sunday",
+                      "time": "Closed",
+                      "_id": "3c4c826"
+                    }
+                  ]
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "trad-business-hour",
+                "elType": "widget"
+              }
+            ],
+            "isInner": true,
+            "elType": "container"
+          },
+          {
+            "id": "11c839a3",
+            "settings": {
+              "flex_direction": "column",
+              "content_width": "full",
+              "width": {
+                "unit": "%",
+                "size": "50"
+              }
+            },
+            "elements": [
+              {
+                "id": "2c310445",
+                "settings": {
+                  "trad_card_bank_name": "Bank Name",
+                  "trad_bank_card_type": "Debit Card",
+                  "trad_bank_card_name": "Dee Stroyer",
+                  "trad_bank_card_number": "0000 0021 4748 3647",
+                  "trad_bank_card_valid_thru": "VALID THRU",
+                  "trad_bank_card_exp_date": "01/38"
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "trad-debit-card",
+                "elType": "widget"
+              }
+            ],
+            "isInner": true,
+            "elType": "container"
+          }
+        ],
+        "isInner": false,
+        "elType": "container"
+      }
+    ],
+    "page_settings": {
+      "eael_ext_toc_title": "Table of Contents"
+    },
+    "version": "0.4",
+    "title": "page-1",
+    "type": "page"
+  }

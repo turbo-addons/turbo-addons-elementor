@@ -1,25 +1,11 @@
-.elementor-add-section-area-button.elementor-turbo-addons-template-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #ffffff;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    width: 50px;
-    height: 50px;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+.turbo-addons-editor-hover {
+    transition: opacity 0.3s ease; /* Smooth transition */
+    padding: 20px!important;
 }
 
-.elementor-add-section-area-button.elementor-turbo-addons-template-button img {
-    width: 34px;
-    height: 34px;
+.turbo-addons-editor-hover:hover {
+    opacity: 0.8; 
 }
-
-.elementor-add-section-area-button.elementor-turbo-addons-template-button:hover {
-    background-color: #01824c;
-    transform: scale(1.1);
-}
-
 /* Modal Header */
 .template-library-header {
     display: flex;
