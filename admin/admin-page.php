@@ -165,7 +165,7 @@ function turbo_addons_admin_page() {
                                 'copy-right-footer' ,
                                 'read-more',
                                 'google-map',
-                                'google-event-calender',
+                                'event-calender',
                             ];
                         }
 
@@ -210,7 +210,7 @@ function turbo_addons_admin_page() {
                             'copy-right-footer'        => 'Copy Right ',
                             'read-more'                => 'Read More',
                             'google-map'               => 'Google Map',
-                            'google-event-calender'    => 'Google Event Calender',
+                            'event-calender'           => 'Event Calender',
                         ];
 
                         // Display the widgets

@@ -140,7 +140,7 @@ function get_widget_lists() {
         'copy-right-footer'           => 'copy-right-footer.php',               //Copy Right Footer Widget
         'read-more'                   => 'read-more.php',                       //Read More Widget
         'google-map'                  => 'google-map.php',                      // Google Map
-        'google-event-calender'       => 'google-event-calender.php',           // Google Event Calender
+        'event-calender'              => 'event-calender.php',                  // Event Calender
     ];
 }
 
@@ -251,6 +251,10 @@ function trad_enqueue_scripts_styles() {
     wp_enqueue_style( 'trad-google-map_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/google-map.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/google-map.css' ), 'all' );
 
     // Google Event Calender
-    wp_enqueue_style( 'trad-google-event-calender_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/google-event-calender.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/google-event-calender.css' ), 'all' );
-    wp_enqueue_script( 'trad-google-event-calender-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/google-event-calender.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+    // wp_enqueue_style( 'trad-event-calender_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/event-calender.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/event-calender.css' ), 'all' );
+    // wp_enqueue_script( 'trad-event-calender-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/event-calender.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+
+    wp_enqueue_script('moment', 'https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js', [], '2.29.1', true);
+    wp_enqueue_script('fullcalendar', 'https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.js', ['jquery', 'moment'], '3.10.2', true);
+    wp_enqueue_style('fullcalendar', 'https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.css', [], '3.10.2');
 }
