@@ -74,6 +74,7 @@ final class TRAD_Turbo_Addons {
     private function define_constants() {
         define( 'TRAD_TURBO_ADDONS_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TRAD_TURBO_ADDONS_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
+        define( 'TRAD_TURBO_ADDONS_PLUGIN_VERSION', '1.5.5' );
     }
 
     // Register activation hook to redirect after plugin activation
@@ -238,6 +239,7 @@ final class TRAD_Turbo_Addons {
                 'read-more',
                 'google-map',
                 'google-event-calender',
+                'image-compare',
             ];
         }
 
