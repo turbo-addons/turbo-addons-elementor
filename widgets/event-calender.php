@@ -101,7 +101,7 @@ class Trad_Event_Calendar extends Widget_Base {
                 'default' => [
                     [
                         'event_title' => __('Default Event', 'turbo-addons-elementor'),
-                        'event_description' => __('This is a default event description.', 'turbo-addons-elementor'),
+                        'event_description' => __('It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using Content here, content here, making it look like readable English. Many desktop publishing packages and web page editors now use Ipsum as their default model text, and a search for will uncover many web sites still in their infancy.', 'turbo-addons-elementor'),
                         'event_start_datetime' => date('Y-m-d\TH:i', time()),
                         'event_end_datetime' => date('Y-m-d\TH:i', strtotime('+1 day +2 hours')),
                     ],
