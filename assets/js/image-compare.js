@@ -1,23 +1,23 @@
 (function ($) {
-    var enteraddonsImageCompare = function ($scope) {
-        $(document).ready(function () {
-            var s = $scope.find(".cd-image-container"),
-                o = s.data('orientation'),
+    var imageCompare = function ($scope) {
+        var s = $scope.find(".trad-image-compare");
+        console.log('s', s);
+        if (s.length > 0) {
+            var o = s.data('orientation'),
                 ot = s.data('original-text'),
                 mt = s.data('modified-text');
 
+            // Initialize twentytwenty plugin
             s.twentytwenty({
                 orientation: o, // Orientation of the before and after images ('horizontal' or 'vertical')
                 before_label: ot, // Set a custom before label
-                after_label: mt // Set a custom after label
+                after_label: mt  // Set a custom after label
             });
-        });
+        }
     };
 
-    // Initialize on page load for specific scope (e.g., document body or widgets)
-    $(function () {
-        $('.your-scope-selector').each(function () {
-            enteraddonsImageCompare($(this));
-        });
+    // Bind to Elementor frontend hooks
+    $(window).on('elementor/frontend/init', function () {
+        elementorFrontend.hooks.addAction('frontend/element_ready/trad-image-compare.default', imageCompare);
     });
 })(jQuery);
