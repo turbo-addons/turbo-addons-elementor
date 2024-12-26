@@ -135,12 +135,13 @@ function get_widget_lists() {
         'data-table'                  => 'data-table.php',                      // Data Table Widget
         'photo-stack'                 => 'photo-stack.php',                     // Photo Stack Widget
         'debit-card'                  => 'debit-card.php',                      // Debit Card Widget
-        'icon_card'                   => 'Icon_Card.php',                          //icon card Widget
-        'image_icon_card'             => 'image_icon_card.php',                   // icon card widget
-        'copy-right-footer'           => 'copy-right-footer.php',          //Copy Right Footer Widget
-        'read-more'                   => 'read-more.php',                          //Read More Widget
-        'google-map'                  => 'google-map.php',                 // Google Map
-      
+        'icon_card'                   => 'Icon_Card.php',                       //icon card Widget
+        'image_icon_card'             => 'image_icon_card.php',                 // icon card widget
+        'copy-right-footer'           => 'copy-right-footer.php',               //Copy Right Footer Widget
+        'read-more'                   => 'read-more.php',                       //Read More Widget
+        'google-map'                  => 'google-map.php',                      // Google Map
+        'event-calender'              => 'event-calender.php',                  // Event Calender
+        'image-compare'               => 'image-compare.php',                   // Image Compare
     ];
 }
 
@@ -249,5 +250,22 @@ function trad_enqueue_scripts_styles() {
     
     // Google Map
     wp_enqueue_style( 'trad-google-map_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/google-map.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/google-map.css' ), 'all' );
-    wp_enqueue_script( 'trad-google-map-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/google-map.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+
+    // Google Event Calender
+    wp_enqueue_style( 'trad-event-calender_style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/event-calender.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/event-calender.css' ), 'all' );
+    // wp_enqueue_script( 'trad-event-calender-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/event-calender.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+
+    //Event Calendar
+    wp_enqueue_script('trad-moment-script',TRAD_TURBO_ADDONS_PLUGIN_URL. 'assets/css/vendor/calendar/moment.min.js', [], '2.29.1', true);
+    wp_enqueue_script('trad-fullcalendar-script', TRAD_TURBO_ADDONS_PLUGIN_URL. 'assets/css/vendor/calendar/fullcalendar.min.js', ['jquery', 'moment'], '3.10.2', true);
+    wp_enqueue_style('trad-fullcalendar-style',TRAD_TURBO_ADDONS_PLUGIN_URL. 'assets/css/vendor/calendar/fullcalendar.min.css', [], '3.10.2');
+
+    //Image Compare
+    wp_enqueue_script( 'trad-image-compare-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/image-compare.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+    wp_enqueue_script( 'event-move', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/image-compare/js/jquery.event.move.js', ['jquery'], '1.2.0', true );
+    wp_enqueue_script( 'twentytwenty', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/image-compare/js/jquery.twentytwenty.js', ['jquery', 'event-move'], '1.2.0', true );
+
+    wp_enqueue_style( 'twentytwenty', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/image-compare/css/twentytwenty.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/vendor/image-compare/css/twentytwenty.css' ), 'all' );
+    wp_enqueue_style( 'trad-image-compare-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image-compare.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image-compare.css' ), 'all' );
+
 }

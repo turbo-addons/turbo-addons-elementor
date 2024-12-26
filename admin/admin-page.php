@@ -165,6 +165,8 @@ function turbo_addons_admin_page() {
                                 'copy-right-footer' ,
                                 'read-more',
                                 'google-map',
+                                'event-calender',
+                                'image-compare',
                             ];
                         }
 
@@ -209,6 +211,8 @@ function turbo_addons_admin_page() {
                             'copy-right-footer'        => 'Copy Right ',
                             'read-more'                => 'Read More',
                             'google-map'               => 'Google Map',
+                            'event-calender'           => 'Event Calender',
+                            'image-compare'            => 'Image Compare',
                         ];
 
                         // Display the widgets
@@ -251,7 +255,7 @@ function turbo_addons_admin_page() {
                             Elevate Your Elementor Experience
                         </h2>
                         <h1>
-                            Unlock the power of 30 Advanced widgets Elements <br/> and dive into <span style="color:#aa0088">6 Premium PRO Features</span> <br/> designed to transform your website’s potential.
+                            Unlock the power of 35 Advanced widgets Elements <br/> and dive into <span style="color:#aa0088">15 Premium PRO Features</span> <br/> designed to transform your website’s potential.
                         </h1>
                         <p>
                             With Turbo Addons, you’ll gain access to powerful, flexible tools tailored for creatives, marketers, and businesses alike. Supercharge your Elementor toolkit and bring your ideas to life like never before!

@@ -94,6 +94,10 @@ jQuery(document).ready(function($) {
     });
 });
 
+jQuery(document).ready(function ($) {
+    $('#adminmenu .toplevel_page_turbo_addons .wp-menu-image img').addClass('trad-turbo-addon-admin-dashboard-icon');
+});
+
 
 
 

@@ -55,14 +55,16 @@ final class TRAD_Turbo_Addons {
         add_action( 'init', [ $this, 'trad_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
 
+        // add_action( 'elementor/frontend/before_enqueue_styles', [$this, 'trad_add_turbo_icon'], 1 );
         add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'trad_enqueue_panel_scripts' ], 999 );
+
         // Check if Elementor is active
         if ( did_action( 'elementor/loaded' ) ) {
             register_activation_hook( __FILE__, [ $this, 'turbo_addons_elementor_activate' ] );
             add_action( 'admin_init', [ $this, 'handle_activation_redirect' ] );
         } else {
             add_action( 'admin_notices', [ $this, 'trad_admin_notice_missing_main_plugin' ] );
-        }
+        }      
     }
 
     /**
@@ -72,6 +74,31 @@ final class TRAD_Turbo_Addons {
     private function define_constants() {
         define( 'TRAD_TURBO_ADDONS_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TRAD_TURBO_ADDONS_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
+        define( 'TRAD_TURBO_ADDONS_PLUGIN_VERSION', '1.5.5' );
+
+        // Include the necessary plugin management functions if not already included
+        if ( ! function_exists( 'get_plugins' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+        if ( ! function_exists( 'is_plugin_active' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+
+        $active_plugins = get_option( 'active_plugins' );
+        $all_plugins = get_plugins();
+        $pro_plugin_found = false; // Default to false
+
+        foreach ( $active_plugins as $plugin_file ) {
+            if ( isset( $all_plugins[ $plugin_file ] ) ) {
+                $plugin = $all_plugins[ $plugin_file ];
+                if ( $plugin['Name'] === 'Turbo Addons Elementor Pro' ) {
+                    $pro_plugin_found = true;
+                    break; // Exit the loop as soon as the plugin is found
+                }
+            }
+        }
+
+        define( 'TRAD_TURBO_ADDONS_PRO_PLUGIN_IS_ACTIVE', $pro_plugin_found );
     }
 
     // Register activation hook to redirect after plugin activation
@@ -101,7 +128,48 @@ final class TRAD_Turbo_Addons {
 			[ 'jquery'],
 			TRAD_TURBO_ADDONS_PLUGIN_PATH,
 			true
-		);
+		);  
+
+        // Enqueue the editor.js script for Elementor Editor
+        wp_enqueue_script(
+            'trad-add-template-script',
+            TRAD_TURBO_ADDONS_PLUGIN_URL . 'library/assets/editor.js',
+            [ 'jquery', 'elementor-editor' ], // Dependencies
+            TURBO_ADDONS_VERSION, // Version for cache busting
+            true // Load in footer
+        );
+
+        // Localize the script to pass PHP variables to JavaScript
+        if( TRAD_TURBO_ADDONS_PRO_PLUGIN_IS_ACTIVE == true ) {
+            wp_localize_script(
+                'trad-add-template-script',
+                'tradAddonsData',
+                [
+                    'pluginURL'         => TRAD_TURBO_ADDONS_PLUGIN_URL, // Base URL of your plugin
+                    'iconURL'           => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/icon.png',
+                    'isProActive'      => 'pro',
+                ]
+            );
+        }else{
+            wp_localize_script(
+                'trad-add-template-script',
+                'tradAddonsData',
+                [
+                    'pluginURL'         => TRAD_TURBO_ADDONS_PLUGIN_URL, // Base URL of your plugin
+                    'iconURL'           => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/icon.png',
+                    'isProActive'      => 'free',
+                ]
+            );
+        }
+
+        // Enqueue the custom CSS file for styling
+
+        wp_enqueue_style(
+            'trad-add-template-style',
+            TRAD_TURBO_ADDONS_PLUGIN_URL . 'library/assets/editor.css', // CSS file path
+            [],
+            TURBO_ADDONS_VERSION // Version for cache busting
+        );
 	}
 
     /**
@@ -150,7 +218,7 @@ final class TRAD_Turbo_Addons {
             
         }
     }
-
+    
     /**
      * Check if Turbo Addons Elementor Pro is active
      * @return bool
@@ -207,7 +275,8 @@ final class TRAD_Turbo_Addons {
                 'copy-right-footer',
                 'read-more',
                 'google-map',
-
+                'google-event-calender',
+                'image-compare',
             ];
         }
 

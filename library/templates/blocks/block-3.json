@@ -1,0 +1,85 @@
+{
+    "content": [
+      {
+        "id": "7cd3dcca",
+        "settings": {
+          "flex_direction": "column"
+        },
+        "elements": [
+          {
+            "id": "3d0b7504",
+            "settings": {
+              "image_list": [
+                {
+                  "image": {
+                    "url": "http://wp-turbo.local/wp-content/plugins/elementor/assets/images/placeholder.png"
+                  },
+                  "image_width": {
+                    "size": 200,
+                    "unit": "px"
+                  },
+                  "image_offset_y": {
+                    "size": 0,
+                    "unit": "px"
+                  },
+                  "image_offset_x": {
+                    "size": 35,
+                    "unit": "px"
+                  },
+                  "_id": "3f3d432"
+                },
+                {
+                  "image": {
+                    "url": "http://wp-turbo.local/wp-content/plugins/elementor/assets/images/placeholder.png"
+                  },
+                  "image_width": {
+                    "size": 300,
+                    "unit": "px"
+                  },
+                  "image_offset_y": {
+                    "size": 250,
+                    "unit": "px"
+                  },
+                  "image_offset_x": {
+                    "size": 0,
+                    "unit": "px"
+                  },
+                  "_id": "a5afe87"
+                },
+                {
+                  "image": {
+                    "url": "http://wp-turbo.local/wp-content/plugins/elementor/assets/images/placeholder.png"
+                  },
+                  "image_width": {
+                    "size": 400,
+                    "unit": "px"
+                  },
+                  "image_offset_y": {
+                    "size": 100,
+                    "unit": "px"
+                  },
+                  "image_offset_x": {
+                    "size": 180,
+                    "unit": "px"
+                  },
+                  "_id": "128b951"
+                }
+              ]
+            },
+            "elements": [],
+            "isInner": false,
+            "widgetType": "trad-photo-stack",
+            "elType": "widget"
+          }
+        ],
+        "isInner": false,
+        "elType": "container"
+      }
+    ],
+    "page_settings": {
+      "eael_ext_toc_title": "Table of Contents"
+    },
+    "version": "0.4",
+    "title": "photo-stack",
+    "type": "page"
+  }

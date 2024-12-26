@@ -1,0 +1,12 @@
+/* Image Comparison Slider */
+
+.trad-image-compare {
+    position: relative;
+    width: 90%;
+    max-width: 768px;
+    margin: 0em auto;
+}
+.trad-image-compare img {
+    display: block;
+}
+  
