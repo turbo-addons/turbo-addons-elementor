@@ -64,7 +64,7 @@ final class TRAD_Turbo_Addons {
             add_action( 'admin_init', [ $this, 'handle_activation_redirect' ] );
         } else {
             add_action( 'admin_notices', [ $this, 'trad_admin_notice_missing_main_plugin' ] );
-        }
+        }      
     }
 
     /**
@@ -75,6 +75,30 @@ final class TRAD_Turbo_Addons {
         define( 'TRAD_TURBO_ADDONS_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TRAD_TURBO_ADDONS_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
         define( 'TRAD_TURBO_ADDONS_PLUGIN_VERSION', '1.5.5' );
+
+        // Include the necessary plugin management functions if not already included
+        if ( ! function_exists( 'get_plugins' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+        if ( ! function_exists( 'is_plugin_active' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+
+        $active_plugins = get_option( 'active_plugins' );
+        $all_plugins = get_plugins();
+        $pro_plugin_found = false; // Default to false
+
+        foreach ( $active_plugins as $plugin_file ) {
+            if ( isset( $all_plugins[ $plugin_file ] ) ) {
+                $plugin = $all_plugins[ $plugin_file ];
+                if ( $plugin['Name'] === 'Turbo Addons Elementor Pro' ) {
+                    $pro_plugin_found = true;
+                    break; // Exit the loop as soon as the plugin is found
+                }
+            }
+        }
+
+        define( 'TRAD_TURBO_ADDONS_PRO_PLUGIN_IS_ACTIVE', $pro_plugin_found );
     }
 
     // Register activation hook to redirect after plugin activation
@@ -116,14 +140,27 @@ final class TRAD_Turbo_Addons {
         );
 
         // Localize the script to pass PHP variables to JavaScript
-        wp_localize_script(
-            'trad-add-template-script',
-            'tradAddonsData',
-            [
-                'pluginURL' => TRAD_TURBO_ADDONS_PLUGIN_URL, // Base URL of your plugin
-                'iconURL' => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/icon.png'
-            ]
-        );
+        if( TRAD_TURBO_ADDONS_PRO_PLUGIN_IS_ACTIVE == true ) {
+            wp_localize_script(
+                'trad-add-template-script',
+                'tradAddonsData',
+                [
+                    'pluginURL'         => TRAD_TURBO_ADDONS_PLUGIN_URL, // Base URL of your plugin
+                    'iconURL'           => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/icon.png',
+                    'isProActive'      => 'pro',
+                ]
+            );
+        }else{
+            wp_localize_script(
+                'trad-add-template-script',
+                'tradAddonsData',
+                [
+                    'pluginURL'         => TRAD_TURBO_ADDONS_PLUGIN_URL, // Base URL of your plugin
+                    'iconURL'           => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/icon.png',
+                    'isProActive'      => 'free',
+                ]
+            );
+        }
 
         // Enqueue the custom CSS file for styling
 
@@ -181,7 +218,7 @@ final class TRAD_Turbo_Addons {
             
         }
     }
-
+    
     /**
      * Check if Turbo Addons Elementor Pro is active
      * @return bool

@@ -154,6 +154,8 @@ jQuery(document).ready(function () {
         templateList.html('<p>Loading templates...</p>');
 
         const requestUrl = `${tradAddonsData.pluginURL}library/templates/${tabCategory}/index.json`;
+        console.log(requestUrl);
+        const isProActive = tradAddonsData.isProActive;
         jQuery.ajax({
             url: requestUrl,
             type: 'GET',
@@ -170,13 +172,35 @@ jQuery(document).ready(function () {
 
                 let templateHTML = '<div class="template-items">';
                 filteredTemplates.forEach((template) => {
+                    let buttonHTML = '';
+
+                    // Check if template is a "pro" type and the pro plugin is active
+                    if (template.type === 'pro') {
+                        console.log('isProActive', isProActive);
+                        if (isProActive == template.type) {
+                            // Show "Insert" button if Pro plugin is active
+                            buttonHTML = `
+                                <button class="insert-template" data-id="${template.id}" data-category="${tabCategory}">Insert</button>
+                            `;
+                        } else {
+                            // Show "Pro" button if Pro plugin is not active
+                            buttonHTML = `
+                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Pro</button>
+                            `;
+                        }
+                    } else {
+                        // Show "Insert" button for free templates
+                        buttonHTML = `
+                            <button class="insert-template" data-id="${template.id}" data-category="${tabCategory}">Insert</button>
+                        `;
+                    }
                     templateHTML += `
                         <div class="template-item" data-id="${template.id}">
                             <img src="${template.preview}" alt="${template.title}" />
                             <h4>${template.title}</h4>
                             <div class="template-actions">
                                 <button class="preview-template" data-id="${template.id}" data-category="${tabCategory}">Preview</button>
-                                <button class="insert-template" data-id="${template.id}" data-category="${tabCategory}">Insert</button>
+                                ${buttonHTML}
                             </div>
                         </div>
                     `;
@@ -207,6 +231,7 @@ jQuery(document).ready(function () {
         templateList.html('<p>Searching templates...</p>');
 
         const requestUrl = `${tradAddonsData.pluginURL}library/templates/${tabCategory}/index.json`;
+        const isProActive = tradAddonsData.isProActive;
         jQuery.ajax({
             url: requestUrl,
             type: 'GET',
@@ -226,13 +251,35 @@ jQuery(document).ready(function () {
                 // Render the filtered templates
                 let templateHTML = '<div class="template-items">';
                 filteredTemplates.forEach((template) => {
+                    let buttonHTML = '';
+
+                    // Check if template is a "pro" type and the pro plugin is active
+                    if (template.type === 'pro') {
+                        console.log('isProActive', isProActive);
+                        if (isProActive == template.type) {
+                            // Show "Insert" button if Pro plugin is active
+                            buttonHTML = `
+                                <button class="insert-template" data-id="${template.id}" data-category="${tabCategory}">Insert</button>
+                            `;
+                        } else {
+                            // Show "Pro" button if Pro plugin is not active
+                            buttonHTML = `
+                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Pro</button>
+                            `;
+                        }
+                    } else {
+                        // Show "Insert" button for free templates
+                        buttonHTML = `
+                            <button class="insert-template" data-id="${template.id}" data-category="${tabCategory}">Insert</button>
+                        `;
+                    }
                     templateHTML += `
                         <div class="template-item" data-id="${template.id}">
                             <img src="${template.preview}" alt="${template.title}" />
                             <h4>${template.title}</h4>
                             <div class="template-actions">
                                 <button class="preview-template" data-id="${template.id}" data-category="${tabCategory}">Preview</button>
-                                <button class="insert-template" data-id="${template.id}" data-category="${tabCategory}">Insert</button>
+                                ${buttonHTML}
                             </div>
                         </div>
                     `;
@@ -268,6 +315,7 @@ jQuery(document).ready(function () {
         templateList.html('<p>Loading preview...</p>');
     
         const requestUrl = `${tradAddonsData.pluginURL}library/templates/${category}/index.json`;
+        const isProActive = tradAddonsData.isProActive;
         jQuery.ajax({
             url: requestUrl,
             type: 'GET',
@@ -277,6 +325,28 @@ jQuery(document).ready(function () {
                 const template = templateData.find(item => item.id === templateId);
     
                 if (template) {
+                    // Inside the success function of your AJAX call
+                    let buttonHTML = '';
+
+                    // Check if template is a "pro" type and the pro plugin is active
+                    if (template.type === 'pro') {
+                        if ( isProActive === template.type ) {
+                            // Show "Insert" button if Pro plugin is active
+                            buttonHTML = `
+                                <button class="insert-template" data-id="${templateId}" data-category="${category}">Insert</button>
+                            `;
+                        } else {
+                            // Show "Pro" button if Pro plugin is not active
+                            buttonHTML = `
+                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Pro</button>
+                            `;
+                        }
+                    } else {
+                        // Show "Insert" button for free templates
+                        buttonHTML = `
+                            <button class="insert-template" data-id="${templateId}" data-category="${category}">Insert</button>
+                        `;
+                    }
                     // If template is found, display the iframe instead of the image
                     templateList.html(`
                         <div class="template-preview">
@@ -289,7 +359,7 @@ jQuery(document).ready(function () {
                             ></iframe>
                             <div class="template-preview-actions">
                                 <button class="back-to-templates">Back</button>
-                                <button class="insert-template" data-id="${templateId}" data-category="${category}">Insert</button>
+                                ${buttonHTML}
                             </div>
                         </div>
                     `);

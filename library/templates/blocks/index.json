@@ -4,7 +4,8 @@
         "cat": "Block-A",
         "title": "Hero Block",
         "preview": "https://fastly.picsum.photos/id/188/200/300.jpg?hmac=zXtOB5OFoSyQezQ-b1qLr4dwQ3z1vpR-O6XAY7Dw79w",
-        "iframe":  "https://library.elementor.com/blocks/live-music-venue-404/?utm_source=template-library&utm_medium=wp-dash&utm_campaign=preview"
+        "iframe":  "https://library.elementor.com/blocks/live-music-venue-404/?utm_source=template-library&utm_medium=wp-dash&utm_campaign=preview",
+        "type": "pro"
 
     },
     {
@@ -12,6 +13,24 @@
         "cat": "Block-B",
         "title": "Feature Block",
         "preview": "https://fastly.picsum.photos/id/237/200/300.jpg?hmac=TmmQSbShHz9CdQm0NkEjx1Dyh_Y984R9LpNrpvH2D_U",
-        "iframe":  "https://library.elementor.com/blocks/psychologist-footer-flexbox/?utm_source=template-library&utm_medium=wp-dash&utm_campaign=preview"
+        "iframe":  "https://library.elementor.com/blocks/psychologist-footer-flexbox/?utm_source=template-library&utm_medium=wp-dash&utm_campaign=preview",
+        "type": "pro"
+    },
+    {
+        "id": "block-3",
+        "cat": "Block-A",
+        "title": "New Block Added",
+        "preview": "https://fastly.picsum.photos/id/237/200/300.jpg?hmac=TmmQSbShHz9CdQm0NkEjx1Dyh_Y984R9LpNrpvH2D_U",
+        "iframe":  "https://library.elementor.com/blocks/psychologist-footer-flexbox/?utm_source=template-library&utm_medium=wp-dash&utm_campaign=preview",
+        "type": "free"
+    },
+    {
+        "id": "block-4",
+        "cat": "Block-B",
+        "title": "Block Four",
+        "preview": "https://fastly.picsum.photos/id/188/200/300.jpg?hmac=zXtOB5OFoSyQezQ-b1qLr4dwQ3z1vpR-O6XAY7Dw79w",
+        "iframe":  "https://library.elementor.com/blocks/live-music-venue-404/?utm_source=template-library&utm_medium=wp-dash&utm_campaign=preview",
+        "type": "pro"
+
     }
 ]
