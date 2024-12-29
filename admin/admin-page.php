@@ -167,6 +167,7 @@ function turbo_addons_admin_page() {
                                 'google-map',
                                 'event-calender',
                                 'image-compare',
+                                'advance-search',
                             ];
                         }
 
@@ -213,6 +214,7 @@ function turbo_addons_admin_page() {
                             'google-map'               => 'Google Map',
                             'event-calender'           => 'Event Calender',
                             'image-compare'            => 'Image Compare',
+                            'advance-search'           => 'Advance Search',
                         ];
 
                         // Display the widgets

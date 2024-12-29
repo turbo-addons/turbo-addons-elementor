@@ -142,6 +142,7 @@ function get_widget_lists() {
         'google-map'                  => 'google-map.php',                      // Google Map
         'event-calender'              => 'event-calender.php',                  // Event Calender
         'image-compare'               => 'image-compare.php',                   // Image Compare
+        'advance-search'              => 'advance-search.php',                  // Advance Search
     ];
 }
 
@@ -267,5 +268,9 @@ function trad_enqueue_scripts_styles() {
 
     wp_enqueue_style( 'twentytwenty', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/image-compare/css/twentytwenty.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/vendor/image-compare/css/twentytwenty.css' ), 'all' );
     wp_enqueue_style( 'trad-image-compare-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image-compare.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image-compare.css' ), 'all' );
+
+    // Advance Search
+    wp_enqueue_style( 'trad-advance-search-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/advance-search.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/advance-search.css' ), 'all' );
+    wp_enqueue_script( 'trad-advance-search-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/advance-search.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
 }
