@@ -1,6 +1,6 @@
 jQuery(document).ready(function () {
     if (typeof elementor !== 'undefined' && typeof elementor.dialogsManager !== 'undefined') {
-        console.log("Elementor dependencies loaded.");
+
         initializeTurboAddons();
     } else {
         console.error("Elementor is not loaded. Ensure it is active and the page uses Elementor.");
@@ -58,25 +58,30 @@ jQuery(document).ready(function () {
                 const modalContent = `
                 <div class="template-library">
                     <!-- Header Section -->
-                    <div class="template-library-header">
-                        <button class="template-close-button" title="Close">&times;</button> <!-- Close Button -->
-                        <h2 class="template-library-title">Library</h2>
-                    </div>
-                    
-                    <!-- Tab Navigation -->
-                    <div class="template-tabs">
-                        <button class="template-tab-button active" data-category="blocks">Blocks</button>
-                        <button class="template-tab-button" data-category="pages">Pages</button>
+                    <div class="trad-template-library-header-wraper">
+                        <div class="trad-template-library-header-logo-section">
+                            <button class="trad-template-close-button" title="Close">&times; <span class="trad-close-btn-divider"></span></button> <!-- Close Button -->
+                            <img class="trad-kit-modal-icon" src="https://turbo-addons.com/wp-content/uploads/2024/12/turbo-addons-logo.webp" alt="turbo-icons" />
+                            
+                        </div>
+                        
+                        <!-- Tab Navigation -->
+                        <div class="trad-template-kit-tabs">
+                            <button class="trad-template-tab-button active" data-category="blocks">Blocks</button>
+                            <button class="trad-template-tab-button" data-category="pages">Pages</button>
+                            <button class="trad-template-tab-button" data-category="Footer">Footer</button>
+                            <button class="trad-template-tab-button" data-category="Header">Header</button>
+                        </div>
                     </div>
             
                     <!-- Controls -->
-                    <div class="template-controls">
-                        <select class="template-category-dropdown"></select>
-                        <input type="text" class="template-search" placeholder="Search" />
+                    <div class="trad-template-controls-filter">
+                        <select class="trad-template-category-dropdown"></select>
+                        <input type="text" class="trad-template-search-filter" placeholder="Search" />
                     </div>
             
                     <!-- Template List -->
-                    <div class="template-list">
+                    <div class="trad-template-list">
                         <!-- Templates will be dynamically injected here -->
                     </div>
                 </div>
@@ -96,9 +101,9 @@ jQuery(document).ready(function () {
 
 
                 // Bind tab click
-                jQuery('.template-tab-button').on('click', function () {
+                jQuery('.trad-template-tab-button').on('click', function () {
                     const category = jQuery(this).data('category');
-                    jQuery('.template-tab-button').removeClass('active');
+                    jQuery('.trad-template-tab-button').removeClass('active');
                     jQuery(this).addClass('active');
                     // loadTemplates(category);
                     updateDropdownOptions(category);
@@ -112,7 +117,7 @@ jQuery(document).ready(function () {
     });
 
     // Add close button functionality
-    jQuery(document).on('click', '.template-close-button', function () {
+    jQuery(document).on('click', '.trad-template-close-button', function () {
         if (turboAddonsModal) {
             turboAddonsModal.hide(); // Hide the modal
         }
@@ -120,7 +125,7 @@ jQuery(document).ready(function () {
 
     // Update dropdown options based on the selected tab
     function updateDropdownOptions(category) {
-        const dropdown = jQuery('.template-category-dropdown');
+        const dropdown = jQuery('.trad-template-category-dropdown');
         dropdown.empty();
 
         if (category === 'blocks') {
@@ -142,15 +147,15 @@ jQuery(document).ready(function () {
     }
 
     // Handle dropdown change event
-    jQuery(document).on('change', '.template-category-dropdown', function () {
+    jQuery(document).on('change', '.trad-template-category-dropdown', function () {
         const selectedCategory = jQuery(this).val();
-        const activeTab = jQuery('.template-tab-button.active').data('category');
+        const activeTab = jQuery('.trad-template-tab-button.active').data('category');
         loadTemplatesByCategory(activeTab, selectedCategory);
     });
 
     // Load templates dynamically based on category and dropdown selection
     function loadTemplatesByCategory(tabCategory, selectedCategory) {
-        const templateList = jQuery('.template-list');
+        const templateList = jQuery('.trad-template-list');
         templateList.html('<p>Loading templates...</p>');
 
         const requestUrl = `${tradAddonsData.pluginURL}library/templates/${tabCategory}/index.json`;
@@ -170,7 +175,7 @@ jQuery(document).ready(function () {
                     return;
                 }
 
-                let templateHTML = '<div class="template-items">';
+                let templateHTML = '<div class="trad-library-template-items">';
                 filteredTemplates.forEach((template) => {
                     let buttonHTML = '';
 
@@ -195,13 +200,14 @@ jQuery(document).ready(function () {
                         `;
                     }
                     templateHTML += `
-                        <div class="template-item" data-id="${template.id}">
+                        <div class="trad-library-template-item" data-id="${template.id}">
                             <img src="${template.preview}" alt="${template.title}" />
                             <h4>${template.title}</h4>
-                            <div class="template-actions">
+                            <div class="trad-template-kit-actions">
                                 <button class="preview-template" data-id="${template.id}" data-category="${tabCategory}">Preview</button>
                                 ${buttonHTML}
                             </div>
+                            <div class="trad-library-template-badge">${template.type}</div>
                         </div>
                     `;
                 });
@@ -217,9 +223,9 @@ jQuery(document).ready(function () {
     }
 
     // Add event listener to handle search
-    jQuery(document).on('input', '.template-search', function () {
+    jQuery(document).on('input', '.trad-template-search-filter', function () {
         const searchTerm = jQuery(this).val().toLowerCase(); // Get the search input value
-        const activeTab = jQuery('.template-tab-button.active').data('category'); // Get the active tab category
+        const activeTab = jQuery('.trad-template-tab-button.active').data('category'); // Get the active tab category
 
         // Fetch the templates and filter based on the search term
         loadTemplatesBySearch(activeTab, searchTerm);
@@ -227,7 +233,7 @@ jQuery(document).ready(function () {
 
     // Load templates dynamically based on search input
     function loadTemplatesBySearch(tabCategory, searchTerm) {
-        const templateList = jQuery('.template-list');
+        const templateList = jQuery('.trad-template-list');
         templateList.html('<p>Searching templates...</p>');
 
         const requestUrl = `${tradAddonsData.pluginURL}library/templates/${tabCategory}/index.json`;
@@ -249,7 +255,7 @@ jQuery(document).ready(function () {
                 }
 
                 // Render the filtered templates
-                let templateHTML = '<div class="template-items">';
+                let templateHTML = '<div class="trad-library-template-items">';
                 filteredTemplates.forEach((template) => {
                     let buttonHTML = '';
 
@@ -274,10 +280,10 @@ jQuery(document).ready(function () {
                         `;
                     }
                     templateHTML += `
-                        <div class="template-item" data-id="${template.id}">
+                        <div class="trad-library-template-item" data-id="${template.id}">
                             <img src="${template.preview}" alt="${template.title}" />
                             <h4>${template.title}</h4>
-                            <div class="template-actions">
+                            <div class="trad-template-kit-actions">
                                 <button class="preview-template" data-id="${template.id}" data-category="${tabCategory}">Preview</button>
                                 ${buttonHTML}
                             </div>
@@ -311,7 +317,7 @@ jQuery(document).ready(function () {
     
 
     function previewTemplate(templateId, category) {
-        const templateList = jQuery('.template-list');
+        const templateList = jQuery('.trad-template-list');
         templateList.html('<p>Loading preview...</p>');
     
         const requestUrl = `${tradAddonsData.pluginURL}library/templates/${category}/index.json`;
@@ -333,7 +339,7 @@ jQuery(document).ready(function () {
                         if ( isProActive === template.type ) {
                             // Show "Insert" button if Pro plugin is active
                             buttonHTML = `
-                                <button class="insert-template" data-id="${templateId}" data-category="${category}">Insert</button>
+                                <button class="insert-template" data-id="${templateId}" data-category="${category}">Apply Template</button>
                             `;
                         } else {
                             // Show "Pro" button if Pro plugin is not active
@@ -344,25 +350,31 @@ jQuery(document).ready(function () {
                     } else {
                         // Show "Insert" button for free templates
                         buttonHTML = `
-                            <button class="insert-template" data-id="${templateId}" data-category="${category}">Insert</button>
+                            <button class="insert-template" data-id="${templateId}" data-category="${category}">Apply Template</button>
                         `;
                     }
                     // If template is found, display the iframe instead of the image
                     templateList.html(`
-                        <div class="template-preview">
-                            <h3>Preview: ${template.title}</h3>
+                        <div class="trad-template-preview">
+                            <div class="trad-template-preview-action-wraper">
+                                <h3>Preview: ${template.title}</h3>
+                                <div class="template-preview-actions">
+                                ${buttonHTML}
+                                <button class="back-to-templates">Back</button>
+                                
+                            </div>
+                            </div>
                             <iframe 
+                                class="trad-preview-iframe"
                                 src="${template.iframe}" 
-                                width="100%" 
-                                height="400" 
+                                width="100%";
                                 style="border: none;"
                             ></iframe>
-                            <div class="template-preview-actions">
-                                <button class="back-to-templates">Back</button>
-                                ${buttonHTML}
-                            </div>
+                            
                         </div>
                     `);
+
+                    document.querySelector(".trad-preview-iframe").style.height = window.innerHeight + 316 + "px";
     
                     // Bind Back button
                     jQuery('.back-to-templates').on('click', function () {
