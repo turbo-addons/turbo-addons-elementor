@@ -169,16 +169,15 @@
 .trad-library-template-item h4 {
     position: absolute;
     bottom: 10px;
-    width: 90%;
-    left: 5%;
-    background-color: rgba(68, 115, 245, 0.541);
+    width: 70%;
+    left: 0%;
+    background-color: rgba(255, 255, 255, 0.651);
     padding: 10px;
     font-size: 16px;
     font-weight: 400;
-    color: #ffffff;
+    color: #000000;
     margin: 0;
     text-align: start;
-    border-radius:10px;
     transition:all 0.5s ease-in-out;
 }
 .trad-library-template-item:hover h4 {
@@ -283,6 +282,7 @@
     height: 600px;
  }
  
-/* .trad-template-list{
-    
-} */
+/* go pro button///? */
+.trad-go-pro-kit{
+    color: #f03d11 !important;
+}
