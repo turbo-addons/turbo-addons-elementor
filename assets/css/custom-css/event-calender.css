@@ -52,7 +52,7 @@ font-weight: bold;
 
 .trad-event-modal-buttons #trad-event-register-modal{
     background-color: #000;
-    color: #fff !important;
+    color: #fff;
     border: none;
     padding: 10px 20px;
     border-radius: 5px;
@@ -106,8 +106,12 @@ margin-bottom: 0px !important;
 padding: 20px 0px;
 }
 .trad-full-calendar-event-background{
-background-color: red!important;
+/* background-color: green!important; */
 border: 2px solid black;
+}
+
+.fc .fc-toolbar {
+    display: block !important;
 }
 
 /* tab version/// */
