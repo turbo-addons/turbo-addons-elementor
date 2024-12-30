@@ -396,18 +396,26 @@ jQuery(document).ready(function () {
         });
     }
     
-    
-
     function insertTemplate(templateId, category) {
         const requestUrl = `${tradAddonsData.pluginURL}library/templates/${category}/${templateId}.json`;
+    
         jQuery.ajax({
             url: requestUrl,
             type: 'GET',
             dataType: 'json',
-            success: function (templateData) { 
+            success: function (templateData) {
+                // Deep clone the JSON to avoid direct manipulation
+                const clonedTemplateData = JSON.parse(JSON.stringify(templateData));
+    
+                // Regenerate IDs for the cloned data
+                regenerateAllIds(clonedTemplateData);
+    
+                console.log("Transformed Template Data: ", clonedTemplateData);
+    
+                // Run the insertion process
                 $e.run('document/elements/import', {
                     model: window.elementor.elementsModel,
-                    data: templateData,
+                    data: clonedTemplateData,
                     options: {},
                 });
     
@@ -415,11 +423,85 @@ jQuery(document).ready(function () {
                 if (turboAddonsModal) {
                     turboAddonsModal.hide();
                 }
+    
+                console.log(`Template ID: ${templateId} inserted successfully.`);
             },
             error: function () {
                 alert('Error inserting the template. Please try again.');
             },
         });
     }
+    
+    // Function to regenerate all IDs in the template
+    function regenerateAllIds(element) {
+        // If element has a content array, loop through all elements
+        if (element.content && Array.isArray(element.content)) {
+            element.content.forEach((item, index) => {
+                let uID = item.id;  // Use 'let' to allow reassignment of uID
+        
+                if (uID) {
+                    // console.log(`Element ${index} - Old ID: ${uID}`);
+                    const oldId = uID;  // Save the old ID for logging
+                    uID = generateUniqueId();  // Regenerate the ID
+                    // console.log(`Regenerated ID for element ${index}: ${oldId} -> ${uID}`); // Log old and new ID
+                    item.id = uID; // Update the element's ID with the regenerated ID
+                }
+
+                // If item has nested elements, loop through them and regenerate their IDs as well
+                if (item.elements && Array.isArray(item.elements)) {
+                    item.elements.forEach((nestedItem, nestedIndex) => {
+                        let nestedId = nestedItem.id; // Get the nested element's id
+
+                        if (nestedId) {
+                            const oldNestedId = nestedId; // Save the old nested ID for logging
+                            nestedId = generateUniqueId(); // Regenerate the ID for the nested item
+                            // console.log(`Regenerated ID for nested element ${nestedIndex}: ${oldNestedId} -> ${nestedId}`); // Log old and new ID
+                            nestedItem.id = nestedId; // Update the nested element's ID with the regenerated ID
+                        }
+                        
+                        // Recursively regenerate IDs for any further nested elements inside nestedItem
+                        if (nestedItem.elements && Array.isArray(nestedItem.elements)) {
+                            regenerateAllIds(nestedItem);  // Recursively process further nested elements
+                        }
+                    });
+                }
+            });
+        }
+
+        // Check for widget elements, and regenerate the IDs of image list items and their _id
+        if (element.settings && element.settings.image_list) {
+            element.settings.image_list.forEach((imageItem) => {
+                if (imageItem._id) {
+                    const oldId = imageItem._id;  // Save the old _id for logging
+                    imageItem._id = generateUniqueId();  // Regenerate the _id for each image
+                    // console.log(`Regenerated ID for image item: ${oldId} -> ${imageItem._id}`); // Log old and new _id
+                }
+            });
+        }
+
+        // If element contains nested elements directly, process them recursively as well
+        if (element.elements && Array.isArray(element.elements)) {
+            element.elements.forEach((childElement, index) => {
+                let childId = childElement.id; // Get the child element's id
+
+                if (childId) {
+                    const oldChildId = childId; // Save the old child ID for logging
+                    childId = generateUniqueId(); // Regenerate the ID for the child element
+                    // console.log(`Regenerated ID for child element ${index}: ${oldChildId} -> ${childId}`); // Log old and new ID
+                    childElement.id = childId; // Update the child element's ID with the regenerated ID
+                }
+
+                // Recursively process any further nested elements inside the child
+                regenerateAllIds(childElement);  // Recursively process nested elements
+            });
+        }
+    }
+
+    // Generate a unique ID
+    function generateUniqueId() {
+        // Using timestamp combined with a random string for uniqueness
+        return 'el-' + Date.now().toString(36) + Math.random().toString(36).substr(2, 9);
+    }
+  
     
 });
