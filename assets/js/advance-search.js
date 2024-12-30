@@ -29,18 +29,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const results = await fetchSearchData(query);
 
-        if (results && results.length > 0) { 
-            console.log('result', results);
-            document.getElementById('trad-advance-search-results').style.display = "block";
-        } else {
-            document.getElementById('trad-advance-search-results').style.display = "none";
-        }
-
         // Clear previous results
         resultContainer.innerHTML = '';
 
-        // If results are found, display them
-        if (results.length > 0) {
+        if (results && results.length > 0) { 
+            console.log('result', results);
+            resultContainer.style.display = "block";
+
             results.forEach(item => {
                 const resultItem = document.createElement('div');
                 resultItem.classList.add('trad-advance-search-result-item');
@@ -55,7 +50,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 resultContainer.appendChild(resultItem);
             });
         } else {
+            console.log('No matches found');
             // Show a no results message if no matches were found
+            resultContainer.style.display = "block"; // Ensure the container is visible
             resultContainer.innerHTML = '<div class="trad-advance-search-no-results">No results found</div>';
         }
     });
