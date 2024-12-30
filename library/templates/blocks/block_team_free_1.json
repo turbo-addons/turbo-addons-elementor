@@ -1,0 +1,223 @@
+{
+  "content": [
+    {
+      "id": "385b695b",
+      "settings": {
+        "flex_direction": "column",
+        "background_background": "classic",
+        "background_image": {
+          "url": "https://demo.turbo-addons.com/wp-content/uploads/2024/12/26506.jpg",
+          "id": 44,
+          "size": "",
+          "alt": "",
+          "source": "library"
+        },
+        "background_position": "center center",
+        "background_size": "cover",
+        "background_overlay_background": "gradient",
+        "background_overlay_color": "#000000",
+        "background_overlay_color_b": "#8B9FCC"
+      },
+      "elements": [
+        {
+          "id": "7c6c2409",
+          "settings": {
+            "image_list": [
+              {
+                "image": {
+                  "url": "https://demo.turbo-addons.com/wp-content/uploads/2024/12/girl_ai_image_squre.jpg",
+                  "id": 45,
+                  "alt": "",
+                  "source": "library",
+                  "size": ""
+                },
+                "image_width": {
+                  "size": 300,
+                  "unit": "px"
+                },
+                "image_offset_y": {
+                  "size": 160,
+                  "unit": "px"
+                },
+                "image_offset_x": {
+                  "size": 60,
+                  "unit": "px"
+                },
+                "_id": "54ac8e7",
+                "trad_photo_stack_single_border_radius": {
+                  "unit": "%",
+                  "top": "100",
+                  "right": "100",
+                  "bottom": "100",
+                  "left": "100",
+                  "isLinked": true
+                },
+                "trad_photo_stack_single_border_border": "solid",
+                "trad_photo_stack_single_border_width": {
+                  "unit": "px",
+                  "top": "5",
+                  "right": "5",
+                  "bottom": "5",
+                  "left": "5",
+                  "isLinked": true
+                },
+                "trad_photo_stack_single_border_color": "#7D1DFF",
+                "image_z_index": 0,
+                "__globals__": {
+                  "trad_photo_stack_single_border_color": ""
+                },
+                "image_width_tablet": {
+                  "unit": "px",
+                  "size": 200,
+                  "sizes": []
+                },
+                "image_width_mobile": {
+                  "unit": "px",
+                  "size": 150,
+                  "sizes": []
+                },
+                "image_offset_y_mobile": {
+                  "unit": "px",
+                  "size": 25,
+                  "sizes": []
+                }
+              },
+              {
+                "image": {
+                  "url": "https://demo.turbo-addons.com/wp-content/uploads/2024/12/young-boy-squre.jpg",
+                  "id": 118,
+                  "alt": "",
+                  "source": "library",
+                  "size": ""
+                },
+                "image_width": {
+                  "size": 400,
+                  "unit": "px"
+                },
+                "image_offset_y": {
+                  "size": 100,
+                  "unit": "px"
+                },
+                "image_offset_x": {
+                  "size": 30,
+                  "unit": "%"
+                },
+                "_id": "89734ac",
+                "trad_photo_stack_single_border_radius": {
+                  "unit": "%",
+                  "top": "100",
+                  "right": "100",
+                  "bottom": "100",
+                  "left": "100",
+                  "isLinked": true
+                },
+                "trad_photo_stack_single_border_border": "solid",
+                "trad_photo_stack_single_border_width": {
+                  "unit": "px",
+                  "top": "5",
+                  "right": "5",
+                  "bottom": "5",
+                  "left": "5",
+                  "isLinked": true
+                },
+                "trad_photo_stack_single_border_color": "#FFFFFF",
+                "image_z_index": 1,
+                "__globals__": {
+                  "trad_photo_stack_single_border_color": ""
+                },
+                "image_width_tablet": {
+                  "unit": "px",
+                  "size": 300,
+                  "sizes": []
+                },
+                "image_width_mobile": {
+                  "unit": "px",
+                  "size": 200,
+                  "sizes": []
+                },
+                "image_offset_y_mobile": {
+                  "unit": "px",
+                  "size": 150,
+                  "sizes": []
+                }
+              },
+              {
+                "image": {
+                  "url": "https://demo.turbo-addons.com/wp-content/uploads/2024/12/girl_ai_image_squre.jpg",
+                  "id": 45,
+                  "alt": "",
+                  "source": "library",
+                  "size": ""
+                },
+                "image_width": {
+                  "size": 300,
+                  "unit": "px"
+                },
+                "image_offset_y": {
+                  "size": 160,
+                  "unit": "px"
+                },
+                "image_offset_x": {
+                  "size": 660,
+                  "unit": "px"
+                },
+                "_id": "bff7f78",
+                "trad_photo_stack_single_border_radius": {
+                  "unit": "%",
+                  "top": "100",
+                  "right": "100",
+                  "bottom": "100",
+                  "left": "100",
+                  "isLinked": true
+                },
+                "trad_photo_stack_single_border_border": "solid",
+                "trad_photo_stack_single_border_width": {
+                  "unit": "px",
+                  "top": "5",
+                  "right": "5",
+                  "bottom": "5",
+                  "left": "5",
+                  "isLinked": true
+                },
+                "trad_photo_stack_single_border_color": "#600DBC",
+                "image_z_index": 0,
+                "image_width_tablet": {
+                  "unit": "px",
+                  "size": 200,
+                  "sizes": []
+                },
+                "image_offset_y_mobile": {
+                  "unit": "px",
+                  "size": 320,
+                  "sizes": []
+                },
+                "image_offset_x_tablet": {
+                  "unit": "px",
+                  "size": 460,
+                  "sizes": []
+                },
+                "image_offset_x_mobile": {
+                  "unit": "px",
+                  "size": 25,
+                  "sizes": []
+                }
+              }
+            ],
+            "hover_animation": "none",
+            "animation_speed": 10
+          },
+          "elements": [],
+          "isInner": false,
+          "widgetType": "trad-photo-stack",
+          "elType": "widget"
+        }
+      ],
+      "isInner": false,
+      "elType": "container"
+    }
+  ],
+  "page_settings": [],
+  "version": "0.4",
+  "title": "Teamview Free",
+  "type": "section"
+}

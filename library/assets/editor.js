@@ -69,8 +69,8 @@ jQuery(document).ready(function () {
                         <div class="trad-template-kit-tabs">
                             <button class="trad-template-tab-button active" data-category="blocks">Blocks</button>
                             <button class="trad-template-tab-button" data-category="pages">Pages</button>
-                            <button class="trad-template-tab-button" data-category="Footer">Footer</button>
-                            <button class="trad-template-tab-button" data-category="Header">Header</button>
+                            <!-- <button class="trad-template-tab-button" data-category="Footer">Footer</button> -->
+                            <!-- <button class="trad-template-tab-button" data-category="Header">Header</button> -->
                         </div>
                     </div>
             
@@ -131,14 +131,14 @@ jQuery(document).ready(function () {
         if (category === 'blocks') {
             dropdown.append(`
                 <option value="all">All Categories</option>
-                <option value="Block-A">Block A</option>
-                <option value="Block-B">Block B</option>
+                <option value="team">Team</option>
+                <option value="about">About</option>
             `);
         } else if (category === 'pages') {
             dropdown.append(`
                 <option value="all">All Categories</option>
-                <option value="Page-A">Page A</option>
-                <option value="Page-B">Page B</option>
+                <option value="portfolioA">portfolioA</option>
+                <option value="portfolioB">portfolioB</option>
             `);
         }
 
@@ -190,7 +190,7 @@ jQuery(document).ready(function () {
                         } else {
                             // Show "Pro" button if Pro plugin is not active
                             buttonHTML = `
-                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Go Pro</button>
+                                <button class="pro-button trad-go-pro-kit" onclick="window.location.href='https://turbo-addons.com/pricing/'">Go Pro</button>
                             `;
                         }
                     } else {
@@ -270,7 +270,7 @@ jQuery(document).ready(function () {
                         } else {
                             // Show "Pro" button if Pro plugin is not active
                             buttonHTML = `
-                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Go Pro</button>
+                                <button class="pro-button trad-go-pro-kit" onclick="window.location.href='https://turbo-addons.com/pricing/'">Go Pro</button>
                             `;
                         }
                     } else {
@@ -344,7 +344,7 @@ jQuery(document).ready(function () {
                         } else {
                             // Show "Pro" button if Pro plugin is not active
                             buttonHTML = `
-                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Go Pro</button>
+                                <button class="pro-button trad-go-pro-kit" onclick="window.location.href='https://turbo-addons.com/pricing/'">Go Pro</button>
                             `;
                         }
                     } else {
