@@ -1,10 +1,10 @@
 === Turbo Addons Elementor ===  
-Contributors: TurboAddons, sharifok, wpanik, siraji2017  
+Contributors: TurboAddons, wpanik, sharifok, siraji2017
 Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins  
 Requires at least: 3.0  
 Tested up to: 6.7  
 Requires PHP: 7.4  
-Stable tag: 1.5.5  
+Stable tag: 1.5.6  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -19,9 +19,9 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **50 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **53 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>35 FREE ADVANCED WIDGETS:</h4>
+<h4>35+ FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -47,17 +47,20 @@ Turbo Addons includes **50 (more are coming) highly customizable widgets** for E
     <li><a target="_blank" href="https://turbo-addons.com/popular-posts/"><strong>Popular Post –</strong></a> Display popular blog posts or news dynamically anywhere on your website.</li>
     <li><a target="_blank" href="https://turbo-addons.com/section-divider/"><strong>Section Divider –</strong></a> Stylish dividers to separate content between sections and enhance visual aesthetics.</li>
     <li><a target="_blank" href="https://turbo-addons.com/turbo-tooltip/"><strong>Turbo Tooltip –</strong></a> Add informative tooltips that appear on hover or click to provide more context to users. Also this tooltip allow you to add html code direactly for add tooltip in your own section or style</li>
-    <li><a target="_blank" href="#"><strong>Food Menu –</strong></a>  Create attractive and customizable food menus for your website. Display menu items with details like name, price, and description in a visually appealing layout. Perfect for restaurants, cafes, or food delivery services.</li>
-    <li><a target="_blank" href="#"><strong>Coupon Code –</strong></a>  Design and display attractive coupon codes on your website to boost engagement and conversions. Customize the appearance, add unique codes, and allow users to copy codes effortlessly with a click. Ideal for promotions, discounts, and special offers to enhance your marketing strategy.</li>
-    <li><a target="_blank" href="#"><strong>Single Testimonial –</strong></a>  Showcase individual testimonials from your satisfied customers in a sleek and professional layout. Customize the design to match your website's theme and highlight key reviews to build trust and credibility with your audience. Perfect for promoting client satisfaction and boosting conversions.</li>
-    <li><a target="_blank" href="#"><strong>Data Table –</strong></a> A dynamic and customizable table widget that allows users to efficiently organize and display data in table format with ease. Perfect for showcasing structured information in a clean, professional layout.</li>
-    <li><a target="_blank" href="#"><strong>Icon Card –</strong></a> The Icon Card Widget lets you create customizable cards with icons, titles, descriptions, and buttons, offering flexible design options and responsive controls.</li>
-    <li><a target="_blank" href="#"><strong>Photo Stack –</strong></a> The Photo Stack Widget enables you to display stunning images with creative hover effects, captions, and customizable layouts, making it perfect for portfolios and galleries</li>
-    <li><a target="_blank" href="#"><strong>Image Icon Card –</strong></a> The Image Icon Card Widget combines images with icons to create visually appealing cards, allowing you to add titles, descriptions, and buttons for interactive and engaging content</li>
-    <li><a target="_blank" href="#"><strong>Read More –</strong></a>  The Read More Widget lets you display text previews with a "Read More" button, ideal for managing lengthy content with collapsible or expandable sections</li>
-    <li><a target="_blank" href="#"><strong>Copy Right –</strong></a> The Copy Right Widget provides an easy way to add copyright notices to your website, with options for styling and dynamic year update </li>
-    <li><a target="_blank" href="#"><strong>Banking Card –</strong></a> The Banking card widgets designed for showing virtual Debit Credit Card like Master, Visa, Paypal etc</li>
-    <li><a target="_blank" href="#"><strong>Google Map –</strong></a> The Google Map Widget allows you to embed fully interactive maps into your website, with options for zoom levels, and responsive design.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/food-menu/"><strong>Food Menu –</strong></a>  Create attractive and customizable food menus for your website. Display menu items with details like name, price, and description in a visually appealing layout. Perfect for restaurants, cafes, or food delivery services.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/coupon-code/"><strong>Coupon Code –</strong></a>  Design and display attractive coupon codes on your website to boost engagement and conversions. Customize the appearance, add unique codes, and allow users to copy codes effortlessly with a click. Ideal for promotions, discounts, and special offers to enhance your marketing strategy.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/single-testimonial/"><strong>Single Testimonial –</strong></a>  Showcase individual testimonials from your satisfied customers in a sleek and professional layout. Customize the design to match your website's theme and highlight key reviews to build trust and credibility with your audience. Perfect for promoting client satisfaction and boosting conversions.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/data-table/"><strong>Data Table –</strong></a> A dynamic and customizable table widget that allows users to efficiently organize and display data in table format with ease. Perfect for showcasing structured information in a clean, professional layout.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/icon-card/"><strong>Icon Card –</strong></a> The Icon Card Widget lets you create customizable cards with icons, titles, descriptions, and buttons, offering flexible design options and responsive controls.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/photo-stack/"><strong>Photo Stack –</strong></a> The Photo Stack Widget enables you to display stunning images with creative hover effects, captions, and customizable layouts, making it perfect for portfolios and galleries</li>
+    <li><a target="_blank" href="https://turbo-addons.com/image-icon-card/"><strong>Image Icon Card –</strong></a> The Image Icon Card Widget combines images with icons to create visually appealing cards, allowing you to add titles, descriptions, and buttons for interactive and engaging content</li>
+    <li><a target="_blank" href="https://turbo-addons.com/read-more/"><strong>Read More –</strong></a>  The Read More Widget lets you display text previews with a "Read More" button, ideal for managing lengthy content with collapsible or expandable sections</li>
+    <li><a target="_blank" href="https://turbo-addons.com/copy-right/"><strong>Copy Right –</strong></a> The Copy Right Widget provides an easy way to add copyright notices to your website, with options for styling and dynamic year update </li>
+    <li><a target="_blank" href="https://turbo-addons.com/banking-card/"><strong>Banking Card –</strong></a> The Banking card widgets designed for showing virtual Debit Credit Card like Master, Visa, Paypal etc</li>
+    <li><a target="_blank" href="https://turbo-addons.com/google-map/"><strong>Google Map –</strong></a> The Google Map Widget allows you to embed fully interactive maps into your website, with options for zoom levels, and responsive design.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/advanced-search/"><strong>Advanced Search –</strong></a> The Advanced Search Widget enables users to perform precise searches on your website with customizable filters and advanced options, ensuring quick and accurate results.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/image-compare/"><strong>Image Compare –</strong></a> The Image Compare Widget lets you showcase before-and-after images with an interactive slider, ideal for displaying transformations, edits, or comparisons in a sleek and responsive design.</li>
+   <li><a target="_blank" href="https://turbo-addons.com/event-calendar/"><strong>Event Calendar –</strong></a> The Event Calendar Widget helps you display upcoming events in a visually appealing and interactive calendar format, complete with options for event details, dates, and responsive layouts.</li>
 
 </ul>
 
@@ -122,6 +125,15 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.5.6
+
+   1. Add 3 new widgets
+      - Advance Search
+      - Image Compare
+      - Event Calender
+   2. Add a Template and Block Library
+   3. Improve Widget UI
 
 ### Version 1.5.5
 
