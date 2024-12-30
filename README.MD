@@ -4,7 +4,7 @@ Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins
 Requires at least: 3.0  
 Tested up to: 6.7  
 Requires PHP: 7.4  
-Stable tag: 1.5.6  
+Stable tag: 1.6.0  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -126,7 +126,7 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ## Changelog
 
-### Version 1.5.6
+### Version 1.6.0
 
    1. Add 3 new widgets
       - Advance Search
