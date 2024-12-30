@@ -75,7 +75,7 @@
                        'enableTime' => true, // Enable time picker
                        'dateFormat' => 'Y-m-d H:i', // Date and time format
                    ],
-                   'default' => date('Y-m-d\TH:i', time()),
+                   'default' => gmdate('Y-m-d\TH:i', time()),
                ]
            );
    
@@ -89,7 +89,7 @@
                        'enableTime' => true, // Enable time picker
                        'dateFormat' => 'Y-m-d H:i', // Date and time format
                    ],
-                   'default' => date('Y-m-d\TH:i', strtotime('+2 hours')),
+                   'default' => gmdate('Y-m-d\TH:i', strtotime('+2 hours')),
                ]
            );
    
@@ -104,8 +104,8 @@
                        [
                            'event_title' => __('Default Event', 'turbo-addons-elementor'),
                            'event_description' => __('It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using Content here, content here, making it look like readable English. Many desktop publishing packages and web page editors now use Ipsum as their default model text, and a search for will uncover many web sites still in their infancy.', 'turbo-addons-elementor'),
-                           'event_start_datetime' => date('Y-m-d\TH:i', time()),
-                           'event_end_datetime' => date('Y-m-d\TH:i', strtotime('+1 day +2 hours')),
+                           'event_start_datetime' => gmdate('Y-m-d\TH:i', time()),
+                           'event_end_datetime' => gmdate('Y-m-d\TH:i', strtotime('+1 day +2 hours')),
                        ],
                    ],
                ]
@@ -760,6 +760,7 @@
                Icons_Manager::render_icon($settings['next_icon'], [ 'aria-hidden' => 'true' ]);
            }
            $nextIconHtml = ob_get_clean();
+
            ?>
 <div id="calendar" class="trad-full-calendar-main"></div>
 <!-- Modal Overlay -->
@@ -789,7 +790,7 @@
       <a href="<?php echo esc_url($button_link); ?>" 
          class="trad-event-calender-registration-button" 
          id="trad-event-register-modal"
-         <?php echo $is_external; ?> 
+         <?php echo esc_html($is_external); ?> 
          rel="<?php echo esc_attr($nofollow); ?>">
       <?php echo esc_html($button_text); ?>
       </a>
@@ -799,7 +800,8 @@
 <script>
    jQuery(document).ready(function($) {
        const events = <?php echo json_encode($events); ?>;
-   
+        var prevIconHtml = '<?php echo esc_html($prevIconHtml); ?>';
+        var nextIconHtml = '<?php echo esc_html($nextIconHtml); ?>';
        // Initialize FullCalendar
        $('#calendar').fullCalendar({
            themeSystem: 'jquery-ui',
@@ -878,8 +880,8 @@
        });
    
        // Add icons manually after the calendar renders
-       $('.trad-full-calendar-table-header-prev-button-left').html('<?php echo $prevIconHtml; ?>');
-       $('.trad-full-calendar-table-header-next-button-right').html('<?php echo $nextIconHtml; ?>');
+       $('.trad-full-calendar-table-header-prev-button-left').html(<?php echo json_encode($prevIconHtml); ?>);
+       $('.trad-full-calendar-table-header-next-button-right').html(<?php echo json_encode($nextIconHtml); ?>);
    
        // Close Modal
        $('#tradCloseEventModal, #trad-event-modal-overlay').on('click', function() {
