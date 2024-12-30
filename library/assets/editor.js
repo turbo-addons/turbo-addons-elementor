@@ -190,7 +190,7 @@ jQuery(document).ready(function () {
                         } else {
                             // Show "Pro" button if Pro plugin is not active
                             buttonHTML = `
-                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Pro</button>
+                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Go Pro</button>
                             `;
                         }
                     } else {
@@ -270,7 +270,7 @@ jQuery(document).ready(function () {
                         } else {
                             // Show "Pro" button if Pro plugin is not active
                             buttonHTML = `
-                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Pro</button>
+                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Go Pro</button>
                             `;
                         }
                     } else {
@@ -344,7 +344,7 @@ jQuery(document).ready(function () {
                         } else {
                             // Show "Pro" button if Pro plugin is not active
                             buttonHTML = `
-                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Pro</button>
+                                <button class="pro-button" onclick="window.location.href='https://turbo-addons.com/pricing/'">Go Pro</button>
                             `;
                         }
                     } else {
