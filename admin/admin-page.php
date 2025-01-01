@@ -166,6 +166,7 @@ function turbo_addons_admin_page() {
                                 'image-compare',
                                 'advance-search',
                                 'back-to-top',
+                                'scroll-navigation',
                             ];
                         }
 
@@ -214,6 +215,7 @@ function turbo_addons_admin_page() {
                             'image-compare'            => 'Image Compare',
                             'advance-search'           => 'Advance Search',
                             'back-to-top'              => 'Back To Top',
+                            'scroll-navigation'        => 'Scroll Navigation',
                         ];
 
                         // Display the widgets

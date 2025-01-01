@@ -32,7 +32,7 @@ class TRAD_Back_To_Top extends Widget_Base {
     }
 
     public function get_keywords() {
-        return [ 'back to top', 'scroll', 'scroll to top', 'back', 'top' ];
+        return [ 'back to top', 'scroll', 'scroll to top', 'back', 'top', 'scroll button' ];
     }
 
     protected function register_controls() {

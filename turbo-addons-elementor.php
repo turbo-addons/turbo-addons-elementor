@@ -322,6 +322,7 @@ final class TRAD_Turbo_Addons {
                 'image-compare',
                 'advance-search',
                 'back-to-top',
+                'scroll-navigation',
             ];
         }
 
