@@ -13,14 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-class TRAD_Back_To_Top extends Widget_Base {
+class TRAD_Scroll_To_Top extends Widget_Base {
 
     public function get_name() {
-        return 'trad-back-to-top';
+        return 'trad-scroll-to-top';
     }
 
     public function get_title() {
-        return esc_html__( 'Back To Top', 'turbo-addons-elementor' );
+        return esc_html__( 'Scroll To Top', 'turbo-addons-elementor' );
     }
 
     public function get_icon() {
@@ -39,7 +39,7 @@ class TRAD_Back_To_Top extends Widget_Base {
         $this->start_controls_section(
             'section_general',
             [
-                'label' => esc_html__( 'Back To Top', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Scroll To Top', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
@@ -492,4 +492,4 @@ class TRAD_Back_To_Top extends Widget_Base {
     
 }
 // Register the widget with Elementor.
-Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Back_To_Top() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Scroll_To_Top() );
