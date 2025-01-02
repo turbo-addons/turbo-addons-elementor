@@ -60,17 +60,14 @@ function turbo_addons_admin_page() {
                  background-repeat:none;
                 ">
                         <div class="trad-header-section trad-general-p">
-                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.5.6?", 'turbo-addons-elementor'); ?></h1>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Event Calender"</span>. <a href="https://turbo-addons.com/event-calender/" target="_blank">
+                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.6.1?", 'turbo-addons-elementor'); ?></h1>
+                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Scroll To Top"</span>. <a href="https://turbo-addons.com/scroll-to-top/" target="_blank">
                                <span style="color:">See Preview</span>
                             </a> </p>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Image Compare"</span>. <a href="https://turbo-addons.com/image-compare/" target="_blank">
+                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Scroll Navigation"</span>. <a href="https://turbo-addons.com/scroll-navigation/" target="_blank">
                                <span style="#444">See Preview</span>
                             </a> </p>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Advance Search"</span>. <a href="https://turbo-addons.com/advance-search/" target="_blank">
-                               <span style="color:#444">See Preview</span>
-                            </a> </p>
-                            <p>☞ Added Template Library</p>                     
+                            <p>☞ Added New Free Template for About Us Page</p>                   
                         </div>
                         <div class="trad-widgets-section">
                           <a href="https://wordpress.org/plugins/turbo-addons-elementor/#developers" target="_blank"> <button>See the changelog</button></a>
@@ -258,7 +255,7 @@ function turbo_addons_admin_page() {
                             Elevate Your Elementor Experience
                         </h2>
                         <h1>
-                            Unlock the power of 35+ Advanced widgets Elements <br/> and dive into <span style="color:#aa0088">15 Premium PRO Features</span> <br/> designed to transform your website’s potential.
+                            Unlock the power of 40+ Advanced widgets Elements <br/> and dive into <span style="color:#aa0088">15 Premium PRO Features</span> <br/> designed to transform your website’s potential.
                         </h1>
                         <p>
                             With Turbo Addons, you’ll gain access to powerful, flexible tools tailored for creatives, marketers, and businesses alike. Supercharge your Elementor toolkit and bring your ideas to life like never before!

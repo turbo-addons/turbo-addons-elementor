@@ -4,7 +4,7 @@ Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins
 Requires at least: 3.0  
 Tested up to: 6.7  
 Requires PHP: 7.4  
-Stable tag: 1.6.0  
+Stable tag: 1.6.1  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -19,9 +19,9 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **53 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **55 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>35+ FREE ADVANCED WIDGETS:</h4>
+<h4>40+ FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -60,7 +60,11 @@ Turbo Addons includes **53 (more are coming) highly customizable widgets** for E
     <li><a target="_blank" href="https://turbo-addons.com/google-map/"><strong>Google Map –</strong></a> The Google Map Widget allows you to embed fully interactive maps into your website, with options for zoom levels, and responsive design.</li>
     <li><a target="_blank" href="https://turbo-addons.com/advanced-search/"><strong>Advanced Search –</strong></a> The Advanced Search Widget enables users to perform precise searches on your website with customizable filters and advanced options, ensuring quick and accurate results.</li>
     <li><a target="_blank" href="https://turbo-addons.com/image-compare/"><strong>Image Compare –</strong></a> The Image Compare Widget lets you showcase before-and-after images with an interactive slider, ideal for displaying transformations, edits, or comparisons in a sleek and responsive design.</li>
-   <li><a target="_blank" href="https://turbo-addons.com/event-calendar/"><strong>Event Calendar –</strong></a> The Event Calendar Widget helps you display upcoming events in a visually appealing and interactive calendar format, complete with options for event details, dates, and responsive layouts.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/event-calendar/"><strong>Event Calendar –</strong></a> The Event Calendar Widget helps you display upcoming events in a visually appealing and interactive calendar format, complete with options for event details, dates, and responsive layouts.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/scroll-to-top/"><strong>Scroll To Top –</strong> </a> Scroll To Top Widget enables users to quickly return to the top of the page with a smooth scroll effect. It enhances user navigation, improves website accessibility, and can be customized for seamless integration with your design.
+    </li>
+    <li> <a target="_blank" href="https://turbo-addons.com/scroll-navigation/"><strong>Scroll Navigation –</strong></a>Scroll Navigation Widget allows user to create interactive page navigation with anchor links for specific sections. Ideal for long pages, it enhances user experience by providing an intuitive way to jump between content.
+    </li>
 
 </ul>
 
@@ -125,6 +129,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.6.1
+
+   1. Added 2 new widgets Scroll to Top and Scroll Navigation
+   2. Add New Free Template
+
 
 ### Version 1.6.0
 
