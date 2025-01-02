@@ -137,6 +137,7 @@ jQuery(document).ready(function () {
         } else if (category === 'pages') {
             dropdown.append(`
                 <option value="all">All Categories</option>
+                <option value="about">About</option>
                 <option value="portfolioA">portfolioA</option>
                 <option value="portfolioB">portfolioB</option>
             `);
