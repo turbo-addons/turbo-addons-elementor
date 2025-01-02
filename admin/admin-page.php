@@ -165,7 +165,7 @@ function turbo_addons_admin_page() {
                                 'event-calender',
                                 'image-compare',
                                 'advance-search',
-                                'back-to-top',
+                                'scroll-to-top',
                                 'scroll-navigation',
                             ];
                         }
@@ -214,7 +214,7 @@ function turbo_addons_admin_page() {
                             'event-calender'           => 'Event Calender',
                             'image-compare'            => 'Image Compare',
                             'advance-search'           => 'Advance Search',
-                            'back-to-top'              => 'Back To Top',
+                            'scroll-to-top'            => 'Scroll To Top',
                             'scroll-navigation'        => 'Scroll Navigation',
                         ];
 

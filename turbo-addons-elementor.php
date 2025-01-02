@@ -3,7 +3,7 @@
  * Plugin Name: Turbo Addons Elementor
  * Plugin URI: https://turbo-addons.com/turbo-addons
  * Description: Turbo-Addons is towards limitless Elementor Addons with 30+ Elementor Free & Pro Widgets Coming for easy Customization.
- * Version: 1.6.0
+ * Version: 1.6.1
  * Author: Turbo Addons
  * Author URI: https://turbo-addons.com/
  * License: GPLv3
@@ -321,7 +321,7 @@ final class TRAD_Turbo_Addons {
                 'google-event-calender',
                 'image-compare',
                 'advance-search',
-                'back-to-top',
+                'scroll-to-top',
                 'scroll-navigation',
             ];
         }
