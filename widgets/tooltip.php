@@ -32,7 +32,7 @@ class Trad_Tooltip extends Widget_Base {
 			'image' => esc_url( ELEMENTOR_ASSETS_URL . 'images/go-pro.svg' ),
 			'image_alt' => esc_attr__( 'Upgrade', 'turbo-addons-elementor' ),
 			'title' => esc_html__( "Hey Grab your visitors' attention", 'turbo-addons-elementor' ),
-			'description' => esc_html__( 'Get the widget and grow website with Elementor Pro.', 'turbo-addons-elementor' ),
+			'description' => esc_html__( 'Get the widget and grow website with Turbo Addons Pro.', 'turbo-addons-elementor' ),
 			'upgrade_url' => esc_url( 'https://turbo-addons.com/pricing/' ),
 			'upgrade_text' => esc_html__( 'Upgrade Now', 'turbo-addons-elementor' ),
 		];

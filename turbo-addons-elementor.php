@@ -58,6 +58,9 @@ final class TRAD_Turbo_Addons {
         // add_action( 'elementor/frontend/before_enqueue_styles', [$this, 'trad_add_turbo_icon'], 1 );
         add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'trad_enqueue_panel_scripts' ], 999 );
 
+        // Hook into plugin update process
+        add_action( 'upgrader_process_complete', [ $this, 'trad_update_json_files_on_plugin_update' ], 10, 2 );
+
         // Check if Elementor is active
         if ( did_action( 'elementor/loaded' ) ) {
             register_activation_hook( __FILE__, [ $this, 'turbo_addons_elementor_activate' ] );
@@ -173,6 +176,46 @@ final class TRAD_Turbo_Addons {
 	}
 
     /**
+     * Update JSON file on plugin update
+     * @since 1.0.0
+     */
+    public function trad_update_json_files_on_plugin_update( $upgrader_object, $options ) {
+        if ( $options['action'] === 'update' && $options['type'] === 'plugin' ) {
+            if ( isset( $options['plugins'] ) && in_array( plugin_basename( __FILE__ ), $options['plugins'] ) ) {
+                // Define URLs for JSON files
+                $blocks_json_url = TRAD_TURBO_ADDONS_PLUGIN_URL . 'library/templates/blocks/index.json';
+                $pages_json_url = TRAD_TURBO_ADDONS_PLUGIN_URL . 'library/templates/pages/index.json';
+
+                // Call the JSON URLs to update cache
+                $this->fetch_json_data($blocks_json_url);
+                $this->fetch_json_data($pages_json_url);
+            }
+        }
+    }
+
+    /**
+     * Fetch JSON data and bypass cache by adding a query string.
+     *
+     * @param string $url The URL to fetch.
+     */
+    private function fetch_json_data( $url ) {
+        // Add a cache-busting query string
+        $url_with_cache_buster = $url . '?v=' . time();
+
+        // Perform the GET request
+        $response = wp_remote_get( $url_with_cache_buster );
+
+        // Log errors if any
+        if ( is_wp_error( $response ) ) {
+            error_log( 'Failed to fetch JSON from: ' . $url_with_cache_buster );
+            return;
+        }
+
+        // Log the success for debugging (Optional)
+        error_log( 'Successfully fetched JSON from: ' . $url_with_cache_buster );
+    }
+
+    /**
      * Load Text Domain for Translations
      * @since 1.0.0
      */
@@ -278,6 +321,8 @@ final class TRAD_Turbo_Addons {
                 'google-event-calender',
                 'image-compare',
                 'advance-search',
+                'back-to-top',
+                'scroll-navigation',
             ];
         }
 
