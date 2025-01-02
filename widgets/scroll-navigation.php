@@ -521,10 +521,10 @@ class Trad_Scroll_Navigation extends Widget_Base {
         $this->add_control(
             'style_scroll_navigation_glow_animation_enable',
             [
-                'label' => __( 'Enable Glow Animation', 'plugin-domain' ),
+                'label' => __( 'Enable Glow Animation', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::SWITCHER,
-                'label_on' => __( 'Yes', 'plugin-domain' ),
-                'label_off' => __( 'No', 'plugin-domain' ),
+                'label_on' => __( 'Yes', 'turbo-addons-elementor' ),
+                'label_off' => __( 'No', 'turbo-addons-elementor' ),
                 'return_value' => 'yes',
                 'default' => 'yes',
             ]
@@ -533,7 +533,7 @@ class Trad_Scroll_Navigation extends Widget_Base {
         $this->add_control(
             'style_scroll_navigation_glow_animation_duration',
             [
-                'label' => __( 'Animation Duration (Seconds)', 'plugin-domain' ),
+                'label' => __( 'Animation Duration (Seconds)', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 's' ],
                 'range' => [

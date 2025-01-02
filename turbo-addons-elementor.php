@@ -207,12 +207,12 @@ final class TRAD_Turbo_Addons {
 
         // Log errors if any
         if ( is_wp_error( $response ) ) {
-            error_log( 'Failed to fetch JSON from: ' . $url_with_cache_buster );
+            // error_log( 'Failed to fetch JSON from: ' . $url_with_cache_buster );
             return;
         }
 
         // Log the success for debugging (Optional)
-        error_log( 'Successfully fetched JSON from: ' . $url_with_cache_buster );
+        // error_log( 'Successfully fetched JSON from: ' . $url_with_cache_buster );
     }
 
     /**
