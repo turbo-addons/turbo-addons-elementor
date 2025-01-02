@@ -14,5 +14,13 @@
         "preview": "https://demo.turbo-addons.com/wp-content/uploads/2024/12/designer-portfolio-pro.jpg",
         "iframe":  "https://demo.turbo-addons.com/designerportfolio-pro/",
         "type": "pro"
+    },
+    {
+        "id": "page_aboutus_media_free_2",
+        "cat": "about",
+        "title": "Designer Portfolio Black",
+        "preview": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/about-us-free.jpg",
+        "iframe":  "https://demo.turbo-addons.com/about-us-media/",
+        "type": "free"
     }
 ]
