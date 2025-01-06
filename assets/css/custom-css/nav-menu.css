@@ -1,0 +1,391 @@
+.trad-hamburger-main-wrapper .trad-nav-wrap-inner {
+    display: flex;
+}
+.trad-hamburger-main-wrapper .trad-hamburger-navmenu-wrap {
+  display: none;
+}
+.trad-hamburger-main-wrapper ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.trad-hamburger-main-wrapper .trad-nav-menu-items {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items > li > a {
+  line-height: 60px;
+  position: relative;
+  display: block;
+}
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items li a {
+  transition: 0.4s;
+}
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items li a:hover {
+  color: tomato;
+}
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items > li.trad-navmenu-item-has-children {
+  position: relative;
+}
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items > li.trad-navmenu-item-has-children:after {
+  right: 10px;
+}
+
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items ul {
+  position: absolute;
+  left: 0;
+  top: -2000px;
+  opacity: 0;
+  visibility: hidden;
+  background-color: #fff;
+  width: 200px;
+  transform: translate3d(0, -5px, 0);
+  transition: transform 0.3s ease-out;
+  z-index: 9;
+  padding: 0;
+  box-shadow: 0px 5px 30px rgba(0, 0, 0, 0.1);
+}
+
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items ul li {
+  padding: 8px 20px;
+}
+
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items ul li a {
+  display: block;
+}
+
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items ul li a:after {
+  position: absolute;
+  left: 0;
+  content: "";
+  transition: all 0.3s ease-out;
+}
+
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items ul li:not(:last-child) a:after {
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  opacity: 0.1;
+}
+
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items ul li:hover > ul {
+  top: 0;
+}
+
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items ul ul {
+  left: 100%;
+}
+
+.trad-hamburger-main-wrapper ul.trad-nav-menu-items ul.trad-hamburger-open {
+  visibility: visible;
+  opacity: 1;
+  display: block;
+}
+
+.trad-hamburger-main-wrapper ul li {
+  position: relative;
+  padding: 0 25px;
+}
+
+@media (min-width: 1199px) {
+  .trad-hamburger-main-wrapper ul.trad-nav-menu-items li:hover > ul {
+    top: 100%;
+  }
+  .trad-hamburger-main-wrapper ul li:hover > ul {
+    opacity: 1 !important;
+    visibility: visible !important;
+    top: 100%;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .trad-hamburger-main-wrapper .trad-submenu-button {
+    top: 50% !important;
+    transform: translateY(-50%);
+  }
+
+
+}
+
+/***** Sub menu icon *****/
+
+.trad-hamburger-main-wrapper .trad-submenu-button {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  height: 30px;
+  width: 30px;
+  color: inherit;
+  font-size: 14px;
+  z-index: 1;
+  transition: 0.2s ease-in-out;
+  cursor: pointer;
+}
+.trad-hamburger-main-wrapper .trad-submenu-button:after {
+  content: "+";
+  line-height: 30px;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  font-weight: 900;
+  font-size: 16px;
+}
+.trad-hamburger-main-wrapper .trad-submenu-button.trad-submenu-opened:after {
+  content: "-";
+}
+.trad-hamburger-main-wrapper .trad-submenu-button ~ .sub-menu .trad-submenu-button {
+  top: 3px;
+}
+.trad-hamburger-main-wrapper .trad-submenu-button ~ .sub-menu .trad-submenu-button:after {
+  content: "+";
+}
+.trad-hamburger-main-wrapper
+  .trad-submenu-button.trad-submenu-opened
+  ~ .sub-menu
+  .trad-submenu-button.trad-submenu-opened:after {
+  content: "-";
+}
+
+@media only screen and (max-width: 1199px) {
+  .trad-hamburger-main-wrapper .trad-hamburger-navmenu-wrap {
+    background-color: #fff;
+    box-shadow: 0px 5px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    width: 100%;
+    position: absolute;
+    left: 0px;
+    top: 110%;
+    z-index: 9;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  .trad-hamburger-main-wrapper .trad-desktop-nav {
+    display: none;
+  }
+  .trad-hamburger-main-wrapper ul.trad-nav-menu-items {
+    flex-direction: column;
+    padding: 14px 20px;
+    padding-right: 5px;
+  }
+  .trad-hamburger-main-wrapper ul.trad-nav-menu-items > li {
+    width: 100%;
+  }
+  .trad-hamburger-main-wrapper ul.trad-nav-menu-items > li > a {
+    color: #000;
+    line-height: 50px;
+  }
+  .trad-hamburger-main-wrapper ul.trad-nav-menu-items ul {
+    position: static;
+    box-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
+    width: 100%;
+    transform: none;
+   display: none;
+  }
+  .trad-hamburger-main-wrapper ul.trad-nav-menu-items ul li {
+    margin-left: 20px;
+  }
+  .trad-hamburger-main-wrapper ul.trad-nav-menu-items ul li a:before,
+  .trad-hamburger-main-wrapper ul.ea-nav ul li a:after {
+    display: none;
+  }
+  .trad-hamburger-main-wrapper ul.trad-nav-menu-items ul li {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .trad-hamburger-main-wrapper ul li.trad-navmenu-item-has-children:after {
+    display: none !important;
+  }
+  .trad-hamburger-main-wrapper ul li {
+    padding: 0;
+  }
+  .trad-hamburger-main-wrapper ul.trad-nav-menu-items ul ul {
+    margin-top: 10px;
+  }
+
+}
+
+/****** sticky *******/
+.active-sticky {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 9;
+    -webkit-animation-duration: 1s;
+    animation-duration: 1s;
+    -webkit-animation-fill-mode: backwards;
+    animation-fill-mode: backwards;
+    -webkit-animation-name: fadeInDown;
+    animation-name: fadeInDown;
+}
+
+@-webkit-keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        -webkit-transform: translate3d(0, -40px, 0);
+        transform: translate3d(0, -40px, 0);
+    }
+    to {
+        opacity: 1;
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}
+@keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        -webkit-transform: translate3d(0, -40px, 0);
+        transform: translate3d(0, -40px, 0);
+    }
+    to {
+        opacity: 1;
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}
+
+
+/** hamburger menu **/
+.trad-hamburger-open-menu.trad-hamburger-main-wrapper{
+  transition: 0.2s;
+}
+
+.trad-hamburger-navmenu {
+    cursor: pointer;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    border:  1px solid #000;
+    width: 45px;
+    height: 45px;
+    font-size: 25px;
+    border-radius: 4px;
+}
+
+@media (max-width: 1199px) {
+    .trad-hamburger-navmenu {
+        display: inline-flex;
+        cursor: pointer;
+    }
+    .trad-hamburger-open-menu .trad-nav-menu-items {
+        visibility: visible;
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        left: 0;
+        top: 50px;
+        width: 100%;
+        background: tomato;
+        padding: 20px;
+        z-index: 9999;
+    }
+  .trad-hamburger-navmenu .trad-menu-close-btn,
+  .trad-hamburger-navmenu.trad-hamburger-active-navmenu .trad-menu-bar-btn {
+    display: none;
+  }
+  .trad-hamburger-navmenu.trad-hamburger-active-navmenu .trad-menu-close-btn {
+    display: block;
+  }
+
+}
+
+/***********/
+.trad-hamburger-main-wrapper .trad-active-before-line li:before {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #000;
+}
+.trad-hamburger-main-wrapper .trad-active-after-line li:after {
+    position: absolute;
+    content: "";
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #000;
+}
+
+/*** Hover default Style ***/
+
+.trad-hamburger-main-wrapper .trad-active-before-line.line-default-animation li:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-default-animation li:after {
+    opacity: 0;
+    transition: 0.5s;
+}
+.trad-hamburger-main-wrapper .trad-active-before-line.line-default-animation li.current-menu-item:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-default-animation li.current-menu-item:after,
+.trad-hamburger-main-wrapper .trad-active-before-line.line-default-animation li:hover:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-default-animation li:hover:after {
+    opacity: 1;
+}
+
+
+/*** Hover Style 1 ***/
+
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-1 li:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-1 li:after {
+    left: 50%;
+    transition: width 0.3s ease 0s, left 0.3s ease 0s;
+    width: 0;
+}
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-1 li.current-menu-item:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-1 li.current-menu-item:after,
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-1 li:hover:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-1 li:hover:after {
+    width: 100%;
+    left: 0; 
+}
+/*** Hover Style 2 ***/
+
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-2 li:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-2 li:after {
+    left: 0;
+    transition: width 0.3s ease 0s, left 0.3s ease 0s;
+    width: 0;
+}
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-2 li.current-menu-item:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-2 li.current-menu-item:after,
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-2 li:hover:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-2 li:hover:after {
+    width: 100%;
+    left: 0; 
+}
+
+/*** Hover Style 3 ***/
+
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-3 li:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-3 li:after {
+    transform-origin: 100% 50%;
+    transform: scale3d(0, 1, 1);
+    transition: transform 0.3s;
+
+}
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-3 li.current-menu-item:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-3 li.current-menu-item:after,
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-3 li:hover:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-3 li:hover:after {
+    transform-origin: 0% 50%;
+    transform: scale3d(1, 1, 1);
+}
+
+/*** Hover Style 4 ***/
+
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-4 li:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-4 li:after {
+    top: 50%;
+    transform-origin: 100% 50%;
+    transform: scale3d(0, 1, 1);
+    transition: transform 0.3s cubic-bezier(0.4, 1, 0.8, 1);
+
+}
+
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-4 li.current-menu-item:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-4 li.current-menu-item:after,
+.trad-hamburger-main-wrapper .trad-active-before-line.line-animation-4 li:hover:before,
+.trad-hamburger-main-wrapper .trad-active-after-line.line-animation-4 li:hover:after {
+    transform-origin: 0% 50%;
+    transform: scale3d(1, 1, 1);
+}

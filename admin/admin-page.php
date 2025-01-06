@@ -164,6 +164,7 @@ function turbo_addons_admin_page() {
                                 'advance-search',
                                 'scroll-to-top',
                                 'scroll-navigation',
+                                'nav-menu',
                             ];
                         }
 
@@ -213,6 +214,7 @@ function turbo_addons_admin_page() {
                             'advance-search'           => 'Advance Search',
                             'scroll-to-top'            => 'Scroll To Top',
                             'scroll-navigation'        => 'Scroll Navigation',
+                            'nav-menu'                 => 'Nav Menu',
                         ];
 
                         // Display the widgets
