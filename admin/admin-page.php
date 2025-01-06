@@ -97,6 +97,11 @@ function turbo_addons_admin_page() {
                 </div>
                 <div class="trad-widgets-section">
                     <h2><?php esc_html_e('Manage Widgets', 'turbo-addons-elementor'); ?></h2>
+                    <!-- Master Checkbox -->
+                    <label>
+                        <input type="checkbox" id="select-all-widgets" checked />
+                        <span><?php esc_html_e('Select All', 'turbo-addons-elementor'); ?></span>
+                    </label>
                     <form method="post" action="">
                         <?php
                         wp_nonce_field('save_turbo_addons_widgets', 'turbo_addons_nonce');
@@ -118,7 +123,7 @@ function turbo_addons_admin_page() {
                             </div>';
 
                         }
-
+                        /*
                         // Retrieve the current widget settings
                         $widgets = get_option('turbo_addons_widgets', []);
 
@@ -216,8 +221,9 @@ function turbo_addons_admin_page() {
                             'scroll-navigation'        => 'Scroll Navigation',
                             'nav-menu'                 => 'Nav Menu',
                         ];
+                        */
 
-                        // Display the widgets
+                        /*
                         echo '<div class="trad-widgets-grid">';
                         foreach ($all_widgets as $widget_key => $widget_name) {
                             $is_active = in_array($widget_key, $widgets);
@@ -231,6 +237,50 @@ function turbo_addons_admin_page() {
                             <?php
                         }
                         echo '</div>';
+                        */
+
+                        $widget_data = Turbo_Addons\Helper::get_the_widget_lists();
+                        $widgets = $widget_data['widgets'];
+                        $all_widgets = $widget_data['all_widgets'];
+                        $widget_categories = $widget_data['widget_categories'];
+                        
+                        // Display the widgets in categories
+                        echo '<div class="trad-widget-tabs-container">'; // Added container for sticky styling
+                        echo '<ul class="trad-widget-tabs-list">'; // Tab list
+                        $tab_count = 0; // For generating unique tab IDs
+                        foreach ($widget_categories as $category => $widgets_in_category) {
+                            echo '<li class="trad-widget-tab-item" data-tab="trad-widget-tab' . $tab_count . '">' . esc_html($category) . '</li>';
+                            $tab_count++;
+                        }
+                        echo '</ul>'; // Close tab list
+                        
+                        // Generate the tab content
+                        echo '<div class="trad-widget-tabs-content">'; // Updated tab content container class
+                        $tab_count = 0; // Reset for content
+                        foreach ($widget_categories as $category => $widgets_in_category) {
+                            echo '<div class="trad-widget-tab-content" id="trad-widget-tab' . $tab_count . '">'; // Updated tab content class
+                            echo '<h3>' . esc_html($category) . '</h3>';
+                            echo '<div class="trad-widget-list">'; // List of widgets in the category
+                        
+                            foreach ($widgets_in_category as $widget_key) {
+                                $is_active = in_array($widget_key, $widgets);
+                                ?>
+                                <div class="trad-widget-card">
+                                    <label class="trad-elements-tab-icon-text">
+                                        <input type="checkbox" class="widget-checkbox" name="widgets[]" value="<?php echo esc_attr($widget_key); ?>" <?php checked($is_active); ?> />
+                                        <span><?php echo esc_html($all_widgets[$widget_key] ?? $widget_key); ?></span> <!-- Display widget name -->
+                                    </label>
+                                </div>
+                                <?php
+                            }
+                        
+                            echo '</div>'; // Close widget list
+                            echo '</div>'; // Close tab-content
+                            $tab_count++;
+                        }
+                        echo '</div>'; // Close tabs-content
+                        
+                        echo '</div>'; // Close widget tabs wrapper
                         ?>
                         <input type="hidden" id="current_tab" name="current_tab" value="<?php echo esc_attr(!empty($current_tab) ? $current_tab : 'general-tab'); ?>">
 

@@ -380,3 +380,45 @@
     margin-top: 20px;
     cursor: pointer;
 }
+
+/* Tab Content ----------------------------------------------------------------------------------------------------- */
+
+    /* Basic styling for tabs and content */
+    .trad-widget-tabs-container .trad-widget-tabs-list {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        background-color: #f1f1f1;
+        border-bottom: 2px solid #ddd;
+    }
+
+    .trad-widget-tabs-container .trad-widget-tabs-list .trad-widget-tab-item {
+        padding: 10px 20px;
+        cursor: pointer;
+        background-color: #f1f1f1;
+        border: 1px solid #ddd;
+        margin-right: 5px;
+    }
+
+    .trad-widget-tabs-container .trad-widget-tabs-list .trad-widget-tab-item:hover {
+        background-color: #ddd;
+    }
+
+    .trad-widget-tabs-container .trad-widget-tabs-list .trad-widget-tab-item.active {
+        background-color: #4CAF50;
+        color: white;
+        font-weight: bold;
+    }
+
+    .trad-widget-tabs-container .trad-widget-tabs-content .trad-widget-tab-content {
+        display: block; /* Show all content by default */
+        padding: 20px;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        margin-top: 10px;
+    }
+
+    .trad-widget-tabs-container .trad-widget-tabs-content .trad-widget-tab-content.active {
+        display: block; /* Ensure content remains visible */
+    }

@@ -98,6 +98,70 @@ jQuery(document).ready(function ($) {
     $('#adminmenu .toplevel_page_turbo_addons .wp-menu-image img').addClass('trad-turbo-addon-admin-dashboard-icon');
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('.trad-widget-tabs-list .trad-widget-tab-item');
+    const tabContents = document.querySelectorAll('.trad-widget-tabs-content .trad-widget-tab-content');
+
+    // Ensure all tabs are visible by default
+    tabContents.forEach(content => {
+        content.classList.add('active');
+    });
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetTab = tab.getAttribute('data-tab');
+
+            // Remove active class from all tabs
+            tabs.forEach(t => t.classList.remove('active'));
+
+            // Add active class to clicked tab
+            tab.classList.add('active');
+
+            // Scroll to the corresponding tab content
+            const targetContent = document.getElementById(targetTab);
+            
+            // Calculate offset to stop at the title
+            const scrollOffset = targetContent.getBoundingClientRect().top + window.scrollY - 120; // Adjust the `-100` for a comfortable margin
+            window.scrollTo({
+                top: scrollOffset,
+                behavior: 'smooth'
+            });
+        });
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    const selectAllCheckbox = document.getElementById('select-all-widgets');
+    const widgetCheckboxes = document.querySelectorAll('.widget-checkbox');
+
+    // Set initial state of all checkboxes to checked
+    widgetCheckboxes.forEach(checkbox => {
+        checkbox.checked = selectAllCheckbox.checked;
+    });
+
+    // Toggle all individual checkboxes when the master checkbox changes
+    selectAllCheckbox.addEventListener('change', function () {
+        widgetCheckboxes.forEach(checkbox => {
+            checkbox.checked = selectAllCheckbox.checked;
+        });
+    });
+
+    // Uncheck "Select All" if any individual checkbox is unchecked
+    widgetCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function () {
+            if (!checkbox.checked) {
+                selectAllCheckbox.checked = false;
+            } else {
+                // If all individual checkboxes are checked, ensure "Select All" is also checked
+                const allChecked = Array.from(widgetCheckboxes).every(cb => cb.checked);
+                selectAllCheckbox.checked = allChecked;
+            }
+        });
+    });
+});
+
+
+
 
 
 
