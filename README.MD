@@ -130,7 +130,7 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ## Changelog
 
-### Version 1.6.2
+### Version 1.6.2 (current working)
 
    1. Added responsive menu widget
    2. Updated Pluign dashboard
