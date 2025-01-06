@@ -51,6 +51,7 @@ final class TRAD_Turbo_Addons {
         $this->define_constants();
         // Include the helper file
         include_once plugin_dir_path(__FILE__) . 'helper/helper.php';
+        require_once plugin_dir_path(__FILE__) . 'helper/classes/HelperClass.php';
         add_action( 'wp_enqueue_scripts', 'trad_enqueue_scripts_styles' );
         add_action( 'init', [ $this, 'trad_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
