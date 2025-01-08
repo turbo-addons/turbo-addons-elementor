@@ -134,31 +134,32 @@ document.addEventListener('DOMContentLoaded', function () {
     const selectAllCheckbox = document.getElementById('select-all-widgets');
     const widgetCheckboxes = document.querySelectorAll('.widget-checkbox');
 
-    // Set initial state of all checkboxes to checked
-    widgetCheckboxes.forEach(checkbox => {
-        checkbox.checked = selectAllCheckbox.checked;
-    });
+    // Function to update the "Select All" checkbox state
+    function updateSelectAllCheckbox() {
+        selectAllCheckbox.checked = Array.from(widgetCheckboxes).every(checkbox => checkbox.checked);
+    }
 
-    // Toggle all individual checkboxes when the master checkbox changes
-    selectAllCheckbox.addEventListener('change', function () {
+    // Function to update individual checkboxes based on "Select All"
+    function toggleAllCheckboxes(state) {
         widgetCheckboxes.forEach(checkbox => {
-            checkbox.checked = selectAllCheckbox.checked;
+            checkbox.checked = state;
         });
+    }
+
+    // Set initial state on page load
+    updateSelectAllCheckbox();
+
+    // Add event listener to "Select All" checkbox
+    selectAllCheckbox.addEventListener('change', function () {
+        toggleAllCheckboxes(selectAllCheckbox.checked);
     });
 
-    // Uncheck "Select All" if any individual checkbox is unchecked
+    // Add event listener to each individual checkbox
     widgetCheckboxes.forEach(checkbox => {
-        checkbox.addEventListener('change', function () {
-            if (!checkbox.checked) {
-                selectAllCheckbox.checked = false;
-            } else {
-                // If all individual checkboxes are checked, ensure "Select All" is also checked
-                const allChecked = Array.from(widgetCheckboxes).every(cb => cb.checked);
-                selectAllCheckbox.checked = allChecked;
-            }
-        });
+        checkbox.addEventListener('change', updateSelectAllCheckbox);
     });
 });
+
 
 
 

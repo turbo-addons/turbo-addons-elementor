@@ -171,7 +171,7 @@ class Trad_Debit_Card extends Widget_Base {
         );
         // Background Color Control for .trad-banking-debit-card
         $this->add_control(
-            'trad_bank_debit_card_background_color',
+            'trad_bank_debit_card_background_bg_color',
             [
                 'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
