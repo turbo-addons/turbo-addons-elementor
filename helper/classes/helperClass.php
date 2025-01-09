@@ -104,14 +104,59 @@ class Helper {
         ];
 
         $widget_categories = [
-            'Contact' => ['contact-info', 'Heading', 'popular-post'],
-            'Post & Content' => ['preview-card', 'pricing-table', 'animated_text_effects', 'icon-button'],
-            'UI & Effects' => ['section-shape-divider', 'countdown-timer', 'social-bar', 'review-star', 'most-top-bar', 'team-slider'],
-            'E-commerce & Features' => ['fancy-card', 'fancy-alert', 'dual-header', 'info-box', 'business-hour'],
-            'Layout & Navigation' => ['carousel', 'call-to-action', 'accordion', 'tooltip', 'floating-effect', 'image-overlay-effects'],
-            'Footer' => ['food-menu', 'coupon-code', 'single-testimonial', 'data-table'],
-            'Miscellaneous' => ['photo-stack', 'debit-card', 'icon_card', 'image_icon_card', 'copy-right-footer'],
-            'Other' => ['read-more', 'google-map', 'event-calender', 'image-compare', 'advance-search', 'scroll-to-top', 'scroll-navigation', 'nav-menu'],  // Added two more
+            'CONTENT' => [
+                'google-map',
+                'image_icon_card',
+                'icon_card',
+                'data-table',
+                'single-testimonial',
+                'carousel',
+                'tooltip',
+                'accordion',
+                'info-box',
+                'dual-header',
+                'team-slider',
+                'review-star',
+                'section-shape-divider',
+                'icon-button',
+                'preview-card',
+                'Heading',
+                'contact-info',
+            ],
+            
+            'DYNAMIC CONTENT' => [
+                'event-calender',
+                'read-more',
+                'copy-right-footer',
+                'popular-post',
+            ],
+            'MARKETING' => [
+                'debit-card',
+                'coupon-code',
+                'call-to-action',
+                'business-hour',
+                'pricing-table',
+            ],
+            'CREATIVE' => [
+                'scroll-navigation',
+                'scroll-to-top',
+                'image-compare',
+                'photo-stack',
+                'fancy-alert',
+                'image-overlay-effects',
+                'floating-effect',
+                'fancy-card',
+                'countdown-timer',
+                'animated_text_effects',
+            ],
+            'SOCIAL' => [
+                'most-top-bar',
+                'social-bar',
+            ],
+            'WOOCOMMERCE' => [
+                'advance-search',
+                'food-menu',
+            ],
         ];
 
         // Return widgets data

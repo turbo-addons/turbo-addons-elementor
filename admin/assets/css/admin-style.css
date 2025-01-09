@@ -285,6 +285,7 @@
     background-color: rgb(255, 255, 255) !important;
     width: 90%;
     padding: 40px 30px;
+    padding-bottom: 60px;
     border-radius: 10px;
     box-shadow: 0 0 6px 2px hsla(0, 0%, 70%, 0.226);
 }
@@ -303,6 +304,8 @@
     border-radius: 10px;
     height: 60px;
     padding: 0px 20px;
+    width: 180px;
+    margin-bottom: 0px;
 }
 
 .trad-elements-tab-icon-text> {
@@ -330,15 +333,7 @@
      color: #1d1d1d;
      font-weight: 500;
 }
-.trad-dashboard-elements-btn-submit{
-    padding: 6px 20px !important;
-    margin-top: 20px !important;
-    border-radius: 10px !important;
-    background-color: #2e3192 !important;
-    color: #f0f0f0 !important;
-    font-size: 18px !important;
-    font-weight: 500 !important;
-}
+
 
 /* =================================Premium sections
 ================================================================// */
@@ -386,39 +381,86 @@
     /* Basic styling for tabs and content */
     .trad-widget-tabs-container .trad-widget-tabs-list {
         display: flex;
+        align-items: center;
+        justify-content: start;
         list-style: none;
-        padding: 0;
-        margin: 0;
-        background-color: #f1f1f1;
-        border-bottom: 2px solid #ddd;
+        padding: 10px 0;
+        background-color: #2e3194;
+        width: 100%;
+        position: sticky;
+        top: 110px;
+        padding-left: 20px;
+        gap: 20px;
     }
 
-    .trad-widget-tabs-container .trad-widget-tabs-list .trad-widget-tab-item {
-        padding: 10px 20px;
+    .trad-widget-tabs-container .trad-widget-tabs-list .trad-widget-filter-tab-item {
+        padding:7px 12px;
         cursor: pointer;
-        background-color: #f1f1f1;
+        background-color: rgba(194, 154, 231, 0.233);
         border: 1px solid #ddd;
-        margin-right: 5px;
+        margin: 0;
+        color: #ddd;
+        font-weight: 600;
+        border-radius: 5px;
     }
 
-    .trad-widget-tabs-container .trad-widget-tabs-list .trad-widget-tab-item:hover {
-        background-color: #ddd;
+    .trad-widget-tabs-container .trad-widget-tabs-list .trad-widget-filter-tab-item:hover {
+        background-image: linear-gradient(to left, #4b0ac2, rgb(206, 8, 179));
+        color: #ffffff;
     }
 
-    .trad-widget-tabs-container .trad-widget-tabs-list .trad-widget-tab-item.active {
-        background-color: #4CAF50;
+    .trad-widget-tabs-container .trad-widget-tabs-list .trad-widget-filter-tab-item.active {
+        background-image: linear-gradient(to left, #4b0ac2, rgba(194, 63, 176, 0.459));
         color: white;
         font-weight: bold;
     }
-
     .trad-widget-tabs-container .trad-widget-tabs-content .trad-widget-tab-content {
         display: block; /* Show all content by default */
         padding: 20px;
-        background-color: #f9f9f9;
-        border: 1px solid #ddd;
+        border-radius: 10px;
         margin-top: 10px;
+        background-image: linear-gradient(to right, #f686fa3b, rgba(44, 210, 252, 0.137));
     }
 
     .trad-widget-tabs-container .trad-widget-tabs-content .trad-widget-tab-content.active {
         display: block; /* Ensure content remains visible */
+    }
+
+    .trad-widget-list{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: start;
+        gap: 20px;
+    }
+    /* .trad-tab-filter-save-btn{
+        position: sticky;
+        bottom: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: end;
+        background-color: red;
+    } */
+
+    .trad-tab-filter-save-btn{
+        position: sticky;
+        bottom: 10px;
+        padding-top: 10px;
+        display: block;
+        align-items: center;
+        justify-content: end;
+        width: 120px;
+        float: right;
+        /* margin-bottom: 20px; */
+        margin-right: 27px;
+    }
+
+    .trad-dashboard-elements-btn-submit{
+        padding: 0px 20px !important;
+        border-radius: 7px !important;
+        background-color: #2e3194 !important;
+        color: #f0f0f0 !important;
+        font-size: 16px !important;
+        font-weight: 500 !important;
+        
     }

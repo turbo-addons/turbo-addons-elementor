@@ -98,8 +98,11 @@ jQuery(document).ready(function ($) {
     $('#adminmenu .toplevel_page_turbo_addons .wp-menu-image img').addClass('trad-turbo-addon-admin-dashboard-icon');
 });
 
+
+// plugin filter tab sections dom//
+
 document.addEventListener('DOMContentLoaded', () => {
-    const tabs = document.querySelectorAll('.trad-widget-tabs-list .trad-widget-tab-item');
+    const tabs = document.querySelectorAll('.trad-widget-tabs-list .trad-widget-filter-tab-item');
     const tabContents = document.querySelectorAll('.trad-widget-tabs-content .trad-widget-tab-content');
 
     // Ensure all tabs are visible by default
@@ -121,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetContent = document.getElementById(targetTab);
             
             // Calculate offset to stop at the title
-            const scrollOffset = targetContent.getBoundingClientRect().top + window.scrollY - 120; // Adjust the `-100` for a comfortable margin
+            const scrollOffset = targetContent.getBoundingClientRect().top + window.scrollY - 140; // Adjust the `-100` for a comfortable margin
             window.scrollTo({
                 top: scrollOffset,
                 behavior: 'smooth'

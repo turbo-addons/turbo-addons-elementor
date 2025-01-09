@@ -245,11 +245,11 @@ function turbo_addons_admin_page() {
                         $widget_categories = $widget_data['widget_categories'];
                         
                         // Display the widgets in categories
-                        echo '<div class="trad-widget-tabs-container">'; // Added container for sticky styling
-                        echo '<ul class="trad-widget-tabs-list">'; // Tab list
+                        echo '<div class="trad-widget-tabs-container">'; // 
+                        echo '<ul class="trad-widget-tabs-list" >'; // Tab list Added container for sticky styling
                         $tab_count = 0; // For generating unique tab IDs
                         foreach ($widget_categories as $category => $widgets_in_category) {
-                            echo '<li class="trad-widget-tab-item" data-tab="trad-widget-tab' . $tab_count . '">' . esc_html($category) . '</li>';
+                            echo '<li class="trad-widget-filter-tab-item" data-tab="trad-widget-tab' . $tab_count . '">' . esc_html($category) . '</li>';
                             $tab_count++;
                         }
                         echo '</ul>'; // Close tab list
@@ -284,9 +284,9 @@ function turbo_addons_admin_page() {
                         ?>
                         <input type="hidden" id="current_tab" name="current_tab" value="<?php echo esc_attr(!empty($current_tab) ? $current_tab : 'general-tab'); ?>">
 
-                        <p>
+                        <div class="trad-tab-filter-save-btn">
                             <input type="submit" name="save_changes" class="button trad-dashboard-elements-btn-submit " value="<?php esc_attr_e('Save Changes', 'turbo-addons-elementor'); ?>" />
-                        </p>
+                    </div>
                     </form>
                 </div>
             </div>
