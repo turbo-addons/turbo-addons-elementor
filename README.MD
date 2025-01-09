@@ -4,7 +4,7 @@ Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins
 Requires at least: 3.0  
 Tested up to: 6.7  
 Requires PHP: 7.4  
-Stable tag: 1.6.1  
+Stable tag: 1.6.2  
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -19,7 +19,7 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **55 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **56 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
 <h4>40+ FREE ADVANCED WIDGETS:</h4>
 <ul>
@@ -65,7 +65,7 @@ Turbo Addons includes **55 (more are coming) highly customizable widgets** for E
     </li>
     <li> <a target="_blank" href="https://turbo-addons.com/scroll-navigation/"><strong>Scroll Navigation –</strong></a>Scroll Navigation Widget allows user to create interactive page navigation with anchor links for specific sections. Ideal for long pages, it enhances user experience by providing an intuitive way to jump between content.
     </li>
-
+    <li><a target="_blank" href="https://turbo-addons.com/nav-menu/"><strong>Nav Menu – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Nav Menu Widget allows you to create fully customizable navigation menus with advanced styling options, suitable for headers, sidebars, and mobile menus.</li>
 </ul>
 
 <h4>15 Pro Features(more are coming): </h4>
@@ -80,7 +80,7 @@ Turbo Addons includes **55 (more are coming) highly customizable widgets** for E
     <li><strong>Post Date Pro –</strong> Show the publication date of posts or custom post types in a customizable format and support multi language.</li>
     <li><strong>Post List Pro –</strong> Display posts or products with clean and professional layouts, perfect for e-commerce or service listings, with advanced filtering options.</li>
    <li><strong>List Icon Widget Pro –</strong> Create visually appealing bullet lists using custom icons and unique styling, enhancing readability and design.</li>
-   <li><strong>Polygon 3D Carousel Pro –</strong> Add a stunning polygon-shaped 3D carousel for images or content, fully customizable for creative presentations.</li>
+   <li><strong>Category Filter Tab Pro –</strong> Enable users to filter and view posts dynamically by selecting specific categories, displaying all posts within the chosen category instantly.<li>
    <li><strong>Image Auto Scrolling Pro –</strong> Enable smooth, automatic image scrolling for banners or galleries, enhancing user engagement with dynamic visuals.</li>
    <li><strong>Category Post Counter Pro –</strong> Dynamically display post counts within categories, helping users navigate content more effectively.</li>
    <li><strong>Advanced Featured Card Pro –</strong> Highlight features or services using visually rich, animated cards with modern designs and flexible customization options.</li>
@@ -129,6 +129,11 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.6.2
+
+   1. Added 1 new widgets Nav Menu
+   2. Improve Admin Dashboard
 
 ### Version 1.6.1
 
