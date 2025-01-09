@@ -132,7 +132,7 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ### Version 1.6.2
 
-   1. Added 1 new widgets Nav Menu
+   1. Added 1 new widget Nav Menu
    2. Improve Admin Dashboard
 
 ### Version 1.6.1
