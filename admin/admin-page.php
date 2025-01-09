@@ -247,7 +247,7 @@ function turbo_addons_admin_page() {
                         echo '<ul class="trad-widget-tabs-list" >'; // Tab list Added container for sticky styling
                         $tab_count = 0; // For generating unique tab IDs
                         foreach ($widget_categories as $category => $widgets_in_category) {
-                            echo '<li class="trad-widget-filter-tab-item" data-tab="trad-widget-tab' . $tab_count . '">' . esc_html($category) . '</li>';
+                            echo '<li class="trad-widget-filter-tab-item" data-tab="trad-widget-tab' . esc_attr($tab_count) . '">' . esc_html($category) . '</li>';
                             $tab_count++;
                         }
                         echo '</ul>'; // Close tab list
@@ -256,7 +256,7 @@ function turbo_addons_admin_page() {
                         echo '<div class="trad-widget-tabs-content">'; // Updated tab content container class
                         $tab_count = 0; // Reset for content
                         foreach ($widget_categories as $category => $widgets_in_category) {
-                            echo '<div class="trad-widget-tab-content" id="trad-widget-tab' . $tab_count . '">'; // Updated tab content class
+                            echo '<div class="trad-widget-tab-content" id="trad-widget-tab' . esc_attr($tab_count) . '">'; // Updated tab content class
                             echo '<h3>' . esc_html($category) . '</h3>';
                             echo '<div class="trad-widget-list">'; // List of widgets in the category
                         
