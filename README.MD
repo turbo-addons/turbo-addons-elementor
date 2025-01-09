@@ -63,7 +63,7 @@ Turbo Addons includes **56 (more are coming) highly customizable widgets** for E
     <li><a target="_blank" href="https://turbo-addons.com/event-calendar/"><strong>Event Calendar –</strong></a> The Event Calendar Widget helps you display upcoming events in a visually appealing and interactive calendar format, complete with options for event details, dates, and responsive layouts.</li>
     <li><a target="_blank" href="https://turbo-addons.com/scroll-to-top/"><strong>Scroll To Top –</strong> </a> Scroll To Top Widget enables users to quickly return to the top of the page with a smooth scroll effect. It enhances user navigation, improves website accessibility, and can be customized for seamless integration with your design.
     </li>
-    <li> <a target="_blank" href="https://turbo-addons.com/scroll-navigation/"><strong>Scroll Navigation –</strong></a>Scroll Navigation Widget allows user to create interactive page navigation with anchor links for specific sections. Ideal for long pages, it enhances user experience by providing an intuitive way to jump between content.
+    <li> <a target="_blank" href="https://turbo-addons.com/one-page-navigation/"><strong>Scroll Navigation –</strong></a>Scroll Navigation Widget allows user to create interactive page navigation with anchor links for specific sections. Ideal for long pages, it enhances user experience by providing an intuitive way to jump between content.
     </li>
     <li><a target="_blank" href="https://turbo-addons.com/nav-menu/"><strong>Nav Menu – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Nav Menu Widget allows you to create fully customizable navigation menus with advanced styling options, suitable for headers, sidebars, and mobile menus.</li>
 </ul>
