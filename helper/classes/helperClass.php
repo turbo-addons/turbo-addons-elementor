@@ -104,21 +104,26 @@ class Helper {
         ];
 
         $widget_categories = [
-            'Contact' => ['contact-info', 'Heading', 'business-hour'],
-            'Post & Content' => ['popular-post', 'preview-card', 'fancy-card', 'single-testimonial'],
-            'UI & Effects' => ['animated_text_effects', 'icon-button', 'section-shape-divider', 'tooltip', 'floating-effect', 'image-overlay-effects'],
-            'E-commerce & Features' => ['pricing-table', 'food-menu', 'coupon-code', 'call-to-action', 'debit-card'],
-            'Layout & Navigation' => ['nav-menu', 'accordion', 'google-map', 'team-slider', 'carousel', 'scroll-to-top', 'scroll-navigation', 'image-compare', 'advance-search'],
-            'Footer' => ['copy-right-footer', 'social-bar', 'review-star', 'most-top-bar'],
-            'Miscellaneous' => ['data-table', 'photo-stack', 'icon_card', 'image_icon_card', 'image-compare', 'read-more', 'event-calender'],
-            'Other' => ['scroll-to-top', 'team-slider', 'fancy-alert', 'dual-header', 'info-box', 'polygon3Dcarousel', 'event-calender', 'read-more'],  // Added two more
+            'Contact' => ['contact-info', 'Heading', 'popular-post'],
+            'Post & Content' => ['preview-card', 'pricing-table', 'animated_text_effects', 'icon-button'],
+            'UI & Effects' => ['section-shape-divider', 'countdown-timer', 'social-bar', 'review-star', 'most-top-bar', 'team-slider'],
+            'E-commerce & Features' => ['fancy-card', 'fancy-alert', 'dual-header', 'info-box', 'business-hour'],
+            'Layout & Navigation' => ['carousel', 'call-to-action', 'accordion', 'tooltip', 'floating-effect', 'image-overlay-effects'],
+            'Footer' => ['food-menu', 'coupon-code', 'single-testimonial', 'data-table'],
+            'Miscellaneous' => ['photo-stack', 'debit-card', 'icon_card', 'image_icon_card', 'copy-right-footer'],
+            'Other' => ['read-more', 'google-map', 'event-calender', 'image-compare', 'advance-search', 'scroll-to-top', 'scroll-navigation', 'nav-menu'],  // Added two more
         ];
 
         // Return widgets data
-        return [
+        $data = [
             'widgets' => $widgets,
             'all_widgets' => $all_widgets,
             'widget_categories' => $widget_categories
         ];
+        
+        // Save to database
+        // update_option('custom_widget_data', $data);
+
+        return $data;
     }
 }

@@ -99,7 +99,7 @@ function turbo_addons_admin_page() {
                     <h2><?php esc_html_e('Manage Widgets', 'turbo-addons-elementor'); ?></h2>
                     <!-- Master Checkbox -->
                     <label>
-                        <input type="checkbox" id="select-all-widgets" checked />
+                        <input type="checkbox" id="select-all-widgets" />
                         <span><?php esc_html_e('Select All', 'turbo-addons-elementor'); ?></span>
                     </label>
                     <form method="post" action="">
