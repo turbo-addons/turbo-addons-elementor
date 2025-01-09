@@ -60,14 +60,12 @@ function turbo_addons_admin_page() {
                  background-repeat:none;
                 ">
                         <div class="trad-header-section trad-general-p">
-                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.6.1?", 'turbo-addons-elementor'); ?></h1>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Scroll To Top"</span>. <a href="https://turbo-addons.com/scroll-to-top/" target="_blank">
+                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.6.2?", 'turbo-addons-elementor'); ?></h1>
+                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Nav Menu"</span>. <a href="https://turbo-addons.com/nav-menu/" target="_blank">
                                <span style="color:">See Preview</span>
                             </a> </p>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Scroll Navigation"</span>. <a href="https://turbo-addons.com/scroll-navigation/" target="_blank">
-                               <span style="#444">See Preview</span>
-                            </a> </p>
-                            <p>☞ Added New Free Template for About Us Page</p>                   
+                            <p>☞ Added New Free Template for About Us Page</p> 
+                            <p>☞ Update Plugin Dashboard</p>                   
                         </div>
                         <div class="trad-widgets-section">
                           <a href="https://wordpress.org/plugins/turbo-addons-elementor/#developers" target="_blank"> <button>See the changelog</button></a>
