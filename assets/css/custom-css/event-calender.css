@@ -113,7 +113,10 @@ border: 2px solid black;
 .fc .fc-toolbar {
     display: block !important;
 }
-
+.fc-button-group{
+    display: flex !important;
+    gap: 8px;
+}
 /* tab version/// */
 @media only screen and (min-width: 767px) and (max-width: 1024px) {
     .trad-event-time {
@@ -125,6 +128,13 @@ border: 2px solid black;
 @media only screen and (max-width:600px){
     .trad-event-time {
         padding: 0px 0px;
+    }
+    .fc .fc-toolbar {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 10px;
     }
 }
 

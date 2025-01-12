@@ -1152,6 +1152,8 @@ class Trad_Nav_menu extends Widget_Base {
         $this->start_controls_tabs(
             'hamburger_menus_tabs'
         );
+
+
         $this->start_controls_tab(
             'hamburger_menu_button_tab',
             [
@@ -1260,32 +1262,7 @@ class Trad_Nav_menu extends Widget_Base {
                 ],
             ]
         );
-        $this->add_responsive_control(
-            'hamburger_menu_height',
-            [
-                'label' => esc_html__( 'Height', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 2000,
-                        'step' => 1,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'default' => [
-                    'unit' => '%',
-                    'size' => '',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-navmenu' => 'height: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
+ 
                 
         $this->add_responsive_control(
             'hamburger_menu_margin',
@@ -1332,6 +1309,7 @@ class Trad_Nav_menu extends Widget_Base {
                 ],
             ]
         );
+
         $this->add_group_control(
             Group_Control_Box_Shadow::get_type(),
             [
@@ -1340,28 +1318,18 @@ class Trad_Nav_menu extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad-hamburger-navmenu',
             ]
         );
-        //
-                
+
+
+        // -----------------------------------------------humburger icon normal style------------------------
+
         $this->add_control(
             'hamburger_menu_button_normal_style',
             [
-                'label' => esc_html__( 'Hamburger Menu Button Normal Style', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Hamburger Icon Style', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::HEADING,
                 'separator' => 'before',
             ]
         );
-
-        $this->add_control(
-            'hamburger-menu-normal-toggle',
-            [
-                'type' => Controls_Manager::POPOVER_TOGGLE,
-                'label' => esc_html__( 'Menu Button Normal', 'turbo-addons-elementor' ),
-                'label_off' => esc_html__( 'Default', 'turbo-addons-elementor' ),
-                'label_on' => esc_html__( 'Custom', 'turbo-addons-elementor' ),
-                'return_value' => 'yes',
-            ]
-        );
-        $this->start_popover();
 
         $this->add_control(
             'hamburger_menu_icon_color',
@@ -1392,9 +1360,9 @@ class Trad_Nav_menu extends Widget_Base {
             ]
         );
 
-        $this->end_popover();
 
 
+        // -----------------------------------------------humburger icon hover style------------------------
         $this->add_control(
             'hamburger_menu_button_hover_style',
             [
@@ -1403,20 +1371,9 @@ class Trad_Nav_menu extends Widget_Base {
                 'separator' => 'before',
             ]
         );
+        
 
-        $this->add_control(
-            'hamburger-menu-hover-toggle',
-            [
-                'type' => Controls_Manager::POPOVER_TOGGLE,
-                'label' => esc_html__( 'Menu Button Hover', 'turbo-addons-elementor' ),
-                'label_off' => esc_html__( 'Default', 'turbo-addons-elementor' ),
-                'label_on' => esc_html__( 'Custom', 'turbo-addons-elementor' ),
-                'return_value' => 'yes',
-            ]
-        );
-        $this->start_popover();
-
-        $this->add_control(
+        $this->add_responsive_control(
             'hamburger_menu_hover_icon_color',
             [
                 'label' => esc_html__( 'Icon Hover Color', 'turbo-addons-elementor' ),
@@ -1445,9 +1402,10 @@ class Trad_Nav_menu extends Widget_Base {
             ]
         );
 
-        $this->end_popover();
-
         $this->end_controls_tab(); //
+
+
+
 
         // Hamburger Dropdown Area
         

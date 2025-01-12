@@ -11,7 +11,7 @@
 
         // Hide mobile menu on window resize
         $(window).on("resize", function () {
-            if ($(window).width() > 1199) {
+            if ($(window).width() > 1024) {
                 $('.trad-hamburger-active-navmenu').removeClass('trad-hamburger-active-navmenu');
                 $scope.find('.trad-hamburger-navmenu-wrap').hide().removeClass("trad-hamburger-open");
             }

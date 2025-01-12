@@ -122,6 +122,7 @@ class Helper {
                 'preview-card',
                 'Heading',
                 'contact-info',
+                'nav-menu',
             ],
             
             'DYNAMIC CONTENT' => [

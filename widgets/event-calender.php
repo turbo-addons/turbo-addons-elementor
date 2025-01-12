@@ -235,6 +235,19 @@
                ],
            ]
        );
+       // Header Padding
+       $this->add_responsive_control(
+        'trad_event_calender_header_padding',
+        [
+            'label' => __('Padding', 'turbo-addons-elementor'),
+            'type' => Controls_Manager::DIMENSIONS,
+            'devices' => [ 'desktop', 'tablet', 'mobile' ],
+            'size_units' => [ 'px', '%', 'em' ],
+            'selectors' => [
+            '{{WRAPPER}} .fc-toolbar' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+          ],
+        ]
+    );
    
        // Text Color
        $this->add_control(
@@ -323,6 +336,7 @@
                ],
            ]
        );
+
    
        // Text Color
        $this->add_control(
