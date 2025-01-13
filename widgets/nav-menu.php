@@ -483,29 +483,38 @@ class Trad_Nav_menu extends Widget_Base {
         
         $this->end_controls_tabs(); //  end controls tabs section
 
+
+
         $this->end_controls_section();
 
-        //------------------------------ Dropdown Menu Item Style ------------------------------
+        //================================================ Dropdown Menu Area Style =================================
+        //===========================================================================================================
         $this->start_controls_section(
-			'dropdown_menu_item_style_section',
+			'dropdown_menu_area_style_section',
 			[
-				'label' => esc_html__( 'Dropdown Menu Style', 'turbo-addons-elementor' ),
+				'label' => esc_html__( 'Dropdown Area Style', 'turbo-addons-elementor' ),
 				'tab' => Controls_Manager::TAB_STYLE,
 			]
 		);
 
         $this->add_control(
-			'dropdown_menu_options',
-			[
-				'label' => esc_html__( 'Dropdown Area Style', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::HEADING,
-				'separator' => 'after',
-			]
-		);
-        $this->add_responsive_control(
-            'dropdown_menu_item_alignment',
+            'hamburger_menu_dropdown_area',
             [
-                'label' => esc_html__( 'Item Alignment', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Hamburger Dropdown Area', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+        $this->add_control(
+            'hamburger_menu_dropdown_hr',
+            [
+                'type' => Controls_Manager::DIVIDER,
+            ]
+        );
+        $this->add_responsive_control(
+            'hamburger_menu_dropdown_item_alignment',
+            [
+                'label' => esc_html__( 'Menu Alignment', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::CHOOSE,
                 'options' => [
                     'left' => [
@@ -524,59 +533,17 @@ class Trad_Nav_menu extends Widget_Base {
                 'default' => 'center',
                 'toggle' => true,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu' => 'text-align: {{VALUE}} !important',
-                ],
-            ]
-        );
-		$this->add_responsive_control(
-            'dropdown_area_width',
-            [
-                'label' => esc_html__( 'Dropdown Width', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 2000,
-                        'step' => 1,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu' => 'width: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'dropdown_area_height',
-            [
-                'label' => esc_html__( 'Dropdown Height', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 2000,
-                        'step' => 1,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-hamburger-navmenu-wrap' => 'text-align: {{VALUE}} !important',
+                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-hamburger-navmenu-wrap .sub-menu' => 'text-align: {{VALUE}} !important',
                 ],
             ]
         );
 
+
         $this->add_responsive_control(
-            'dropdown_area_top_position',
+            'hamburger_menu_dropdown_area_top_position',
             [
-                'label' => esc_html__( 'Dropdown Top Position', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Dropdown Top/Bottom Position', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
@@ -586,25 +553,85 @@ class Trad_Nav_menu extends Widget_Base {
                         'step' => 1,
                     ],
                     '%' => [
-                        'min' => 0,
+                        'min' => -100,
                         'max' => 100,
                     ],
                 ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => '95',
+                ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu' => 'top: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'top: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
         $this->add_responsive_control(
-            'dropdown_area_left_position',
+            'hamburger_menu_dropdown_area_position',
             [
-                'label' => esc_html__( 'Dropdown Left Position', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Left/Right Position', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
                         'min' => -1000,
                         'max' => 1000,
+                        'step' => 2,
+                    ],
+                    '%' => [
+                        'min' => -100,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => '0',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'left: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'hamburger_menu_dropdown_area_width',
+            [
+                'label' => esc_html__( 'Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'vw' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                    'vw' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ]
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 100,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'hamburger_menu_dropdown_area_height',
+            [
+                'label' => esc_html__( 'Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 2000,
                         'step' => 1,
                     ],
                     '%' => [
@@ -612,254 +639,127 @@ class Trad_Nav_menu extends Widget_Base {
                         'max' => 100,
                     ],
                 ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu' => 'left: {{SIZE}}{{UNIT}};',
+                'default' => [
+                    'unit' => '%',
+                    'size' => '',
                 ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'dropdown_menu_area_margin',
-            [
-                'label' => esc_html__( 'Dropdown Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
         $this->add_responsive_control(
-            'dropdown_menu_area_padding',
+            'hamburger_menu_dropdown_area_padding',
             [
-                'label' => esc_html__( 'Dropdown Padding', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'devices' => [ 'desktop', 'tablet', 'mobile' ],
                 'size_units' => [ 'px', '%', 'em' ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
         $this->add_group_control(
         Group_Control_Border::get_type(),
             [
-                'name'      => 'dropdown_menu_area_border',
+                'name'      => 'hamburger_menu_dropdown_border',
                 'label'     => esc_html__( 'Border', 'turbo-addons-elementor' ),
-                'selector'  => '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu',
+                'selector'  => '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap',
             ]
         );
+        
         $this->add_responsive_control(
-            'dropdown_menu_area_radius',
+            'hamburger_menu_dropdown_radius',
             [
                 'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'devices' => [ 'desktop', 'tablet', 'mobile' ],
                 'size_units' => [ 'px', '%', 'em' ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
                 ],
             ]
         );
-        $this->add_group_control(
-            Group_Control_Box_Shadow::get_type(),
+        $this->add_control(
+            'hamburger_menu_dropdown_area_bg',
             [
-                'name' => 'dropdown_menu_area_shadow',
-                'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu',
+                'label' => esc_html__( 'Hamburger Dropdown Area Background', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'before',
             ]
         );
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
-                'name' => 'dropdown_menu_area_background',
+                'name' => 'hamburger_menu_dropdown_background',
                 'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
                 'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu',
+                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap',
             ]
         );
-
-
-        /**** dropdown menu item ****/
-
+        
         $this->add_control(
-			'dropdown_menu_item_options',
-			[
-				'label' => esc_html__( 'Dropdown Menu Item Style', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-        $this->add_control(
-			'dropdown_menu_item_hr',
-			[
-				'type' => Controls_Manager::DIVIDER,
-			]
-		);
-        $this->add_group_control(
-            Group_Control_Typography::get_type(),
+            'hamburger_dropdown_sub_menu_area',
             [
-                'name' => 'dropdown_menu_item_typography',
-                'label' => esc_html__( 'Typography', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li a',
+                'label' => esc_html__( 'Hamburger Dropdown Sub Menu Background', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'before',
             ]
         );
-        $this->start_controls_tabs( 'dropdown_menu_item_tab_wrapper' );
-        //  Controls tab For Normal
-        $this->start_controls_tab(
-            'dropdown_menu_item_normal',
-            [
-                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
-            ]
-        );
-        $this->add_control(
-            'dropdown_menu_item_color',
-            [
-                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li a' => 'color: {{VALUE}}',
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'dropdown_menu_item_margin',
-            [
-                'label' => esc_html__( 'Menu Item Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'dropdown_menu_item_padding',
-            [
-                'label' => esc_html__( 'Menu Item Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-       
-        $this->add_group_control(
-        Group_Control_Border::get_type(),
-            [
-                'name'      => 'dropdown_menu_item_border',
-                'label'     => esc_html__( 'Border', 'turbo-addons-elementor' ),
-                'selector'  => '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li',
-            ]
-        );
-        $this->add_responsive_control(
-            'dropdown_menu_item_radius',
-            [
-                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-                ],
-            ]
-        );
-        $this->add_group_control(
-            Group_Control_Box_Shadow::get_type(),
-            [
-                'name' => 'dropdown_menu_item_shadow',
-                'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li',
-            ]
-        );
+        
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
-                'name' => 'dropdown_menu_item_background',
+                'name' => 'hamburger_menu_dropdown_sub_background',
                 'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
                 'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li',
+                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap .sub-menu',
             ]
         );
 
-
-        $this->end_controls_tab(); // End Controls tab
-
-        //  Controls tab For Hover
-        $this->start_controls_tab(
-            'dropdown_menu_item_hover',
-            [
-                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
-            ]
-        );
-
-        $this->add_control(
-            'dropdown_menu_item_hover_color',
-            [
-                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li.current-menu-item a' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li a:hover' => 'color: {{VALUE}}',
-                ],
-            ]
-        );
-        $this->add_group_control(
-        Group_Control_Border::get_type(),
-            [
-                'name'      => 'dropdown_menu_item_hover_border',
-                'label'     => esc_html__( 'Border', 'turbo-addons-elementor' ),
-                'selector'  => '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li:hover',
-            ]
-        );
-        $this->add_responsive_control(
-            'dropdown_menu_item_hover_radius',
-            [
-                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-                ],
-            ]
-        );
-        $this->add_group_control(
-            Group_Control_Box_Shadow::get_type(),
-            [
-                'name' => 'dropdown_menu_item_hover_shadow',
-                'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li:hover',
-            ]
-        );
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
-            [
-                'name' => 'dropdown_menu_item_hover_background',
-                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
-                'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper li .sub-menu li:hover',
-            ]
-        );
-
-        $this->end_controls_tab(); // End Controls tab
-
-        $this->end_controls_tabs(); //  end controls tabs section
-
+        // $this->end_controls_tab(); // End Controls tab
         $this->end_controls_section();
 
-		//------------------------------ Menu item Before/After Style ------------------------------
+
+
+
+
+		//==============================Menu item Before/After Style ============================
+        //=============================================================================================
         $this->start_controls_section(
 			'menu_item_ba_style_section',
 			[
-				'label' => esc_html__( 'Menu Item Before/After Style', 'turbo-addons-elementor' ),
+				'label' => esc_html__( 'Item Before-After Animation', 'turbo-addons-elementor' ),
 				'tab' => Controls_Manager::TAB_STYLE,
 			]
 		);
+        // --------------------active switcher before-------------------------------
+        $this->add_control(
+			'trad_active_menu_before',
+			[
+				'label' => esc_html__( 'Active Menu Before Line', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'Show', 'turbo-addons-elementor' ),
+				'label_off' => esc_html__( 'Hide', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default' => '',
+                
+			]
+		);
+          // --------------------active switcher after-------------------------------
+        $this->add_control(
+			'trad_active_menu_after',
+			[
+				'label' => esc_html__( 'Active Menu After Line', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'Show', 'turbo-addons-elementor' ),
+				'label_off' => esc_html__( 'Hide', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default' => '',
+			]
+		);
+
 		$this->add_control(
 			'trad_line_animation',
 			[
@@ -875,44 +775,21 @@ class Trad_Nav_menu extends Widget_Base {
 				]
 			]
 		);
+        
+        //---------------------------Before Animation style Style
+        
         $this->add_control(
-			'trad_active_menu_before',
+			'before_animation_style',
 			[
-				'label' => esc_html__( 'Active Menu Before Line', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::SWITCHER,
-				'label_on' => esc_html__( 'Show', 'turbo-addons-elementor' ),
-				'label_off' => esc_html__( 'Hide', 'turbo-addons-elementor' ),
-				'return_value' => 'yes',
-				'default' => '',
+				'label' => esc_html__( 'Before Line Style', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::HEADING,
+                'condition' => [
+                    'trad_active_menu_before' => 'yes',
+                    ],
+				// 'separator' => 'after',
 			]
 		);
-
-        $this->add_responsive_control(
-            'menu_item_before_width',
-            [
-                'label' => esc_html__( 'Line Width', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 1000,
-                        'step' => 1,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'default' => [
-                    'unit' => '%',
-                    'size' => '',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-before-line li:before' => 'width: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
+        
         $this->add_responsive_control(
             'menu_item_before_height',
             [
@@ -937,6 +814,9 @@ class Trad_Nav_menu extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-before-line li:before' => 'height: {{SIZE}}{{UNIT}};',
                 ],
+                'condition' => [
+                    'trad_active_menu_before' => 'yes',
+                    ],
             ]
         );
 
@@ -964,6 +844,9 @@ class Trad_Nav_menu extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-before-line li:before' => 'top: {{SIZE}}{{UNIT}};',
                 ],
+                'condition' => [
+                    'trad_active_menu_before' => 'yes',
+                    ],
             ]
         );
         $this->add_responsive_control(
@@ -990,6 +873,40 @@ class Trad_Nav_menu extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-before-line li:before' => 'left: {{SIZE}}{{UNIT}};',
                 ],
+                'condition' => [
+                    'trad_active_menu_before' => 'yes',
+                    ],
+            ]
+        );
+
+        // line border radious
+        $this->add_responsive_control(
+            'menu_item_before_border_radious',
+            [
+                'label' => esc_html__( 'Border Radious', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => '10',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-before-line li:before' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'trad_active_menu_before' => 'yes',
+                    ],
             ]
         );
 
@@ -1000,9 +917,23 @@ class Trad_Nav_menu extends Widget_Base {
                 'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
                 'types' => [ 'classic', 'gradient' ],
                 'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-before-line li:before',
+                'condition' => [
+                    'trad_active_menu_before' => 'yes',
+                    ],
             ]
         );
-        /***** After Line Style *****/
+        //-------------------------------------------After Line Style -------------------------------------/
+        $this->add_control(
+			'after_animation_style',
+			[
+				'label' => esc_html__( 'After Line Style', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::HEADING,
+				'separator' => 'before',
+                'condition' => [
+                    'trad_active_menu_after' => 'yes',
+                        ],
+			]
+		);
 		$this->add_control(
 			'menu_after_hr',
 			[
@@ -1010,44 +941,7 @@ class Trad_Nav_menu extends Widget_Base {
 			]
 		);
 
-        $this->add_control(
-			'trad_active_menu_after',
-			[
-				'label' => esc_html__( 'Active Menu After Line', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::SWITCHER,
-				'label_on' => esc_html__( 'Show', 'turbo-addons-elementor' ),
-				'label_off' => esc_html__( 'Hide', 'turbo-addons-elementor' ),
-				'return_value' => 'yes',
-				'default' => '',
-			]
-		);
-
-        $this->add_responsive_control(
-            'menu_item_after_width',
-            [
-                'label' => esc_html__( 'Line Width', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 1000,
-                        'step' => 1,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'default' => [
-                    'unit' => '%',
-                    'size' => '',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-after-line li:after' => 'width: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
+        
         $this->add_responsive_control(
             'menu_item_after_height',
             [
@@ -1072,6 +966,9 @@ class Trad_Nav_menu extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-after-line li:after' => 'height: {{SIZE}}{{UNIT}};',
                 ],
+                'condition' => [
+                    'trad_active_menu_after' => 'yes',
+                        ],
             ]
         );
 
@@ -1099,6 +996,9 @@ class Trad_Nav_menu extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-after-line li:after' => 'bottom: {{SIZE}}{{UNIT}};',
                 ],
+                'condition' => [
+                    'trad_active_menu_after' => 'yes',
+                        ],
             ]
         );
         $this->add_responsive_control(
@@ -1125,6 +1025,9 @@ class Trad_Nav_menu extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-after-line li:after' => 'left: {{SIZE}}{{UNIT}};',
                 ],
+                'condition' => [
+                    'trad_active_menu_after' => 'yes',
+                        ],
             ]
         );
 
@@ -1135,7 +1038,11 @@ class Trad_Nav_menu extends Widget_Base {
                 'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
                 'types' => [ 'classic', 'gradient' ],
                 'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-active-after-line li:after',
+                'condition' => [
+                    'trad_active_menu_after' => 'yes',
+                        ],
             ]
+           
         );
 
         $this->end_controls_section();
@@ -1229,7 +1136,7 @@ class Trad_Nav_menu extends Widget_Base {
                         'icon' => 'eicon-text-align-right',
                     ],
                 ],
-                'default' => 'center',
+                'default' => 'right',
                 'toggle' => true,
                 'selectors' => [
                     '{{WRAPPER}} .trad-hamburger-main-wrapper' => 'text-align: {{VALUE}} !important',
@@ -1403,240 +1310,6 @@ class Trad_Nav_menu extends Widget_Base {
         );
 
         $this->end_controls_tab(); //
-
-
-
-
-        // Hamburger Dropdown Area
-        
-        $this->start_controls_tab(
-            'hamburger_dropdown_area_tab',
-            [
-                'label' => esc_html__( 'Dropdown', 'turbo-addons-elementor' ),
-            ]
-        );
-
-        $this->add_control(
-            'hamburger_menu_dropdown_area',
-            [
-                'label' => esc_html__( 'Hamburger Dropdown Area', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::HEADING,
-                'separator' => 'before',
-            ]
-        );
-        $this->add_control(
-            'hamburger_menu_dropdown_hr',
-            [
-                'type' => Controls_Manager::DIVIDER,
-            ]
-        );
-        $this->add_responsive_control(
-            'hamburger_menu_dropdown_item_alignment',
-            [
-                'label' => esc_html__( 'Menu Alignment', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
-                'toggle' => true,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-hamburger-navmenu-wrap' => 'text-align: {{VALUE}} !important',
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-hamburger-navmenu-wrap .sub-menu' => 'text-align: {{VALUE}} !important',
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'hamburger_menu_dropdown_area_top_position',
-            [
-                'label' => esc_html__( 'Dropdown Top/Bottom Position', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 1000,
-                        'step' => 1,
-                    ],
-                    '%' => [
-                        'min' => -100,
-                        'max' => 100,
-                    ],
-                ],
-                'default' => [
-                    'unit' => '%',
-                    'size' => '95',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'top: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'hamburger_menu_dropdown_area_position',
-            [
-                'label' => esc_html__( 'Left/Right Position', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => -1000,
-                        'max' => 1000,
-                        'step' => 1,
-                    ],
-                    '%' => [
-                        'min' => -100,
-                        'max' => 100,
-                    ],
-                ],
-                'default' => [
-                    'unit' => 'px',
-                    'size' => '0',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'left: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'hamburger_menu_dropdown_area_width',
-            [
-                'label' => esc_html__( 'Width', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%', 'vw' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 1000,
-                        'step' => 1,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                    'vw' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ]
-                ],
-                'default' => [
-                    'unit' => '%',
-                    'size' => '',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'width: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'hamburger_menu_dropdown_area_height',
-            [
-                'label' => esc_html__( 'Height', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 2000,
-                        'step' => 1,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'default' => [
-                    'unit' => '%',
-                    'size' => '',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'height: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'hamburger_menu_dropdown_area_padding',
-            [
-                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap>ul' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-        $this->add_group_control(
-        Group_Control_Border::get_type(),
-            [
-                'name'      => 'hamburger_menu_dropdown_border',
-                'label'     => esc_html__( 'Border', 'turbo-addons-elementor' ),
-                'selector'  => '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap',
-            ]
-        );
-        
-        $this->add_responsive_control(
-            'hamburger_menu_dropdown_radius',
-            [
-                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-                ],
-            ]
-        );
-        $this->add_control(
-            'hamburger_menu_dropdown_area_bg',
-            [
-                'label' => esc_html__( 'Hamburger Dropdown Area Background', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::HEADING,
-                'separator' => 'before',
-            ]
-        );
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
-            [
-                'name' => 'hamburger_menu_dropdown_background',
-                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
-                'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap',
-            ]
-        );
-
-        $this->add_control(
-            'hamburger_dropdown_sub_menu_area',
-            [
-                'label' => esc_html__( 'Hamburger Dropdown Sub Menu Background', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::HEADING,
-                'separator' => 'before',
-            ]
-        );
-
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
-            [
-                'name' => 'hamburger_menu_dropdown_sub_background',
-                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
-                'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-hamburger-main-wrapper .trad-nav-wrap-inner.trad-hamburger-navmenu-wrap .sub-menu',
-            ]
-        );
-
-
-        $this->end_controls_tab();//
         //
         $this->start_controls_tab(
             'hamburger_dropdown_menu_item_tab',
@@ -1754,3 +1427,6 @@ class Trad_Nav_menu extends Widget_Base {
 }
 // Register the widget with Elementor.
 Plugin::instance()->widgets_manager->register_widget_type( new Trad_Nav_menu() );
+
+
+

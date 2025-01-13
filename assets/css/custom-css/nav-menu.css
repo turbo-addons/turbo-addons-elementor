@@ -20,7 +20,10 @@
   display: block;
 }
 .trad-hamburger-main-wrapper ul.trad-nav-menu-items li a {
+  text-decoration: none;
   transition: 0.4s;
+  color: #333333;
+  font-weight: 500;
 }
 .trad-hamburger-main-wrapper ul.trad-nav-menu-items li a:hover {
   color: tomato;
