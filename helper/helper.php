@@ -145,7 +145,8 @@ function get_widget_lists() {
         'advance-search'              => 'advance-search.php',                  // Advance Search
         'scroll-to-top'               => 'scroll-to-top.php',                   // Scroll To Top
         'scroll-navigation'           => 'scroll-navigation.php',               // Scroll Navigation
-        'nav-menu'                    => 'nav-menu.php',                        // Nav Menu
+        'nav-menu'                    => 'nav-menu.php',
+        'vision-card'                 => 'vision-card.php',
     ];
 }
 
@@ -285,5 +286,7 @@ function trad_enqueue_scripts_styles() {
     wp_enqueue_style( 'trad-nav-menu-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/nav-menu.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/nav-menu.css' ), 'all' );
     wp_enqueue_script( 'trad-nav-menu-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/nav-menu.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
-
+    // vision card
+    wp_enqueue_style( 'trad-vision-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/vision-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/vision-card.css' ), 'all' );
+    
 }
