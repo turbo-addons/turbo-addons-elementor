@@ -61,7 +61,12 @@ final class TRAD_Turbo_Addons {
 
         // Hook into plugin update process
         add_action( 'upgrader_process_complete', [ $this, 'trad_update_json_files_on_plugin_update' ], 10, 2 );
+        // Register activation and deactivation hooks for tracking
+        register_activation_hook(__FILE__, [$this, 'trad_turbo_on_activation']);
+        register_deactivation_hook(__FILE__, [$this, 'trad_turbo_on_deactivation']);
 
+        // Hook into plugin upgrade process for tracking
+        add_action('upgrader_process_complete', [$this, 'trad_turbo_on_upgrade'], 11, 2);
         // Check if Elementor is active
         if ( did_action( 'elementor/loaded' ) ) {
             register_activation_hook( __FILE__, [ $this, 'turbo_addons_elementor_activate' ] );
@@ -429,6 +434,58 @@ final class TRAD_Turbo_Addons {
                 esc_html( self::TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION )
             ) )
         );
+    }
+
+    /**
+     * Send tracking data on plugin activation
+     */
+    public function trad_turbo_on_activation() {
+        $this->trad_turbo_send_tracking_data_to_server('activated');
+    }
+
+    /**
+     * Send tracking data on plugin deactivation
+     */
+    public function trad_turbo_on_deactivation() {
+        $this->trad_turbo_send_tracking_data_to_server('deactivated');
+    }
+
+    /**
+     * Send tracking data on plugin upgrade
+     *
+     * @param WP_Upgrader $upgrader_object Upgrader object.
+     * @param array $options Upgrade options.
+     */
+    public function trad_turbo_on_upgrade($upgrader_object, $options) {
+        if ($options['action'] === 'update' && $options['type'] === 'plugin') {
+            // Get the list of plugins being updated
+            if (isset($options['plugins']) && in_array(plugin_basename(__FILE__), $options['plugins'])) {
+                $this->trad_turbo_send_tracking_data_to_server('updated');
+            }
+        }
+    }
+
+    /**
+     * Send tracking data to Turbo Addons Usage Tracker
+     *
+     * @param string $status Tracking status (e.g., activated, deactivated, updated).
+     */
+    public function trad_turbo_send_tracking_data_to_server($status) {
+        $secret_key = 'u_o_i_3_lZXl_czV'; // Change this to your unique key
+        $data = array(
+            'domain' => home_url(),
+            'email' => get_option('admin_email'),
+            'plugin_version' => self::TRAD_TURBO_ADDONS_PLUGIN_VERSION,
+            'status' => $status,
+        );
+
+        // Send a POST request to the Turbo Addons Usage Tracker
+        $response = wp_remote_post('https://turbo-addons.com/wp-json/turbo-addons/v1/track?secret_key=' . $secret_key, array(
+            'body' => json_encode($data),
+            'headers' => array(
+                'Content-Type' => 'application/json',
+            ),
+        ));
     }
 
     /**
