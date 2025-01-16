@@ -1,0 +1,2544 @@
+{
+    "content": [
+      {
+        "id": "17539613",
+        "settings": {
+          "flex_direction": "row",
+          "flex_gap": {
+            "column": "0",
+            "row": "0",
+            "isLinked": true,
+            "unit": "px",
+            "size": 0
+          },
+          "background_background": "classic",
+          "background_image": {
+            "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/base-1.jpg",
+            "id": 240,
+            "size": "",
+            "alt": "",
+            "source": "library"
+          },
+          "margin": {
+            "unit": "px",
+            "top": "0",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          },
+          "padding": {
+            "unit": "px",
+            "top": "50",
+            "right": "0",
+            "bottom": "20",
+            "left": "0",
+            "isLinked": false
+          },
+          "background_position": "center center",
+          "background_size": "cover",
+          "min_height": {
+            "unit": "px",
+            "size": 819,
+            "sizes": []
+          },
+          "padding_mobile": {
+            "unit": "px",
+            "top": "10",
+            "right": "10",
+            "bottom": "10",
+            "left": "10",
+            "isLinked": true
+          }
+        },
+        "elements": [
+          {
+            "id": "19b95e21",
+            "settings": {
+              "content_width": "full",
+              "flex_justify_content": "center",
+              "flex_align_items": "flex-start"
+            },
+            "elements": [
+              {
+                "id": "987b0cf",
+                "settings": {
+                  "title": "Welcome TO Barry MEDICAL sERVICES\n",
+                  "typography_typography": "custom",
+                  "typography_font_size": {
+                    "unit": "px",
+                    "size": 14,
+                    "sizes": []
+                  },
+                  "typography_font_weight": "600",
+                  "typography_text_transform": "uppercase",
+                  "typography_line_height": {
+                    "unit": "px",
+                    "size": 22,
+                    "sizes": []
+                  },
+                  "title_color": "#1F2B6C"
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "heading",
+                "elType": "widget"
+              },
+              {
+                "id": "141cca92",
+                "settings": {
+                  "title": "Nothing is more important than your health",
+                  "typography_typography": "custom",
+                  "typography_font_family": "Poppins",
+                  "typography_font_size": {
+                    "unit": "px",
+                    "size": 64,
+                    "sizes": []
+                  },
+                  "typography_font_size_mobile": {
+                    "unit": "px",
+                    "size": 32,
+                    "sizes": []
+                  },
+                  "typography_font_weight": "700",
+                  "typography_line_height": {
+                    "unit": "px",
+                    "size": 74,
+                    "sizes": []
+                  },
+                  "typography_line_height_mobile": {
+                    "unit": "px",
+                    "size": 40,
+                    "sizes": []
+                  },
+                  "title_color": "#1F2B6C",
+                  "_background_background": "classic",
+                  "_background_image": {
+                    "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/abstract-5.png",
+                    "id": 260,
+                    "size": "",
+                    "alt": "",
+                    "source": "library"
+                  },
+                  "_background_position": "initial",
+                  "_background_xpos": {
+                    "unit": "%",
+                    "size": 79,
+                    "sizes": []
+                  },
+                  "_background_xpos_tablet": {
+                    "unit": "%",
+                    "size": 0,
+                    "sizes": []
+                  },
+                  "_background_xpos_mobile": {
+                    "unit": "%",
+                    "size": 100,
+                    "sizes": []
+                  },
+                  "_background_ypos": {
+                    "unit": "%",
+                    "size": 100,
+                    "sizes": []
+                  },
+                  "_background_ypos_tablet": {
+                    "unit": "%",
+                    "size": 0,
+                    "sizes": []
+                  },
+                  "_background_ypos_mobile": {
+                    "unit": "%",
+                    "size": 170,
+                    "sizes": []
+                  },
+                  "_background_repeat": "no-repeat"
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "heading",
+                "elType": "widget"
+              },
+              {
+                "id": "7caf2dba",
+                "settings": {
+                  "editor": "<p>We make sure you have a fine distance with the sickness. <br />We make you never lose hope.</p>",
+                  "text_color": "#1F2B6C",
+                  "typography_typography": "custom",
+                  "typography_font_size": {
+                    "unit": "px",
+                    "size": 18,
+                    "sizes": []
+                  },
+                  "typography_font_weight": "500",
+                  "typography_line_height": {
+                    "unit": "px",
+                    "size": 30,
+                    "sizes": []
+                  },
+                  "__globals__": {
+                    "text_color": ""
+                  }
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "text-editor",
+                "elType": "widget"
+              },
+              {
+                "id": "3fbefd29",
+                "settings": {
+                  "button_text": "Download Our App",
+                  "button_icon": {
+                    "value": "",
+                    "library": ""
+                  },
+                  "button_hover_color": "#1F2B6C",
+                  "button_radius": {
+                    "unit": "px",
+                    "size": 50,
+                    "sizes": []
+                  },
+                  "button_shadow_box_shadow_type": "yes",
+                  "button_shadow_box_shadow": {
+                    "horizontal": 0,
+                    "vertical": 0,
+                    "blur": 2,
+                    "spread": 0,
+                    "color": "rgba(0,0,0,0.5)"
+                  },
+                  "alignment": "left",
+                  "typography_typography": "custom",
+                  "typography_font_size": {
+                    "unit": "px",
+                    "size": 16,
+                    "sizes": []
+                  },
+                  "typography_font_weight": "500",
+                  "typography_line_height": {
+                    "unit": "px",
+                    "size": 24,
+                    "sizes": []
+                  },
+                  "padding": {
+                    "unit": "px",
+                    "top": "15",
+                    "right": "25",
+                    "bottom": "15",
+                    "left": "25",
+                    "isLinked": false
+                  },
+                  "__globals__": {
+                    "button_color": "globals/colors?id=7c2a71e"
+                  }
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "icon_button_widget",
+                "elType": "widget"
+              }
+            ],
+            "isInner": true,
+            "elType": "container"
+          },
+          {
+            "id": "110b6be6",
+            "settings": {
+              "content_width": "full",
+              "min_height_mobile": {
+                "unit": "px",
+                "size": 640,
+                "sizes": []
+              },
+              "flex_justify_content": "flex-end",
+              "background_background": "classic",
+              "background_image": {
+                "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/image-13.png",
+                "id": 277,
+                "size": "",
+                "alt": "",
+                "source": "library"
+              },
+              "background_repeat": "no-repeat"
+            },
+            "elements": [
+              {
+                "id": "3438d8f2",
+                "settings": {
+                  "image": {
+                    "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/card-4-3.png",
+                    "id": 281,
+                    "size": "",
+                    "alt": "",
+                    "source": "library"
+                  },
+                  "_margin": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "-100",
+                    "isLinked": false
+                  },
+                  "_margin_mobile": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": true
+                  },
+                  "_padding": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                  },
+                  "_flex_align_self": "flex-start"
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "trad-image-floating-effect",
+                "elType": "widget"
+              },
+              {
+                "id": "45c1fa1a",
+                "settings": {
+                  "image": {
+                    "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/card-6-1.png",
+                    "id": 282,
+                    "size": "",
+                    "alt": "",
+                    "source": "library"
+                  },
+                  "_margin": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "-100",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                  },
+                  "_margin_mobile": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": true
+                  },
+                  "_flex_align_self": "flex-end"
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "trad-image-floating-effect",
+                "elType": "widget"
+              }
+            ],
+            "isInner": true,
+            "elType": "container"
+          }
+        ],
+        "isInner": false,
+        "elType": "container"
+      },
+      {
+        "id": "400816c7",
+        "settings": {
+          "flex_direction": "column",
+          "margin": {
+            "unit": "px",
+            "top": "0",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          },
+          "padding": {
+            "unit": "px",
+            "top": "75",
+            "right": "0",
+            "bottom": "75",
+            "left": "0",
+            "isLinked": false
+          },
+          "padding_tablet": {
+            "unit": "px",
+            "top": "25",
+            "right": "25",
+            "bottom": "25",
+            "left": "25",
+            "isLinked": true
+          },
+          "padding_mobile": {
+            "unit": "px",
+            "top": "20",
+            "right": "10",
+            "bottom": "20",
+            "left": "10",
+            "isLinked": false
+          }
+        },
+        "elements": [
+          {
+            "id": "5ee8a29d",
+            "settings": {
+              "title": "Quick Solution For  <br/>\nBetter Treatment\n",
+              "align": "center",
+              "typography_typography": "custom",
+              "typography_font_size": {
+                "unit": "px",
+                "size": 44,
+                "sizes": []
+              },
+              "typography_font_size_mobile": {
+                "unit": "px",
+                "size": 32,
+                "sizes": []
+              },
+              "typography_font_weight": "700",
+              "typography_line_height": {
+                "unit": "px",
+                "size": 56,
+                "sizes": []
+              },
+              "typography_line_height_mobile": {
+                "unit": "px",
+                "size": 45,
+                "sizes": []
+              },
+              "__globals__": {
+                "title_color": "globals/colors?id=53e6e99"
+              }
+            },
+            "elements": [],
+            "isInner": false,
+            "widgetType": "heading",
+            "elType": "widget"
+          },
+          {
+            "id": "73b7e8f",
+            "settings": {
+              "content_width": "full",
+              "flex_gap_mobile": {
+                "column": "5",
+                "row": "5",
+                "isLinked": true,
+                "unit": "px",
+                "size": 5
+              },
+              "margin": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+              },
+              "padding": {
+                "unit": "px",
+                "top": "45",
+                "right": "0",
+                "bottom": "20",
+                "left": "0",
+                "isLinked": false
+              },
+              "padding_mobile": {
+                "unit": "px",
+                "top": "20",
+                "right": "0",
+                "bottom": "20",
+                "left": "0",
+                "isLinked": false
+              }
+            },
+            "elements": [
+              {
+                "id": "7228650b",
+                "settings": {
+                  "container_type": "grid",
+                  "presetTitle": "Grid",
+                  "presetIcon": "eicon-container-grid",
+                  "content_width": "full",
+                  "grid_rows_grid": {
+                    "unit": "fr",
+                    "size": 1,
+                    "sizes": []
+                  },
+                  "grid_gaps": {
+                    "column": "25",
+                    "row": "25",
+                    "isLinked": false,
+                    "unit": "px"
+                  },
+                  "grid_gaps_tablet": {
+                    "column": "5",
+                    "row": "5",
+                    "isLinked": true,
+                    "unit": "px"
+                  }
+                },
+                "elements": [
+                  {
+                    "id": "5bed63a8",
+                    "settings": {
+                      "content_width": "full"
+                    },
+                    "elements": [
+                      {
+                        "id": "364fb1bb",
+                        "settings": {
+                          "icon": {
+                            "value": {
+                              "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/doctor-svgrepo-com.svg",
+                              "id": 346
+                            },
+                            "library": "svg"
+                          },
+                          "icon_margin": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "0",
+                            "left": "0",
+                            "isLinked": false
+                          },
+                          "icon_alignment": "left",
+                          "heading": "Fine Best Doctor",
+                          "heading_color": "#1F2B6C",
+                          "heading_alignment": "left",
+                          "heading_typography_typography": "custom",
+                          "heading_typography_font_size": {
+                            "unit": "px",
+                            "size": 26,
+                            "sizes": []
+                          },
+                          "heading_typography_font_weight": "500",
+                          "heading_typography_line_height": {
+                            "unit": "px",
+                            "size": 39,
+                            "sizes": []
+                          },
+                          "description": "We Always Provide The Best Warranty For You\n\n",
+                          "description_padding": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "10",
+                            "left": "0",
+                            "isLinked": false
+                          },
+                          "description_alignment": "left",
+                          "description_typography_typography": "custom",
+                          "description_typography_font_family": "Inter",
+                          "description_typography_font_size": {
+                            "unit": "px",
+                            "size": 18,
+                            "sizes": []
+                          },
+                          "description_typography_font_weight": "400",
+                          "description_typography_line_height": {
+                            "unit": "px",
+                            "size": 32,
+                            "sizes": []
+                          },
+                          "button_text": "Read More",
+                          "button_color": "#1F2B6C",
+                          "button_text_color": "#FFFFFF",
+                          "button_box_shadow_box_shadow_type": "yes",
+                          "button_box_shadow_box_shadow": {
+                            "horizontal": 0,
+                            "vertical": 0,
+                            "blur": 2,
+                            "spread": 0,
+                            "color": "rgba(0,0,0,0.5)"
+                          },
+                          "button_alignment": "left",
+                          "box_border_radius": {
+                            "unit": "px",
+                            "top": "15",
+                            "right": "15",
+                            "bottom": "15",
+                            "left": "15",
+                            "isLinked": true
+                          },
+                          "_margin": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "0",
+                            "left": "0",
+                            "isLinked": false
+                          },
+                          "_padding": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "0",
+                            "left": "0",
+                            "isLinked": false
+                          },
+                          "__globals__": {
+                            "heading_color": "globals/colors?id=53e6e99",
+                            "button_text_color": "",
+                            "button_color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "trad-info-box",
+                        "elType": "widget"
+                      }
+                    ],
+                    "isInner": true,
+                    "elType": "container"
+                  },
+                  {
+                    "id": "73031950",
+                    "settings": {
+                      "content_width": "full"
+                    },
+                    "elements": [
+                      {
+                        "id": "379a938c",
+                        "settings": {
+                          "icon": {
+                            "value": {
+                              "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/appointment-svgrepo-com.svg",
+                              "id": 342
+                            },
+                            "library": "svg"
+                          },
+                          "icon_alignment": "left",
+                          "heading": "Make An Appointment",
+                          "heading_color": "#1F2B6C",
+                          "heading_alignment": "left",
+                          "heading_typography_typography": "custom",
+                          "heading_typography_font_size": {
+                            "unit": "px",
+                            "size": 26,
+                            "sizes": []
+                          },
+                          "heading_typography_font_weight": "500",
+                          "heading_typography_line_height": {
+                            "unit": "px",
+                            "size": 39,
+                            "sizes": []
+                          },
+                          "description": "Shedule With Your Favorite Doctor Anytime\n\n",
+                          "description_padding": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "10",
+                            "left": "0",
+                            "isLinked": false
+                          },
+                          "description_alignment": "left",
+                          "description_typography_typography": "custom",
+                          "description_typography_font_family": "Inter",
+                          "description_typography_font_size": {
+                            "unit": "px",
+                            "size": 18,
+                            "sizes": []
+                          },
+                          "description_typography_font_weight": "400",
+                          "description_typography_line_height": {
+                            "unit": "px",
+                            "size": 32,
+                            "sizes": []
+                          },
+                          "button_text": "Read More",
+                          "button_color": "#1F2B6C",
+                          "button_text_color": "#FFFFFF",
+                          "button_box_shadow_box_shadow_type": "yes",
+                          "button_box_shadow_box_shadow": {
+                            "horizontal": 0,
+                            "vertical": 0,
+                            "blur": 2,
+                            "spread": 0,
+                            "color": "rgba(0,0,0,0.5)"
+                          },
+                          "button_alignment": "left",
+                          "box_border_radius": {
+                            "unit": "px",
+                            "top": "15",
+                            "right": "15",
+                            "bottom": "15",
+                            "left": "15",
+                            "isLinked": true
+                          },
+                          "__globals__": {
+                            "heading_color": "globals/colors?id=53e6e99",
+                            "button_text_color": "",
+                            "button_color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "trad-info-box",
+                        "elType": "widget"
+                      }
+                    ],
+                    "isInner": true,
+                    "elType": "container"
+                  },
+                  {
+                    "id": "61c7f13e",
+                    "settings": {
+                      "content_width": "full"
+                    },
+                    "elements": [
+                      {
+                        "id": "76c02502",
+                        "settings": {
+                          "icon": {
+                            "value": {
+                              "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/ambulance-svgrepo-com.svg",
+                              "id": 347
+                            },
+                            "library": "svg"
+                          },
+                          "icon_alignment": "left",
+                          "heading": "Ambulance Service",
+                          "heading_color": "#1F2B6C",
+                          "heading_alignment": "left",
+                          "heading_typography_typography": "custom",
+                          "heading_typography_font_size": {
+                            "unit": "px",
+                            "size": 26,
+                            "sizes": []
+                          },
+                          "heading_typography_font_weight": "500",
+                          "heading_typography_line_height": {
+                            "unit": "px",
+                            "size": 39,
+                            "sizes": []
+                          },
+                          "description": "We Always Provide The Best Warranty For You\n\n",
+                          "description_padding": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "10",
+                            "left": "0",
+                            "isLinked": false
+                          },
+                          "description_alignment": "left",
+                          "description_typography_typography": "custom",
+                          "description_typography_font_family": "Inter",
+                          "description_typography_font_size": {
+                            "unit": "px",
+                            "size": 18,
+                            "sizes": []
+                          },
+                          "description_typography_font_weight": "400",
+                          "description_typography_line_height": {
+                            "unit": "px",
+                            "size": 32,
+                            "sizes": []
+                          },
+                          "button_text": "Read More",
+                          "button_color": "#1F2B6C",
+                          "button_text_color": "#FFFFFF",
+                          "button_box_shadow_box_shadow_type": "yes",
+                          "button_box_shadow_box_shadow": {
+                            "horizontal": 0,
+                            "vertical": 0,
+                            "blur": 2,
+                            "spread": 0,
+                            "color": "rgba(0,0,0,0.5)"
+                          },
+                          "button_alignment": "left",
+                          "box_border_radius": {
+                            "unit": "px",
+                            "top": "15",
+                            "right": "15",
+                            "bottom": "15",
+                            "left": "15",
+                            "isLinked": true
+                          },
+                          "__globals__": {
+                            "heading_color": "globals/colors?id=53e6e99",
+                            "button_text_color": "",
+                            "button_color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "trad-info-box",
+                        "elType": "widget"
+                      }
+                    ],
+                    "isInner": true,
+                    "elType": "container"
+                  }
+                ],
+                "isInner": true,
+                "elType": "container"
+              }
+            ],
+            "isInner": true,
+            "elType": "container"
+          }
+        ],
+        "isInner": false,
+        "elType": "container"
+      },
+      {
+        "id": "6220cfee",
+        "settings": {
+          "flex_direction": "row",
+          "min_height": {
+            "unit": "px",
+            "size": 700,
+            "sizes": []
+          },
+          "min_height_tablet": {
+            "unit": "vh",
+            "size": "",
+            "sizes": []
+          },
+          "min_height_mobile": {
+            "unit": "vh",
+            "size": "",
+            "sizes": []
+          },
+          "flex_direction_tablet": "column",
+          "background_background": "classic",
+          "background_color": "#FAFAFA",
+          "padding": {
+            "unit": "px",
+            "top": "75",
+            "right": "0",
+            "bottom": "75",
+            "left": "0",
+            "isLinked": false
+          },
+          "padding_tablet": {
+            "unit": "px",
+            "top": "25",
+            "right": "25",
+            "bottom": "25",
+            "left": "25",
+            "isLinked": true
+          },
+          "padding_mobile": {
+            "unit": "px",
+            "top": "20",
+            "right": "20",
+            "bottom": "20",
+            "left": "20",
+            "isLinked": true
+          },
+          "__globals__": {
+            "background_color": ""
+          }
+        },
+        "elements": [
+          {
+            "id": "1b7569ae",
+            "settings": {
+              "content_width": "full",
+              "min_height_mobile": {
+                "unit": "px",
+                "size": 300,
+                "sizes": []
+              },
+              "flex_justify_content": "flex-end",
+              "flex_align_items": "flex-end"
+            },
+            "elements": [
+              {
+                "id": "6fea8c63",
+                "settings": {
+                  "content_width": "full",
+                  "flex_gap": {
+                    "column": "0",
+                    "row": "0",
+                    "isLinked": true,
+                    "unit": "px",
+                    "size": 0
+                  },
+                  "margin": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": true
+                  },
+                  "padding": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": true
+                  },
+                  "position": "absolute"
+                },
+                "elements": [
+                  {
+                    "id": "6ba6c59f",
+                    "settings": {
+                      "image": {
+                        "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/Image-14.png",
+                        "id": 355,
+                        "size": "",
+                        "alt": "",
+                        "source": "library"
+                      },
+                      "image_size": "full",
+                      "align": "left",
+                      "width": {
+                        "unit": "%",
+                        "size": 90,
+                        "sizes": []
+                      }
+                    },
+                    "elements": [],
+                    "isInner": false,
+                    "widgetType": "image",
+                    "elType": "widget"
+                  }
+                ],
+                "isInner": true,
+                "elType": "container"
+              },
+              {
+                "id": "39c02552",
+                "settings": {
+                  "image": {
+                    "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/card-01-2.webp",
+                    "id": 368,
+                    "size": "",
+                    "alt": "",
+                    "source": "library"
+                  },
+                  "y_movement_range": {
+                    "unit": "px",
+                    "size": 30,
+                    "sizes": []
+                  },
+                  "_margin": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                  },
+                  "_padding": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                  },
+                  "_element_width": "initial",
+                  "_element_custom_width": {
+                    "unit": "%",
+                    "size": 36,
+                    "sizes": []
+                  },
+                  "_flex_order": "end"
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "trad-image-floating-effect",
+                "elType": "widget"
+              }
+            ],
+            "isInner": true,
+            "elType": "container"
+          },
+          {
+            "id": "39fb46b8",
+            "settings": {
+              "content_width": "full"
+            },
+            "elements": [
+              {
+                "id": "51329e8d",
+                "settings": {
+                  "title": "Why Choose Barry\n",
+                  "__globals__": {
+                    "title_color": "globals/colors?id=53e6e99"
+                  }
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "heading",
+                "elType": "widget"
+              },
+              {
+                "id": "4b581fa3",
+                "settings": {
+                  "title": "Consultation With <br/>\n Our Best Doctors",
+                  "align": "left",
+                  "typography_typography": "custom",
+                  "typography_font_size": {
+                    "unit": "px",
+                    "size": 44,
+                    "sizes": []
+                  },
+                  "typography_font_size_mobile": {
+                    "unit": "px",
+                    "size": 32,
+                    "sizes": []
+                  },
+                  "typography_font_weight": "700",
+                  "typography_line_height": {
+                    "unit": "px",
+                    "size": 56,
+                    "sizes": []
+                  },
+                  "typography_line_height_mobile": {
+                    "unit": "px",
+                    "size": 40,
+                    "sizes": []
+                  },
+                  "_padding": {
+                    "unit": "px",
+                    "top": "20",
+                    "right": "0",
+                    "bottom": "20",
+                    "left": "0",
+                    "isLinked": false
+                  },
+                  "__globals__": {
+                    "title_color": "globals/colors?id=53e6e99"
+                  }
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "heading",
+                "elType": "widget"
+              },
+              {
+                "id": "1647d3fb",
+                "settings": {
+                  "selected_icon": {
+                    "value": {
+                      "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/stethoscope-2-svgrepo-com.svg",
+                      "id": 375
+                    },
+                    "library": "svg"
+                  },
+                  "shape": "square",
+                  "title_text": "More experience",
+                  "description_text": "Choose from many options including free courses and university degrees\n\n",
+                  "position": "left",
+                  "content_vertical_alignment": "middle",
+                  "title_bottom_space": {
+                    "unit": "px",
+                    "size": 10,
+                    "sizes": []
+                  },
+                  "secondary_color": "#1F2B6C",
+                  "icon_size": {
+                    "unit": "px",
+                    "size": 75,
+                    "sizes": []
+                  },
+                  "_margin": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                  },
+                  "_padding": {
+                    "unit": "px",
+                    "top": "25",
+                    "right": "25",
+                    "bottom": "25",
+                    "left": "25",
+                    "isLinked": true
+                  },
+                  "_background_background": "classic",
+                  "_background_color": "#FFFFFF",
+                  "_border_radius": {
+                    "unit": "px",
+                    "top": "10",
+                    "right": "10",
+                    "bottom": "10",
+                    "left": "10",
+                    "isLinked": true
+                  },
+                  "_box_shadow_box_shadow_type": "yes",
+                  "_box_shadow_box_shadow": {
+                    "horizontal": 0,
+                    "vertical": 0,
+                    "blur": 1,
+                    "spread": 0,
+                    "color": "rgba(0,0,0,0.5)"
+                  },
+                  "__globals__": {
+                    "primary_color": "",
+                    "secondary_color": "globals/colors?id=53e6e99"
+                  }
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "icon-box",
+                "elType": "widget"
+              },
+              {
+                "id": "5bd953a2",
+                "settings": {
+                  "selected_icon": {
+                    "value": {
+                      "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/medical-examination-pregnancy-svgrepo-com.svg",
+                      "id": 376
+                    },
+                    "library": "svg"
+                  },
+                  "shape": "square",
+                  "title_text": "The Best Solution",
+                  "description_text": "Choose from many options including courses and university degrees\n\n",
+                  "position": "left",
+                  "content_vertical_alignment": "middle",
+                  "title_bottom_space": {
+                    "unit": "px",
+                    "size": 10,
+                    "sizes": []
+                  },
+                  "secondary_color": "#1F2B6C",
+                  "icon_size": {
+                    "unit": "px",
+                    "size": 75,
+                    "sizes": []
+                  },
+                  "_margin": {
+                    "unit": "px",
+                    "top": "20",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                  },
+                  "_padding": {
+                    "unit": "px",
+                    "top": "25",
+                    "right": "25",
+                    "bottom": "25",
+                    "left": "25",
+                    "isLinked": true
+                  },
+                  "_background_background": "classic",
+                  "_background_color": "#FFFFFF",
+                  "_border_radius": {
+                    "unit": "px",
+                    "top": "10",
+                    "right": "10",
+                    "bottom": "10",
+                    "left": "10",
+                    "isLinked": true
+                  },
+                  "_box_shadow_box_shadow_type": "yes",
+                  "_box_shadow_box_shadow": {
+                    "horizontal": 0,
+                    "vertical": 0,
+                    "blur": 1,
+                    "spread": 0,
+                    "color": "rgba(0,0,0,0.5)"
+                  },
+                  "__globals__": {
+                    "primary_color": "",
+                    "secondary_color": "globals/colors?id=53e6e99"
+                  }
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "icon-box",
+                "elType": "widget"
+              }
+            ],
+            "isInner": true,
+            "elType": "container"
+          }
+        ],
+        "isInner": false,
+        "elType": "container"
+      },
+      {
+        "id": "6f1feb28",
+        "settings": {
+          "flex_direction": "row",
+          "min_height": {
+            "unit": "px",
+            "size": 700,
+            "sizes": []
+          },
+          "min_height_tablet": {
+            "unit": "vh",
+            "size": "",
+            "sizes": []
+          },
+          "min_height_mobile": {
+            "unit": "vh",
+            "size": "",
+            "sizes": []
+          },
+          "flex_direction_tablet": "column-reverse",
+          "flex_align_items": "center",
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "padding": {
+            "unit": "px",
+            "top": "75",
+            "right": "0",
+            "bottom": "75",
+            "left": "0",
+            "isLinked": false
+          },
+          "padding_tablet": {
+            "unit": "px",
+            "top": "25",
+            "right": "25",
+            "bottom": "25",
+            "left": "25",
+            "isLinked": true
+          },
+          "padding_mobile": {
+            "unit": "px",
+            "top": "20",
+            "right": "20",
+            "bottom": "20",
+            "left": "20",
+            "isLinked": true
+          },
+          "__globals__": {
+            "background_color": ""
+          }
+        },
+        "elements": [
+          {
+            "id": "43cff7ef",
+            "settings": {
+              "content_width": "full",
+              "flex_justify_content": "center",
+              "flex_align_items_tablet": "center",
+              "margin": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+              },
+              "padding": {
+                "unit": "px",
+                "top": "0",
+                "right": "50",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+              },
+              "padding_tablet": {
+                "unit": "px",
+                "top": "35",
+                "right": "35",
+                "bottom": "35",
+                "left": "35",
+                "isLinked": true
+              },
+              "padding_mobile": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": true
+              }
+            },
+            "elements": [
+              {
+                "id": "d5d508",
+                "settings": {
+                  "title": "Online Doctor Consultation\n",
+                  "__globals__": {
+                    "title_color": "globals/colors?id=53e6e99"
+                  }
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "heading",
+                "elType": "widget"
+              },
+              {
+                "id": "66286f14",
+                "settings": {
+                  "title": "Make An Appointment For Online \nConsultation",
+                  "align": "left",
+                  "align_tablet": "center",
+                  "typography_typography": "custom",
+                  "typography_font_size": {
+                    "unit": "px",
+                    "size": 44,
+                    "sizes": []
+                  },
+                  "typography_font_size_mobile": {
+                    "unit": "px",
+                    "size": 32,
+                    "sizes": []
+                  },
+                  "typography_font_weight": "700",
+                  "typography_line_height": {
+                    "unit": "px",
+                    "size": 56,
+                    "sizes": []
+                  },
+                  "typography_line_height_mobile": {
+                    "unit": "px",
+                    "size": 40,
+                    "sizes": []
+                  },
+                  "_padding": {
+                    "unit": "px",
+                    "top": "20",
+                    "right": "0",
+                    "bottom": "20",
+                    "left": "0",
+                    "isLinked": false
+                  },
+                  "_element_width_mobile": "initial",
+                  "_element_custom_width_mobile": {
+                    "unit": "px",
+                    "size": 270
+                  },
+                  "_flex_size": "none",
+                  "__globals__": {
+                    "title_color": "globals/colors?id=53e6e99"
+                  }
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "heading",
+                "elType": "widget"
+              },
+              {
+                "id": "59fd15df",
+                "settings": {
+                  "editor": "<p>We make sure you have a fine distance with the sickness. <br />We make you never lose hope.</p>",
+                  "text_color": "#1F2B6C",
+                  "typography_typography": "custom",
+                  "typography_font_size": {
+                    "unit": "px",
+                    "size": 18,
+                    "sizes": []
+                  },
+                  "typography_font_weight": "500",
+                  "typography_line_height": {
+                    "unit": "px",
+                    "size": 30,
+                    "sizes": []
+                  },
+                  "__globals__": {
+                    "text_color": ""
+                  }
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "text-editor",
+                "elType": "widget"
+              },
+              {
+                "id": "d70b33e",
+                "settings": {
+                  "button_text": "Download Our App",
+                  "button_icon": {
+                    "value": "",
+                    "library": ""
+                  },
+                  "button_hover_color": "#1F2B6C",
+                  "button_radius": {
+                    "unit": "px",
+                    "size": 50,
+                    "sizes": []
+                  },
+                  "button_shadow_box_shadow_type": "yes",
+                  "button_shadow_box_shadow": {
+                    "horizontal": 0,
+                    "vertical": 0,
+                    "blur": 2,
+                    "spread": 0,
+                    "color": "rgba(0,0,0,0.5)"
+                  },
+                  "alignment": "left",
+                  "typography_typography": "custom",
+                  "typography_font_size": {
+                    "unit": "px",
+                    "size": 16,
+                    "sizes": []
+                  },
+                  "typography_font_weight": "500",
+                  "typography_line_height": {
+                    "unit": "px",
+                    "size": 24,
+                    "sizes": []
+                  },
+                  "padding": {
+                    "unit": "px",
+                    "top": "15",
+                    "right": "25",
+                    "bottom": "15",
+                    "left": "25",
+                    "isLinked": false
+                  },
+                  "__globals__": {
+                    "button_color": "globals/colors?id=7c2a71e"
+                  }
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "icon_button_widget",
+                "elType": "widget"
+              }
+            ],
+            "isInner": true,
+            "elType": "container"
+          },
+          {
+            "id": "37d350a1",
+            "settings": {
+              "content_width": "full",
+              "min_height": {
+                "unit": "px",
+                "size": 600,
+                "sizes": []
+              },
+              "min_height_mobile": {
+                "unit": "px",
+                "size": 645,
+                "sizes": []
+              },
+              "flex_justify_content": "flex-end",
+              "flex_align_items": "center",
+              "background_background": "classic",
+              "background_image": {
+                "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/image-15.png",
+                "id": 383,
+                "size": "",
+                "alt": "",
+                "source": "library"
+              },
+              "background_repeat": "no-repeat",
+              "background_size_mobile": "cover"
+            },
+            "elements": [
+              {
+                "id": "35e04404",
+                "settings": {
+                  "image": {
+                    "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/card-3-5.png",
+                    "id": 384,
+                    "size": "",
+                    "alt": "",
+                    "source": "library"
+                  },
+                  "_margin": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "-100",
+                    "isLinked": false
+                  },
+                  "_margin_tablet": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": true
+                  },
+                  "_margin_mobile": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": true
+                  },
+                  "_padding": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                  },
+                  "_flex_align_self": "flex-start"
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "trad-image-floating-effect",
+                "elType": "widget"
+              },
+              {
+                "id": "6b3386d0",
+                "settings": {
+                  "image": {
+                    "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/card-6-1.png",
+                    "id": 282,
+                    "size": "",
+                    "alt": "",
+                    "source": "library"
+                  },
+                  "_margin": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "-100",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                  },
+                  "_margin_tablet": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": true
+                  },
+                  "_margin_mobile": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": true
+                  },
+                  "_flex_align_self": "flex-end"
+                },
+                "elements": [],
+                "isInner": false,
+                "widgetType": "trad-image-floating-effect",
+                "elType": "widget"
+              }
+            ],
+            "isInner": true,
+            "elType": "container"
+          }
+        ],
+        "isInner": false,
+        "elType": "container"
+      },
+      {
+        "id": "3a1161d4",
+        "settings": {
+          "flex_direction": "column",
+          "background_background": "classic",
+          "margin": {
+            "unit": "px",
+            "top": "0",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          },
+          "padding": {
+            "unit": "px",
+            "top": "75",
+            "right": "0",
+            "bottom": "75",
+            "left": "0",
+            "isLinked": false
+          },
+          "padding_mobile": {
+            "unit": "px",
+            "top": "20",
+            "right": "20",
+            "bottom": "20",
+            "left": "20",
+            "isLinked": true
+          },
+          "__globals__": {
+            "background_color": "globals/colors?id=03ceb90"
+          }
+        },
+        "elements": [
+          {
+            "id": "3592c529",
+            "settings": {
+              "title": "Meet Our Best Doctor\n",
+              "align": "center",
+              "typography_typography": "custom",
+              "typography_font_size": {
+                "unit": "px",
+                "size": 44,
+                "sizes": []
+              },
+              "typography_font_size_mobile": {
+                "unit": "px",
+                "size": 32,
+                "sizes": []
+              },
+              "typography_font_weight": "700",
+              "typography_line_height": {
+                "unit": "px",
+                "size": 56,
+                "sizes": []
+              },
+              "typography_line_height_mobile": {
+                "unit": "px",
+                "size": 40,
+                "sizes": []
+              },
+              "__globals__": {
+                "title_color": "globals/colors?id=53e6e99"
+              }
+            },
+            "elements": [],
+            "isInner": false,
+            "widgetType": "heading",
+            "elType": "widget"
+          },
+          {
+            "id": "5e5db213",
+            "settings": {
+              "editor": "<p>We make sure you have a fine distance with the sickness. <br />We make you never lose hope.</p>",
+              "align": "center",
+              "text_color": "#1F2B6C",
+              "typography_typography": "custom",
+              "typography_font_size": {
+                "unit": "px",
+                "size": 18,
+                "sizes": []
+              },
+              "typography_font_weight": "500",
+              "typography_line_height": {
+                "unit": "px",
+                "size": 30,
+                "sizes": []
+              },
+              "__globals__": {
+                "text_color": ""
+              }
+            },
+            "elements": [],
+            "isInner": false,
+            "widgetType": "text-editor",
+            "elType": "widget"
+          },
+          {
+            "id": "73b1dbc7",
+            "settings": {
+              "content_width": "full",
+              "margin": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+              },
+              "padding": {
+                "unit": "px",
+                "top": "45",
+                "right": "0",
+                "bottom": "20",
+                "left": "0",
+                "isLinked": false
+              }
+            },
+            "elements": [
+              {
+                "id": "4d01c6ff",
+                "settings": {
+                  "container_type": "grid",
+                  "presetTitle": "Grid",
+                  "presetIcon": "eicon-container-grid",
+                  "content_width": "full",
+                  "grid_rows_grid": {
+                    "unit": "fr",
+                    "size": 1,
+                    "sizes": []
+                  },
+                  "grid_gaps": {
+                    "column": "25",
+                    "row": "25",
+                    "isLinked": false,
+                    "unit": "px"
+                  }
+                },
+                "elements": [
+                  {
+                    "id": "6804e931",
+                    "settings": {
+                      "content_width": "full",
+                      "flex_align_items": "center",
+                      "background_background": "classic",
+                      "background_color": "#FFF9F9",
+                      "border_border": "solid",
+                      "border_width": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "2",
+                        "left": "0",
+                        "isLinked": false
+                      },
+                      "border_radius": {
+                        "unit": "px",
+                        "top": "15",
+                        "right": "15",
+                        "bottom": "15",
+                        "left": "15",
+                        "isLinked": true
+                      },
+                      "box_shadow_box_shadow_type": "yes",
+                      "box_shadow_box_shadow": {
+                        "horizontal": 0,
+                        "vertical": 0,
+                        "blur": 2,
+                        "spread": 0,
+                        "color": "rgba(0,0,0,0.5)"
+                      },
+                      "padding": {
+                        "unit": "px",
+                        "top": "25",
+                        "right": "25",
+                        "bottom": "25",
+                        "left": "25",
+                        "isLinked": true
+                      },
+                      "padding_mobile": {
+                        "unit": "px",
+                        "top": "15",
+                        "right": "15",
+                        "bottom": "15",
+                        "left": "15",
+                        "isLinked": true
+                      },
+                      "__globals__": {
+                        "background_color": "",
+                        "border_color": "globals/colors?id=53e6e99"
+                      }
+                    },
+                    "elements": [
+                      {
+                        "id": "50c76b09",
+                        "settings": {
+                          "image": {
+                            "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/image-16.png",
+                            "id": 405,
+                            "size": "",
+                            "alt": "",
+                            "source": "library"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "image",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "1407cfd8",
+                        "settings": {
+                          "title": "Cap. Dr. Sukitti Panpunnung\n",
+                          "align": "center",
+                          "typography_typography": "custom",
+                          "typography_font_size": {
+                            "unit": "px",
+                            "size": 22,
+                            "sizes": []
+                          },
+                          "typography_line_height_mobile": {
+                            "unit": "px",
+                            "size": 30,
+                            "sizes": []
+                          },
+                          "_padding": {
+                            "unit": "px",
+                            "top": "10",
+                            "right": "0",
+                            "bottom": "10",
+                            "left": "0",
+                            "isLinked": false
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "heading",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "21af00f2",
+                        "settings": {
+                          "width": {
+                            "unit": "%",
+                            "size": 65,
+                            "sizes": []
+                          },
+                          "align": "center",
+                          "text": "Divider",
+                          "gap": {
+                            "unit": "px",
+                            "size": 5,
+                            "sizes": []
+                          },
+                          "__globals__": {
+                            "color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "divider",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "2ac63f3a",
+                        "settings": {
+                          "title": "Specialist",
+                          "typography_typography": "custom",
+                          "typography_font_size": {
+                            "unit": "px",
+                            "size": 14,
+                            "sizes": []
+                          },
+                          "title_color": "#FFFFFF",
+                          "_padding": {
+                            "unit": "px",
+                            "top": "5",
+                            "right": "15",
+                            "bottom": "5",
+                            "left": "15",
+                            "isLinked": false
+                          },
+                          "_background_background": "classic",
+                          "_border_radius": {
+                            "unit": "px",
+                            "top": "25",
+                            "right": "25",
+                            "bottom": "25",
+                            "left": "25",
+                            "isLinked": true
+                          },
+                          "__globals__": {
+                            "_background_color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "heading",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "2b2d0aac",
+                        "settings": {
+                          "editor": "<p>Cardiology (Heart)  | Internal Medicine</p>",
+                          "align_mobile": "center",
+                          "typography_typography": "custom",
+                          "typography_font_size": {
+                            "unit": "px",
+                            "size": 18,
+                            "sizes": []
+                          },
+                          "typography_font_weight": "600",
+                          "__globals__": {
+                            "text_color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "text-editor",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "8d85856",
+                        "settings": {
+                          "content_width": "full",
+                          "flex_direction": "row",
+                          "flex_justify_content": "center",
+                          "flex_align_items": "center",
+                          "flex_gap": {
+                            "column": "0",
+                            "row": "0",
+                            "isLinked": true,
+                            "unit": "px",
+                            "size": 0
+                          },
+                          "margin": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "0",
+                            "left": "0",
+                            "isLinked": true
+                          },
+                          "padding": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "0",
+                            "left": "0",
+                            "isLinked": true
+                          }
+                        },
+                        "elements": [
+                          {
+                            "id": "4b792bf8",
+                            "settings": {
+                              "button_text": "APPOINTMENT",
+                              "button_icon": {
+                                "value": "",
+                                "library": ""
+                              },
+                              "button_hover_color": "#1F2B6C",
+                              "button_radius": {
+                                "unit": "px",
+                                "size": 50,
+                                "sizes": []
+                              },
+                              "button_shadow_box_shadow_type": "yes",
+                              "button_shadow_box_shadow": {
+                                "horizontal": 0,
+                                "vertical": 0,
+                                "blur": 2,
+                                "spread": 0,
+                                "color": "rgba(0,0,0,0.5)"
+                              },
+                              "alignment": "left",
+                              "typography_typography": "custom",
+                              "typography_font_size": {
+                                "unit": "px",
+                                "size": 16,
+                                "sizes": []
+                              },
+                              "typography_font_weight": "500",
+                              "typography_line_height": {
+                                "unit": "px",
+                                "size": 24,
+                                "sizes": []
+                              },
+                              "padding": {
+                                "unit": "px",
+                                "top": "15",
+                                "right": "25",
+                                "bottom": "15",
+                                "left": "25",
+                                "isLinked": false
+                              },
+                              "__globals__": {
+                                "button_color": "globals/colors?id=7c2a71e"
+                              }
+                            },
+                            "elements": [],
+                            "isInner": false,
+                            "widgetType": "icon_button_widget",
+                            "elType": "widget"
+                          }
+                        ],
+                        "isInner": true,
+                        "elType": "container"
+                      }
+                    ],
+                    "isInner": true,
+                    "elType": "container"
+                  },
+                  {
+                    "id": "6034471f",
+                    "settings": {
+                      "content_width": "full",
+                      "flex_align_items": "center",
+                      "background_background": "classic",
+                      "background_color": "#FFF9F9",
+                      "border_border": "solid",
+                      "border_width": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "2",
+                        "left": "0",
+                        "isLinked": false
+                      },
+                      "border_radius": {
+                        "unit": "px",
+                        "top": "15",
+                        "right": "15",
+                        "bottom": "15",
+                        "left": "15",
+                        "isLinked": true
+                      },
+                      "box_shadow_box_shadow_type": "yes",
+                      "box_shadow_box_shadow": {
+                        "horizontal": 0,
+                        "vertical": 0,
+                        "blur": 2,
+                        "spread": 0,
+                        "color": "rgba(0,0,0,0.5)"
+                      },
+                      "padding": {
+                        "unit": "px",
+                        "top": "25",
+                        "right": "25",
+                        "bottom": "25",
+                        "left": "25",
+                        "isLinked": true
+                      },
+                      "__globals__": {
+                        "background_color": "",
+                        "border_color": "globals/colors?id=53e6e99"
+                      }
+                    },
+                    "elements": [
+                      {
+                        "id": "2cbbd80a",
+                        "settings": {
+                          "image": {
+                            "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/image-1-2.png",
+                            "id": 403,
+                            "size": "",
+                            "alt": "",
+                            "source": "library"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "image",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "3e7f156a",
+                        "settings": {
+                          "title": "Dr. Oraporn Sitburana\n",
+                          "align": "center",
+                          "typography_typography": "custom",
+                          "typography_font_size": {
+                            "unit": "px",
+                            "size": 22,
+                            "sizes": []
+                          },
+                          "typography_line_height_mobile": {
+                            "unit": "px",
+                            "size": 30,
+                            "sizes": []
+                          },
+                          "_padding": {
+                            "unit": "px",
+                            "top": "10",
+                            "right": "0",
+                            "bottom": "10",
+                            "left": "0",
+                            "isLinked": false
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "heading",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "15d7fa21",
+                        "settings": {
+                          "width": {
+                            "unit": "%",
+                            "size": 65,
+                            "sizes": []
+                          },
+                          "align": "center",
+                          "text": "Divider",
+                          "gap": {
+                            "unit": "px",
+                            "size": 5,
+                            "sizes": []
+                          },
+                          "__globals__": {
+                            "color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "divider",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "26b955be",
+                        "settings": {
+                          "title": "Specialist",
+                          "typography_typography": "custom",
+                          "typography_font_size": {
+                            "unit": "px",
+                            "size": 14,
+                            "sizes": []
+                          },
+                          "title_color": "#FFFFFF",
+                          "_padding": {
+                            "unit": "px",
+                            "top": "5",
+                            "right": "15",
+                            "bottom": "5",
+                            "left": "15",
+                            "isLinked": false
+                          },
+                          "_background_background": "classic",
+                          "_border_radius": {
+                            "unit": "px",
+                            "top": "25",
+                            "right": "25",
+                            "bottom": "25",
+                            "left": "25",
+                            "isLinked": true
+                          },
+                          "__globals__": {
+                            "_background_color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "heading",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "6576104f",
+                        "settings": {
+                          "editor": "<p>Cardiology (Heart)  | Internal Medicine</p>",
+                          "align_mobile": "center",
+                          "typography_typography": "custom",
+                          "typography_font_size": {
+                            "unit": "px",
+                            "size": 18,
+                            "sizes": []
+                          },
+                          "typography_font_weight": "600",
+                          "__globals__": {
+                            "text_color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "text-editor",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "4c460e8e",
+                        "settings": {
+                          "content_width": "full",
+                          "flex_direction": "row",
+                          "flex_justify_content": "center",
+                          "flex_align_items": "center",
+                          "flex_gap": {
+                            "column": "0",
+                            "row": "0",
+                            "isLinked": true,
+                            "unit": "px",
+                            "size": 0
+                          },
+                          "margin": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "0",
+                            "left": "0",
+                            "isLinked": true
+                          },
+                          "padding": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "0",
+                            "left": "0",
+                            "isLinked": true
+                          }
+                        },
+                        "elements": [
+                          {
+                            "id": "512e59d2",
+                            "settings": {
+                              "button_text": "APPOINTMENT",
+                              "button_icon": {
+                                "value": "",
+                                "library": ""
+                              },
+                              "button_hover_color": "#1F2B6C",
+                              "button_radius": {
+                                "unit": "px",
+                                "size": 50,
+                                "sizes": []
+                              },
+                              "button_shadow_box_shadow_type": "yes",
+                              "button_shadow_box_shadow": {
+                                "horizontal": 0,
+                                "vertical": 0,
+                                "blur": 2,
+                                "spread": 0,
+                                "color": "rgba(0,0,0,0.5)"
+                              },
+                              "alignment": "left",
+                              "typography_typography": "custom",
+                              "typography_font_size": {
+                                "unit": "px",
+                                "size": 16,
+                                "sizes": []
+                              },
+                              "typography_font_weight": "500",
+                              "typography_line_height": {
+                                "unit": "px",
+                                "size": 24,
+                                "sizes": []
+                              },
+                              "padding": {
+                                "unit": "px",
+                                "top": "15",
+                                "right": "25",
+                                "bottom": "15",
+                                "left": "25",
+                                "isLinked": false
+                              },
+                              "__globals__": {
+                                "button_color": "globals/colors?id=7c2a71e"
+                              }
+                            },
+                            "elements": [],
+                            "isInner": false,
+                            "widgetType": "icon_button_widget",
+                            "elType": "widget"
+                          }
+                        ],
+                        "isInner": true,
+                        "elType": "container"
+                      }
+                    ],
+                    "isInner": true,
+                    "elType": "container"
+                  },
+                  {
+                    "id": "173db3e1",
+                    "settings": {
+                      "content_width": "full",
+                      "flex_align_items": "center",
+                      "background_background": "classic",
+                      "background_color": "#FFF9F9",
+                      "border_border": "solid",
+                      "border_width": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "2",
+                        "left": "0",
+                        "isLinked": false
+                      },
+                      "border_radius": {
+                        "unit": "px",
+                        "top": "15",
+                        "right": "15",
+                        "bottom": "15",
+                        "left": "15",
+                        "isLinked": true
+                      },
+                      "box_shadow_box_shadow_type": "yes",
+                      "box_shadow_box_shadow": {
+                        "horizontal": 0,
+                        "vertical": 0,
+                        "blur": 2,
+                        "spread": 0,
+                        "color": "rgba(0,0,0,0.5)"
+                      },
+                      "padding": {
+                        "unit": "px",
+                        "top": "25",
+                        "right": "25",
+                        "bottom": "25",
+                        "left": "25",
+                        "isLinked": true
+                      },
+                      "__globals__": {
+                        "background_color": "",
+                        "border_color": "globals/colors?id=53e6e99"
+                      }
+                    },
+                    "elements": [
+                      {
+                        "id": "3975f519",
+                        "settings": {
+                          "image": {
+                            "url": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/image-20.png",
+                            "id": 404,
+                            "size": "",
+                            "alt": "",
+                            "source": "library"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "image",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "3aa323de",
+                        "settings": {
+                          "title": "Dr. Oraporn Sitburana\n",
+                          "align": "center",
+                          "typography_typography": "custom",
+                          "typography_font_size": {
+                            "unit": "px",
+                            "size": 22,
+                            "sizes": []
+                          },
+                          "typography_line_height_mobile": {
+                            "unit": "px",
+                            "size": 30,
+                            "sizes": []
+                          },
+                          "_padding": {
+                            "unit": "px",
+                            "top": "10",
+                            "right": "0",
+                            "bottom": "10",
+                            "left": "0",
+                            "isLinked": false
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "heading",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "2e46e177",
+                        "settings": {
+                          "width": {
+                            "unit": "%",
+                            "size": 65,
+                            "sizes": []
+                          },
+                          "align": "center",
+                          "text": "Divider",
+                          "gap": {
+                            "unit": "px",
+                            "size": 5,
+                            "sizes": []
+                          },
+                          "__globals__": {
+                            "color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "divider",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "3efddd6e",
+                        "settings": {
+                          "title": "Specialist",
+                          "typography_typography": "custom",
+                          "typography_font_size": {
+                            "unit": "px",
+                            "size": 14,
+                            "sizes": []
+                          },
+                          "title_color": "#FFFFFF",
+                          "_padding": {
+                            "unit": "px",
+                            "top": "5",
+                            "right": "15",
+                            "bottom": "5",
+                            "left": "15",
+                            "isLinked": false
+                          },
+                          "_background_background": "classic",
+                          "_border_radius": {
+                            "unit": "px",
+                            "top": "25",
+                            "right": "25",
+                            "bottom": "25",
+                            "left": "25",
+                            "isLinked": true
+                          },
+                          "__globals__": {
+                            "_background_color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "heading",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "26e5cbbf",
+                        "settings": {
+                          "editor": "<p>Cardiology (Heart)  | Internal Medicine</p>",
+                          "align_mobile": "center",
+                          "typography_typography": "custom",
+                          "typography_font_size": {
+                            "unit": "px",
+                            "size": 18,
+                            "sizes": []
+                          },
+                          "typography_font_weight": "600",
+                          "__globals__": {
+                            "text_color": "globals/colors?id=53e6e99"
+                          }
+                        },
+                        "elements": [],
+                        "isInner": false,
+                        "widgetType": "text-editor",
+                        "elType": "widget"
+                      },
+                      {
+                        "id": "13c6421c",
+                        "settings": {
+                          "content_width": "full",
+                          "flex_direction": "row",
+                          "flex_justify_content": "center",
+                          "flex_align_items": "center",
+                          "flex_gap": {
+                            "column": "0",
+                            "row": "0",
+                            "isLinked": true,
+                            "unit": "px",
+                            "size": 0
+                          },
+                          "margin": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "0",
+                            "left": "0",
+                            "isLinked": true
+                          },
+                          "padding": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "0",
+                            "left": "0",
+                            "isLinked": true
+                          }
+                        },
+                        "elements": [
+                          {
+                            "id": "12356583",
+                            "settings": {
+                              "button_text": "APPOINTMENT",
+                              "button_icon": {
+                                "value": "",
+                                "library": ""
+                              },
+                              "button_hover_color": "#1F2B6C",
+                              "button_radius": {
+                                "unit": "px",
+                                "size": 50,
+                                "sizes": []
+                              },
+                              "button_shadow_box_shadow_type": "yes",
+                              "button_shadow_box_shadow": {
+                                "horizontal": 0,
+                                "vertical": 0,
+                                "blur": 2,
+                                "spread": 0,
+                                "color": "rgba(0,0,0,0.5)"
+                              },
+                              "alignment": "left",
+                              "typography_typography": "custom",
+                              "typography_font_size": {
+                                "unit": "px",
+                                "size": 16,
+                                "sizes": []
+                              },
+                              "typography_font_weight": "500",
+                              "typography_line_height": {
+                                "unit": "px",
+                                "size": 24,
+                                "sizes": []
+                              },
+                              "padding": {
+                                "unit": "px",
+                                "top": "15",
+                                "right": "25",
+                                "bottom": "15",
+                                "left": "25",
+                                "isLinked": false
+                              },
+                              "__globals__": {
+                                "button_color": "globals/colors?id=7c2a71e"
+                              }
+                            },
+                            "elements": [],
+                            "isInner": false,
+                            "widgetType": "icon_button_widget",
+                            "elType": "widget"
+                          }
+                        ],
+                        "isInner": true,
+                        "elType": "container"
+                      }
+                    ],
+                    "isInner": true,
+                    "elType": "container"
+                  }
+                ],
+                "isInner": true,
+                "elType": "container"
+              }
+            ],
+            "isInner": true,
+            "elType": "container"
+          }
+        ],
+        "isInner": false,
+        "elType": "container"
+      },
+      {
+        "id": "5fc54a15",
+        "settings": {
+          "flex_direction": "column",
+          "background_background": "classic",
+          "padding": {
+            "unit": "px",
+            "top": "75",
+            "right": "0",
+            "bottom": "75",
+            "left": "0",
+            "isLinked": false
+          },
+          "__globals__": {
+            "background_color": "globals/colors?id=53e6e99"
+          }
+        },
+        "elements": [
+          {
+            "id": "6dd17606",
+            "settings": {
+              "title": "Sign Up for Exclusive \nOffers From Us\n\n",
+              "align": "center",
+              "typography_typography": "custom",
+              "typography_font_size": {
+                "unit": "px",
+                "size": 32,
+                "sizes": []
+              },
+              "typography_font_weight": "700",
+              "typography_line_height": {
+                "unit": "px",
+                "size": 56,
+                "sizes": []
+              },
+              "title_color": "#FFFFFF",
+              "__globals__": {
+                "title_color": ""
+              }
+            },
+            "elements": [],
+            "isInner": false,
+            "widgetType": "heading",
+            "elType": "widget"
+          }
+        ],
+        "isInner": false,
+        "elType": "container"
+      }
+    ],
+    "page_settings": [],
+    "version": "0.4",
+    "title": "Medical Service Landing Page",
+    "type": "page"
+  }
