@@ -2,6 +2,7 @@
 .trad-vision-card-container {
     position: relative;
     display: flex;
+    width: 100%;
     align-items: center;
     justify-content: center;
     background-color: #ffffff;
@@ -9,12 +10,6 @@
     max-width: auto;
     margin: 0 auto;
   }
-  
-  /* Image Container */
-  .trad-vision-card-image {
-
-  }
-  
   /* Card Content */
   .vision-card-content {
     width: 100%;
@@ -28,19 +23,15 @@
     color: #333333;
     margin-bottom: 0;
   }
-  
   /* Label Styling */
   .trad_vision-card-label {
     position: absolute;
-    top: 45px;
-    left: 280px;
+    width: auto;
     background-color: #e74c3c;
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    padding: 15px 10px;
-    border-radius: 4px;
-    text-transform: uppercase;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transform: translate(0px, 0px);
     /* display: none; */
   }
+  /* .trad_vision-card-label {
+   
+} */

@@ -107,6 +107,24 @@ class TRAD_Vision_Card extends Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'vision_card_image_text_direction',
+            [
+                'label' => esc_html__('Content Direction', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'options' => [
+                    'row' => esc_html__('Row', 'turbo-addons-elementor'),
+                    'row-reverse' => esc_html__('Row Reverse', 'turbo-addons-elementor'),
+                    'column' => esc_html__('Column', 'turbo-addons-elementor'),
+                    'column-reverse' => esc_html__('Column Reverse', 'turbo-addons-elementor'),
+                ],
+                'default' => 'row',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-vision-card-container' => 'flex-direction: {{VALUE}};',
+                ],
+            ]
+        );
+
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
@@ -166,8 +184,8 @@ class TRAD_Vision_Card extends Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'unit' => '%',
-                    'size' => '',
+                    'unit' => 'px',
+                    'size' => 350,
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-vision-card-image' => 'width: {{SIZE}}{{UNIT}};',
@@ -198,12 +216,20 @@ class TRAD_Vision_Card extends Widget_Base {
         );
 
         $this->add_group_control(
-            Group_Control_Background::get_type(),
+            \Elementor\Group_Control_Background::get_type(),
             [
                 'name' => 'vision_card_text_background',
                 'label' => esc_html__('Card Background', 'turbo-addons-elementor'),
                 'types' => ['classic', 'gradient'],
                 'selector' => '{{WRAPPER}} .trad-vision-card-container p',
+                'fields_options' => [
+                    'background' => [
+                        'default' => 'classic', // Default to classic background type
+                    ],
+                    'color' => [
+                        'default' => '#ddd', // Default background color
+                    ],
+                ],
             ]
         );
 
@@ -234,6 +260,14 @@ class TRAD_Vision_Card extends Widget_Base {
                 'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em' ],
+                'default' => [
+                'top' => '40',
+                'right' => '50',
+                'bottom' => '30',
+                'left' => '40',
+                'unit' => 'px', // Default unit for all sides
+                'isLinked' => true, // Whether all sides are linked by default
+                     ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-vision-card-container p' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
@@ -301,7 +335,7 @@ class TRAD_Vision_Card extends Widget_Base {
                 'type' => Controls_Manager::COLOR,
                 'default' => '#ffffff',
                 'selectors' => [
-                    '{{WRAPPER}} .rad_vision-card-label' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad_vision-card-label' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -314,6 +348,46 @@ class TRAD_Vision_Card extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad_vision-card-label',
             ]
         );
+         // Padding Control
+         $this->add_responsive_control(
+            'vision_card_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'default' => [
+                'top' => '6',
+                'right' => '12',
+                'bottom' => '6',
+                'left' => '12',
+                'unit' => 'px', // Default unit for all sides
+                'isLinked' => true, // Whether all sides are linked by default
+            ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_vision-card-label' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'vision_card_label_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'], // Allow units to be px, %, or em
+                'default' => [
+                    'top' => 5,
+                    'right' => 5,
+                    'bottom' => 5,
+                    'left' => 5,
+                    'unit' => 'px', // Default unit for all sides
+                    'isLinked' => true, // Link all sides by default
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_vision-card-label' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
 
         $this->add_group_control(Group_Control_Box_Shadow::get_type(), [
             'name' => 'vision_card_label_shadow',
@@ -323,16 +397,16 @@ class TRAD_Vision_Card extends Widget_Base {
 
 
         $this->add_responsive_control(
-            'vision_card_label_vertical_position',
+            'vision_card_label_horizontal_position',
             [
-                'label' => esc_html__( 'Vertical Position', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Horizontal Position', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
-                        'min' => -200,
-                        'max' => 200,
-                        'step' => 1,
+                        'min' => -1000,
+                        'max' => 1000,
+                        'step' => 5,
                     ],
                     '%' => [
                         'min' => -100,
@@ -342,10 +416,38 @@ class TRAD_Vision_Card extends Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => -40,
+                    'size' => -10,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad_vision-card-label' => 'transform: translateY({{SIZE}}{{UNIT}});',
+                    '{{WRAPPER}} .trad_vision-card-label' => 'transform: translateX({{SIZE}}{{UNIT}});',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'vision_card_label_vertical_position',
+            [
+                'label' => esc_html__( 'Vertical Position', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => -1000,
+                        'max' => 1000,
+                        'step' => 5,
+                    ],
+                    '%' => [
+                        'min' => -100,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 25,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad_vision-card-label' => 'top:{{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -361,7 +463,7 @@ class TRAD_Vision_Card extends Widget_Base {
             <div class="vision-card-content">
                 <p><?php echo esc_html($settings['card_text']); ?></p>
             </div>
-            <span class="trad_vision-card-label">
+            <span class="trad_vision-card-label trad_vision-card-label_vertical">
                 <?php echo esc_html($settings['label_text']); ?>
             </span>
         </div>
