@@ -330,6 +330,7 @@ final class TRAD_Turbo_Addons {
                 'scroll-to-top',
                 'scroll-navigation',
                 'nav-menu',
+                'vision-card'
             ];
         }
 

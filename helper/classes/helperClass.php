@@ -55,6 +55,7 @@ class Helper {
                 'scroll-to-top',
                 'scroll-navigation',
                 'nav-menu',
+                'vision-card',
             ];
         }
 
@@ -101,6 +102,7 @@ class Helper {
             'scroll-to-top'            => 'Scroll To Top',
             'scroll-navigation'        => 'Scroll Navigation',
             'nav-menu'                 => 'Nav Menu',
+            'vision-card'              => 'vision Card'
         ];
 
         $widget_categories = [
@@ -123,6 +125,7 @@ class Helper {
                 'Heading',
                 'contact-info',
                 'nav-menu',
+                'vision-card',
             ],
             
             'DYNAMIC CONTENT' => [
