@@ -22,5 +22,21 @@
         "preview": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/about-us-free.jpg",
         "iframe":  "https://demo.turbo-addons.com/about-us-media/",
         "type": "free"
+    },
+    {
+        "id": "page_medical_landing_pro_1",
+        "cat": "Landing",
+        "title": "Medical Service Landing Page",
+        "preview": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/Medical-Service-Template-e1737029407679.png",
+        "iframe":  "https://demo.turbo-addons.com/medical-service-template/",
+        "type": "pro"
+    },
+    {
+        "id": "page_banking_landing_pro_1",
+        "cat": "Landing",
+        "title": "Online Banking Landing Page",
+        "preview": "https://demo.turbo-addons.com/wp-content/uploads/2025/01/Banking-Landing-Portfolio-e1737028746561.png",
+        "iframe":  "https://demo.turbo-addons.com/banking-landing-page/",
+        "type": "pro"
     }
 ]

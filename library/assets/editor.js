@@ -139,6 +139,7 @@ jQuery(document).ready(function () {
                 <option value="all">All Categories</option>
                 <option value="About">About</option>
                 <option value="Portfolio">Portfolio</option>
+                <option value="Landing">Landing</option>
             `);
         }
 
