@@ -223,7 +223,7 @@ class TRAD_Top_Bar extends Widget_Base {
         );
 
         // Padding Control
-        $this->add_control(
+        $this->add_responsive_control(
             'padding',
             [
                 'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
