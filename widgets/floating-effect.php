@@ -17,7 +17,7 @@ class TRAD_Image_Floating_Effect extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-image';
+        return 'eicon-image trad-icon';
     }
 
     public function get_categories() {

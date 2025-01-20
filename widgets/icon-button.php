@@ -19,7 +19,7 @@ class TRAD_Icon_Button extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-button';
+        return 'eicon-button trad-icon';
     }
 
     public function get_categories() {

@@ -55,7 +55,7 @@ final class TRAD_Turbo_Addons {
         add_action( 'wp_enqueue_scripts', 'trad_enqueue_scripts_styles' );
         add_action( 'init', [ $this, 'trad_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
-
+        add_action( 'elementor/editor/wp_head', [ $this, 'trad_editor_icon_enqueue_scripts' ] );
         // add_action( 'elementor/frontend/before_enqueue_styles', [$this, 'trad_add_turbo_icon'], 1 );
         add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'trad_enqueue_panel_scripts' ], 999 );
 
@@ -122,6 +122,10 @@ final class TRAD_Turbo_Addons {
             wp_redirect( admin_url( 'admin.php?page=turbo_addons' ) ); // Redirect to the admin homepage
             exit; // Always exit after redirecting
         }
+    }
+
+    public function trad_editor_icon_enqueue_scripts() {
+        wp_enqueue_style( 'trad-widget-icons', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/trad-icons/style.css', [], '1.0', '' );
     }
 
 

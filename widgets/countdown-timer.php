@@ -17,7 +17,7 @@ class TRAD_Countdown_Timer extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-countdown';
+        return 'eicon-countdown trad-icon';
     }
 
 	/**

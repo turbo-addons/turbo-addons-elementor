@@ -21,7 +21,7 @@ class Trad_Debit_Card extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-container'; // Choose an appropriate icon
+        return 'eicon-container trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {

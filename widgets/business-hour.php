@@ -29,7 +29,7 @@ class TRAD_Business_Hour extends Widget_Base {
 	}
     
     public function get_icon() {
-		return 'eicon-clock-o';
+		return 'eicon-clock-o trad-icon';
 	}
 
 	protected function register_controls() {

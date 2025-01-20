@@ -18,7 +18,7 @@ class TRAD_Fancy_Card extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-posts-grid'; 
+        return 'eicon-posts-grid trad-icon'; 
     }
 
     public function get_categories() {

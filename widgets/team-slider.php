@@ -28,7 +28,7 @@ class TRAD_Team_Slider extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-slides'; // Use appropriate Elementor icon
+        return 'eicon-slides trad-icon'; // Use appropriate Elementor icon
     }
 
     public function get_categories() {

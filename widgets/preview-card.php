@@ -46,7 +46,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 	 * @return string Widget icon.
 	 */
 	public function get_icon() {
-		return 'eicon-lightbox';
+		return 'eicon-lightbox trad-icon';
 	}
 
 	/**

@@ -17,7 +17,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-animation-text';
+        return 'eicon-animation-text trad-icon';
     }
 
     public function get_categories() {

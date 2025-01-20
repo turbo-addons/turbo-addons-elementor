@@ -33,7 +33,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return esc_html__('eicon-single-page', 'turbo-addons-elementor');
+        return 'eicon-single-page trad-icon';
 	}
 
 	public function get_categories() {

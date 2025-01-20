@@ -48,7 +48,7 @@ class TRAD_Heading extends Widget_Base {
 	 * @return string Widget icon.
 	 */
 	public function get_icon() {
-		return 'eicon-heading';
+		return 'eicon-heading trad-icon';
 	}
 
 	/**

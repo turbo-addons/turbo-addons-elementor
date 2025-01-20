@@ -23,7 +23,7 @@ class Trad_Food_Menu extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-editor-list-ol'; // Choose an appropriate icon
+        return 'eicon-editor-list-ol trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {

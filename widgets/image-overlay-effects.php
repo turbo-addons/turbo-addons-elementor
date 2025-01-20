@@ -20,7 +20,7 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-image'; // Choose an appropriate icon
+        return 'eicon-image trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {

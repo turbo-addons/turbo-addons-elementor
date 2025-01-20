@@ -18,7 +18,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-call-to-action';
+        return 'eicon-call-to-action trad-icon';
     }
 
     public function get_categories() {

@@ -24,7 +24,7 @@ class Trad_Image_Compare extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-image-before-after'; // Choose an appropriate icon
+        return 'eicon-image-before-after trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {

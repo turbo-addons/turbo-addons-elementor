@@ -22,7 +22,7 @@ class Trad_Advance_Search extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-site-search'; // Choose an appropriate icon
+        return 'eicon-site-search trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {

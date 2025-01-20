@@ -20,6 +20,10 @@ class Turbo_Carousel_Widget extends Widget_Base {
         return esc_html__('Turbo Carousel', 'turbo-addons-elementor');
     }
 
+    public function get_icon() {
+        return 'eicon-media-carousel trad-icon';
+    }
+
     public function get_categories() {
         return ['turbo-addons'];
     }

@@ -17,7 +17,7 @@ class TRAD_Read_More extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-single-post';
+        return 'eicon-single-post trad-icon';
     }
 
     public function get_categories() {

@@ -17,7 +17,7 @@ class TRAD_section_shap_divider extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-divider-shape';
+        return 'eicon-divider-shape trad-icon';
     }
 
     public function get_categories() {

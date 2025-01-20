@@ -28,7 +28,7 @@ class TRAD_ContactInfo extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-table-of-contents';
+        return 'eicon-table-of-contents trad-icon';
     }
     
 

@@ -20,7 +20,7 @@ class TRAD_Icon_Card extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-ehp-hero';
+        return 'eicon-ehp-hero trad-icon';
     }
 
     public function get_categories() {
