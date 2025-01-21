@@ -73,7 +73,7 @@ function turbo_addons_admin_page() {
                     </div>
                     <div class="trad-dashboard-tab-general-right">
                         <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/comming_BANNER.gif'); ?>" alt="<?php echo esc_attr('Banner of coming soon'); ?>"> 
-                        <a href="https://turbo-addons.com/pricing/" target="blank">
+                        <a href="https://turbo-addons.com/turbo-addons-pricing/" target="blank">
                             <button class="trad-dashboard-general-tabs-top-btn" >Upgrade To Pro</button> 
                         </a>
                     </div>
@@ -310,7 +310,7 @@ function turbo_addons_admin_page() {
                         <p>
                             With Turbo Addons, you’ll gain access to powerful, flexible tools tailored for creatives, marketers, and businesses alike. Supercharge your Elementor toolkit and bring your ideas to life like never before!
                         </p>
-                        <a href="https://turbo-addons.com/pricing/" target="blank">
+                        <a href="https://turbo-addons.com/turbo-addons-pricing/" target="blank">
                            <button class="trad-dashboard-pro-tabs-top-btn" >Upgrade To Pro</button> 
                         </a>
                     </div>

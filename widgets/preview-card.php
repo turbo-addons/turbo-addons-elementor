@@ -322,7 +322,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'preview_card_style_section',
 				[
-					'label' => esc_html__( 'Preview Card Container', 'turbo-addons-elementor' ), // Escaped output
+					'label' => esc_html__( 'Box', 'turbo-addons-elementor' ), // Escaped output
 					'tab' => Controls_Manager::TAB_STYLE,
 				]
 		);
@@ -333,7 +333,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 		$this->start_controls_tab(
 			'card_wraper_style_normal_tab',
 			[
-				'label' => esc_html__( 'Normal', 'textdomain' ),
+				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
 			]
 		);
 		$this->add_responsive_control(
@@ -437,7 +437,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 		$this->start_controls_tab(
 			'style_wraper_hover_tab',
 			[
-				'label' => esc_html__( 'Hover', 'textdomain' ),
+				'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
 			]
 		);
 		$this->add_responsive_control(
@@ -708,7 +708,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 		$this->start_controls_tab(
 			'preview_card_content_controls_hover',
 			[
-				'label' => esc_html__( 'Hover', 'textdomain' ),
+				'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
 			]
 		);
 	

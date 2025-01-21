@@ -165,6 +165,7 @@
 
 
 /* ==========================most top bar======================// */
+
 .trad-most-top-bar-left-side{
     display: flex;
     align-items: center;
@@ -190,7 +191,33 @@
 .trad-most-top-bar {
     padding: 5px;
 }
+@media only screen and (max-width:768px){
+    .trad-most-top-bar{
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+    }
+}
+
+
+
 /* copy right widget */
 .trad-footer-copy-right{
     background-color: #222222;
+}
+
+.trad-heading-widget{
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+}
+.trad-advance-heading-underline{
+    display: flex;
+    flex-direction: column;
+}
+.trad_heading_title_under_line {
+    height: 4px;
+	width: 200px;
+	background-color: #0c1333;
+	border-radius: 5px;
 }
