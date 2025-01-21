@@ -4,6 +4,8 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Background;
+use Elementor\Icons_Manager;
 use Elementor\Repeater;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -42,11 +44,11 @@ class TRAD_ContactInfo extends Widget_Base {
 
     protected function register_controls() {
 
-        // Contact Info Section
+       
         $this->start_controls_section(
-            'contact_content',
+            'contact_label',
             [
-                'label' => esc_html__( 'Contact Info', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Label', 'turbo-addons-elementor' ),
                 'tab'   => Controls_Manager::TAB_CONTENT,
             ]
         );
@@ -62,71 +64,246 @@ class TRAD_ContactInfo extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'contact_address',
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'contact_info',
             [
-                'label'       => esc_html__( 'Address', 'turbo-addons-elementor' ),
-                'type'        => Controls_Manager::TEXTAREA,
-                'rows'        => 3,
-                'placeholder' => esc_html__( 'Enter Contact Address', 'turbo-addons-elementor' ),
-                'default'     => esc_html__( 'House, Road, Area, Block, Bangladesh.', 'turbo-addons-elementor' ),
-                'label_block' => true,
+                'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
+                'tab'   => Controls_Manager::TAB_CONTENT,
             ]
         );
-
-        $this->add_control(
-            'contact_email_one',
-            [
-                'label'       => esc_html__( 'Email ID', 'turbo-addons-elementor' ),
-                'type'        => Controls_Manager::TEXT,
-                'placeholder' => esc_html__( 'Enter Email ID', 'turbo-addons-elementor' ),
-                'default'     => esc_html__( 'example@example.com', 'turbo-addons-elementor' ),
-                'label_block' => true,
-            ]
-        );
-
-        $this->add_control(
-            'contact_email_two',
-            [
-                'label'       => esc_html__( 'Secondary Email ID', 'turbo-addons-elementor' ),
-                'type'        => Controls_Manager::TEXT,
-                'placeholder' => esc_html__( 'Enter Secondary Email ID', 'turbo-addons-elementor' ),
-                'default'     => esc_html__( 'example@example.com', 'turbo-addons-elementor' ),
-                'label_block' => true,
-            ]
-        );
-
-        // Repeater for phone numbers
+        
         $repeater = new Repeater();
-
         $repeater->add_control(
-            'contact_phone',
-            [
-                'label'       => esc_html__( 'Phone Number', 'turbo-addons-elementor' ),
-                'type'        => Controls_Manager::TEXT,
-                'placeholder' => esc_html__( 'Enter Phone Number', 'turbo-addons-elementor' ),
+            'contact_label', [
+                'label' => esc_html__( 'Label', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'dynamic' => [
+                    'active' => true,
+                ],
                 'label_block' => true,
             ]
         );
-
-        $this->add_control(
-            'contact_phones',
+        $repeater->add_control(
+            'contact_icon',
             [
-                'label'       => esc_html__( 'Phone Numbers', 'turbo-addons-elementor' ),
-                'type'        => Controls_Manager::REPEATER,
-                'fields'      => $repeater->get_controls(),
-                'title_field' => '{{{ contact_phone }}}',
-                'default'     => [
+                'label'   => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+                'type'    => Controls_Manager::ICONS,
+                'label_block' => true,
+            ]
+        );
+        // Add a value control for the contact info
+        $repeater->add_control(
+            'contact_value',
+            [
+                'label'       => esc_html__( 'Value', 'turbo-addons-elementor' ),
+                'type'        => Controls_Manager::TEXT,
+                'placeholder' => esc_html__( 'Enter contact value', 'turbo-addons-elementor' ),
+                'label_block' => true,
+            ]
+        );
+        $this->add_control(
+            'contact_list',
+            [
+                'label' => esc_html__( 'List', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::REPEATER,
+                'fields' => $repeater->get_controls(),
+                'title_field' => '{{{ contact_label }}}',
+                'default' => [
                     [
-                        'contact_phone' => esc_html__( '017xxxxxxxx', 'turbo-addons-elementor' ),
+                        'contact_label' => esc_html__( 'Address', 'turbo-addons-elementor' ),
+                        'contact_icon' => [
+                            'value'   => 'fas fa-map-marker-alt',
+                            'library' => 'solid',
+                        ],
+                        'contact_value' => esc_html__( 'Address', 'turbo-addons-elementor' ),
+                    ],
+                    [
+                        'contact_label' => esc_html__( 'Email', 'turbo-addons-elementor' ),
+                        'contact_icon' => [
+                            'value'   => 'fas fa-envelope',
+                            'library' => 'solid',
+                        ],
+                        'contact_value' => esc_html__( 'example@gmail.com', 'turbo-addons-elementor' ),
+                    ],
+                    [
+                        'contact_label' => esc_html__( 'Phone', 'turbo-addons-elementor' ),
+                        'contact_icon' => [
+                            'value'   => 'fas fa-phone',
+                            'library' => 'solid',
+                        ],
+                        'contact_value' => esc_html__( '+1234567890', 'turbo-addons-elementor' ),
+                    ]
+                ]
+            ]
+        );
+        
+        $this->end_controls_section();
+        
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'contact_info_box_style',
+            [
+                'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+        $this->start_controls_tabs( 'trad_contact_info_content_style_tab' );
+        //  Controls tab For Normal
+        $this->start_controls_tab(
+            'trad_contact_info_content_normal_tab',
+            [
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor-pro' ),
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'content_contact_box_background',
+                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad-dm-contact-info',
+                'fields_options' => [
+                    'background' => [
+                        'default' => 'classic',
+                    ],
+                    'color' => [
+                        'default' => '#D7D8FFD4',
                     ],
                 ],
             ]
         );
-
+        $this->add_responsive_control(
+            'content_contact_box_margin',
+            [
+                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dm-contact-info' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'content_contact_box_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dm-contact-info' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'content_contact_box_border',
+                'label' => esc_html__( 'Border', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-dm-contact-info',
+            ]
+        );
+        $this->add_responsive_control(
+            'content_contact_box_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dm-contact-info' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                ],
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'content_contact_box_shadow',
+                'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-dm-contact-info',
+            ]
+        );
+        $this->end_controls_tab();
+        //  Controls tab For Hover
+        $this->start_controls_tab(
+            'trad_contact_info_content_hover_tab',
+            [
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor-pro' ),
+            ]
+        );
+        // Add transition for smooth hover effect
+        $this->add_control(
+            'content_contact_box_transition',
+            [
+                'label' => esc_html__( 'Hover Transition', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => 'all 0.3s ease', // Customize duration and easing function
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dm-contact-info' => 'transition: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'content_contact_box_hover_margin',
+            [
+                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dm-contact-info:hover' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'content_contact_box_hover_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dm-contact-info:hover' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'content_contact_box_hover_border',
+                'label' => esc_html__( 'Border', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-dm-contact-info:hover',
+            ]
+        );
+        $this->add_responsive_control(
+            'content_contact_box_border_hover_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dm-contact-info:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                ],
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'content_contact_box_hover_shadow',
+                'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-dm-contact-info:hover',
+            ]
+        );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
         $this->end_controls_section();
 
-        // Title Style Section
         $this->start_controls_section(
             'name_style',
             [
@@ -155,24 +332,121 @@ class TRAD_ContactInfo extends Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+			'contact_info_content_title_padding',
+			[
+				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem' ],
+				'selectors' => [
+                    '{{WRAPPER}} .trad-dm-contact-info__title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+				],
+			]
+		);
+        
+        $this->add_responsive_control(
+			'contact_info_content_title_margin',
+			[
+				'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem' ],
+				'selectors' => [
+                    '{{WRAPPER}} .trad-dm-contact-info__title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+				],
+			]
+		);
+
         $this->end_controls_section();
 
-        // Contact Info Style Section
         $this->start_controls_section(
-            'info_style',
+            'contact_info_content_divider_style',
             [
-                'label' => esc_html__( 'Contact Info', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Divider', 'turbo-addons-elementor' ),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        // Background Color Control
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name'     => 'contact_info_content_divider_background',
+                'label'    => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'types'    => [ 'classic', 'gradient' ], // Classic or Gradient background
+                'selector' => '{{WRAPPER}} .trad-contact-info-horizontal-line',
+                'default'  => [
+                    'background' => '#ffffff', // Default color
+                ],
+            ]
+        );
+
+        // Border Control (none by default)
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name'     => 'horizontal_line_border',
+                'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-contact-info-horizontal-line',
+            ]
+        );
+
+        // Width Control
+        $this->add_control(
+            'contact_info_content_divider_width',
+            [
+                'label'   => esc_html__( 'Width', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::SLIDER,
+                'range'   => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'size' => 15,
+                    'unit' => '%',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-contact-info-horizontal-line' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        // Margin Control
+        $this->add_control(
+            'contact_info_content_divider_margin',
+            [
+                'label'   => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::DIMENSIONS,
+                'default' => [
+                    'top'    => 0,
+                    'right'  => 0,
+                    'bottom' => 20,
+                    'left'   => 0,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-contact-info-horizontal-line' => 'margin: {{TOP}}px {{RIGHT}}px {{BOTTOM}}px {{LEFT}}px;',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'contact_info_content_style',
+            [
+                'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
                 'tab'   => Controls_Manager::TAB_STYLE,
             ]
         );
 
         $this->add_control(
-            'info_color',
+            'contact_info_content_text_color',
             [
                 'label'     => esc_html__( 'Color', 'turbo-addons-elementor' ),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-dm-contact-info__list li' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .contact-info-text-content' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -180,133 +454,218 @@ class TRAD_ContactInfo extends Widget_Base {
         $this->add_group_control(
             Group_Control_Typography::get_type(),
             [
-                'name'     => 'info_typography',
+                'name'     => 'contact_info_content_text_typography',
                 'label'    => esc_html__( 'Typography', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-dm-contact-info__list li',
+                'selector' => '{{WRAPPER}} .contact-info-text-content',
+                'default'  => [
+                    'font_size' => [
+                        'size' => 24,
+                        'unit' => 'px',
+                    ],
+                ],
             ]
         );
+        $this->add_responsive_control(
+			'contact_info_content_text_padding',
+			[
+				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem' ],
+				'selectors' => [
+                    '{{WRAPPER}} .contact-info-text-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+				],
+			]
+		);
+        
+        $this->add_responsive_control(
+			'contact_info_content_text_margin',
+			[
+				'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem' ],
+				'selectors' => [
+                    '{{WRAPPER}} .contact-info-text-content' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+				],
+			]
+		);
 
         $this->end_controls_section();
 
-        // Contact Container Style Section
         $this->start_controls_section(
-            'contact_container_style',
+            'contact_icon_style',
             [
-                'label' => esc_html__( 'Contact Container', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
                 'tab'   => Controls_Manager::TAB_STYLE,
             ]
         );
 
         $this->add_control(
-            'contact_bg_color',
+            'icon_style',
             [
-                'label'     => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
-                'type'      => Controls_Manager::COLOR,
+                'label' => esc_html__('View', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'default',
+                'options' => [
+                    'default' => esc_html__('Default', 'turbo-addons-elementor'),
+                    'stacked' => esc_html__('Stacked', 'turbo-addons-elementor'),
+                    'framed' => esc_html__('Framed', 'turbo-addons-elementor'),
+                ],
+                'prefix_class' => 'trad-icon-style-', // Adds a class to the widget wrapper based on the selection
+            ]
+        );
+
+        $this->add_control(
+            'icon_shape',
+            [
+                'label' => esc_html__('Shape', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SELECT,
+                'options' => [
+                    'square'  => esc_html__('Square', 'turbo-addons-elementor'),
+                    'rounded' => esc_html__('Rounded', 'turbo-addons-elementor'),
+                    'circle'  => esc_html__('Circle', 'turbo-addons-elementor'),
+                ],
+                'default' => 'square',
+                'condition' => [
+                    'icon_style!' => 'default', // Show only if Stacked or Framed is selected
+                ],
+            ]
+        );
+        
+        $this->add_control(
+            'icon_background_color',
+            [
+                'label' => esc_html__('Icon Background Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#f4f4f4',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-dm-contact-info' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}}.trad-icon-style-stacked .elementor-icon' => 'background-color: {{VALUE}};', // Applies background for stacked
+                ],
+                'condition' => [
+                    'icon_style' => 'stacked',
                 ],
             ]
         );
-
-        $this->add_group_control(
-            Group_Control_Border::get_type(),
+        
+        $this->add_control(
+            'icon_border_color',
             [
-                'name'     => 'contact_border',
-                'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-dm-contact-info',
+                'label' => esc_html__('Icon Border Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#2e3192',
+                'selectors' => [
+                    '{{WRAPPER}}.trad-icon-style-framed .elementor-icon' => 'border: 2px solid {{VALUE}};', // Applies border for framed
+                ],
+                'condition' => [
+                    'icon_style' => 'framed',
+                ],
             ]
         );
+        
 
-        $this->add_group_control(
-            Group_Control_Box_Shadow::get_type(),
+        $this->add_control(
+            'icon_size',
             [
-                'name'     => 'contact_box_shadow',
-                'label'    => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-dm-contact-info',
+                'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'size' => 24,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .elementor-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
+                ]
             ]
         );
 
         $this->add_control(
-            'contact_padding',
+            'icon_color',
             [
-                'label'      => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type'       => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors'  => [
-                    '{{WRAPPER}} .trad-dm-contact-info' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .elementor-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .elementor-icon svg' => 'fill: {{VALUE}};', // SVG icons
                 ],
             ]
         );
 
         $this->add_control(
-            'contact_border_radius',
+            'icon_margin',
             [
-                'label'      => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
-                'type'       => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors'  => [
-                    '{{WRAPPER}} .trad-dm-contact-info' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                'label' => esc_html__('Icon Margin', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-contact-icon-item' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
 
+        $this->add_control(
+            'icon_padding',
+            [
+                'label' => esc_html__('Icon Padding', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-contact-icon-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );        
         $this->end_controls_section();
     }
 
 
     protected function render() {
         $settings = $this->get_settings_for_display();
+        $icon_style_class = 'trad-icon-style-default'; // Default class
+        $icon_shape_class = ''; // Shape class
+
+        if ( 'stacked' === $settings['icon_style'] ) {
+            $icon_style_class = 'trad-icon-style-stacked';
+        } elseif ( 'framed' === $settings['icon_style'] ) {
+            $icon_style_class = 'trad-icon-style-framed';
+        }
+        // Add shape class if applicable
+        if ( 'stacked' === $settings['icon_style'] || 'framed' === $settings['icon_style'] ) {
+            $icon_shape_class = 'trad-icon-shape-' . $settings['icon_shape'];
+        }
         ?>
-        <div class="trad-dm-contact-info">
-            <!-- Title -->
+        <div class="contact trad-dm-contact-info">
             <?php if ( ! empty( $settings['contact_title'] ) ) : ?>
-                <h3 class="trad-dm-contact-info__title">
+                <h2 class="trad-dm-contact-info__title">
                     <?php echo esc_html( $settings['contact_title'] ); ?>
-                </h3>
+                </h2>
             <?php endif; ?>
-    
-            <!-- Address -->
-            <?php if ( ! empty( $settings['contact_address'] ) ) : ?>
-                <p class="trad-dm-contact-info__address">
-                    <?php echo nl2br( esc_html( $settings['contact_address'] ) ); ?>
-                </p>
-            <?php endif; ?>
-    
-            <!-- Emails -->
-            <ul class="trad-dm-contact-info__list">
-                <?php if ( ! empty( $settings['contact_email_one'] ) ) : ?>
-                    <li class="trad-dm-contact-info__email">
-                        <strong>Email:</strong> 
-                        <a href="mailto:<?php echo esc_url( $settings['contact_email_one'] ); ?>">
-                            <?php echo esc_html( $settings['contact_email_one'] ); ?>
-                        </a>
-                    </li>
-                <?php endif; ?>
-    
-                <?php if ( ! empty( $settings['contact_email_two'] ) ) : ?>
-                    <li class="trad-dm-contact-info__email">
-                        <strong>Secondary Email:</strong> 
-                        <a href="mailto:<?php echo esc_url( $settings['contact_email_two'] ); ?>">
-                            <?php echo esc_html( $settings['contact_email_two'] ); ?>
-                        </a>
-                    </li>
-                <?php endif; ?>
-            </ul>
-    
-            <!-- Phone Numbers -->
-            <?php if ( ! empty( $settings['contact_phones'] ) ) : ?>
-                <ul class="trad-dm-contact-info__phones">
-                    <?php foreach ( $settings['contact_phones'] as $phone ) : ?>
-                        <?php if ( ! empty( $phone['contact_phone'] ) ) : ?>
-                            <li class="trad-dm-contact-info__phone">
-                                <strong>Phone:</strong> 
-                                <a href="tel:<?php echo esc_url( $phone['contact_phone'] ); ?>">
-                                    <?php echo esc_html( $phone['contact_phone'] ); ?>
-                                </a>
-                            </li>
-                        <?php endif; ?>
+            <div class="trad-contact-info-horizontal-line"></div>
+            <?php if ( ! empty( $settings['contact_list'] ) ) : ?>
+            <div class="contact-info-list">
+                    <?php foreach ( $settings['contact_list'] as $item ) : ?>
+                        <div class="contact-item">
+                            <!-- Render the icon -->
+                            <span class="trad-contact-icon-item elementor-icon <?php echo esc_attr( $icon_style_class . ' ' . $icon_shape_class ); ?>">
+                                <?php
+                                // Render the icon with proper sanitization
+                                if ( ! empty( $item['contact_icon'] ) ) {
+                                    Icons_Manager::render_icon( $item['contact_icon'], [ 'aria-hidden' => 'true' ] );
+                                }
+                                ?>
+                            </span>
+                            <!-- Render the label and value -->
+                            <span class="contact-info-text-content">
+                                <span class="contact-label"><?php echo esc_html( $item['contact_label'] ); ?></span>
+                                <span class="contact-value"><?php echo esc_html( $item['contact_value'] ); ?></span>
+                            </span>
+                        </div>
                     <?php endforeach; ?>
-                </ul>
+            </div>
             <?php endif; ?>
         </div>
         <?php

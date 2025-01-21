@@ -31,9 +31,6 @@ class Trad_Food_Menu extends Widget_Base {
     }
 
     protected function register_controls() {
-
-		$repeater = new Repeater();
-
         // ---------------------------------------- content ------------------------------
         $this->start_controls_section(
             'trad_food_menu_content',
@@ -41,7 +38,7 @@ class Trad_Food_Menu extends Widget_Base {
                 'label' => esc_html__( 'Food Menu Content', 'turbo-addons-elementor' ),
             ]
         );
-        
+        $repeater = new Repeater();
         $repeater->add_control(
             'title', [
                 'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),

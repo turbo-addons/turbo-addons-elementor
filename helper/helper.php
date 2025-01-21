@@ -154,6 +154,9 @@ function trad_enqueue_scripts_styles() {
     wp_enqueue_style( 'turbo-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/style.css' ), 'all' );
 
     //section-shape-divider css
+    wp_enqueue_style( 'section-contact-info-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/contact-info.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/contact-info.css' ), 'all' );
+
+    //section-shape-divider css
     wp_enqueue_style( 'section-divider-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/section-shape-divider.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/section-shape-divider.css' ), 'all' );
   
     // min.js for textanimation widget//
