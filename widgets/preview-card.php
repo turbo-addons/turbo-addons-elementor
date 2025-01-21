@@ -349,7 +349,71 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 		);
 
 		$this->add_responsive_control(
-			'preview_card_border_radius',
+            'preview_card_padding_controls',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-preview-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+		// Button Border Style Control
+		$this->add_responsive_control(
+			'trad_preview_card_container_style',
+			[
+				'label'   => esc_html__( 'Border Style', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => [
+					'solid'  => esc_html__( 'Solid', 'turbo-addons-elementor' ),
+					'dashed' => esc_html__( 'Dashed', 'turbo-addons-elementor' ),
+					'dotted' => esc_html__( 'Dotted', 'turbo-addons-elementor' ),
+					'double' => esc_html__( 'Double', 'turbo-addons-elementor' ),
+					'none'   => esc_html__( 'None', 'turbo-addons-elementor' ),
+				],
+				'default' => 'solid',
+				'selectors' => [
+					'{{WRAPPER}} .trad-preview-card' => 'border-style: {{VALUE}};',
+				],
+			]
+		);
+
+		// Button Border Width Control
+		$this->add_responsive_control(
+			'trad_preview_card_container_width',
+			[
+				'label'   => esc_html__( 'Border Width', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em'],
+				'default'    => [
+					'top'    => '1',
+					'right'  => '1',
+					'bottom' => '1',
+					'left'   => '1',
+					'unit'   => 'px',
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-preview-card' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_preview_card_container_border_color',
+			[
+				'label' => esc_html__('Border Color', 'turbo-addons-elementor'),
+				'type'  => Controls_Manager::COLOR,
+				'default' => '#001166',
+				'selectors' => [
+					'{{WRAPPER}} .trad-preview-card' => 'border-color: {{VALUE}}',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_preview_card_container_border_radius',
 			[
 				'label'   => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::DIMENSIONS,
@@ -366,18 +430,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				],
 			]
 		);
-
-		$this->add_responsive_control(
-            'preview_card_padding_controls',
-            [
-                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-preview-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
+		
 
 		$this->end_controls_tab();
 
@@ -403,7 +456,71 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
         );
 
 		$this->add_responsive_control(
-			'preview_card_border_radius_hover',
+            'preview_card_padding_controls_hover',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-preview-card:hover' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+		// Button Border Style Control
+		$this->add_responsive_control(
+			'trad_preview_card_container_style_hover',
+			[
+				'label'   => esc_html__( 'Border Style', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => [
+					'solid'  => esc_html__( 'Solid', 'turbo-addons-elementor' ),
+					'dashed' => esc_html__( 'Dashed', 'turbo-addons-elementor' ),
+					'dotted' => esc_html__( 'Dotted', 'turbo-addons-elementor' ),
+					'double' => esc_html__( 'Double', 'turbo-addons-elementor' ),
+					'none'   => esc_html__( 'None', 'turbo-addons-elementor' ),
+				],
+				'default' => 'solid',
+				'selectors' => [
+					'{{WRAPPER}} .trad-preview-card:hover' => 'border-style: {{VALUE}};',
+				],
+			]
+		);
+
+		// Button Border Width Control
+		$this->add_responsive_control(
+			'trad_preview_card_container_width_hover',
+			[
+				'label'   => esc_html__( 'Border Width', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em'],
+				'default'    => [
+					'top'    => '1',
+					'right'  => '1',
+					'bottom' => '1',
+					'left'   => '1',
+					'unit'   => 'px',
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-preview-card:hover' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_preview_card_container_border_color_hover',
+			[
+				'label' => esc_html__('Border Color', 'turbo-addons-elementor'),
+				'type'  => Controls_Manager::COLOR,
+				'default' => '#001166',
+				'selectors' => [
+					'{{WRAPPER}} .trad-preview-card:hover' => 'border-color: {{VALUE}}',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_preview_card_container_border_radius_hover',
 			[
 				'label'   => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::DIMENSIONS,
@@ -420,18 +537,6 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				],
 			]
 		);
-
-		$this->add_responsive_control(
-            'preview_card_padding_controls_hover',
-            [
-                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-preview-card:hover' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
 
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
