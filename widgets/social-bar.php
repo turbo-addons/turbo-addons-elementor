@@ -33,6 +33,7 @@ class TRAD_Social_Bar extends Widget_Base {
     }
 
     protected function _register_controls() {
+
         $this->start_controls_section(
             'social_content',
             [
@@ -60,7 +61,7 @@ class TRAD_Social_Bar extends Widget_Base {
             [
                 'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#fff',
+                'default' => '#222222',
             ]
         );
         
@@ -110,11 +111,12 @@ class TRAD_Social_Bar extends Widget_Base {
 
         $this->end_controls_section();
 
-        // Icon Style
+        //==========================================style sections====================================
+        //============================================================================================
         $this->start_controls_section(
             'social_background_style',
             [
-                'label' => esc_html__('Background Style', 'turbo-addons-elementor'),
+                'label' => esc_html__('Box', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -130,14 +132,12 @@ class TRAD_Social_Bar extends Widget_Base {
                     'background' => [
                         'default' => 'classic',
                     ],
-                    'color' => [
-                        'default' => '#2e3192', // Default background color
-                    ]
                 ],
             ]
         );
 
         $this->end_controls_section();
+        
         $this->start_controls_section(
             'icon_style',
             [
