@@ -46,7 +46,7 @@ class TRAD_ContactInfo extends Widget_Base {
 
        
         $this->start_controls_section(
-            'contact_label',
+            'trad_contact_info_label',
             [
                 'label' => esc_html__( 'Label', 'turbo-addons-elementor' ),
                 'tab'   => Controls_Manager::TAB_CONTENT,
@@ -75,16 +75,16 @@ class TRAD_ContactInfo extends Widget_Base {
         );
         
         $repeater = new Repeater();
-        $repeater->add_control(
-            'contact_label', [
-                'label' => esc_html__( 'Label', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::TEXT,
-                'dynamic' => [
-                    'active' => true,
-                ],
-                'label_block' => true,
-            ]
-        );
+        // $repeater->add_control(
+        //     'contact_label', [
+        //         'label' => esc_html__( 'Label', 'turbo-addons-elementor' ),
+        //         'type' => Controls_Manager::TEXT,
+        //         'dynamic' => [
+        //             'active' => true,
+        //         ],
+        //         'label_block' => true,
+        //     ]
+        // );
         $repeater->add_control(
             'contact_icon',
             [
@@ -109,10 +109,10 @@ class TRAD_ContactInfo extends Widget_Base {
                 'label' => esc_html__( 'List', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
-                'title_field' => '{{{ contact_label }}}',
+                // 'title_field' => '{{{ trad_contact_info }}}',
                 'default' => [
                     [
-                        'contact_label' => esc_html__( 'Address', 'turbo-addons-elementor' ),
+                        // 'contact_label' => esc_html__( 'Address', 'turbo-addons-elementor' ),
                         'contact_icon' => [
                             'value'   => 'fas fa-map-marker-alt',
                             'library' => 'solid',
@@ -120,7 +120,7 @@ class TRAD_ContactInfo extends Widget_Base {
                         'contact_value' => esc_html__( 'Address', 'turbo-addons-elementor' ),
                     ],
                     [
-                        'contact_label' => esc_html__( 'Email', 'turbo-addons-elementor' ),
+                        // 'contact_label' => esc_html__( 'Email', 'turbo-addons-elementor' ),
                         'contact_icon' => [
                             'value'   => 'fas fa-envelope',
                             'library' => 'solid',
@@ -128,7 +128,7 @@ class TRAD_ContactInfo extends Widget_Base {
                         'contact_value' => esc_html__( 'example@gmail.com', 'turbo-addons-elementor' ),
                     ],
                     [
-                        'contact_label' => esc_html__( 'Phone', 'turbo-addons-elementor' ),
+                        // 'contact_label' => esc_html__( 'Phone', 'turbo-addons-elementor' ),
                         'contact_icon' => [
                             'value'   => 'fas fa-phone',
                             'library' => 'solid',
@@ -139,9 +139,6 @@ class TRAD_ContactInfo extends Widget_Base {
             ]
         );
         
-        $this->end_controls_section();
-        
-
         $this->end_controls_section();
 
         $this->start_controls_section(
@@ -171,7 +168,7 @@ class TRAD_ContactInfo extends Widget_Base {
                         'default' => 'classic',
                     ],
                     'color' => [
-                        'default' => '#D7D8FFD4',
+                        'default' => '#eee',
                     ],
                 ],
             ]
@@ -375,7 +372,7 @@ class TRAD_ContactInfo extends Widget_Base {
                 'types'    => [ 'classic', 'gradient' ], // Classic or Gradient background
                 'selector' => '{{WRAPPER}} .trad-contact-info-horizontal-line',
                 'default'  => [
-                    'background' => '#ffffff', // Default color
+                    'background' => '#333', // Default color
                 ],
             ]
         );
@@ -446,7 +443,7 @@ class TRAD_ContactInfo extends Widget_Base {
                 'label'     => esc_html__( 'Color', 'turbo-addons-elementor' ),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .contact-info-text-content' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-contact-value' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -456,7 +453,7 @@ class TRAD_ContactInfo extends Widget_Base {
             [
                 'name'     => 'contact_info_content_text_typography',
                 'label'    => esc_html__( 'Typography', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .contact-info-text-content',
+                'selector' => '{{WRAPPER}} .trad-contact-value',
                 'default'  => [
                     'font_size' => [
                         'size' => 24,
@@ -472,7 +469,7 @@ class TRAD_ContactInfo extends Widget_Base {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem' ],
 				'selectors' => [
-                    '{{WRAPPER}} .contact-info-text-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                    '{{WRAPPER}} .trad-contact-value' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
 				],
 			]
 		);
@@ -484,7 +481,7 @@ class TRAD_ContactInfo extends Widget_Base {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem' ],
 				'selectors' => [
-                    '{{WRAPPER}} .contact-info-text-content' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                    '{{WRAPPER}} .trad-contact-value' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
 				],
 			]
 		);
@@ -574,7 +571,7 @@ class TRAD_ContactInfo extends Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'size' => 24,
+                    'size' => 20,
                     'unit' => 'px',
                 ],
                 'selectors' => [
@@ -648,7 +645,7 @@ class TRAD_ContactInfo extends Widget_Base {
             <?php if ( ! empty( $settings['contact_list'] ) ) : ?>
             <div class="contact-info-list">
                     <?php foreach ( $settings['contact_list'] as $item ) : ?>
-                        <div class="contact-item">
+                        <div class="trad-contact-item">
                             <!-- Render the icon -->
                             <span class="trad-contact-icon-item elementor-icon <?php echo esc_attr( $icon_style_class . ' ' . $icon_shape_class ); ?>">
                                 <?php
@@ -659,10 +656,7 @@ class TRAD_ContactInfo extends Widget_Base {
                                 ?>
                             </span>
                             <!-- Render the label and value -->
-                            <span class="contact-info-text-content">
-                                <span class="contact-label"><?php echo esc_html( $item['contact_label'] ); ?></span>
-                                <span class="contact-value"><?php echo esc_html( $item['contact_value'] ); ?></span>
-                            </span>
+                             <span class="trad-contact-value"><?php echo esc_html( $item['contact_value'] ); ?></span>
                         </div>
                     <?php endforeach; ?>
             </div>
