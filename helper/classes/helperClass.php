@@ -14,8 +14,8 @@ class Helper {
         // Default widget list if not set in options
         if (empty($widgets)) {
             $widgets = [
+                'advanced-heading',
                 'contact-info',
-                'Heading',
                 'popular-post',
                 'preview-card',
                 'pricing-table',
@@ -55,13 +55,14 @@ class Helper {
                 'scroll-to-top',
                 'scroll-navigation',
                 'nav-menu',
+                'vision-card',
             ];
         }
 
         // Define all available widgets
         $all_widgets = [
+            'advanced-heading'         => 'Advanced Heading',
             'contact-info'             => 'Contact Info',
-            'Heading'                  => 'Heading',
             'popular-post'             => 'Popular Posts',
             'preview-card'             => 'Preview Card',
             'pricing-table'            => 'Pricing Table',
@@ -101,10 +102,13 @@ class Helper {
             'scroll-to-top'            => 'Scroll To Top',
             'scroll-navigation'        => 'Scroll Navigation',
             'nav-menu'                 => 'Nav Menu',
+            'vision-card'              => 'vision Card',
+           
         ];
 
         $widget_categories = [
             'CONTENT' => [
+                'advanced-heading',
                 'google-map',
                 'image_icon_card',
                 'icon_card',
@@ -120,9 +124,9 @@ class Helper {
                 'section-shape-divider',
                 'icon-button',
                 'preview-card',
-                'Heading',
                 'contact-info',
                 'nav-menu',
+                'vision-card',
             ],
             
             'DYNAMIC CONTENT' => [

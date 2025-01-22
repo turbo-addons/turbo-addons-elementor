@@ -293,8 +293,8 @@ final class TRAD_Turbo_Addons {
 
         if (empty($widgets)) {
             $widgets = [
-                'contact-info',            
-                'Heading',                        
+                'advanced-heading',
+                'contact-info',                                  
                 'popular-post',            
                 'preview-card',            
                 'pricing-table',          
@@ -334,6 +334,8 @@ final class TRAD_Turbo_Addons {
                 'scroll-to-top',
                 'scroll-navigation',
                 'nav-menu',
+                'vision-card',
+                
             ];
         }
 
