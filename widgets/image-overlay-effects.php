@@ -107,20 +107,20 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
             'icon',
             [
                 'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::ICONS,
+                'type' => \Elementor\Controls_Manager::ICONS,
                 'default' => [
-                    'value' => 'fas fa-info-circle',
-                    'library' => 'fa-solid',
+                    'value' => 'fab fa-youtube',
+                    'library' => 'fa-brands',
                 ],
             ]
         );
-
+        
         $repeater->add_control(
             'icon_color',
             [
                 'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#000000',
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#ffffff',
             ]
         );
         
@@ -128,7 +128,7 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
             'icon_link',
             [
                 'label' => esc_html__('Icon Link', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::URL,
+                'type' => \Elementor\Controls_Manager::URL,
                 'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
                 'options' => [ 'url', 'is_external', 'nofollow' ],
                 'default' => [
@@ -138,18 +138,46 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 ],
             ]
         );
-
+        
         $this->add_control(
             'icon_list',
             [
                 'label' => esc_html__( 'Icon List', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::REPEATER,
+                'type' => \Elementor\Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
                 'default' => [
                     [
-                        'icon' => 'fas fa-info-circle',
+                        'icon' => [
+                            'value' => 'fab fa-facebook',
+                            'library' => 'fa-brands',
+                        ],
+                        'icon_color' => '#ffffff',
+                        'icon_link' => [
+                            'url' => 'https://facebook.com',
+                        ],
+                    ],
+                    [
+                        'icon' => [
+                            'value' => 'fab fa-youtube',
+                            'library' => 'fa-brands',
+                        ],
+                        'icon_color' => '#ffffff',
+                        'icon_link' => [
+                            'url' => 'https://twitter.com',
+                        ],
+                    ],
+                    [
+                        'icon' => [
+                            'value' => 'fab fa-linkedin',
+                            'library' => 'fa-brands',
+                        ],
+                        'icon_color' => '#ffffff',
+                        'icon_link' => [
+                            'url' => 'https://linkedin.com',
+                        ],
                     ],
                 ],
+                'title_field' => '<i class="{{ icon.value }}"></i> {{{ icon_link.url }}}',
             ]
         );
         
@@ -172,7 +200,7 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
             [
                 'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#7DA9F8',
+                'default' => '#0707268C',
                 'selectors' => [
                     '{{WRAPPER}} .trad-image-overlay-template-one-overlay' => 'background-color: {{VALUE}};',
                 ],
@@ -297,7 +325,7 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 'size_units' => ['px'],
                 'range' => [
                     'px' => [
-                        'min' => -10,
+                        'min' => 0,
                         'max' => 50,
                         'step' => 1,
                     ],
@@ -306,7 +334,7 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                     'size' => 10,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-social-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-image-overlay-template-one-social-icons' => 'gap: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'template_select' => 'template-1',
@@ -316,8 +344,6 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
 
         $this->end_controls_section();
     }
-    
-    
 
     protected function render() {
         $settings = $this->get_settings_for_display();

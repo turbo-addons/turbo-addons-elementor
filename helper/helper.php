@@ -105,54 +105,58 @@ function get_expert_widgets_data() {
 
 function get_widget_lists() {
     return [
-        'contact-info'                => 'contact-info.php',                   // contact info widget
-        'Heading'                     => 'Heading.php',                             // Heading Widget
-        'popular-post'                => 'popular-post.php',                   // Popular Post Widget
-        'preview-card'                => 'preview-card.php',                   // Preview card widget
+        'advanced-heading'            => 'advanced-heading.php' ,               // advance heading
+        'contact-info'                => 'contact-info.php',                  // contact info widget
+        'popular-post'                => 'popular-post.php',                  // Popular Post Widget
+        'preview-card'                => 'preview-card.php',                  // Preview card widget
         'pricing-table'               => 'pricing-table.php',                 // Pricing Table Widget
         'animated_text_effects'       => 'animated_text_effects.php',         // Animated Text Widget
-        'icon-button'                 => 'icon-button.php',                  // Section shape divider
-        'section-shape-divider'       => 'section-shape-divider.php', // Section Shape Divider Widget
-        'countdown-timer'             => 'countdown-timer.php',             // Countdown timer Widget
-        'social-bar'                  => 'social-bar.php',                       // Social bar Widget
-        'review-star'                 => 'review-star.php',                     // Review star Widget
-        'most-top-bar'                => 'most-top-bar.php',                   // Most top bar Widget
-        'team-slider'                 => 'team-slider.php',                     // Team slider Widget
-        'fancy-card'                  => 'fancy-card.php',                       // Fancy card Widget
-        'fancy-alert'                 => 'fancy-alert.php',                     // Fancy alert Widget
-        'dual-header'                 => 'dual-header.php',                     // Dual header Widget 
-        'info-box'                    => 'info-box.php',                           // Info box Widget
+        'icon-button'                 => 'icon-button.php',                   // Section shape divider
+        'section-shape-divider'       => 'section-shape-divider.php',         // Section Shape Divider Widget
+        'countdown-timer'             => 'countdown-timer.php',               // Countdown timer Widget
+        'social-bar'                  => 'social-bar.php',                    // Social bar Widget
+        'review-star'                 => 'review-star.php',                   // Review star Widget
+        'most-top-bar'                => 'most-top-bar.php',                  // Most top bar Widget
+        'team-slider'                 => 'team-slider.php',                   // Team slider Widget
+        'fancy-card'                  => 'fancy-card.php',                    // Fancy card Widget
+        'fancy-alert'                 => 'fancy-alert.php',                   // Fancy alert Widget
+        'dual-header'                 => 'dual-header.php',                   // Dual header Widget 
+        'info-box'                    => 'info-box.php',                      // Info box Widget
         'business-hour'               => 'business-hour.php',                 // Business hour Widget
-        'carousel'                    => 'carousel.php',                           // Carousel Widget 
-        'call-to-action'              => 'call-to-action.php',                  // Call to action Widget
-        'accordion'                   => 'accordion.php',                       // Accordion Widget
-        'tooltip'                     => 'tooltip.php',                         // Tooltip Widget
-        'floating-effect'             => 'floating-effect.php',                 // Image floating Widget 
-        'image-overlay-effects'       => 'image-overlay-effects.php',           // Image overlay effects widget
-        'food-menu'                   => 'food-menu.php',                       // Food Menu widget
-        'coupon-code'                 => 'coupon-code.php',                     // Coupon Code widget 
-        'single-testimonial'          => 'single-testimonial.php',              // Single testimonial widget
-        'data-table'                  => 'data-table.php',                      // Data Table Widget
-        'photo-stack'                 => 'photo-stack.php',                     // Photo Stack Widget
-        'debit-card'                  => 'debit-card.php',                      // Debit Card Widget
-        'icon_card'                   => 'Icon_Card.php',                       //icon card Widget
-        'image_icon_card'             => 'image_icon_card.php',                 // icon card widget
-        'copy-right-footer'           => 'copy-right-footer.php',               //Copy Right Footer Widget
-        'read-more'                   => 'read-more.php',                       //Read More Widget
-        'google-map'                  => 'google-map.php',                      // Google Map
-        'event-calender'              => 'event-calender.php',                  // Event Calender
-        'image-compare'               => 'image-compare.php',                   // Image Compare
-        'advance-search'              => 'advance-search.php',                  // Advance Search
-        'scroll-to-top'               => 'scroll-to-top.php',                   // Scroll To Top
-        'scroll-navigation'           => 'scroll-navigation.php',               // Scroll Navigation
-        'nav-menu'                    => 'nav-menu.php',
-        'vision-card'                 => 'vision-card.php',
+        'carousel'                    => 'carousel.php',                      // Carousel Widget 
+        'call-to-action'              => 'call-to-action.php',                // Call to action Widget
+        'accordion'                   => 'accordion.php',                     // Accordion Widget
+        'tooltip'                     => 'tooltip.php',                       // Tooltip Widget
+        'floating-effect'             => 'floating-effect.php',               // Image floating Widget 
+        'image-overlay-effects'       => 'image-overlay-effects.php',         // Image overlay effects widget
+        'food-menu'                   => 'food-menu.php',                     // Food Menu widget
+        'coupon-code'                 => 'coupon-code.php',                   // Coupon Code widget 
+        'single-testimonial'          => 'single-testimonial.php',            // Single testimonial widget
+        'data-table'                  => 'data-table.php',                    // Data Table Widget
+        'photo-stack'                 => 'photo-stack.php',                   // Photo Stack Widget
+        'debit-card'                  => 'debit-card.php',                    // Debit Card Widget
+        'icon_card'                   => 'Icon_Card.php',                     // icon card Widget
+        'image_icon_card'             => 'image_icon_card.php',               // icon card widget
+        'copy-right-footer'           => 'copy-right-footer.php',             // Copy Right Footer Widget
+        'read-more'                   => 'read-more.php',                     // Read More Widget
+        'google-map'                  => 'google-map.php',                    // Google Map
+        'event-calender'              => 'event-calender.php',                // Event Calender
+        'image-compare'               => 'image-compare.php',                 // Image Compare
+        'advance-search'              => 'advance-search.php',                // Advance Search
+        'scroll-to-top'               => 'scroll-to-top.php',                 // Scroll To Top
+        'scroll-navigation'           => 'scroll-navigation.php',             // Scroll Navigation
+        'nav-menu'                    => 'nav-menu.php',                      // Nav Menu
+        'vision-card'                 => 'vision-card.php',                   // vision card
+       
     ];
 }
 
 function trad_enqueue_scripts_styles() {   
     // custom all css style//
     wp_enqueue_style( 'turbo-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/style.css' ), 'all' );
+
+    // preview card style//
+    wp_enqueue_style( 'preview-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/preview-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/preview-card.css' ), 'all' );
 
     //section-shape-divider css
     wp_enqueue_style( 'section-divider-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/section-shape-divider.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/section-shape-divider.css' ), 'all' );

@@ -102,7 +102,7 @@ class TRAD_Top_Bar extends Widget_Base {
             ]
         );
 
-        $repeater->add_control(
+        $repeater->add_responsive_control(
             'icon_color',
             [
                 'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
@@ -126,7 +126,7 @@ class TRAD_Top_Bar extends Widget_Base {
         );
 
         // Spacing between icons
-        $this->add_control(
+        $this->add_responsive_control(
             'icon_spacing',
             [
                 'label' => esc_html__( 'Icon Spacing', 'turbo-addons-elementor' ),
@@ -147,7 +147,7 @@ class TRAD_Top_Bar extends Widget_Base {
         );
 
         // Icon Size Control
-        $this->add_control(
+        $this->add_responsive_control(
             'icon_size',
             [
                 'label' => esc_html__( 'Icon Size', 'turbo-addons-elementor' ),
@@ -200,7 +200,7 @@ class TRAD_Top_Bar extends Widget_Base {
         );
 
         // Text Color
-        $this->add_control(
+        $this->add_responsive_control(
             'text_color',
             [
                 'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
@@ -223,7 +223,7 @@ class TRAD_Top_Bar extends Widget_Base {
         );
 
         // Padding Control
-        $this->add_control(
+        $this->add_responsive_control(
             'padding',
             [
                 'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
@@ -236,7 +236,7 @@ class TRAD_Top_Bar extends Widget_Base {
         );
 
         // Margin Control
-        $this->add_control(
+        $this->add_responsive_control(
             'margin',
             [
                 'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
@@ -263,7 +263,8 @@ class TRAD_Top_Bar extends Widget_Base {
     
         ?>
         <div class="trad-most-top-bar" style="display: flex; justify-content: space-between; align-items: center;">
-            <div class="trad-most-top-bar-left-side">
+            
+        <div class="trad-most-top-bar-left-side">
                 <?php if ( ! $swap_content ) : ?>
                     <?php if ( ! empty( $settings['icon_list'] ) ) : ?>
                         <?php foreach ( $settings['icon_list'] as $index => $item ) : 
@@ -295,6 +296,7 @@ class TRAD_Top_Bar extends Widget_Base {
                 <?php endif; ?>
                 <span class="trad-topbar-social-before-text"><?php echo esc_html( $left_side_content ); ?></span>
             </div>
+
             <div class="trad-most-topbar-right-side">
                 <span class="trad-topbar-social-before-text"><?php echo esc_html( $right_side_content ); ?></span>
                 <?php if ( $swap_content ) : ?>
@@ -327,6 +329,7 @@ class TRAD_Top_Bar extends Widget_Base {
                     <?php endif; ?>
                 <?php endif; ?>
             </div>
+            
         </div>
         <?php
     }
