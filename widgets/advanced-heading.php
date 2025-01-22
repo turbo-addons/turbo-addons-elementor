@@ -27,7 +27,7 @@ class TRAD_Heading_Widget extends Widget_Base {
 	 * Get widget icon.
 	 */
 	public function get_icon() {
-		return 'eicon-t-letter';
+		return 'eicon-t-letter trad-icon';
 	}
 
 	/**

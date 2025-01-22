@@ -33,7 +33,7 @@ class TRAD_Review_Star extends Widget_Base {
         $this->start_controls_section(
             'star_rating_content',
             [
-                'label' => esc_html__('Star Rating Settings', 'turbo-addons-elementor'),
+                'label' => esc_html__('Rating Values', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
@@ -57,14 +57,24 @@ class TRAD_Review_Star extends Widget_Base {
                 ],
             ]
         );
+        $this->end_controls_section();
+
+        // --------------------------review star style-------------
+        $this->start_controls_section(
+            'star_rating_style',
+            [
+                'label' => esc_html__('Star Style', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
 
         // Star Background Color
         $this->add_control(
             'star_background_color',
             [
-                'label' => esc_html__('Review Color', 'turbo-addons-elementor'),
+                'label' => esc_html__('Rating Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#fc0',
+                'default' => '#ffcc00',
             ]
         );
 
@@ -74,7 +84,7 @@ class TRAD_Review_Star extends Widget_Base {
             [
                 'label' => esc_html__('Star Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#000',
+                'default' => '#D5D5D5',
             ]
         );
 
@@ -94,6 +104,56 @@ class TRAD_Review_Star extends Widget_Base {
                 ],
                 'default' => [
                     'size' => 60,
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+			'layout_content_text_alignment',
+			[
+				'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'start' => [
+						'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+						'icon' => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+						'icon' => 'eicon-text-align-center',
+					],
+					'flex-end' => [
+						'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+						'icon' => 'eicon-text-align-right',
+					],
+				],
+				'default' => 'center',
+				'toggle' => true,
+				'selectors' => [
+					'{{WRAPPER}} .trad-stars' => 'justify-content: {{VALUE}}',
+				],
+			]
+		);
+        // star spacing//
+        $this->add_responsive_control(
+            'star_spacing_gap',
+            [
+                'label' => esc_html__('Spacing', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 50,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 5,
+                ],
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-stars' => 'gap: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -122,24 +182,14 @@ class TRAD_Review_Star extends Widget_Base {
         $hover_class = $settings['enable_hover'] === 'yes' ? 'trad-stars-hover' : '';
 
         ?>
-        <div class="trad-stars <?php echo esc_attr($hover_class); ?>" style="--rating: <?php echo esc_attr($rating); ?>; --star-size: <?php echo esc_attr($star_size); ?>; --star-color: <?php echo esc_attr($star_color); ?>; --star-background: <?php echo esc_attr($star_background_color); ?>;" aria-label="Rating of this product is <?php echo esc_attr($rating); ?> out of 5.">
+        <div class="review-star-wrapper">
+            <div class="trad-stars <?php echo esc_attr($hover_class); ?>" style="--rating: <?php echo esc_attr($rating); ?>; --star-size: <?php echo esc_attr($star_size); ?>; --star-color: <?php echo esc_attr($star_color); ?>; --star-background: <?php echo esc_attr($star_background_color); ?>;" aria-label="Rating of this product is <?php echo esc_attr($rating); ?> out of 5.">
+            </div>
         </div>
         <?php
     }
 
-    protected function _content_template() {
-        ?>
-        <#
-        var rating = settings.star_rating.size;
-        var starColor = settings.star_color;
-        var starBackgroundColor = settings.star_background_color;
-        var starSize = settings.star_size.size + 'px';
-        var hoverClass = settings.enable_hover === 'yes' ? 'trad-stars-hover' : '';
-        #>
-        <div class="trad-stars {{ hoverClass }}" style="--rating: {{ rating }}; --star-size: {{ starSize }}; --star-color: {{ starColor }}; --star-background: {{ starBackgroundColor }};" aria-label="Rating of this product is {{ rating }} out of 5.">
-        </div>
-        <?php
-    }
+
 }
 
 // Register widget

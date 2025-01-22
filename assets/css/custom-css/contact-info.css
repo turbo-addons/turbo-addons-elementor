@@ -5,7 +5,7 @@
   }
   
   .trad-contact-info-horizontal-line{
-      background-color: #ffffff !important;
+      background-color: #333;
       border: none;
       height: 1px;
       width: 15%;
@@ -37,4 +37,14 @@
 .trad-icon-shape-circle {
     border-radius: 50%;
 }
-  
+.trad-contact-item{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap:10px;
+    margin-top: 10px;
+}
+.trad-contact-value{
+    font-size: 20px;
+    color: #333;
+}
