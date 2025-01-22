@@ -22,7 +22,7 @@ class Trad_Google_Map extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-google-maps'; // Choose an appropriate icon
+        return 'eicon-google-maps trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {

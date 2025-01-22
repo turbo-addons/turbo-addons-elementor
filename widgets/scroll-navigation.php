@@ -21,7 +21,7 @@ class Trad_Scroll_Navigation extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-radio'; // Choose an appropriate icon
+        return 'eicon-radio trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {

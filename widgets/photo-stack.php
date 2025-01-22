@@ -22,7 +22,7 @@ class Trad_Photo_Stack extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-photo-library'; // Choose an appropriate icon
+        return 'eicon-photo-library trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {

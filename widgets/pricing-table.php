@@ -40,7 +40,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 	 * @return string Widget icon.
 	 */
 	public function get_icon() {
-		return 'eicon-price-table';
+		return 'eicon-price-table trad-icon';
 	}
 
 	/**

@@ -20,7 +20,7 @@ class TRAD_Info_Box extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-info-box';
+        return 'eicon-info-box trad-icon';
     }
 
     public function get_categories() {

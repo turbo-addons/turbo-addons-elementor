@@ -22,7 +22,7 @@ class TRAD_Fancy_Alert extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-alert';
+        return 'eicon-alert trad-icon';
     }
 
     public function get_categories() {

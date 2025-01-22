@@ -17,7 +17,7 @@ class TRAD_Dual_Header extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-t-letter';
+        return 'eicon-t-letter trad-icon';
     }
 
     public function get_categories() {

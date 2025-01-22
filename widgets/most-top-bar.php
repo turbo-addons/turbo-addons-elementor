@@ -20,7 +20,7 @@ class TRAD_Top_Bar extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-header';
+        return 'eicon-header trad-icon';
     }
 
     public function get_categories() {

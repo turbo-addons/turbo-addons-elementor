@@ -23,7 +23,7 @@ class Trad_Nav_menu extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-menu-bar'; // Choose an appropriate icon
+        return 'eicon-menu-bar trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {

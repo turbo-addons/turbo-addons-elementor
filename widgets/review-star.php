@@ -17,7 +17,7 @@ class TRAD_Review_Star extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-star';
+        return 'eicon-star trad-icon';
     }
 
     public function get_categories() {

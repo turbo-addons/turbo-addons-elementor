@@ -21,7 +21,7 @@ class TR_Accordion_Widget extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-accordion'; // Using Elementor's default accordion icon
+        return 'eicon-accordion trad-icon'; // Using Elementor's default accordion icon
     }
 
     public function get_categories() {

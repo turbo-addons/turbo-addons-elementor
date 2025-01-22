@@ -44,7 +44,7 @@ class TRAD_Popular_Posts extends Widget_Base {
 	 * @return string Widget icon.
 	 */
 	public function get_icon() {
-		return 'eicon-post-list';
+		return 'eicon-post-list trad-icon';
 	}
 
 	/**

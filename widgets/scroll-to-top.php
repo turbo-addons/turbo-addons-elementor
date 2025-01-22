@@ -24,7 +24,7 @@ class TRAD_Scroll_To_Top extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-arrow-up';
+        return 'eicon-arrow-up trad-icon';
     }
 
     public function get_categories() {

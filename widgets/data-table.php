@@ -24,7 +24,7 @@ class Trad_Data_Table extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-table'; // Choose an appropriate icon
+        return 'eicon-table trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {

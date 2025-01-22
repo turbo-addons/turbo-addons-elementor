@@ -22,7 +22,7 @@
        }
    
        public function get_icon() {
-           return 'eicon-calendar'; // Choose an appropriate icon
+           return 'eicon-calendar trad-icon'; // Choose an appropriate icon
        }
    
        public function get_categories() {

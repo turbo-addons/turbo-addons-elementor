@@ -18,7 +18,7 @@ class TRAD_Copy_Right extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-footer';
+        return 'eicon-footer trad-icon';
     }
 
     public function get_categories() {
