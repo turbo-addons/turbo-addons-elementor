@@ -6,11 +6,12 @@
 
 .trad-stars {
     --percent: calc(var(--rating) / 5 * 100%);
-    
-    display: inline-block;
+    display: flex;
+    align-items: center;
     font-size: var(--star-size);
     font-family: Times; /* Ensure ★ appears correctly */
     line-height: 1;
+    gap: 5px;
 }
 
 .trad-stars::before {
@@ -22,6 +23,5 @@
 }
 
 .trad-stars-hover:hover {
-    --star-color: rgba(142, 141, 141, 0.444)!important;
-    
+    --star-color: rgba(142, 141, 141, 0.444) !important; 
 }
