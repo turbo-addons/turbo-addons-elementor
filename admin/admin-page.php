@@ -60,12 +60,18 @@ function turbo_addons_admin_page() {
                  background-repeat:none;
                 ">
                         <div class="trad-header-section trad-general-p">
-                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.6.2?", 'turbo-addons-elementor'); ?></h1>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Nav Menu"</span>. <a href="https://turbo-addons.com/nav-menu/" target="_blank">
+                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.6.5?", 'turbo-addons-elementor'); ?></h1>
+                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Vision Card"</span>. <a href="https://turbo-addons.com/vision-card/" target="_blank">
                                <span style="color:">See Preview</span>
                             </a> </p>
-                            <p>☞ Added New Free Template for About Us Page</p> 
-                            <p>☞ Update Plugin Dashboard</p>                   
+                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"One Page Navigation"</span>. <a href="https://turbo-addons.com/one-page-navigation/" target="_blank">
+                               <span style="color:">See Preview</span>
+                            </a> </p>
+                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Scroll to Top"</span>. <a href="https://turbo-addons.com/scroll-to-top/" target="_blank">
+                               <span style="color:">See Preview</span>
+                            </a> </p>
+                            <p>☞ Added More Pre-design Templates</p> 
+                            <p>☞ Bug fix, updated security and features</p>                   
                         </div>
                         <div class="trad-widgets-section">
                           <a href="https://wordpress.org/plugins/turbo-addons-elementor/#developers" target="_blank"> <button>See the changelog</button></a>
@@ -305,17 +311,16 @@ function turbo_addons_admin_page() {
                             Elevate Your Elementor Experience
                         </h2>
                         <h1>
-                            Unlock the power of 40+ Advanced widgets Elements <br/> and dive into <span style="color:#aa0088">15 Premium PRO Features</span> <br/> designed to transform your website’s potential.
+                            Unlock the power of 40+ Advanced widgets Elements <br/> and dive into <span style="color:#aa0088">15+ Premium PRO Features</span> <br/> designed to transform your website’s potential.
                         </h1>
                         <p>
-                            With Turbo Addons, you’ll gain access to powerful, flexible tools tailored for creatives, marketers, and businesses alike. Supercharge your Elementor toolkit and bring your ideas to life like never before!
+                            With Turbo Addons, you’ll gain access to powerful, flexible tools tailored for creatives, woocommerce, marketers, and businesses alike. Supercharge your Elementor toolkit and bring your ideas to life like never before!
                         </p>
                         <a href="https://turbo-addons.com/turbo-addons-pricing/" target="blank">
                            <button class="trad-dashboard-pro-tabs-top-btn" >Upgrade To Pro</button> 
                         </a>
                     </div>
                 </div>
-
 
                 <div class="trad-widgets-section">
                     

@@ -1,10 +1,10 @@
 === Turbo Addons Elementor ===  
-Contributors: TurboAddons, wpanik, sharifok, siraji2017
+Contributors: TurboAddons, siraji2017, wpanik, sharifok, rabiulalam01833
 Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins  
 Requires at least: 3.0  
-Tested up to: 6.7  
-Requires PHP: 7.4  
-Stable tag: 1.6.4 
+Tested up to: 6.7.1
+Requires PHP: 7.4
+Stable tag: 1.6.5
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -19,7 +19,7 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **56 (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **60+(more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
 <h4>40+ FREE ADVANCED WIDGETS:</h4>
 <ul>
@@ -65,10 +65,12 @@ Turbo Addons includes **56 (more are coming) highly customizable widgets** for E
     </li>
     <li> <a target="_blank" href="https://turbo-addons.com/one-page-navigation/"><strong>Scroll Navigation –</strong></a>Scroll Navigation Widget allows user to create interactive page navigation with anchor links for specific sections. Ideal for long pages, it enhances user experience by providing an intuitive way to jump between content.
     </li>
-    <li><a target="_blank" href="https://turbo-addons.com/nav-menu/"><strong>Nav Menu – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Nav Menu Widget allows you to create fully customizable navigation menus with advanced styling options, suitable for headers, sidebars, and mobile menus.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/responsive-menu/"><strong>Nav Menu – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Nav Menu Widget allows you to create fully customizable navigation menus with advanced styling options, suitable for headers, sidebars, and mobile menus.</li>
+   
+   <li><a target="_blank" href="https://turbo-addons.com/vision-card/"><strong>Vision Card - <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Vision Card Widget allows you to create fully customizable card for showing information about your misiion/vision/our goal sections with advanced styling options, heading, image and description</li>
 </ul>
 
-<h4>15 Pro Features(more are coming): </h4>
+<h4>15+ Pro Features(more are coming): </h4>
 <ul>
     <li><strong>Turbo Testimonial Slider Pro –</strong> Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.</li>
     <li><strong>3D Carousel Pro –</strong> A very attractive 3D carousel slider widget in Turbo Addons, allowing users to fully customize its style.</li>
@@ -85,6 +87,11 @@ Turbo Addons includes **56 (more are coming) highly customizable widgets** for E
    <li><strong>Category Post Counter Pro –</strong> Dynamically display post counts within categories, helping users navigate content more effectively.</li>
    <li><strong>Advanced Featured Card Pro –</strong> Highlight features or services using visually rich, animated cards with modern designs and flexible customization options.</li>
    <li><strong>Advanced Pricing Table Pro –</strong> Create engaging, modern pricing tables with advanced customization features and interactive designs.</li>
+  
+   <li><strong>Hero Slider –</strong> Create stunning, full-screen sliders with image, heading, button, description smooth transitions and custom content overlays to highlight key messages or promotions.</li>
+   <li><strong>Tour Guide –</strong>  Provide a helpful, interactive guide to new visitors on your website, showcasing key features and navigation tips with pop-up highlights and step-by-step instructions.</li>
+   <li><strong>Flip Book –</strong> Design digital flip books that replicate the experience of flipping through physical pages, perfect for catalogs, brochures, and interactive documents.</li>
+   <li><strong>Woo Products Card –</strong> Display your WooCommerce products in a visually appealing and organized card layout, with options to showcase product details, pricing, and purchase buttons or add to cart button.</li>
 </ul>
 
 
@@ -99,6 +106,7 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
    - Log into your WordPress admin dashboard.
    - Navigate to `Plugins` > `Add New`.
    - Click `Upload Plugin` and select the `turbo-addons-elementor.zip` file.
+   - Or search on searchbar using keywords with "Turbo Addons Elementor" then click installl.
 
 3. **Activate the Plugin:**
    - Once the installation is complete, click `Activate` to enable the plugin.
@@ -129,6 +137,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.6.5
+
+   1. Bug Fix and update UI
+   2. Added 1 free widgets
+   3. Added 3 Free Template on turbo addons kit library
 
 ### Version 1.6.4
 

@@ -22,7 +22,7 @@ class TRAD_Vision_Card extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-image-box';
+        return 'eicon-image-box trad-icon';
     }
 
     public function get_categories() {

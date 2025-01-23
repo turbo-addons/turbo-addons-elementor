@@ -4,7 +4,7 @@ function get_promotion_widgets_data() {
     return [
         [
             'name' => 'trad-timeline-story',
-            'title' => __('Turbo Timeline', 'turbo-addons-elementor'),
+            'title' => __('Timeline', 'turbo-addons-elementor'),
             'icon' => 'eicon-post-list trad-icon',
             'categories' => '["' . $category . '"]',
         ],
@@ -16,7 +16,7 @@ function get_promotion_widgets_data() {
         ],
         [
             'name' => 'trad-review-archive',
-            'title' => __('Turbo Review Archive', 'turbo-addons-elementor'),
+            'title' => __('Review Archive', 'turbo-addons-elementor'),
             'icon' => 'eicon-post-list trad-icon',
             'categories' => '["' . $category . '"]',
         ],
@@ -35,7 +35,7 @@ function get_expert_widgets_data() {
         ],
         [
             'name' => 'trad_testimonial_slider',
-            'title' => __('Turbo Testimonial Slider', 'turbo-addons-elementor'),
+            'title' => __('Testimonial Slider', 'turbo-addons-elementor'),
             'icon' => 'eicon-post-slider trad-icon',
             'categories' => '["' . $category . '"]',
         ],
@@ -99,6 +99,32 @@ function get_expert_widgets_data() {
             'icon' => 'eicon-price-table trad-icon',
             'categories' => '["' . $category . '"]',
         ],
+        // 1.6.5
+        [
+            'name' => 'hero-slider',
+            'title' => __('Hero Slider', 'turbo-addons-elementor'),
+            'icon' => 'eicon-slider-device trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'tour-guide',
+            'title' => __('Tour Guid', 'turbo-addons-elementor'),
+            'icon' => 'eicon-notes trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'flip-book',
+            'title' => __('Flip Book', 'turbo-addons-elementor'),
+            'icon' => 'eicon-library-open trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-card',
+            'title' => __('Woo Products Card', 'turbo-addons-elementor'),
+            'icon' => 'eicon-single-product trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+       
         // Add additional expert widgets here
     ];
 }

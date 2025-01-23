@@ -559,19 +559,19 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			$this->add_responsive_control(
 				'preview_card_content_alignment',
 				[
-					'label'     => esc_html__('Content Alignment', 'turbo-addons'),
+					'label'     => esc_html__('Content Alignment', 'turbo-addons-elementor'),
 					'type'      => \Elementor\Controls_Manager::CHOOSE,
 					'options'   => [
 						'left'    => [
-							'title' => esc_html__('Left', 'turbo-addons'),
+							'title' => esc_html__('Left', 'turbo-addons-elementor'),
 							'icon'  => 'eicon-text-align-left',
 						],
 						'center'  => [
-							'title' => esc_html__('Center', 'turbo-addons'),
+							'title' => esc_html__('Center', 'turbo-addons-elementor'),
 							'icon'  => 'eicon-text-align-center',
 						],
 						'flex-end'   => [
-							'title' => esc_html__('Right', 'turbo-addons'),
+							'title' => esc_html__('Right', 'turbo-addons-elementor'),
 							'icon'  => 'eicon-text-align-right',
 						],
 					],

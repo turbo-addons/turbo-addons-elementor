@@ -153,7 +153,7 @@ class TRAD_ContactInfo extends Widget_Base {
         $this->start_controls_tab(
             'trad_contact_info_content_normal_tab',
             [
-                'label' => esc_html__( 'Normal', 'turbo-addons-elementor-pro' ),
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
             ]
         );
         $this->add_group_control(
@@ -230,7 +230,7 @@ class TRAD_ContactInfo extends Widget_Base {
         $this->start_controls_tab(
             'trad_contact_info_content_hover_tab',
             [
-                'label' => esc_html__( 'Hover', 'turbo-addons-elementor-pro' ),
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
             ]
         );
         // Add transition for smooth hover effect
