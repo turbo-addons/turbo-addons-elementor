@@ -56,6 +56,7 @@ class Helper {
                 'scroll-navigation',
                 'nav-menu',
                 'vision-card',
+                'flipbook-img',
             ];
         }
 
@@ -103,6 +104,7 @@ class Helper {
             'scroll-navigation'        => 'Scroll Navigation',
             'nav-menu'                 => 'Nav Menu',
             'vision-card'              => 'vision Card',
+            'flipbook-img'             => 'Filp Book',
            
         ];
 
@@ -153,6 +155,7 @@ class Helper {
                 'fancy-card',
                 'countdown-timer',
                 'animated_text_effects',
+                'flipbook-img',
             ],
             'SOCIAL' => [
                 'most-top-bar',
