@@ -5,6 +5,8 @@
 
 .trad-tooltip {
     /* Existing styles */
+    background-color: #2E3192;
+    color: #fff;
     visibility: hidden;
     opacity: 0;
     transition: opacity 0.3s ease;
