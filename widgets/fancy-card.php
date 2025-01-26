@@ -1,7 +1,9 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
-use Elementor\Utils; 
+use Elementor\Utils;
+use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Background;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -26,6 +28,7 @@ class TRAD_Fancy_Card extends Widget_Base {
     }
 
     protected function _register_controls() {
+
         $this->start_controls_section(
             'content_section',
             [
@@ -41,32 +44,6 @@ class TRAD_Fancy_Card extends Widget_Base {
                 'type' => \Elementor\Controls_Manager::MEDIA,
                 'default' => [
                     'url' => Utils::get_placeholder_image_src(),
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'image_position',
-            [
-                'label' => esc_html__( 'Image Position', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'top' => [
-                        'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-v-align-top',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-v-align-middle',
-                    ],
-                    'bottom' => [
-                        'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-v-align-bottom',
-                    ],
-                ],
-                'default' => 'top',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-image' => 'vertical-align: {{VALUE}};',
                 ],
             ]
         );
@@ -114,168 +91,379 @@ class TRAD_Fancy_Card extends Widget_Base {
 
         $this->end_controls_section();
 
+        // ========================================start style sections===========================
+        //==================================================================================
+
+        // --------------------------------box style------------------------
         $this->start_controls_section(
-            'style_section',
+            'trad_box_style_section',
             [
-                'label' => esc_html__( 'Style', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
+        $this->add_responsive_control(
+			'fancy_card_content_background_color',
+			[
+				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::COLOR,
+				'default' => '#FFF9F9',
+				'selectors' => [
+					'{{WRAPPER}} .trad-fancy-card' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
 
-        $this->add_control(
-            'image_border_radius',
+		$this->add_responsive_control(
+            'fancy_card_padding_controls',
             [
-                'label' => esc_html__( 'Image Border Radius', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SELECT,
-                'options' => [
-                    '0' => esc_html__( '0%', 'turbo-addons-elementor' ),
-                    '50%' => esc_html__( '50% (Circle)', 'turbo-addons-elementor' ),
-                    '100%' => esc_html__( '100% (Ellipse)', 'turbo-addons-elementor' ),
-                ],
-                'default' => '0',
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '20',
+					'right'  => '20',
+					'bottom' => '25',
+					'left'   => '20',
+					'unit'   => 'px',
+				],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card  .trad-fancy-card-image img' => 'border-radius: {{VALUE}};',
+                    '{{WRAPPER}} .trad-fancy-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
+            ]
+        );
+
+		// Button Border Style Control
+		$this->add_responsive_control(
+			'trad_fancy_card_container_style',
+			[
+				'label'   => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => [
+					'solid'  => esc_html__( 'Solid', 'turbo-addons-elementor' ),
+					'dashed' => esc_html__( 'Dashed', 'turbo-addons-elementor' ),
+					'dotted' => esc_html__( 'Dotted', 'turbo-addons-elementor' ),
+					'double' => esc_html__( 'Double', 'turbo-addons-elementor' ),
+					'none'   => esc_html__( 'None', 'turbo-addons-elementor' ),
+				],
+				'default' => 'solid',
+				'selectors' => [
+					'{{WRAPPER}} .trad-fancy-card' => 'border-style: {{VALUE}};',
+				],
+			]
+		);
+
+		// Button Border Width Control
+		$this->add_responsive_control(
+			'trad_fancy_card_container_width',
+			[
+				'label'   => esc_html__( 'Border Width', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em'],
+				'default'    => [
+					'top'    => '1',
+					'right'  => '1',
+					'bottom' => '1',
+					'left'   => '1',
+					'unit'   => 'px',
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-fancy-card' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_fancy_card_container_border_color',
+			[
+				'label' => esc_html__('Border Color', 'turbo-addons-elementor'),
+				'type'  => Controls_Manager::COLOR,
+				'default' => '#DDDEE0',
+				'selectors' => [
+					'{{WRAPPER}} .trad-fancy-card' => 'border-color: {{VALUE}}',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_fancy_card_container_border_radius',
+			[
+				'label'   => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'default'    => [
+					'top'    => '10',
+					'right'  => '10',
+					'bottom' => '10',
+					'left'   => '10',
+					'unit'   => 'px',
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-fancy-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+        
+        $this->end_controls_section();
+
+
+        // ------------------image style---------------------//
+        $this->start_controls_section(
+            'style_image_section',
+            [
+                'label' => esc_html__( 'Image', 'turbo-addons-elementor' ),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
 
         $this->add_control(
             'image_width',
             [
-                'label' => esc_html__( 'Image Width', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Width', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
+                'size_units' => ['px', 'em', '%'],
+				'range'      => [
+					'px' => [
+						'min' => 10,
+						'max' => 1920,
+					],
+					'em' => [
+						'min' => 1,
+						'max' => 10,
+					],
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'default'    => [
+					'unit' => '%',
+					'size' => 50,
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-card-image img' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'imamge_content_alignment',
+            [
+                'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'left',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-card-image' => 'text-align: {{VALUE}};',
+                ],
+            ]
+        );
+
+
+        $this->add_responsive_control(
+            'fancy_card_image_border_radius',
+            [
+                'label' => esc_html__( 'Radius', 'turbo-addons-elementor' ),
+                'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'default'    => [
+					'top'    => '7',
+					'right'  => '7',
+					'bottom' => '7',
+					'left'   => '7',
+					'unit'   => 'px',
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-card-image img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        // ------------------content sections---------------------//
+        $this->start_controls_section(
+            'style_content_section',
+            [
+                'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'fancy_card_background',
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient', 'video'],
+                'selector' => '{{WRAPPER}} .trad-fancy-card-content',
+            ]
+        );
+
+
+        $this->add_control(
+            'fancy_card_content_alignment',
+            [
+                'label' => esc_html__( 'Content Alignment', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__( 'End', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'flex-start',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-card-content' => 'align-items: {{VALUE}};',
+                ],
+            ]
+        );
+        //title colr
+        $this->add_responsive_control(
+            'fancy_card_content_spacing',
+            [
+                'label' => esc_html__( 'Spacing', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'em' ],
+                 'range' => [
                     'px' => [
-                        'min' => 100,
-                        'max' => 1200,
+                        'min' => -40,
+                        'max' => 100,
                         'step' => 1,
                     ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-image img' => 'width: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'image_height',
-            [
-                'label' => esc_html__( 'Image Height', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 100,
-                        'max' => 1200,
+                    '%' => [
+                        'min' => -5,
+                        'max' => 100,
                         'step' => 1,
                     ],
+                    'em' => [
+                        'min' => -5,
+                        'max' => 10,
+                        'step' => 0.1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 0,
+                    'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-image img' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-fancy-card-content' => 'gap: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
 
+        $this->add_responsive_control(
+			'fancy_card_card_content_margin',
+			[
+				'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '0',
+					'right'  => '0',
+					'bottom' => '0',
+					'left'   => '0',
+					'unit'   => 'px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-fancy-card-content' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+			'fancy_card_card_content_padding',
+			[
+				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '10',
+					'right'  => '10',
+					'bottom' => '10',
+					'left'   => '10',
+					'unit'   => 'px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-fancy-card-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+        // heading typography//
+        $this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name' => 'fancy_card_title_typography',
+				'label' => __('Title Typography', 'turbo-addons-elementor'),
+				'selector' => '{{WRAPPER}} .trad-fancy-card-content h2',
+			]
+		);
+
+        //title colr
         $this->add_control(
-            'image_hover_effect',
+            'fancy_card_title_text_color',
             [
-                'label' => esc_html__( 'Image Hover Effect', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'none' => [
-                        'title' => esc_html__( 'None', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-none',
-                    ],
-                    'zoom' => [
-                        'title' => esc_html__( 'Zoom', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-image-zoom',
-                    ],
-                    'blur' => [
-                        'title' => esc_html__( 'Blur', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-image-blur',
-                    ],
-                ],
-                'default' => 'none',
+                'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#333333',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-image img:hover' => 'transform: {{VALUE}};',
+                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-content h2' => 'color: {{VALUE}};',
                 ],
             ]
         );
 
-        $this->add_control(
-            'title_alignment',
+         // heading typography//
+         $this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name' => 'fancy_card_des_typography',
+				'label' => __('Description Typography', 'turbo-addons-elementor'),
+				'selector' => '{{WRAPPER}} .trad-fancy-card-content p',
+			]
+		);
+         //title colr
+         $this->add_control(
+            'fancy_card_des_text_color',
             [
-                'label' => esc_html__( 'Title Alignment', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
+                'label' => esc_html__( 'Description Color', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#333333',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-title' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-content p' => 'color: {{VALUE}};',
                 ],
             ]
         );
 
-        $this->add_control(
-            'description_alignment',
-            [
-                'label' => esc_html__( 'Description Alignment', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-description' => 'text-align: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->end_controls_section();
 
-        $this->add_control(
-            'button_alignment',
+        // ------------button style--------------
+        $this->start_controls_section(
+            'trad_button_style_section',
             [
-                'label' => esc_html__( 'Button Alignment', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card-button-wrapper' => 'text-align: {{VALUE}};',
-                ],
+                'label' => esc_html__( 'Button', 'turbo-addons-elementor' ),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
 
@@ -302,52 +490,34 @@ class TRAD_Fancy_Card extends Widget_Base {
                 ],
             ]
         );
-
-        $this->add_control(
-            'button_hover_background_color',
-            [
-                'label' => esc_html__( 'Button Hover Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#005bb5',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-button:hover' => 'background-color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'button_hover_text_color',
-            [
-                'label' => esc_html__( 'Button Hover Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#fff', 
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-button:hover' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'neon_effect_color',
-            [
-                'label' => esc_html__( 'Neon Effect Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#bbb', 
-            ]
-        );
-
+			// btn padding//
+        $this->add_responsive_control(
+			'fancy_card_card_btn_padding',
+			[
+				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '10',
+					'right'  => '20',
+					'bottom' => '10',
+					'left'   => '20',
+					'unit'   => 'px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-fancy-card .trad-fancy-card-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
         $this->end_controls_section();
     }
 
     protected function render() {
         $settings = $this->get_settings_for_display();
-
-        $neon_color = isset($settings['neon_effect_color']) ? sanitize_hex_color($settings['neon_effect_color']) : '#00FF00';
         $button_background_color = isset($settings['button_background_color']) ? sanitize_hex_color($settings['button_background_color']) : '#0073e6';
         $button_text_color = isset($settings['button_text_color']) ? sanitize_hex_color($settings['button_text_color']) : '#fff';
         $button_hover_background_color = isset($settings['button_hover_background_color']) ? sanitize_hex_color($settings['button_hover_background_color']) : '#005bb5';
         $button_hover_text_color = isset($settings['button_hover_text_color']) ? sanitize_hex_color($settings['button_hover_text_color']) : '#fff';
-
         $image_url = isset($settings['image']['url']) ? esc_url_raw($settings['image']['url']) : '';
         $title = isset($settings['title']) ? sanitize_text_field($settings['title']) : '';
         $description = isset($settings['description']) ? wp_kses_post($settings['description']) : '';
@@ -355,37 +525,21 @@ class TRAD_Fancy_Card extends Widget_Base {
         $button_text = isset($settings['button_text']) ? sanitize_text_field($settings['button_text']) : '';
         ?>
 
-        <div class="trad-fancy-card" style="border: 2px solid <?php echo esc_attr($neon_color); ?>;">
+        <div class="trad-fancy-card">
             <div class="trad-fancy-card-image">
                 <?php if ($image_url) : ?>
                     <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($title); ?>">
                 <?php endif; ?>
             </div>
-            <h2 class="trad-fancy-card-title"><?php echo esc_html($title); ?></h2>
-            <p class="trad-fancy-card-description"><?php echo wp_kses_post($description); ?></p>
-            <a class="trad-fancy-card-button" href="<?php echo esc_url($button_url); ?>"><?php echo esc_html($button_text); ?></a>
+            <div class="trad-fancy-card-content">
+                <h2 class="trad-fancy-card-title"><?php echo esc_html($title); ?></h2>
+                <p class="trad-fancy-card-description"><?php echo wp_kses_post($description); ?></p>
+                <a class="trad-fancy-card-button" href="<?php echo esc_url($button_url); ?>"><?php echo esc_html($button_text); ?></a>
+            </div>
         </div>
-
-        <style>
-            .trad-fancy-card:hover {
-                border-color: <?php echo esc_attr($neon_color); ?>;
-            }
-
-            .trad-fancy-card .trad-fancy-card-button {
-                background-color: <?php echo esc_attr($button_background_color); ?>;
-                color: <?php echo esc_attr($button_text_color); ?>;
-            }
-
-            .trad-fancy-card .trad-fancy-card-button:hover {
-                background-color: <?php echo esc_attr($button_hover_background_color); ?>;
-                color: <?php echo esc_attr($button_hover_text_color); ?>;
-            }
-        </style>
 
         <?php
     }
-
-
 }
 
 // Register widget
