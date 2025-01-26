@@ -65,12 +65,11 @@ class TRAD_Vision_Card extends Widget_Base {
             'card_text',
             [
                 'label' => esc_html__('Text', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => Controls_Manager::WYSIWYG,
                 'default' => esc_html__('We take responsibility for our actions and their impact. We are committed to delivering on our promises and exceeding expectations.', 'turbo-addons-elementor'),
                 'placeholder' => esc_html__('Enter your text here', 'turbo-addons-elementor'),
             ]
         );
-
 
         $this->end_controls_section();
 
@@ -221,7 +220,7 @@ class TRAD_Vision_Card extends Widget_Base {
                 'name' => 'vision_card_text_background',
                 'label' => esc_html__('Card Background', 'turbo-addons-elementor'),
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .trad-vision-card-container p',
+                'selector' => '{{WRAPPER}} .vision-card-content',
                 'fields_options' => [
                     'background' => [
                         'default' => 'classic', // Default to classic background type
@@ -238,7 +237,7 @@ class TRAD_Vision_Card extends Widget_Base {
             [
                 'name' => 'text_typography',
                 'label' => esc_html__('Text Typography', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-vision-card-container p',
+                'selector' => '{{WRAPPER}} .vision-card-content',
             ]
         );
 
@@ -248,7 +247,7 @@ class TRAD_Vision_Card extends Widget_Base {
                 'label' => esc_html__('Text Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-vision-card-container p' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .vision-card-content' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -269,7 +268,7 @@ class TRAD_Vision_Card extends Widget_Base {
                 'isLinked' => true, // Whether all sides are linked by default
                      ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-vision-card-container p' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .vision-card-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -295,7 +294,7 @@ class TRAD_Vision_Card extends Widget_Base {
                 ],
                 'default' => 'left',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-vision-card-container p' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .vision-card-content' => 'text-align: {{VALUE}};',
                 ],
             ]
         );
@@ -303,7 +302,7 @@ class TRAD_Vision_Card extends Widget_Base {
         $this->add_group_control(Group_Control_Box_Shadow::get_type(), [
             'name' => 'vision_card_box_shadow',
             'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
-            'selector' => '{{WRAPPER}} .trad-vision-card-container p',
+            'selector' => '{{WRAPPER}} .vision-card-content',
         ]);
 
         $this->end_controls_section();
@@ -461,7 +460,7 @@ class TRAD_Vision_Card extends Widget_Base {
         <div class="trad-vision-card-container">
             <img src="<?php echo esc_url($settings['card_image']['url']); ?>" alt="<?php esc_attr_e('Card Image', 'turbo-addons-elementor'); ?>" class="trad-vision-card-image">
             <div class="vision-card-content">
-                <p><?php echo esc_html($settings['card_text']); ?></p>
+              <?php echo wp_kses_post($settings['card_text']); ?>
             </div>
             <span class="trad_vision-card-label trad_vision-card-label_vertical">
                 <?php echo esc_html($settings['label_text']); ?>
