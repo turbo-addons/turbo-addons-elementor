@@ -16,13 +16,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-  
-  .vision-card-content p {
     font-size: 16px;
     color: #333333;
     margin-bottom: 0;
   }
+  
   /* Label Styling */
   .trad_vision-card-label {
     position: absolute;
@@ -32,6 +30,3 @@
     transform: translate(0px, 0px);
     /* display: none; */
   }
-  /* .trad_vision-card-label {
-   
-} */

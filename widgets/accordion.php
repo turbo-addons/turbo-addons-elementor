@@ -33,7 +33,7 @@ class TR_Accordion_Widget extends Widget_Base {
         $this->start_controls_section(
             'section_title',
             [
-                'label' => esc_html__( 'Title & Content', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
             ]
         );
 
@@ -53,60 +53,10 @@ class TR_Accordion_Widget extends Widget_Base {
             'content',
             [
                 'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => Controls_Manager::WYSIWYG,
                 'default' => esc_html__( 'Accordion Content', 'turbo-addons-elementor' ),
             ]
         );
-
-        // Add the Elementor Icons Manager control for the toggle icon
-        $repeater->add_control(
-            'icon',
-            [
-                'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::ICONS,
-                'default' => [
-                    'value' => 'fas fa-chevron-down', // Default to a down arrow
-                    'library' => 'fa-solid',
-                ],
-            ]
-        );
-
-        // Icon Color
-        $repeater->add_control(
-            'icon_color',
-            [
-                'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#ffffff',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-accordion-icon i' => 'color: {{VALUE}};',
-                    '{{WRAPPER}} .trad-accordion-icon svg' => 'fill: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $repeater->add_control(
-            'icon_size',
-            [
-                'label' => esc_html__( 'Icon Size', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 10,
-                        'max' => 100,
-                    ],
-                ],
-                'default' => [
-                    'size' => 16,
-                    'unit' => 'px',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-accordion-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .trad-accordion-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-
 
         $this->add_control(
             'accordion_items',
@@ -124,6 +74,36 @@ class TR_Accordion_Widget extends Widget_Base {
             ]
         );
 
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_accordion_icon',
+            [
+                'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'icon_down',
+            [
+                'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::ICONS,
+                'default' => [
+                    'value' => 'fas fa-chevron-down', // Default to a down arrow
+                    'library' => 'fa-solid',
+                ],
+            ]
+        );
+        $this->add_control(
+            'icon_up',
+            [
+                'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::ICONS,
+                'default' => [
+                    'value' => 'fas fa-chevron-up', // Default to a down arrow
+                    'library' => 'fa-solid',
+                ],
+            ]
+        );
         $this->end_controls_section();
 
         // Style Section
@@ -330,6 +310,52 @@ class TR_Accordion_Widget extends Widget_Base {
         );
 
         $this->end_controls_section();
+        // Icon Section
+        $this->start_controls_section(
+            'accordion_icon_section',
+            [
+                'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        // Icon Color
+        $this->add_control(
+            'icon_color',
+            [
+                'label' => esc_html__( 'Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffffff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-accordion-icon i' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-accordion-icon svg' => 'fill: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'icon_size',
+            [
+                'label' => esc_html__( 'Icon Size', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'size' => 16,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .elementor-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
         
     }
 
@@ -343,20 +369,34 @@ class TR_Accordion_Widget extends Widget_Base {
             $is_open = $index == 0 && $settings['first_open'] === 'yes' ? 'is-open' : '';
     
             echo '<div class="trad-accordion ' . esc_attr($is_open) . '" data-index="' . esc_attr($index) . '">';
-            echo '<span class="trad-accordion-title">' . esc_html( $item['title'] );
+            echo '<div class="trad-accordion-title">' . esc_html( $item['title'] );
     
             // Render the icon using Elementor's Icons_Manager
-            if ( ! empty( $item['icon'] ) ) {
-                echo '<span class="trad-accordion-icon" style="color: ' . esc_attr( $item['icon_color'] ) . '; font-size: ' . esc_attr( $item['icon_size']['size'] ) . 'px;">';
-                Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] );
+            // if ( ! empty( $item['icon'] ) ) {
+            //     echo '<span class="trad-accordion-icon" style="color: ' . esc_attr( $item['icon_color'] ) . '; font-size: ' . esc_attr( $item['icon_size']['size'] ) . 'px;">';
+            //     Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] );
+            //     echo '</span>';
+            // }
+
+            // Render the toggle icons
+            echo '<span class="trad-accordion-icon elementor-icon">';
+            if ( ! empty( $settings['icon_down'] ) ) {
+                echo '<span class="trad-icon-down">';
+                Icons_Manager::render_icon( $settings['icon_down'], [ 'aria-hidden' => 'true' ] );
                 echo '</span>';
             }
+            if ( ! empty( $settings['icon_up'] ) ) {
+                echo '<span class="trad-icon-up" style="display: none;">';
+                Icons_Manager::render_icon( $settings['icon_up'], [ 'aria-hidden' => 'true' ] );
+                echo '</span>';
+            }
+            echo '</span>';
     
-            echo '</span>'; // Close the accordion title
+            echo '</div>'; // Close the accordion title
             echo '</div>'; // Close the accordion
     
             echo '<div class="trad-accordion-content ' . esc_attr($is_open) . '">';
-            echo '<p>' . esc_html( $item['content'] ) . '</p>';
+            echo '<p>' . wp_kses_post( $item['content'] ) . '</p>';
             echo '</div>';
         }
     
@@ -365,32 +405,47 @@ class TR_Accordion_Widget extends Widget_Base {
         // JavaScript for accordion toggle
         ?>
     <script>
-    jQuery(document).ready(function($) {
+  
+        jQuery(document).ready(function ($) {
         // Function to initialize accordion behavior
-        function initAccordion() {
-            $('.trad-accordion-title').off('click').on('click', function(event) {
-                event.preventDefault(); // Prevent default behavior
+            function initAccordion() {
+                $('.trad-accordion-title').off('click').on('click', function (event) {
+                    event.preventDefault(); // Prevent default behavior
 
-                // Get the parent accordion
-                var accordion = $(this).closest('.trad-accordion');
-                var content = accordion.next('.trad-accordion-content');
+                    // Get the parent accordion
+                    var accordion = $(this).closest('.trad-accordion');
+                    var content = accordion.next('.trad-accordion-content');
+                    var isOpen = accordion.hasClass('is-open');
 
-                // Toggle current accordion content
-                content.slideToggle();
+                    // Toggle current accordion content
+                    content.slideToggle();
+                    accordion.toggleClass('is-open');
 
-                // Close other accordions
-                $('.trad-accordion-content').not(content).slideUp();
-            });
-        }
+                    // Handle icons
+                    if (isOpen) {
+                        accordion.find('.trad-icon-up').hide();
+                        accordion.find('.trad-icon-down').show();
+                    } else {
+                        accordion.find('.trad-icon-up').show();
+                        accordion.find('.trad-icon-down').hide();
+                    }
 
-        // Initialize accordion on document ready
-        initAccordion();
+                    // Close other accordions and reset icons
+                    $('.trad-accordion').not(accordion).removeClass('is-open').next('.trad-accordion-content').slideUp();
+                    $('.trad-accordion').not(accordion).find('.trad-icon-up').hide();
+                    $('.trad-accordion').not(accordion).find('.trad-icon-down').show();
+                });
+            }
 
-        // Reinitialize accordion when Elementor is editing
-        $(window).on('elementor:init', function() {
+            // Initialize accordion on document ready
             initAccordion();
+
+            // Reinitialize accordion when Elementor is editing
+            $(window).on('elementor:init', function () {
+                initAccordion();
+            });
         });
-    });
+
     </script>
         <?php
     }    
