@@ -6,8 +6,17 @@
     position: relative;
     max-width: 100%; /* Changed from fixed width to 100% */
     margin: 0 auto;
-    background-color: #3686BE;
+    background-color: #f1f1f1;
     padding: 50px 20px; /* Add some padding for better layout on small devices */
+}
+.trad-cta-wrapper::after{
+    position: absolute;
+    width:100%;
+    height:100% ;
+    left: 0;
+    top: 10px;
+    margin: 0;
+    padding: 0;
 }
 
 .trad-cta-wrapper {
@@ -24,34 +33,28 @@
 .trad-details-wrapper h2 {
     font-weight: 600;
     margin: 0 0 4px 0;
-    color: #FFF;
+    color: #000000;
     font-size: 27px;
 }
 
-.trad-details-wrapper p {
+.trad-details-wrapper{
     font-size: 18px;
-    color: #FFF;
+    color: #000000;
 }
 
 .trad-blue-cta-button {
-    padding: 17px 50px;
-    text-transform: uppercase;
-    background-color: #93CC76;
-    color: #FFF;
-    letter-spacing: 0.1em;
-    border-radius: 3px;
-    transition: all 0.2s ease-in-out;
-    text-decoration: none;
-    font-weight: 600;
-    display: inline-block;
-    float: right;
-    color: #3686BE;
-    background-color: #FFF;
-    padding: 17px 0;
-    width: 40%;
-    text-align: center;
+    padding: 8px 20px;
+    color: #000;
 }
-
+.trad-blue-cta-button a{
+    padding: 8px 20px;
+    color: #ffffff;
+}
+.trad-cta-wrapper {
+    width: 100%;
+    /* flex-direction: column; */
+    display: flex;
+}
 /* Tablet view adjustments */
 @media (max-width: 1024px) {
     .trad-wrapper-full {
@@ -61,23 +64,11 @@
 
     .trad-details-wrapper {
         width: 100%;
-        text-align: center;
-        float: none;
-        margin-bottom: 20px;
-    }
-
-    .trad-details-wrapper h2 {
-        font-size: 24px;
-    }
-
-    .trad-details-wrapper p {
-        font-size: 16px;
+        display: flex;
     }
 
     .trad-blue-cta-button {
-        width: 100%;
-        float: none;
-        padding: 15px 0;
+        padding: 8px 20px;
     }
 }
 
