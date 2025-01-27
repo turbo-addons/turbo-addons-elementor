@@ -32,7 +32,6 @@ class TRAD_Dual_Header extends Widget_Base {
                     'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
                 ]
         );
-
         $this->add_control(
                 'primary_text',
                 [
