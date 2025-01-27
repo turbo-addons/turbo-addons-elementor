@@ -62,7 +62,7 @@ class TRAD_Fancy_Card extends Widget_Base {
             'description',
             [
                 'label' => esc_html__( 'Description', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXTAREA,
+                'type' => \Elementor\Controls_Manager::WYSIWYG,
                 'default' => esc_html__( 'Card description goes here.', 'turbo-addons-elementor' ),
                 'placeholder' => esc_html__( 'Type your description here', 'turbo-addons-elementor' ),
             ]
@@ -102,17 +102,15 @@ class TRAD_Fancy_Card extends Widget_Base {
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
-        $this->add_responsive_control(
-			'fancy_card_content_background_color',
-			[
-				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
-				'type' =>  Controls_Manager::COLOR,
-				'default' => '#FFF9F9',
-				'selectors' => [
-					'{{WRAPPER}} .trad-fancy-card' => 'background-color: {{VALUE}};',
-				],
-			]
-		);
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'fancy_card_content_background_color',
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient', 'video'],
+                'selector' => '{{WRAPPER}} .trad-fancy-card',
+            ]
+        );
 
 		$this->add_responsive_control(
             'fancy_card_padding_controls',
@@ -314,7 +312,7 @@ class TRAD_Fancy_Card extends Widget_Base {
         );
 
 
-        $this->add_control(
+        $this->add_responsive_control(
             'fancy_card_content_alignment',
             [
                 'label' => esc_html__( 'Content Alignment', 'turbo-addons-elementor' ),
@@ -335,7 +333,7 @@ class TRAD_Fancy_Card extends Widget_Base {
                 ],
                 'default' => 'flex-start',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card-content' => 'align-items: {{VALUE}};',
+                    '{{WRAPPER}} .trad-details-wrapper' => 'align-items: {{VALUE}};',
                 ],
             ]
         );
@@ -440,7 +438,7 @@ class TRAD_Fancy_Card extends Widget_Base {
 			[
 				'name' => 'fancy_card_des_typography',
 				'label' => __('Description Typography', 'turbo-addons-elementor'),
-				'selector' => '{{WRAPPER}} .trad-fancy-card-content p',
+				'selector' => '{{WRAPPER}} .trad-fancy-card-content span',
 			]
 		);
          //title colr
@@ -451,11 +449,30 @@ class TRAD_Fancy_Card extends Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#333333',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-content p' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-content span' => 'color: {{VALUE}};',
                 ],
             ]
         );
 
+
+        $this->add_responsive_control(
+            'fancy_card_content_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'default'    => [
+					'top'    => '7',
+					'right'  => '7',
+					'bottom' => '7',
+					'left'   => '7',
+					'unit'   => 'px',
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-card-content' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
         $this->end_controls_section();
 
         // ------------button style--------------
@@ -533,7 +550,7 @@ class TRAD_Fancy_Card extends Widget_Base {
             </div>
             <div class="trad-fancy-card-content">
                 <h2 class="trad-fancy-card-title"><?php echo esc_html($title); ?></h2>
-                <p class="trad-fancy-card-description"><?php echo wp_kses_post($description); ?></p>
+                <span class="trad-fancy-card-description"><?php echo wp_kses_post($description); ?></span>
                 <a class="trad-fancy-card-button" href="<?php echo esc_url($button_url); ?>"><?php echo esc_html($button_text); ?></a>
             </div>
         </div>

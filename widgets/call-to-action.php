@@ -2,6 +2,7 @@
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Plugin;
+use Elementor\Group_Control_Background;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -23,6 +24,9 @@ class TR_Call_To_Action_Widget extends Widget_Base {
 
     public function get_categories() {
         return ['turbo-addons'];
+    }
+    public function get_keywords() {
+        return ['call to action','action','action button','button'];
     }
 
     protected function _register_controls() {
@@ -48,7 +52,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             'trad_paragraph',
             [
                 'label' => esc_html__('Paragraph', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => Controls_Manager::WYSIWYG,
                 'default' => esc_html__('A descriptive sentence for the Call To Action (CTA).', 'turbo-addons-elementor'),
                 'label_block' => true,
             ]
@@ -75,7 +79,88 @@ class TR_Call_To_Action_Widget extends Widget_Base {
 
         $this->end_controls_section();
 
-        // Style section
+        //===================================Style section========================================
+        //==========================================================================================
+        $this->start_controls_section(
+            'cta_box_style_section',
+            [
+                'label' => esc_html__('Box', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        // Background color or image controller
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'trad_cta_background',
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient', 'video'],
+                'selector' => '{{WRAPPER}} .trad-wrapper-full',
+            ]
+        );
+        $this->add_responsive_control(
+            'cta_content_alignment',
+            [
+                'label' => esc_html__( 'Content Alignment', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-top',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-middle',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-bottom',
+                    ],
+                ],
+                'default' => 'flex-start',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-wrapper' => 'align-items: {{VALUE}};',
+                ],
+            ]
+        );
+
+        // Background Overlay Controller
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'trad_cta_background_overlay',
+                'label' => esc_html__('Background Overlay', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-cta-wrapper::before',
+            ]
+        );
+
+        // Background Overlay Opacity
+        $this->add_control(
+            'trad_cta_background_overlay_opacity',
+            [
+                'label' => esc_html__('Overlay Opacity', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1,
+                        'step' => 0.1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 0.5, // Default opacity
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-wrapper::before' => 'opacity: {{SIZE}};',
+                ],
+            ]
+        );
+        
+        $this->end_controls_section();
+
+
         $this->start_controls_section(
             'style_section',
             [
@@ -129,18 +214,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
-        // Background color or image controller
-        $this->add_control(
-            'trad_background',
-            [
-                'label' => esc_html__('Background', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#3686BE',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-wrapper-full' => 'background-color: {{VALUE}};',
-                ],
-            ]
-        );
+        
 
         // Heading font size controller
         $this->add_control(
@@ -377,9 +451,9 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                     <h2 style="font-size: <?php echo esc_attr($settings['trad_heading_font_size']['unit']); ?>;">
                         <?php echo esc_html($settings['trad_heading']); ?>
                     </h2>
-                    <p style="font-size: <?php echo esc_attr($settings['trad_paragraph_font_size']['unit']); ?>;">
-                        <?php echo esc_html($settings['trad_paragraph']); ?>
-                    </p>
+                    <span style="font-size: <?php echo esc_attr($settings['trad_paragraph_font_size']['unit']); ?>;">
+                        <?php echo wp_kses_post($settings['trad_paragraph']); ?>
+                    </span>
                 </div>
                 <a class="trad-blue-cta-button" href="<?php echo esc_url($settings['trad_button_url']['url']); ?>">
                     <?php echo esc_html($settings['trad_button_text']); ?>
@@ -387,11 +461,8 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                 <div class="clearfix"></div>
             </div>
         </div>
-    
         <?php
     }
-    
-    
 }
 
 Plugin::instance()->widgets_manager->register( new TR_Call_To_Action_Widget() );
