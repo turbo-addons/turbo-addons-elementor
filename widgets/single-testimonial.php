@@ -2,6 +2,7 @@
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Border;
 use Elementor\Plugin;
 use Elementor\Utils;
 
@@ -31,7 +32,7 @@ class Trad_Single_Testimonial extends Widget_Base {
         $this->start_controls_section(
             'trad_single_testimonial',
             [
-                'label' => esc_html__( 'Testimonial  Content', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Testimonial', 'turbo-addons-elementor' ),
             ]
         );
         $this->add_control(
@@ -119,6 +120,36 @@ class Trad_Single_Testimonial extends Widget_Base {
         );
         $this->end_controls_section(); // End Testimonial Content
 
+        $this->start_controls_section(
+            'trad_single_testimonial_show_hide',
+            [
+                'label' => esc_html__( 'Show / Hide', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'author_location_visibility',
+            [
+                'label' => __('Author Location', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'label_on' => __('Show', 'turbo-addons-elementor'),
+                'label_off' => __('Hide', 'turbo-addons-elementor'),
+                'return_value' => 'block', // Value for "Show"
+                'default' => 'block', // Default set to block
+            ]
+        );
+        $this->add_control(
+            'author_rating_visibility',
+            [
+                'label' => __('Rating', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'label_on' => __('Show', 'turbo-addons-elementor'),
+                'label_off' => __('Hide', 'turbo-addons-elementor'),
+                'return_value' => 'block', // Value for "Show"
+                'default' => 'block', // Default set to block
+            ]
+        );
+        $this->end_controls_section();
+
         /**
          * Style Tab
          * ------------------------------ Testimonial  Content Area Settings ------------------------------
@@ -126,7 +157,7 @@ class Trad_Single_Testimonial extends Widget_Base {
          */
         $this->start_controls_section(
             'trad_content_style_section', [
-                'label' => esc_html__( 'Container Style', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -153,6 +184,15 @@ class Trad_Single_Testimonial extends Widget_Base {
                     '{{WRAPPER}} .trad-single-testimonial-slider' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
+        );
+        // Border Control (Group Control)
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+                [
+                    'name' => 'content_wrapper_border',
+                    'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                    'selector' => '{{WRAPPER}} .trad-single-testimonial-slider',
+                ]
         );
         $this->add_responsive_control(
             'content_wrapper_border_radius',
@@ -260,7 +300,10 @@ class Trad_Single_Testimonial extends Widget_Base {
                         ]
                     ],
                     'default' => 'top',
-                    'toggle' => true
+                    'toggle' => true,
+                    'condition' => [
+                        'author_rating_visibility' => 'block', // Show only if 'author_location_visibility' is 'block'
+                    ],
                 ]
             );
 
@@ -1050,7 +1093,6 @@ class Trad_Single_Testimonial extends Widget_Base {
 
     protected function render() {
         $settings = $this->get_settings_for_display();
-    
         $selected_template_for_testimonial = isset( $settings['trad_single_testimonial_style'] ) ? $settings['trad_single_testimonial_style'] : 'style-1';
         if ( 'style-1' === $selected_template_for_testimonial ) {
             include plugin_dir_path( __FILE__ ) . '../templates/single-testimonial/style-1.php';
