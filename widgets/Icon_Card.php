@@ -290,6 +290,12 @@ class TRAD_Icon_Card extends Widget_Base {
             ],
         ]);
 
+        $this->add_group_control(Group_Control_Border::get_type(), [
+            'name' => 'icon_border',
+            'label' => esc_html__('Border', 'turbo-addons-elementor'),
+            'selector' => '{{WRAPPER}} .trad-icon-card-icon',
+        ]);
+
         // Icon Border Radius
         $this->add_responsive_control(
             'icon_border_radius', [
@@ -327,6 +333,12 @@ class TRAD_Icon_Card extends Widget_Base {
             'selectors' => [
                 '{{WRAPPER}} .trad-icon-card-icon-wrapper' => 'position: relative; top: {{SIZE}}{{UNIT}};',
             ],
+        ]);
+        //button box shadow
+        $this->add_group_control(Group_Control_Box_Shadow::get_type(), [
+            'name' => 'icon_box_shadow',
+            'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+            'selector' => '{{WRAPPER}} .trad-icon-card-icon',
         ]);
 
         $this->end_controls_section();
