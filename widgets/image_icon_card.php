@@ -146,7 +146,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
          //-------------------------------Style tab----------------------
         $this->start_controls_section(
             'enteraddons_wrapper_style_settings', [
-                'label' => esc_html__( 'Wrapper', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -199,7 +199,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
                     ],
                 ]
             );
-             // --------------wrapper_border
+             // -------------------------------------------------------------wrapper_border
             $this->add_group_control(
             \Elementor\Group_Control_Border::get_type(),
                 [
@@ -208,7 +208,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
                     'selector'  => '{{WRAPPER}} .trad-img-card-wrapper',
                 ]
             );
-             // --------------wrapper_radius
+             // -----------------------------------------------------------wrapper_radius---
             $this->add_responsive_control(
                 'wrapper_radius',
                 [
@@ -221,7 +221,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
                     ],
                 ]
             );
-            // --------------wrapper_shadow
+            // ------------------------------------------------------------wrapper_shadow-------
             $this->add_group_control(
                 \Elementor\Group_Control_Box_Shadow::get_type(),
                 [
@@ -230,7 +230,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
                     'selector' => '{{WRAPPER}} .trad-img-card-wrapper',
                 ]
             ); 
-            // -------------wrapper_background
+            // -----------------------------------------------------------wrapper_background-------------
             $this->add_group_control(
                 \Elementor\Group_Control_Background::get_type(),
                 [
@@ -292,130 +292,6 @@ class TRAD_image_Icon_Card extends Widget_Base {
         $this->end_controls_tab(); // End Controls tab
 
         $this->end_controls_tabs(); // End controls tabs section
-
-        $this->end_controls_section();
-      
-     //-Image Card inner Style ------------------------------
-
-        $this->start_controls_section(
-            'enteraddons_card_wrapper_style_settings', [
-                'label' => esc_html__( 'Card Inner', 'turbo-addons-elementor' ),
-                'tab' => Controls_Manager::TAB_STYLE,
-            ]
-        );
-            
-        $this->add_responsive_control(
-            'item_card_margin',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-icon-img-card-inside-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->start_controls_tabs( 'tab_image_icon_card' );
-
-        //  Controls tab For Normal
-        $this->start_controls_tab(
-            'item_card_normal',
-            [
-                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
-            ]
-        );
-       
-        $this->add_group_control(
-        \Elementor\Group_Control_Border::get_type(),
-            [
-                'name'      => 'item_card_border',
-                'label'     => esc_html__( 'Border', 'turbo-addons-elementor' ),
-                'selector'  => '{{WRAPPER}} .trad-icon-img-card-inside-wrapper',
-            ]
-        );
-        $this->add_responsive_control(
-            'item_card_radius',
-            [
-                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-icon-img-card-inside-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-                ],
-            ]
-        );
-        $this->add_group_control(
-            \Elementor\Group_Control_Box_Shadow::get_type(),
-            [
-                'name' => 'item_card_shadow',
-                'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-icon-img-card-inside-wrapper',
-            ]
-        ); 
-        $this->add_group_control(
-            \Elementor\Group_Control_Background::get_type(),
-            [
-                'name' => 'item_card_background',
-                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
-                'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-icon-img-card-inside-wrapper',
-            ]
-        );
-
-        $this->end_controls_tab(); // End Controls tab
-
-        //  Controls tab For Hover
-        $this->start_controls_tab(
-            'item_cad_hover',
-            [
-                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
-            ]
-        );
-            $this->add_group_control(
-            \Elementor\Group_Control_Border::get_type(),
-                [
-                    'name'      => 'item_card_hover_border',
-                    'label'     => esc_html__( 'Border', 'turbo-addons-elementor' ),
-                    'selector'  => '{{WRAPPER}} .trad-img-card-wrapper:hover .trad-icon-img-card-inside-wrapper',
-                ]
-            );
-            $this->add_responsive_control(
-                'item_card_hover_radius',
-                [
-                    'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::DIMENSIONS,
-                    'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                    'size_units' => [ 'px', '%', 'em' ],
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-img-card-wrapper:hover .trad-icon-img-card-inside-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-                    ],
-                ]
-            );
-            $this->add_group_control(
-                \Elementor\Group_Control_Box_Shadow::get_type(),
-                [
-                    'name' => 'item_card_hover_shadow',
-                    'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-                    'selector' => '{{WRAPPER}} .trad-img-card-wrapper:hover .trad-icon-img-card-inside-wrapper',
-                ]
-            ); 
-            $this->add_group_control(
-                \Elementor\Group_Control_Background::get_type(),
-                [
-                    'name' => 'item_card_hover_background',
-                    'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
-                    'types' => [ 'classic', 'gradient' ],
-                    'selector' => '{{WRAPPER}} .trad-img-card-wrapper:hover .trad-icon-img-card-inside-wrapper',
-                ]
-            );
-
-
-        $this->end_controls_tab(); // End Controls tab
-
-        $this->end_controls_tabs(); //  end controls tabs section
 
         $this->end_controls_section();
 
@@ -606,35 +482,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
                     '{{WRAPPER}} .trad-icon-img-card-image img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
-        );
-        //---------image alignment
-        $this->add_responsive_control(
-            'image_alignment',
-            [
-                'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
-                'toggle' => true,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-icon-img-card-image' => 'text-align: {{VALUE}};', // For non-flex containers
-                    '{{WRAPPER}} .trad-icon-img-card-image' => 'justify-content: {{VALUE}};', // For flex containers
-                ],
-            ]
-        );
+        );   
 
         $this->add_group_control(
             \Elementor\Group_Control_Border::get_type(),
@@ -729,7 +577,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
             [
                 'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#ffffff',
+                'default' => '#2E3195',
                 
                 'selectors' => [
                     '{{WRAPPER}} .trad-image_icon_card_icon-title' => 'color: {{VALUE}}',
@@ -974,7 +822,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
             [
                 'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#686868',
+                'default' => '#1D3450',
                 'selectors' => [
                     '{{WRAPPER}} .trad-icon-image-card-icons i' => 'color: {{VALUE}};',
                     '{{WRAPPER}} .trad-icon-image-card-icons svg path' => 'fill: {{VALUE}};',
@@ -997,7 +845,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
                 'name' => 'icon_background',
                 'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
                 'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-icon-image-card-icons',
+                'selector' => '{{WRAPPER}} .trad-icon-image-card-icons i, .trad-icon-image-card-icons svg path',
             ]
         );
 

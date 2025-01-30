@@ -1,5 +1,9 @@
+.trad-img-card-wrapper{
+    border-radius: 10px;
+    overflow: hidden;
+}
 .trad-image_icon_card_footer{
-    background:linear-gradient(176deg,#000674, #8802A2);
+    background-color: #FAFAFA;
     margin-top: -4px;
 }
 .trad-image_icon_card_icon-title{
