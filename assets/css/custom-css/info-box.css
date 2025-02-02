@@ -1,9 +1,8 @@
 .trad-info-box {
     padding: 20px;
     border-radius: 10px;
-    background-color: #fff;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
     text-align: center;
+    transition: all .3s ease-in-out;
 }
 
 .trad-infobox-icon {
@@ -27,4 +26,9 @@
     text-decoration: none;
     border-radius: 5px;
     background-color: rgb(13, 49, 228);
+}
+
+.trad-infobox-icon svg,
+.trad-infobox-icon i{
+    background-color: #ff00ff;
 }

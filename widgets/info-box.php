@@ -50,6 +50,245 @@ class TRAD_Info_Box extends Widget_Base {
             ]
         );
 
+        $this->end_controls_section();
+
+
+
+
+        // Heading Section
+        $this->start_controls_section(
+            'heading_section',
+            [
+                'label' => esc_html__('Heading', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'heading',
+            [
+                'label' => esc_html__('Heading Text', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__('Infobox Heading', 'turbo-addons-elementor'),
+                'placeholder' => esc_html__('Type your heading here', 'turbo-addons-elementor'),
+            ]
+        );
+
+        $this->end_controls_section();
+
+        // Description Section
+        $this->start_controls_section(
+            'description_section',
+            [
+                'label' => esc_html__('Description', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'description',
+            [
+                'label' => esc_html__('Description Text', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::WYSIWYG,
+                'default' => esc_html__('This is a short description of the infobox.', 'turbo-addons-elementor'),
+                'placeholder' => esc_html__('Type your description here', 'turbo-addons-elementor'),
+            ]
+        );
+
+        $this->end_controls_section();
+
+       // Button Section
+        $this->start_controls_section(
+            'button_section',
+            [
+                'label' => esc_html__('Button', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        // Button Text Control
+        $this->add_control(
+            'button_text',
+            [
+                'label' => esc_html__('Button Text', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__('Info Button', 'turbo-addons-elementor'),
+            ]
+        );
+
+        // Button URL Control
+        $this->add_control(
+            'button_url',
+            [
+                'label' => esc_html__('Button URL', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
+                'default' => [
+                    'url' => '#',
+                    'is_external' => true,
+                    'nofollow' => true,
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+
+        // =========================================style sections========================================
+        //=================================================================================================
+       
+       
+        // -----------------------------------------------------------Box Sections----------
+        $this->start_controls_section(
+            'background_section',
+            [
+                'label' => esc_html__('Box', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_control(
+            'icon_alignment',
+            [
+                'label' => esc_html__('Content Alignment', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-infobox-icon-wrapper' => 'text-align: {{VALUE}};', // icon alignment
+                    '{{WRAPPER}} .trad-infobox-heading' => 'text-align: {{VALUE}};', // heading alignment
+                    '{{WRAPPER}} .trad-infobox-description' => 'text-align: {{VALUE}};', //description
+                    '{{WRAPPER}} .trad-infobox-button-wrapper' => 'text-align: {{VALUE}};' //button
+                ],
+            ]
+        );
+        
+		$this->start_controls_tabs(
+			'style_tabs'
+		);
+
+		$this->start_controls_tab(
+			'style_normal_tab',
+			[
+				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+			]
+		);
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'box_background',
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient', 'video'],
+                'selector' => '{{WRAPPER}} .trad-info-box',
+            ]
+        );
+        // Box Shadow Section
+            $this->add_group_control(
+                \Elementor\Group_Control_Box_Shadow::get_type(),
+                [
+                    'name' => 'box_shadow',
+                    'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                    'selector' => '{{WRAPPER}} .trad-info-box',
+                ]
+            );
+            // Border Section
+            $this->add_group_control(
+                \Elementor\Group_Control_Border::get_type(),
+                [
+                    'name' => 'box_border',
+                    'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                    'selector' => '{{WRAPPER}} .trad-info-box',
+                ]
+            );
+            // Border Radius
+            $this->add_control(
+                'box_border_radius',
+                [
+                    'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                    'type' => Controls_Manager::DIMENSIONS,
+                    'size_units' => ['px', '%', 'em'],
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-info-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+		$this->end_controls_tab(); // end normal controls tab
+
+
+		$this->start_controls_tab(
+			'style_hover_tab',
+			[
+				'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+			]
+		);
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'box_background_hover',
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient', 'video'],
+                'selector' => '{{WRAPPER}} .trad-info-box:hover',
+            ]
+        );
+        // Box Shadow Section
+            $this->add_group_control(
+                \Elementor\Group_Control_Box_Shadow::get_type(),
+                [
+                    'name' => 'box_shadow_hover',
+                    'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                    'selector' => '{{WRAPPER}} .trad-info-box:hover',
+                ]
+            );
+            // Border Section
+            $this->add_group_control(
+                \Elementor\Group_Control_Border::get_type(),
+                [
+                    'name' => 'box_border_hover',
+                    'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                    'selector' => '{{WRAPPER}} .trad-info-box:hover',
+                ]
+            );
+            // Border Radius
+            $this->add_control(
+                'box_border_radius_hover',
+                [
+                    'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                    'type' => Controls_Manager::DIMENSIONS,
+                    'size_units' => ['px', '%', 'em'],
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-info-box:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+
+		$this->end_controls_tab(); // end hover controls tab
+
+		$this->end_controls_tabs();
+        $this->end_controls_section();
+
+        // -----------------------------------------------------------Icon Sections----------
+
+        $this->start_controls_section(
+			'icon_style_section',
+			[
+				'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
         $this->add_control(
             'icon_size',
             [
@@ -62,8 +301,31 @@ class TRAD_Info_Box extends Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .elementor-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
-                    '{{WRAPPER}} .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
+                    '{{WRAPPER}} .trad-infobox-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad-infobox-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
+                ],
+            ]
+        );
+
+        $this->start_controls_tabs(
+			'icon_style_tabs'
+		);
+
+        //-------normal-------
+        $this->start_controls_tab(
+			'style_icon_normal_tab',
+			[
+				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+			]
+		);
+        $this->add_control(
+            'icon_background_color',
+            [
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-infobox-icon svg' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-infobox-icon i' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -74,8 +336,8 @@ class TRAD_Info_Box extends Widget_Base {
                 'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .elementor-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
-                    '{{WRAPPER}} .elementor-icon svg' => 'fill: {{VALUE}};', // SVG icons
+                    '{{WRAPPER}} .trad-infobox-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad-infobox-icon svg' => 'fill: {{VALUE}};', // SVG icons
                 ],
             ]
         );
@@ -99,58 +361,121 @@ class TRAD_Info_Box extends Widget_Base {
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-infobox-icon i' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-infobox-icon SVG' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        // icon Border Control
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'icon_border',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+               'selectors' => [
+                    '{{WRAPPER}} .trad-infobox-icon svg',
+                    '{{WRAPPER}} .trad-infobox-icon i',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'icon_box_shadow',
+                'label' => esc_html__('Box Shadow', 'infoboxturbo-addons-elementor'),
+                'selectors' => [
+                    '{{WRAPPER}} .trad-infobox-icon',
+                    '{{WRAPPER}} .trad-infobox-icon',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab(); // end normal controls tab
+
+
+        //-------hover--------
+        $this->start_controls_tab(
+			'style_hover_tab_hover',
+			[
+				'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+			]
+		);
+       
+        $this->add_control(
+            'icon_color_hover',
+            [
+                'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-info-box:hover .elementor-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad-info-box:hover .elementor-icon svg' => 'fill: {{VALUE}};', // SVG icons
                 ],
             ]
         );
 
         $this->add_control(
-            'icon_alignment',
+            'icon_margin_hover',
             [
-                'label' => esc_html__('Icon Alignment', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
+                'label' => esc_html__('Icon Margin', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-icon-wrapper' => 'text-align: {{VALUE}};', // Wrap the icon
+                    '{{WRAPPER}} .trad-info-box:hover .trad-infobox-icon' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
 
+        $this->add_control(
+            'icon_padding_hover',
+            [
+                'label' => esc_html__('Icon Padding', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-info-box:hover .elementor-icon i' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-info-box:hover .elementor-icon SVG' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'icon_border_hover',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selectors' => [
+                    '{{WRAPPER}} .trad-info-box:hover .elementor-icon i',
+                    '{{WRAPPER}} .trad-info-box:hover .elementor-icon svg',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'icon_box_shadow_hover',
+                'label' => esc_html__('Box Shadow', 'infoboxturbo-addons-elementor'),
+                'selectors' => [
+                        '{{WRAPPER}} .trad-info-box:hover .elementor-icon i',
+                        '{{WRAPPER}} .trad-info-box:hover .elementor-icon SVG',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab(); // end hover controls tab
+		$this->end_controls_tabs();
         $this->end_controls_section();
 
-        // Heading Section
+        
+        // -----------------------------------------------------------Heading----------------
         $this->start_controls_section(
-            'heading_section',
-            [
-                'label' => esc_html__('Heading', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_CONTENT,
-            ]
-        );
-
-        $this->add_control(
-            'heading',
-            [
-                'label' => esc_html__('Heading Text', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::TEXT,
-                'default' => esc_html__('Infobox Heading', 'turbo-addons-elementor'),
-                'placeholder' => esc_html__('Type your heading here', 'turbo-addons-elementor'),
-            ]
-        );
-
+			'style_heading_section',
+			[
+				'label' => esc_html__( 'Heading', 'turbo-addons-elementor' ),
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
         $this->add_control(
             'heading_color',
             [
@@ -186,32 +511,6 @@ class TRAD_Info_Box extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'heading_alignment',
-            [
-                'label' => esc_html__('Heading Alignment', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-heading' => 'text-align: {{VALUE}};',
-                ],
-            ]
-        );
-
         $this->add_group_control(
             \Elementor\Group_Control_Typography::get_type(),
             [
@@ -220,31 +519,15 @@ class TRAD_Info_Box extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad-infobox-heading',
             ]
         );
-    
-
-
-
         $this->end_controls_section();
-
-        // Description Section
+        // -----------------------------------------------------------description-------------
         $this->start_controls_section(
-            'description_section',
-            [
-                'label' => esc_html__('Description', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_CONTENT,
-            ]
-        );
-
-        $this->add_control(
-            'description',
-            [
-                'label' => esc_html__('Description Text', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::TEXTAREA,
-                'default' => esc_html__('This is a short description of the infobox.', 'turbo-addons-elementor'),
-                'placeholder' => esc_html__('Type your description here', 'turbo-addons-elementor'),
-            ]
-        );
-
+			'descriptiong_style_section',
+			[
+				'label' => esc_html__( 'Description', 'turbo-addons-elementor' ),
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
         $this->add_control(
             'description_margin',
             [
@@ -269,31 +552,6 @@ class TRAD_Info_Box extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'description_alignment',
-            [
-                'label' => esc_html__('Description Alignment', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-description' => 'text-align: {{VALUE}};',
-                ],
-            ]
-        );
 
         $this->add_group_control(
             \Elementor\Group_Control_Typography::get_type(),
@@ -318,93 +576,20 @@ class TRAD_Info_Box extends Widget_Base {
 
         $this->end_controls_section();
 
-       // Button Section
+        // -----------------------------------------------------------Button------------------
         $this->start_controls_section(
-            'button_section',
-            [
-                'label' => esc_html__('Button', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_CONTENT,
-            ]
-        );
-
-        // Button Text Control
-        $this->add_control(
-            'button_text',
-            [
-                'label' => esc_html__('Button Text', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::TEXT,
-                'default' => esc_html__('Click Me', 'turbo-addons-elementor'),
-            ]
-        );
-
-        // Button URL Control
-        $this->add_control(
-            'button_url',
-            [
-                'label' => esc_html__('Button URL', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::URL,
-                'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
-                'default' => [
-                    'url' => '#',
-                    'is_external' => true,
-                    'nofollow' => true,
-                ],
-            ]
-        );
-
-        // Button Background Color Control
-        $this->add_control(
-            'button_color',
-            [
-                'label' => esc_html__('Button Background Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-button' => 'background-color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Button Text Color Control
-        $this->add_control(
-            'button_text_color',
-            [
-                'label' => esc_html__('Button Text Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-button' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Button Hover Text Color Control
-        $this->add_control(
-            'button_hover_text_color',
-            [
-                'label' => esc_html__('Button Hover Text Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-button:hover' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Button Hover Background Color Control
-        $this->add_control(
-            'button_hover_background_color',
-            [
-                'label' => esc_html__('Button Hover Background Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-button:hover' => 'background-color: {{VALUE}};',
-                ],
-            ]
-        );
+			'button_style_section',
+			[
+				'label' => esc_html__( 'Button', 'turbo-addons-elementor' ),
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
 
         // Button Margin Control
         $this->add_control(
             'button_margin',
             [
-                'label' => esc_html__('Button Margin', 'turbo-addons-elementor'),
+                'label' => esc_html__('Margin', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
@@ -413,15 +598,62 @@ class TRAD_Info_Box extends Widget_Base {
             ]
         );
 
+        
         // Button Padding Control
         $this->add_control(
             'button_padding',
             [
-                'label' => esc_html__('Button Padding', 'turbo-addons-elementor'),
+                'label' => esc_html__('Padding', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
                     '{{WRAPPER}} .trad-infobox-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'button_typography',
+                'label' => esc_html__('Typography', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-infobox-button',
+            ]
+        );
+
+
+        $this->start_controls_tabs(
+			'btn_style_tabs'
+		);
+
+        //---------normal------------
+		$this->start_controls_tab(
+			'button_style_normal_tab',
+			[
+				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+			]
+		);
+        // Button Background Color Control
+        $this->add_control(
+            'button_color',
+            [
+                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-infobox-button' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+
+        // Button Text Color Control
+        $this->add_control(
+            'button_text_color',
+            [
+                'label' => esc_html__('Text Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-infobox-button' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -431,7 +663,7 @@ class TRAD_Info_Box extends Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'button_border',
-                'label' => esc_html__('Button Border', 'turbo-addons-elementor'),
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
                 'selector' => '{{WRAPPER}} .trad-infobox-button',
             ]
         );
@@ -439,7 +671,7 @@ class TRAD_Info_Box extends Widget_Base {
         $this->add_control(
             'button_border_radius',
             [
-                'label' => esc_html__('Button Border Radius', 'turbo-addons-elementor'),
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
@@ -453,93 +685,79 @@ class TRAD_Info_Box extends Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'button_box_shadow',
-                'label' => esc_html__('Button Box Shadow', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-infobox-button',
+                'label' => esc_html__('Box Shadow', 'infoboxturbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad--button',
             ]
         );
 
-        // Button Alignment Control
+		$this->end_controls_tab();
+
+        //----------------Hover-----------------
+		$this->start_controls_tab(
+			'button_style_hover_tab',
+			[
+				'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+			]
+		);
+        // Button Background Color Control
         $this->add_control(
-            'button_alignment',
+            'button_color_hover',
             [
-                'label' => esc_html__('Button Alignment', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
+                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-button-wrapper' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .trad-infobox-button:hover' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
 
-        $this->end_controls_section();
 
-        // Style Section for Background
-        $this->start_controls_section(
-            'background_section',
+        // Button Text Color Control
+        $this->add_control(
+            'button_text_color_hover',
             [
-                'label' => esc_html__('Box Background', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_STYLE,
+                'label' => esc_html__('Text Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-infobox-button:hover' => 'color: {{VALUE}};',
+                ],
             ]
         );
 
+        // Button Border Control
         $this->add_group_control(
-            Group_Control_Background::get_type(),
+            \Elementor\Group_Control_Border::get_type(),
             [
-                'name' => 'box_background',
-                'label' => esc_html__('Background', 'turbo-addons-elementor'),
-                'types' => ['classic', 'gradient', 'video'],
-                'selector' => '{{WRAPPER}} .trad-info-box',
+                'name' => 'button_border_hover',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-infobox-button:hover',
             ]
         );
 
-        // Box Shadow Section
-    $this->add_group_control(
-        \Elementor\Group_Control_Box_Shadow::get_type(),
-        [
-            'name' => 'box_shadow',
-            'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
-            'selector' => '{{WRAPPER}} .trad-info-box',
-        ]
-    );
+        $this->add_control(
+            'button_border_radius_hover',
+            [
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-infobox-button:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
 
+        // Button Box Shadow Control
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'button_box_shadow_hover',
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-infobox-button:hover',
+            ]
+        );
 
-     // Border Section
-     $this->add_group_control(
-        \Elementor\Group_Control_Border::get_type(),
-        [
-            'name' => 'box_border',
-            'label' => esc_html__('Border', 'turbo-addons-elementor'),
-            'selector' => '{{WRAPPER}} .trad-info-box',
-        ]
-    );
-
-    // Border Radius
-    $this->add_control(
-        'box_border_radius',
-        [
-            'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
-            'type' => Controls_Manager::DIMENSIONS,
-            'size_units' => ['px', '%', 'em'],
-            'selectors' => [
-                '{{WRAPPER}} .trad-info-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ],
-        ]
-    );
-
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
         $this->end_controls_section();
     }
 
@@ -569,9 +787,9 @@ class TRAD_Info_Box extends Widget_Base {
     
             <!-- Description Rendering -->
             <?php if ( ! empty( $settings['description'] ) ) : ?>
-                <p class="trad-infobox-description">
-                    <?php echo esc_html( $settings['description'] ); ?>
-                </p>
+                <div class="trad-infobox-description">
+                    <?php echo wp_kses_post( $settings['description'] ); ?>
+            </div>
             <?php endif; ?>
     
             <!-- Button Rendering -->
