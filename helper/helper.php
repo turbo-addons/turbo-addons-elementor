@@ -173,8 +173,8 @@ function get_widget_lists() {
         'scroll-navigation'           => 'scroll-navigation.php',             // Scroll Navigation
         'nav-menu'                    => 'nav-menu.php',                      // Nav Menu
         'vision-card'                 => 'vision-card.php',                   // vision card
-        'flipbook-img'                => 'flipbook-img.php'                   // flip box
-       
+        'flipbook-img'                => 'flipbook-img.php',                  // flip box
+        'cookie-consent'              => 'cookie-consent.php',                // cookie consent
     ];
 }
 
@@ -325,6 +325,8 @@ function trad_enqueue_scripts_styles() {
     
     //flip book
     wp_enqueue_style( 'trad-flip-book-img-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/flipbook-img.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/flipbook-img.css' ), 'all' );
-    wp_enqueue_script( 'trad-flip-book-img-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/flipbook-img.js',[], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
-
+    //cookieconsent
+    wp_enqueue_style( 'trad-cookie-consent-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/cookie-consent.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/cookie-consent.css' ), 'all' );
+    wp_enqueue_script( 'trad-cookieconsent-js', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/cookieconsent/cookieconsent.min.js',[], '3.1.1', true );
+    wp_enqueue_script( 'trad-cookie-consent-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/cookie-consent.js',['jquery', 'trad-cookieconsent-js'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 }

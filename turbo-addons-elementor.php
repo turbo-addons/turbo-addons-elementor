@@ -335,7 +335,8 @@ final class TRAD_Turbo_Addons {
                 'scroll-navigation',
                 'nav-menu',
                 'vision-card',
-                'flipbook-img'
+                'flipbook-img',
+                'cookie-consent',
                 
             ];
         }

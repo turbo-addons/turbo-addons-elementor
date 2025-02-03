@@ -57,6 +57,7 @@ class Helper {
                 'nav-menu',
                 'vision-card',
                 'flipbook-img',
+                'cookie-consent',
             ];
         }
 
@@ -105,6 +106,7 @@ class Helper {
             'nav-menu'                 => 'Nav Menu',
             'vision-card'              => 'vision Card',
             'flipbook-img'             => 'Filp Book',
+            'cookie-consent'           => 'Cookie Consent',
            
         ];
 
@@ -160,6 +162,7 @@ class Helper {
             'SOCIAL' => [
                 'most-top-bar',
                 'social-bar',
+                'cookie-consent',
             ],
             'WOOCOMMERCE' => [
                 'advance-search',
