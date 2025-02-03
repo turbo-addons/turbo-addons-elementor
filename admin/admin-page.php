@@ -60,18 +60,14 @@ function turbo_addons_admin_page() {
                  background-repeat:none;
                 ">
                         <div class="trad-header-section trad-general-p">
-                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.6.5?", 'turbo-addons-elementor'); ?></h1>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Vision Card"</span>. <a href="https://turbo-addons.com/vision-card/" target="_blank">
+                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.6.6?", 'turbo-addons-elementor'); ?></h1>
+                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Flip Book"</span>. <a href="https://turbo-addons.com/flip-book/" target="_blank">
                                <span style="color:">See Preview</span>
                             </a> </p>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"One Page Navigation"</span>. <a href="https://turbo-addons.com/one-page-navigation/" target="_blank">
+                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Cookie Consent"</span>. <a href="https://turbo-addons.com/cookie-consent/" target="_blank">
                                <span style="color:">See Preview</span>
                             </a> </p>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Scroll to Top"</span>. <a href="https://turbo-addons.com/scroll-to-top/" target="_blank">
-                               <span style="color:">See Preview</span>
-                            </a> </p>
-                            <p>☞ Added More Pre-design Templates</p> 
-                            <p>☞ Bug fix, updated security and features</p>                   
+                            <p>☞ Updated UI & Features</p>                   
                         </div>
                         <div class="trad-widgets-section">
                           <a href="https://wordpress.org/plugins/turbo-addons-elementor/#developers" target="_blank"> <button>See the changelog</button></a>
