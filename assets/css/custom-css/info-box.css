@@ -5,10 +5,6 @@
     transition: all .3s ease-in-out;
 }
 
-.trad-infobox-icon {
-    font-size: 50px;
-}
-
 .trad-infobox-heading {
     font-size: 24px;
     margin: 10px 0;
@@ -27,8 +23,16 @@
     border-radius: 5px;
     background-color: rgb(13, 49, 228);
 }
-
+.info-box-icon-box{
+    display: inline-flex;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid #dbdbdb;
+    transition: all .3s ease-in-out;
+}
 .trad-infobox-icon svg,
 .trad-infobox-icon i{
-    background-color: #ff00ff;
+    background-color: transparent;
+    border: none;
+    transition: all .3s ease-in-out;
 }
