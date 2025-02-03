@@ -22,7 +22,7 @@ class Trad_Cookie_Consent extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-info-circle trad-icon'; // Choose an appropriate icon
+        return 'eicon-footer trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {
@@ -167,7 +167,7 @@ class Trad_Cookie_Consent extends Widget_Base {
 					'size'     => 350
 				],
 				'selectors'    => [
-					'body .cc-window.cc-bottom.cc-left, body .cc-window.cc-bottom.cc-right,body .cc-window.cc-left.cc-center,body .cc-window.cc-right.cc-center' => 'width: {{SIZE}}{{UNIT}};'
+					'body .cc-window.cc-bottom.cc-left, body .cc-window.cc-bottom.cc-right' => 'width: {{SIZE}}{{UNIT}};'
 				],
 				'condition'    => [
 					'trad_cookie_consent_alignment' => [ 'bottom-left', 'bottom-right' ]
@@ -301,7 +301,7 @@ class Trad_Cookie_Consent extends Widget_Base {
 					]
 				],
 				'selectors'     => [
-					'body .cc-window.cc-bottom.cc-left, body .cc-window.cc-bottom.cc-right, body .cc-window.cc-right.cc-center, body .cc-window.cc-left.cc-center' => 'text-align: {{VALUE}};'
+					'body .cc-window.cc-bottom.cc-left, body .cc-window.cc-bottom.cc-right,,' => 'text-align: {{VALUE}};'
 				],
 				'condition'    => [
 					'trad_cookie_consent_alignment' => [ 'bottom-left', 'bottom-right' ]
@@ -533,36 +533,6 @@ class Trad_Cookie_Consent extends Widget_Base {
                 'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
             ]
         );
-		$this->add_responsive_control(
-			'trad_cookie_accept_button_alignment',
-			[
-				'label'         => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
-				'type'          => Controls_Manager::CHOOSE,
-				'label_block'   => true,
-				'toggle'        => false,
-				'default'       => 'flex-start',
-				'options'       => [
-					'flex-start'      => [
-						'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-						'icon'  => 'eicon-text-align-left'
-					],
-					'center'    => [
-						'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-						'icon'  => 'eicon-text-align-center'
-					],
-					'flex-end'     => [
-						'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-						'icon'  => 'eicon-text-align-right'
-					]
-				],
-				'selectors'     => [
-					'body .cc-window.cc-bottom.cc-left, body .cc-window.cc-bottom.cc-right, body .cc-window.cc-right.cc-center, body .cc-window.cc-left.cc-center' => 'align-items: {{VALUE}};',
-				],
-				'condition'    => [
-					'trad_cookie_consent_alignment' => [ 'bottom-left', 'bottom-right' ]
-				]
-			]
-		);
 
         $this->add_group_control(
             Group_Control_Typography::get_type(),
@@ -717,6 +687,184 @@ class Trad_Cookie_Consent extends Widget_Base {
             [
                 'name'     => 'trad_cookie_accept_button_box_shadow_hover',
                 'selector' => 'body .cc-btn.cc-dismiss:hover'
+            ]
+        );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
+
+		//Reject Button
+
+        $this->start_controls_section(
+            'trad_cookie_reject_button_style',
+            [
+				'label' => esc_html__( 'Reject Button', 'turbo-addons-elementor' ),
+				'tab'   => Controls_Manager::TAB_STYLE
+            ]
+		);	
+
+        $this->start_controls_tabs( 'trad_cookie_reject_style_tab' );
+        //  Controls tab For Normal
+        $this->start_controls_tab(
+            'trad_cookie_reject_style_normal_tab',
+            [
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+				'name'     => 'trad_cookie_reject_button_typography',
+				'selector' => 'body .cc-btn.cc-reject'
+            ]
+        );
+
+        $this->add_responsive_control(
+			'trad_cookie_reject_button_border_radius',
+			[
+				'label'      => __( 'Border Radius', 'turbo-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '4',
+					'right'  => '4',
+					'bottom' => '4',
+					'left'   => '4'
+				],
+				'selectors'  => [
+					'body .cc-btn.cc-reject' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+				]
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_cookie_reject_button_padding',
+			[
+				'label'      => __( 'Padding', 'turbo-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'      => '6',
+					'right'    => '25',
+					'bottom'   => '6',
+					'left'     => '25',
+					'isLinked' => false
+				],
+				'selectors'  => [
+					'body .cc-btn.cc-reject' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+				]
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_cookie_reject_button_margin',
+			[
+				'label'        => __( 'Margin', 'turbo-addons-elementor' ),
+				'type'         => Controls_Manager::DIMENSIONS,
+				'size_units'   => [ 'px', '%', 'em' ],
+				'selectors'    => [
+					'body .cc-btn.cc-reject' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+				]
+			]
+		);
+        $this->add_control(
+            'trad_cookie_reject_button_normal_text_color',
+            [
+                'label'     => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#ffffff',
+                'selectors' => [
+                    'body .cc-btn.cc-reject' => 'color: {{VALUE}};'
+                ]
+            ]
+        );
+
+        $this->add_control(
+            'trad_cookie_reject_button_normal_bg_color',
+            [
+                'label'     => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#42C3AF',
+                'selectors' => [
+                    'body .cc-btn.cc-reject' => 'background-color: {{VALUE}};'
+                ]
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'            => 'trad_cookie_reject_button_normal_border',
+                'fields_options'  => [
+                    'border'      => [
+                        'default' => 'solid'
+                    ],
+                    'width'       => [
+                        'default' => [
+                            'top'    => '1',
+                            'right'  => '1',
+                            'bottom' => '1',
+                            'left'   => '1'
+                        ]
+                    ],
+                    'color'       => [
+                        'default' => '#42C3AF'
+                    ]
+                ],
+                'selector'        => 'body .cc-btn.cc-reject'
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'trad_cookie_reject_button_box_shadow',
+                'selector' => 'body .cc-btn.cc-reject'
+            ]
+        );
+        $this->end_controls_tab();
+        $this->start_controls_tab(
+            'trad_cookie_reject_style_hover_tab',
+            [
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+            ]
+        );
+        $this->add_control(
+            'trad_cookie_reject_button_hover_text_color',
+            [
+                'label'     => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body .cc-btn.cc-reject:hover' => 'color: {{VALUE}};'
+                ]
+            ]
+        );
+
+        $this->add_control(
+            'trad_cookie_reject_button_hover_bg_color',
+            [
+                'label'     => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body .cc-btn.cc-reject:hover' => 'background-color: {{VALUE}};'
+                ]
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'            => 'trad_cookie_reject_button_hover_border',
+                'selector'        => 'body .cc-btn.cc-reject:hover'
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'trad_cookie_reject_button_box_shadow_hover',
+                'selector' => 'body .cc-btn.cc-reject:hover'
             ]
         );
         $this->end_controls_tab();
