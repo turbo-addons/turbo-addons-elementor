@@ -119,6 +119,12 @@ function get_expert_widgets_data() {
             'categories' => '["' . $category . '"]',
         ],
         [
+            'name' => 'text-gradient',
+            'title' => __('Text Gradient', 'turbo-addons-elementor'),
+            'icon' => 'eicon-notes trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
             'name' => 'woo-product-card',
             'title' => __('Woo Products Card', 'turbo-addons-elementor'),
             'icon' => 'eicon-single-product trad-icon',
