@@ -1,14 +1,21 @@
 /* icon card css/// */
 .trad-icon-card{
-    border:1px solid #562dd4;
+    border:1px solid #dddddd;
+    width: 100%;
 }
 .trad-icon-card-icon{
-background:linear-gradient(180deg, #CC81FB 0%, #8F76FA 100%)
-}
-.trad-icon-card-image img{
-    background:linear-gradient(180deg, #CC81FB 0%, #8F76FA 100%)
+    border: 1px solid #ccc;
+    background-color: #ffff;
 }
 
+.trad-icon-card-description{
+    text-align:start;
+}
+.trad-icon-card-button-wrapper{
+    text-align: center;
+}
 .trad-icon-card-button{
-    background:linear-gradient(180deg, #2E3192 0%, #4549c7 100%)
+    background-color: rgb(31, 51, 141);
+    color: #ccc;
+    
 }

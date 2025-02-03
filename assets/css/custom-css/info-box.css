@@ -1,13 +1,8 @@
 .trad-info-box {
     padding: 20px;
     border-radius: 10px;
-    background-color: #fff;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
     text-align: center;
-}
-
-.trad-infobox-icon {
-    font-size: 50px;
+    transition: all .3s ease-in-out;
 }
 
 .trad-infobox-heading {
@@ -27,4 +22,17 @@
     text-decoration: none;
     border-radius: 5px;
     background-color: rgb(13, 49, 228);
+}
+.info-box-icon-box{
+    display: inline-flex;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid #dbdbdb;
+    transition: all .3s ease-in-out;
+}
+.trad-infobox-icon svg,
+.trad-infobox-icon i{
+    background-color: transparent;
+    border: none;
+    transition: all .3s ease-in-out;
 }

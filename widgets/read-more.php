@@ -44,6 +44,23 @@ class TRAD_Read_More extends Widget_Base {
                 'default' => 'no',
             ]
         );
+        // turbo-dynamic image uplaod options//
+        $this->add_control(
+            'image_source',
+            [
+                'label' => esc_html__('Image Source', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'options' => [
+                    'custom' => esc_html__('Custom Image', 'turbo-addons-elementor'),
+                    'featured' => esc_html__('Featured Image (Post Thumbnail)', 'turbo-addons-elementor'),
+                    'category' => esc_html__('Category Image (Custom Field)', 'turbo-addons-elementor'),
+                ],
+                'default' => 'custom',
+                'condition' => [
+                    'show_image' => 'yes',
+                ],
+            ]
+        );
 
         $this->add_control(
             'image',
@@ -108,7 +125,7 @@ class TRAD_Read_More extends Widget_Base {
 
         $this->add_control('description', [
             'label' => esc_html__('Description', 'turbo-addons-elementor'),
-            'type' => Controls_Manager::TEXTAREA,
+            'type' => Controls_Manager::WYSIWYG,
             'default' => esc_html__('Read More Widget lets you dynamically showcase content with expandable text, customizable headings, and responsive design. Perfect for enhancing user engagement, this widget offers seamless control over descriptions, images, and layouts. Keep your website professional, clean, and user-friendly while providing visitors with an interactive way to explore your content effortlessly. Experience flexibility and elegance with this powerful tool.', 'turbo-addons-elementor'),
             'dynamic' => [
             'active' => true, // Enable dynamic tags
@@ -543,6 +560,26 @@ class TRAD_Read_More extends Widget_Base {
                 ],
             ]
         );
+
+         // Padding
+         $this->add_responsive_control(
+            'button_margin',
+            [
+                'label' => __('Margin', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'default' => [
+                    'unit' => 'px',
+                    'top' => 15,
+                    'right' => 0,
+                    'left' => 0,
+                    'bottom' => 0,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-read-more-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
         // border radious
         $this->add_control(
             'button_border_radius',
@@ -598,38 +635,62 @@ class TRAD_Read_More extends Widget_Base {
 
     protected function render() {
         $settings = $this->get_settings_for_display();
+        
         $description = $settings['description'];
         $words = explode(' ', $description);
         $default_word_count = $settings['default_word_count'];
         $short_description = implode(' ', array_slice($words, 0, $default_word_count));
+
+        $data_full = strip_tags($description);
+        $short_full = strip_tags($short_description);
         ?>
         <div class="trad-read-more-widget">
 
-        <?php if (!empty($settings['image']['url'])) : ?>
-          
-            <div class="trad-read-more-image">
-                <img src="<?php echo esc_url($settings['image']['url']); ?>" alt="<?php echo esc_attr($settings['heading']); ?>">
-            </div>
+        <?php 
+            $image_url = '';
+
+            if ('yes' === $settings['show_image']) {
+                if ('custom' === $settings['image_source'] && !empty($settings['image']['url'])) {
+                    // Use custom uploaded image
+                    $image_url = esc_url($settings['image']['url']);
+                } elseif ('featured' === $settings['image_source'] && has_post_thumbnail()) {
+                    // Use Featured Image (Post Thumbnail)
+                    $image_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
+                } elseif ('category' === $settings['image_source']) {
+                    // Get Category Image from Custom Field
+                    $category = get_the_category();
+                    if (!empty($category)) {
+                        $category_id = $category[0]->term_id;
+                        $category_image = get_term_meta($category_id, 'category_image', true);
+                        if (!empty($category_image)) {
+                            $image_url = esc_url($category_image);
+                        }
+                    }
+                }
+            }
+
+            // Display the selected image
+            if (!empty($image_url)) : ?>
+                <div class="trad-read-more-image">
+                    <img src="<?php echo $image_url; ?>" alt="<?php echo esc_attr($settings['heading']); ?>">
+                </div>
             <?php endif; ?>
 
             <h2 class="trad-read-more-heading"><?php echo esc_html($settings['heading']); ?></h2>
 
             <div class="trad-read-more-description-wrapper">
-                <p class="trad-read-more-description" data-full-text="<?php echo esc_attr($description); ?>" data-short-text="<?php echo esc_attr($short_description); ?>">
-                    <?php echo esc_html($short_description); ?>
-                </p>
-                <button class="trad-read-more-button" 
+            <div class="trad-read-more-description" data-full-text="<?php echo esc_html__($data_full); ?>" data-short-text="<?php echo esc_html__($short_full); ?>">
+                    <?php echo wp_kses_post($short_description); ?>
+            </div>
+            <button class="trad-read-more-button" 
                 data-more-text="<?php echo esc_attr($settings['button_text_more']); ?>" 
                 data-less-text="<?php echo esc_attr($settings['button_text_less']); ?>"
-
                 data-more-icon="<?php echo esc_attr($settings['read_more_icon']['value']); ?>"
                 data-less-icon="<?php echo esc_attr($settings['read_less_icon']['value']); ?>">
-
                 <?php if (!empty($settings['read_more_icon']['value'])) : ?>
                     <i class="<?php echo esc_attr($settings['read_more_icon']['value']); ?>"></i>
                 <?php endif; ?>
-                <?php echo esc_html($settings['button_text_more']); ?>
-                
+                <?php echo esc_html($settings['button_text_more']); ?>  
             </button>
             </div>
         </div>

@@ -69,12 +69,29 @@ class TRAD_Fancy_Card extends Widget_Base {
         );
 
         $this->add_control(
+            'show_button_fancy_card',
+            [
+                'label'        => __('Show Button', 'turbo-addons-elementor-pro'),
+                'type'         => \Elementor\Controls_Manager::SWITCHER,
+                'label_on'     => __('Yes', 'turbo-addons-elementor-pro'),
+                'label_off'    => __('No', 'turbo-addons-elementor-pro'),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+                
+            ]
+        );
+
+
+        $this->add_control(
             'button_text',
             [
                 'label' => esc_html__( 'Button Text', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::TEXT,
                 'default' => esc_html__( 'Click Here', 'turbo-addons-elementor' ),
                 'placeholder' => esc_html__( 'Type your button text here', 'turbo-addons-elementor' ),
+                'condition'   => [
+					'show_button_fancy_card' => 'yes',
+				],
             ]
         );
 
@@ -86,8 +103,13 @@ class TRAD_Fancy_Card extends Widget_Base {
                 'default' => [
                     'url' => '#',
                 ],
+                'condition'   => [
+					'show_button_fancy_card' => 'yes',
+				],
             ]
         );
+
+        
 
         $this->end_controls_section();
 
@@ -245,7 +267,7 @@ class TRAD_Fancy_Card extends Widget_Base {
         );
 
         $this->add_control(
-            'imamge_content_alignment',
+            'imamge_alignment',
             [
                 'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::CHOOSE,
@@ -289,6 +311,57 @@ class TRAD_Fancy_Card extends Widget_Base {
                 ],
             ]
         );
+        // Button Border Style Control
+		$this->add_responsive_control(
+			'trad_fancy_card_image_border',
+			[
+				'label'   => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => [
+					'solid'  => esc_html__( 'Solid', 'turbo-addons-elementor' ),
+					'dashed' => esc_html__( 'Dashed', 'turbo-addons-elementor' ),
+					'dotted' => esc_html__( 'Dotted', 'turbo-addons-elementor' ),
+					'double' => esc_html__( 'Double', 'turbo-addons-elementor' ),
+					'none'   => esc_html__( 'None', 'turbo-addons-elementor' ),
+				],
+				'default' => 'solid',
+				'selectors' => [
+					'{{WRAPPER}} .trad-fancy-card-image img' => 'border-style: {{VALUE}};',
+				],
+			]
+		);
+
+		// Button Border Width Control
+		$this->add_responsive_control(
+			'trad_fancy_card_image_border_width',
+			[
+				'label'   => esc_html__( 'Border Width', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em'],
+				'default'    => [
+					'top'    => '1',
+					'right'  => '1',
+					'bottom' => '1',
+					'left'   => '1',
+					'unit'   => 'px',
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-fancy-card-image img' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_fancy_card_image_border_color',
+			[
+				'label' => esc_html__('Border Color', 'turbo-addons-elementor'),
+				'type'  => Controls_Manager::COLOR,
+				'default' => '#DDDEE0',
+				'selectors' => [
+					'{{WRAPPER}} .trad-fancy-card-image img' => 'border-color: {{VALUE}}',
+				],
+			]
+		);
 
         $this->end_controls_section();
 
@@ -333,7 +406,7 @@ class TRAD_Fancy_Card extends Widget_Base {
                 ],
                 'default' => 'flex-start',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-details-wrapper' => 'align-items: {{VALUE}};',
+                    '{{WRAPPER}} .trad-fancy-card-content' => 'align-items: {{VALUE}};',
                 ],
             ]
         );
@@ -346,17 +419,17 @@ class TRAD_Fancy_Card extends Widget_Base {
                 'size_units' => [ 'px', '%', 'em' ],
                  'range' => [
                     'px' => [
-                        'min' => -40,
-                        'max' => 100,
+                        'min' => 0,
+                        'max' => 50,
                         'step' => 1,
                     ],
                     '%' => [
-                        'min' => -5,
+                        'min' => 0,
                         'max' => 100,
                         'step' => 1,
                     ],
                     'em' => [
-                        'min' => -5,
+                        'min' => 0,
                         'max' => 10,
                         'step' => 0.1,
                     ],
@@ -481,6 +554,9 @@ class TRAD_Fancy_Card extends Widget_Base {
             [
                 'label' => esc_html__( 'Button', 'turbo-addons-elementor' ),
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                'condition'   => [
+					'show_button_fancy_card' => 'yes',
+				],
             ]
         );
 
@@ -540,8 +616,9 @@ class TRAD_Fancy_Card extends Widget_Base {
         $description = isset($settings['description']) ? wp_kses_post($settings['description']) : '';
         $button_url = isset($settings['button_url']['url']) ? esc_url_raw($settings['button_url']['url']) : '';
         $button_text = isset($settings['button_text']) ? sanitize_text_field($settings['button_text']) : '';
+        $show_button = isset($settings['show_button']) ? $settings['show_button'] : 'yes'; // Get the value of the switcher control
+    
         ?>
-
         <div class="trad-fancy-card">
             <div class="trad-fancy-card-image">
                 <?php if ($image_url) : ?>
@@ -551,10 +628,11 @@ class TRAD_Fancy_Card extends Widget_Base {
             <div class="trad-fancy-card-content">
                 <h2 class="trad-fancy-card-title"><?php echo esc_html($title); ?></h2>
                 <span class="trad-fancy-card-description"><?php echo wp_kses_post($description); ?></span>
-                <a class="trad-fancy-card-button" href="<?php echo esc_url($button_url); ?>"><?php echo esc_html($button_text); ?></a>
+                <?php if ('yes' === $show_button) : // Only render the button if the switcher is "yes" ?>
+                    <a class="trad-fancy-card-button" href="<?php echo esc_url($button_url); ?>"><?php echo esc_html($button_text); ?></a>
+                <?php endif; ?>
             </div>
         </div>
-
         <?php
     }
 }

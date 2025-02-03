@@ -1,15 +1,22 @@
-.clearfix {
-    clear: both;
-}
-
 .trad-wrapper-full {
     position: relative;
     max-width: 100%; /* Changed from fixed width to 100% */
     margin: 0 auto;
     background-color: #f1f1f1;
-    padding: 50px 20px; /* Add some padding for better layout on small devices */
+    z-index: 0;
 }
-.trad-cta-wrapper::after{
+.trad-cta-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    text-align: left;
+    padding: 28px;
+    border-radius: 3px;
+    flex-direction: column;
+    justify-content: space-around;
+}
+/* .trad-cta-wrapper::after{
+    content: "";
     position: absolute;
     width:100%;
     height:100% ;
@@ -17,18 +24,7 @@
     top: 10px;
     margin: 0;
     padding: 0;
-}
-
-.trad-cta-wrapper {
-    text-align: left;
-    padding: 28px;
-    border-radius: 3px;
-}
-
-.trad-details-wrapper {
-    float: left;
-    width: 60%;
-}
+} */
 
 .trad-details-wrapper h2 {
     font-weight: 600;
@@ -50,13 +46,9 @@
     padding: 8px 20px;
     color: #ffffff;
 }
-.trad-cta-wrapper {
-    width: 100%;
-    /* flex-direction: column; */
-    display: flex;
-}
+
 /* Tablet view adjustments */
-@media (max-width: 1024px) {
+/* @media (max-width: 1024px) {
     .trad-wrapper-full {
         padding-top: 60px;
         padding-bottom: 60px;
@@ -70,34 +62,24 @@
     .trad-blue-cta-button {
         padding: 8px 20px;
     }
-}
+} */
 
 /* Mobile view adjustments */
-@media (max-width: 767px) {
-    .trad-wrapper-full {
-        padding-top: 50px;
-        padding-bottom: 50px;
-    }
-
+@media only screen and (max-width: 767px) {
     .trad-details-wrapper {
+        float: center;
         width: 100%;
-        text-align: center;
-        float: none;
-        margin-bottom: 20px;
     }
-
-    .trad-details-wrapper h2 {
-        font-size: 22px;
-    }
-
-    .trad-details-wrapper p {
-        font-size: 14px;
-    }
-
-    .trad-blue-cta-button {
-        width: 100%;
-        float: none;
-        padding: 12px 0;
-        font-size: 16px;
-    }
+}
+.trad-wrapper-full::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top:0;
+    z-index: -1;
+}
+.trad-cta-wrapper{
+    z-index: 0;
 }

@@ -1,8 +1,26 @@
+.trad-img-card-wrapper{
+    border-radius: 10px;
+    overflow: hidden;
+}
 .trad-image_icon_card_footer{
-    background:linear-gradient(176deg,#000674, #8802A2);
+    background-color: #FAFAFA;
     margin-top: -4px;
 }
 .trad-image_icon_card_icon-title{
     font-size: 30px;
     font-weight: 600;
 }
+
+.trad-icon-image-card-icons span{
+ width: 100%;
+ height: auto;
+}
+.trad-icon-image-card-icons i, svg{
+    /* width: 100%; */
+    height: auto;
+    border: 1px solid #00000017;
+    background: #ffffff;
+    color: #1D3450;
+    padding: 8px;
+    border-radius: 10px;
+   }

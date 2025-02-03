@@ -3,6 +3,7 @@ use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Plugin;
 use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Typography;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -81,15 +82,24 @@ class TR_Call_To_Action_Widget extends Widget_Base {
 
         //===================================Style section========================================
         //==========================================================================================
+
+        // Background controller//
         $this->start_controls_section(
-            'cta_box_style_section',
+            'cta_box_Background_section',
             [
-                'label' => esc_html__('Box', 'turbo-addons-elementor'),
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
-        );
-
-        // Background color or image controller
+        ); 
+        $this->start_controls_tabs(
+			'background_style_tabs'
+		);
+        $this->start_controls_tab(
+			'style_normal_tab',
+			[
+				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+			]
+		);
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
@@ -99,10 +109,79 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad-wrapper-full',
             ]
         );
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+			'style_hover_tab',
+			[
+				'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+			]
+		);
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'trad_cta_background_hover',
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient', 'video'],
+                'selector' => '{{WRAPPER}} .trad-wrapper-full:hover',
+            ]
+        );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section(); //--------------------------- end background controller
+        
+        $this->start_controls_section(
+            'cta_box_Background_section_overlay',
+            [
+                'label' => esc_html__('Background Overlay', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        ); 
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'trad_cta_background_overlay',
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-wrapper-full::after',
+            ]
+        );
+
+        $this->add_responsive_control(
+			'cta_background_overlay_opacity',
+			[
+				'label' => esc_html__( 'Opacity', 'elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'default' => [
+					'size' => .5,
+				],
+				'range' => [
+					'px' => [
+						'max' => 1,
+						'step' => 0.1,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} > .elementor-element-populated > .trad-wrapper-full::after' => 'opacity: {{SIZE}};',
+				],
+			]
+		);
+
+        $this->end_controls_section(); //--------------------------- end background overlay controller
+
+
+
+        $this->start_controls_section(
+            'cta_box_style_section',
+            [
+                'label' => esc_html__('Box', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        ); 
         $this->add_responsive_control(
             'cta_content_alignment',
             [
-                'label' => esc_html__( 'Content Alignment', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'flex-start' => [
@@ -121,82 +200,43 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                 'default' => 'flex-start',
                 'selectors' => [
                     '{{WRAPPER}} .trad-cta-wrapper' => 'align-items: {{VALUE}};',
+                    '{{WRAPPER}} .trad-details-wrapper' => 'text-align: {{VALUE}};',
                 ],
             ]
         );
 
-        // Background Overlay Controller
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
+        $this->add_responsive_control(
+            'trad_cta_flex_direction',
             [
-                'name' => 'trad_cta_background_overlay',
-                'label' => esc_html__('Background Overlay', 'turbo-addons-elementor'),
-                'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .trad-cta-wrapper::before',
-            ]
-        );
-
-        // Background Overlay Opacity
-        $this->add_control(
-            'trad_cta_background_overlay_opacity',
-            [
-                'label' => esc_html__('Overlay Opacity', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 1,
-                        'step' => 0.1,
+                'label' => esc_html__('Direction', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'row' => [
+                        'title' => esc_html__('Row', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-h-align-left',
+                    ],
+                    'row-reverse' => [
+                        'title' => esc_html__('Row Reverse', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-h-align-right',
+                    ],
+                    'column' => [
+                        'title' => esc_html__('Column', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-v-align-top',
+                    ],
+                    'column-reverse' => [
+                        'title' => esc_html__('Column Reverse', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-v-align-bottom',
                     ],
                 ],
-                'default' => [
-                    'size' => 0.5, // Default opacity
-                ],
+                'default' => 'row', // Default flex direction
                 'selectors' => [
-                    '{{WRAPPER}} .trad-cta-wrapper::before' => 'opacity: {{SIZE}};',
-                ],
-            ]
-        );
-        
-        $this->end_controls_section();
-
-
-        $this->start_controls_section(
-            'style_section',
-            [
-                'label' => esc_html__('Style', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_STYLE,
-            ]
-        );
-
-        $this->add_control(
-            'trad_width',
-            [
-                'label' => esc_html__('Width', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => ['%', 'px', 'vw'],
-                'range' => [
-                    'px' => [
-                        'min' => 100,
-                        'max' => 2000,
-                    ],
-                    '%' => [
-                        'min' => 10,
-                        'max' => 100,
-                    ],
-                ],
-                'default' => [
-                    'unit' => '%',
-                    'size' => 100, // Set the default size to 100
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-wrapper-full' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-cta-wrapper' => 'flex-direction: {{VALUE}};',
                 ],
             ]
         );
 
         $this->add_control(
-            'trad_padding',
+            'trad_cta_padding',
             [
                 'label' => esc_html__('Padding', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::DIMENSIONS,
@@ -214,45 +254,108 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
-        
-
-        // Heading font size controller
-        $this->add_control(
-            'trad_heading_font_size',
+          // Button border style controller
+          $this->add_control(
+            'trad_cta_border_style',
             [
-                'label' => esc_html__('Heading Font Size', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px', 'em', '%'],
-                'range' => [
-                    'px' => [
-                        'min' => 10,
-                        'max' => 100,
-                    ],
-                    'em' => [
-                        'min' => 1,
-                        'max' => 10,
-                    ],
-                    '%' => [
-                        'min' => 10,
-                        'max' => 200,
-                    ],
+                'label' => esc_html__('Border Style', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SELECT,
+                'options' => [
+                    'solid' => esc_html__('Solid', 'turbo-addons-elementor'),
+                    'dashed' => esc_html__('Dashed', 'turbo-addons-elementor'),
+                    'dotted' => esc_html__('Dotted', 'turbo-addons-elementor'),
+                    'double' => esc_html__('Double', 'turbo-addons-elementor'),
+                    'groove' => esc_html__('Groove', 'turbo-addons-elementor'),
+                    'ridge' => esc_html__('Ridge', 'turbo-addons-elementor'),
+                    'inset' => esc_html__('Inset', 'turbo-addons-elementor'),
+                    'outset' => esc_html__('Outset', 'turbo-addons-elementor'),
+                    'none' => esc_html__('None', 'turbo-addons-elementor'),
                 ],
+                'default' => 'solid',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-details-wrapper h2' => 'font-size: {{SIZE}}{{UNIT}};',
-                ],
-                'default' => [
-                    'size' => 28,
-                    'unit' => 'px',
+                    '{{WRAPPER}} .trad-wrapper-full' => 'border-style: {{VALUE}};'
                 ],
             ]
         );
 
-
-        // Heading color controller
         $this->add_control(
-            'trad_heading_color',
+            'trad_cta_border',
             [
-                'label' => esc_html__('Heading Color', 'turbo-addons-elementor'),
+                'label' => esc_html__('Border Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#D1D1D1',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-wrapper-full' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        // Button border controller
+        $this->add_control(
+            'trad_cta_border_width',
+            [
+                'label' => esc_html__('Border Width', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'default' => [
+                    'top' => '1',
+                    'right' => '1',
+                    'bottom' => '1',
+                    'left' => '1',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-wrapper-full' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        // Button border radius controller
+        $this->add_control(
+            'trad_cta_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'default' => [
+                    'top' => '5',
+                    'right' => '5',
+                    'bottom' => '5',
+                    'left' => '5',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-wrapper-full' => 'border-top-left-radius: {{TOP}}{{UNIT}}; border-top-right-radius: {{RIGHT}}{{UNIT}}; border-bottom-left-radius: {{BOTTOM}}{{UNIT}}; border-bottom-right-radius: {{LEFT}}{{UNIT}};',
+                ],
+                
+            ]
+        );
+       
+        $this->end_controls_section();
+
+        // --------------content section-------------------
+        $this->start_controls_section(
+            'cta_content_section',
+            [
+                'label' => esc_html__('Content', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        // Heading controller
+        $this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name' => 'cta_title_typography',
+				'label' => __('Title Typography', 'turbo-addons-elementor'),
+				'selector' => '{{WRAPPER}} .trad-details-wrapper h2',
+			]
+		);
+
+        $this->add_control(
+            'trad_cta_heading_color',
+            [
+                'label' => esc_html__('Title Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-details-wrapper h2' => 'color: {{VALUE}};',
@@ -260,50 +363,29 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
-         // Paragraph font size controller
-         $this->add_control(
-            'trad_paragraph_font_size',
-            [
-                'label' => esc_html__('Paragraph Font Size', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px', 'em', '%'],
-                'range' => [
-                    'px' => [
-                        'min' => 10,
-                        'max' => 100,
-                    ],
-                    'em' => [
-                        'min' => 1,
-                        'max' => 10,
-                    ],
-                    '%' => [
-                        'min' => 10,
-                        'max' => 200,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-details-wrapper p' => 'font-size: {{SIZE}}{{UNIT}};',
-                ],
-                'default' => [
-                    'size' => 16,
-                    'unit' => 'px',
-                ],
-            ]
-        );       
-
-        // Paragraph color controller
+        // Paragraph controller
+        $this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name' => 'cta_paragraph_typography',
+				'label' => __('Paragraph Typography', 'turbo-addons-elementor'),
+				'selector' => '{{WRAPPER}} .trad-cta-description',
+			]
+		);
         $this->add_control(
-            'trad_paragraph_color',
+            'cta_trad_paragraph_color',
             [
                 'label' => esc_html__('Paragraph Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-details-wrapper p' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-cta-description' => 'color: {{VALUE}};',
                 ],
             ]
         );
 
         $this->end_controls_section();
+
+
 
         $this->start_controls_section(
             'button_section',
@@ -448,17 +530,16 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         <div class="trad-wrapper-full">
             <div class="trad-cta-wrapper">
                 <div class="trad-details-wrapper">
-                    <h2 style="font-size: <?php echo esc_attr($settings['trad_heading_font_size']['unit']); ?>;">
+                    <h2>
                         <?php echo esc_html($settings['trad_heading']); ?>
                     </h2>
-                    <span style="font-size: <?php echo esc_attr($settings['trad_paragraph_font_size']['unit']); ?>;">
+                    <span class="trad-cta-description">
                         <?php echo wp_kses_post($settings['trad_paragraph']); ?>
                     </span>
                 </div>
                 <a class="trad-blue-cta-button" href="<?php echo esc_url($settings['trad_button_url']['url']); ?>">
                     <?php echo esc_html($settings['trad_button_text']); ?>
                 </a>
-                <div class="clearfix"></div>
             </div>
         </div>
         <?php
