@@ -71,10 +71,10 @@ class TRAD_Fancy_Card extends Widget_Base {
         $this->add_control(
             'show_button_fancy_card',
             [
-                'label'        => __('Show Button', 'turbo-addons-elementor-pro'),
+                'label'        => __('Show Button', 'turbo-addons-elementor'),
                 'type'         => \Elementor\Controls_Manager::SWITCHER,
-                'label_on'     => __('Yes', 'turbo-addons-elementor-pro'),
-                'label_off'    => __('No', 'turbo-addons-elementor-pro'),
+                'label_on'     => __('Yes', 'turbo-addons-elementor'),
+                'label_off'    => __('No', 'turbo-addons-elementor'),
                 'return_value' => 'yes',
                 'default'      => 'yes',
                 

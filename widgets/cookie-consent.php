@@ -902,7 +902,8 @@ class Trad_Cookie_Consent extends Widget_Base {
             ],
             'cookie'   => [
                 'name'       => 'trad_cookie_widget',
-                'domain'     => $_SERVER['HTTP_HOST'],
+                // 'domain'     => $_SERVER['HTTP_HOST'],
+                'domain' => esc_url_raw( wp_unslash( isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '' ) ),
                 'expiryDays' => esc_attr($settings['trad_cookie_expiry_days']['size'])
             ]
         ]));
@@ -925,7 +926,7 @@ class Trad_Cookie_Consent extends Widget_Base {
                 </div>
             </div>
         <?php else : ?>
-            <div <?php echo $this->get_render_attribute_string('cookie-consent'); ?>></div>
+            <div <?php echo wp_kses_post( $this->get_render_attribute_string('cookie-consent') ); ?>></div>
         <?php endif;
     }
 }

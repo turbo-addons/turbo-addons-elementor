@@ -398,7 +398,7 @@ class TRAD_Info_Box extends Widget_Base {
         $this->add_group_control(Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'icon_box_shadow',
-                'label' => esc_html__('Box Shadow', 'infoboxturbo-addons-elementor'),
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
                 'selector' => '{{WRAPPER}} .info-box-icon-box',
             ]
         );
@@ -461,7 +461,7 @@ class TRAD_Info_Box extends Widget_Base {
         $this->add_group_control(Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'icon_box_shadow_hover',
-                'label' => esc_html__('Box Shadow', 'infoboxturbo-addons-elementor'),
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
                 'selector' => '{{WRAPPER}} .trad-info-box:hover .info-box-icon-box',
             ]
         );
@@ -688,7 +688,7 @@ class TRAD_Info_Box extends Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'button_box_shadow',
-                'label' => esc_html__('Box Shadow', 'infoboxturbo-addons-elementor'),
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
                 'selector' => '{{WRAPPER}} .trad--button',
             ]
         );

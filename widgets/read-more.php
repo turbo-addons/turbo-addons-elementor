@@ -641,8 +641,8 @@ class TRAD_Read_More extends Widget_Base {
         $default_word_count = $settings['default_word_count'];
         $short_description = implode(' ', array_slice($words, 0, $default_word_count));
 
-        $data_full = strip_tags($description);
-        $short_full = strip_tags($short_description);
+        $data_full = wp_strip_all_tags($description);
+        $short_full = wp_strip_all_tags($short_description);
         ?>
         <div class="trad-read-more-widget">
 
@@ -672,14 +672,14 @@ class TRAD_Read_More extends Widget_Base {
             // Display the selected image
             if (!empty($image_url)) : ?>
                 <div class="trad-read-more-image">
-                    <img src="<?php echo $image_url; ?>" alt="<?php echo esc_attr($settings['heading']); ?>">
+                    <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($settings['heading']); ?>">
                 </div>
             <?php endif; ?>
 
             <h2 class="trad-read-more-heading"><?php echo esc_html($settings['heading']); ?></h2>
 
             <div class="trad-read-more-description-wrapper">
-            <div class="trad-read-more-description" data-full-text="<?php echo esc_html__($data_full); ?>" data-short-text="<?php echo esc_html__($short_full); ?>">
+            <div class="trad-read-more-description" data-full-text="<?php echo esc_attr($data_full); ?>" data-short-text="<?php echo esc_attr($short_full); ?>">
                     <?php echo wp_kses_post($short_description); ?>
             </div>
             <button class="trad-read-more-button" 

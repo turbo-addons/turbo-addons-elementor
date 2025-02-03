@@ -150,7 +150,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         $this->add_responsive_control(
 			'cta_background_overlay_opacity',
 			[
-				'label' => esc_html__( 'Opacity', 'elementor' ),
+				'label' => esc_html__( 'Opacity', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::SLIDER,
 				'default' => [
 					'size' => .5,
