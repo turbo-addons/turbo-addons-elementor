@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  *
- * Enteraddons elementor Image icon Card widget.
+ * turbo addons elementor Image icon Card widget.
  *
  * @since 1.0
  */
@@ -44,7 +44,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
 
         // ----------------------------------------  Image Icon Card content ------------------------------
         $this->start_controls_section(
-            'enteraddons_image_icon_card_content_settings',
+            'trad_image_icon_card_content_settings',
             [
                 'label' => esc_html__( 'Image Icon Card Content', 'turbo-addons-elementor' ),
             ]
@@ -145,7 +145,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
 
          //-------------------------------Style tab----------------------
         $this->start_controls_section(
-            'enteraddons_wrapper_style_settings', [
+            'trad_wrapper_style_settings', [
                 'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
@@ -428,7 +428,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
         //-----------------Image icon Card Image Style ------------------------------
 
         $this->start_controls_section(
-            'enteraddons_icon_card_image_style', [
+            'trad_icon_card_image_style', [
                 'label' => esc_html__( 'Image', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
@@ -556,7 +556,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
 
         //------------------------------------------------- Title Style ------------------------------
         $this->start_controls_section(
-            'enteraddons_trad-image_icon_card_title_style', [
+            'trad-image_icon_card_title_style', [
                 'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
@@ -690,7 +690,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
 
          //------------------------------ Image Icon Card Icon Wrapper Style ------------------------------
          $this->start_controls_section(
-            'enteraddons_image_icon_card_icon_style', [
+            'trad_image_icon_card_icon_style', [
                 'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
@@ -928,7 +928,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
                        echo'<a href="'.esc_url( $settings['icon_link']['url'] ).'" target="'.esc_attr( $target ).'">';
                     }
        
-                    echo '<div class="trad-icon-image-card-icons ea-' . esc_attr($settings['image_icon_card_icon_position']) . '">';
+                    echo '<div class="trad-icon-image-card-icons' . esc_attr($settings['image_icon_card_icon_position']) . '">';
                     if (!empty($settings['image_icon_card_icon'])) {
                         echo '<span>';
                         \Elementor\Icons_Manager::render_icon($settings['image_icon_card_icon'], ['aria-hidden' => 'true']);
@@ -946,10 +946,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
 		<?php
 
     }
-    
-    public function get_style_depends() {
-        return [ 'enteraddons-global-style'];
-    }
+
 
 }
 

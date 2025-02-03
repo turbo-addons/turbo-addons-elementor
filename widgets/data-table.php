@@ -1409,7 +1409,7 @@ class Trad_Data_Table extends Widget_Base {
                                                 echo "</div>";
                                             }
                                             else {
-                                                echo '<img src="'.esc_url( $item['trad_tbody_image']['url'] ).'" class="ea-table-image" alt="'.esc_attr( $altText ).'">';
+                                                echo '<img src="'.esc_url( $item['trad_tbody_image']['url'] ).'" class="trad-table-image" alt="'.esc_attr( $altText ).'">';
                                             }
                                         }   
                                         echo  esc_html( $item['trad_content_title']);

@@ -15,8 +15,7 @@
  width: 100%;
  height: auto;
 }
-.trad-icon-image-card-icons i, svg{
-    /* width: 100%; */
+.trad-icon-image-card-icons i{
     height: auto;
     border: 1px solid #00000017;
     background: #ffffff;

@@ -188,7 +188,7 @@
     margin-left: 20px;
   }
   .trad-hamburger-main-wrapper ul.trad-nav-menu-items ul li a:before,
-  .trad-hamburger-main-wrapper ul.ea-nav ul li a:after {
+  .trad-hamburger-main-wrapper ul.trad-nav ul li a:after {
     display: none;
   }
   .trad-hamburger-main-wrapper ul.trad-nav-menu-items ul li {
