@@ -43,7 +43,7 @@ class TRAD_Fancy_Card extends Widget_Base {
                 'label' => esc_html__( 'Image', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => Utils::get_placeholder_image_src(),
+                    'url' => trad_get_placeholder_image(),
                 ],
             ]
         );
