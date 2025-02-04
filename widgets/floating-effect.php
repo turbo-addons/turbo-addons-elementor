@@ -1,6 +1,9 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
+
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -222,29 +225,59 @@ class TRAD_Image_Floating_Effect extends Widget_Base {
         ]
          );
 
-      $this->add_control(
-        'icon_size',
-        [
-            'label' => esc_html__('Width', 'turbo-addons-elementor'),
-            'type' => Controls_Manager::SLIDER,
-            'range' => [
-                'px' => [
-                    'min' => 10,
-                    'max' => 300,
+     $this->add_control(
+        'image_width',
+         [
+            'label' => esc_html__( 'Width', 'turbo-addons-elementor' ),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'em', '%'],
+			    'range'      => [
+					'px' => [
+						'min' => 10,
+						'max' => 1920,
+					],
+					'em' => [
+						'min' => 1,
+						'max' => 10,
+					],
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'default'    => [
+					'unit' => '%',
+					'size' => 100,
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-floating-image img' => 'width: {{SIZE}}{{UNIT}};',
                 ],
-            ],
+            ]
+        );
 
-            'default' => [
-                    'size' => 64,
-                    'unit' => 'px',
-                ],
-            
-            'selectors' => [
-                '{{WRAPPER}} .trad-infobox-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
-                '{{WRAPPER}} .trad-infobox-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
+        $this->add_group_control(Group_Control_Border::get_type(), [
+            'name' => 'floating_image_border',
+            'label' => esc_html__('Border', 'turbo-addons-elementor'),
+            'selector' => '{{WRAPPER}} .trad-floating-image img',
+        ]);
+
+        $this->add_responsive_control('box_border_radius', [
+            'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+            'type' => Controls_Manager::SLIDER,
+            'size_units' => ['px', '%'],
+            'range' => [
+                'px' => ['min' => 0, 'max' => 300],
+                '%' => ['min' => 0, 'max' => 100],
             ],
-        ]
-    );
+            'default' => ['unit' => 'px', 'size' => 10],
+            'selectors' => ['{{WRAPPER}} .trad-floating-image img' => 'border-radius: {{SIZE}}{{UNIT}};'],
+        ]);
+    
+        $this->add_group_control(Group_Control_Box_Shadow::get_type(), [
+            'name' => 'floating_box_shadow',
+            'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+            'selector' => '{{WRAPPER}} .trad-floating-image img',
+        ]);
 
     $this->end_controls_section();
 
