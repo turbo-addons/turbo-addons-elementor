@@ -142,9 +142,9 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 ## Changelog
 ### Version 1.6.6
 
-   1. Added 2 free widgets
-   2. Added 1 pro widgets
-   3. Update UI
+   1. Added 2 free widgets (Image Flip Book, cookie-consent)
+   2. Update UI
+   3. Updated widgets features (Image icon card, icon card, header, testimonial etc)
 
 ### Version 1.6.5
 
