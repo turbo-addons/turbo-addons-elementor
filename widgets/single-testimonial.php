@@ -114,7 +114,7 @@ class Trad_Single_Testimonial extends Widget_Base {
                     'active' => true,
                 ],
                 'default' => [
-                    'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    'url' => trad_get_placeholder_image(),
                 ],
             ]
         );

@@ -1,6 +1,9 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
+
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -26,6 +29,9 @@ class TRAD_Image_Floating_Effect extends Widget_Base {
 
     public function _register_controls() {
 
+      // ==================================== start Content sections =================
+      //================================================================================
+
         // Image Control
         $this->start_controls_section(
             'image_section',
@@ -41,14 +47,12 @@ class TRAD_Image_Floating_Effect extends Widget_Base {
                 'label' => esc_html__( 'Choose Image', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    'url' => trad_get_placeholder_image(),
                 ],
             ]
         );
-
         $this->end_controls_section();
 
-        // Animation Controls
         $this->start_controls_section(
             'animation_section',
             [
@@ -58,6 +62,7 @@ class TRAD_Image_Floating_Effect extends Widget_Base {
         );
 
         // Animation Type: Y Movement, X Movement, Rotate, 360 Rotation
+
         $this->add_control(
             'animation_type',
             [
@@ -208,6 +213,74 @@ class TRAD_Image_Floating_Effect extends Widget_Base {
         );
 
         $this->end_controls_section();
+
+    // ===================================style sections =================
+      //================================================================================
+
+      $this->start_controls_section(
+        'image_animation_style_section',
+        [
+            'label' => esc_html__( 'Style', 'turbo-addons-elementor' ),
+            'tab' => Controls_Manager::TAB_STYLE,
+        ]
+         );
+
+     $this->add_control(
+        'image_width',
+         [
+            'label' => esc_html__( 'Width', 'turbo-addons-elementor' ),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'em', '%'],
+			    'range'      => [
+					'px' => [
+						'min' => 10,
+						'max' => 1920,
+					],
+					'em' => [
+						'min' => 1,
+						'max' => 10,
+					],
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'default'    => [
+					'unit' => '%',
+					'size' => 100,
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-floating-image img' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(Group_Control_Border::get_type(), [
+            'name' => 'floating_image_border',
+            'label' => esc_html__('Border', 'turbo-addons-elementor'),
+            'selector' => '{{WRAPPER}} .trad-floating-image img',
+        ]);
+
+        $this->add_responsive_control('box_border_radius', [
+            'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+            'type' => Controls_Manager::SLIDER,
+            'size_units' => ['px', '%'],
+            'range' => [
+                'px' => ['min' => 0, 'max' => 300],
+                '%' => ['min' => 0, 'max' => 100],
+            ],
+            'default' => ['unit' => 'px', 'size' => 10],
+            'selectors' => ['{{WRAPPER}} .trad-floating-image img' => 'border-radius: {{SIZE}}{{UNIT}};'],
+        ]);
+    
+        $this->add_group_control(Group_Control_Box_Shadow::get_type(), [
+            'name' => 'floating_box_shadow',
+            'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+            'selector' => '{{WRAPPER}} .trad-floating-image img',
+        ]);
+
+    $this->end_controls_section();
+
     }
 
     protected function render() {
@@ -237,8 +310,8 @@ class TRAD_Image_Floating_Effect extends Widget_Base {
         }
 
         ?>
-        <div class="trad-floating-image <?php echo esc_attr( $animation_class ); ?>" style="--animation-speed: <?php echo esc_attr( $speed ); ?>s; --movement-range: <?php echo esc_attr( $movement_range ); ?>px;">
-            <img src="<?php echo esc_url( $image ); ?>" alt="<?php esc_attr_e( 'Floating Image', 'turbo-addons-elementor' ); ?>" />
+        <div class="trad-floating-image <?php echo esc_attr( $animation_class ); ?>" style="--animation-speed: <?php echo esc_attr( $speed ); ?>s; --movement-range: <?php echo esc_attr( $movement_range ); ?>px;">      
+        <img src="<?php echo esc_url( $image ); ?>" alt="<?php esc_attr_e( 'Floating Image', 'turbo-addons-elementor' ); ?>" />
         </div>
         <?php
     }

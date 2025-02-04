@@ -109,7 +109,7 @@ class Trad_Debit_Card extends Widget_Base {
                 'label' => esc_html__( 'Upload Logo', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    'url' => trad_get_placeholder_image(),
                 ],
                 'description' => esc_html__( 'Upload or select a logo image for the card.', 'turbo-addons-elementor' ),
             ]

@@ -336,3 +336,12 @@ function trad_enqueue_scripts_styles() {
     wp_enqueue_script( 'trad-cookieconsent-js', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/cookieconsent/cookieconsent.min.js',[], '3.1.1', true );
     wp_enqueue_script( 'trad-cookie-consent-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/cookie-consent.js',['jquery', 'trad-cookieconsent-js'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 }
+
+
+  //----------------------------------------------------------- placeholder image functions--------------------------///
+ 
+  function trad_get_placeholder_image() {
+    $placeHolderImg = TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/tard-default-image.png';
+    // return '<img decoding="async" src="' . esc_url($placeHolderImg) . '" alt="Placeholder Image">';
+    return $placeHolderImg;
+    }

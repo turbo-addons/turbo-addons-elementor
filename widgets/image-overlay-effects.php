@@ -55,7 +55,7 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 'label' => esc_html__( 'Image', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => Utils::get_placeholder_image_src(),
+                    'url' => trad_get_placeholder_image(),
                 ],
             ]
         );

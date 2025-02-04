@@ -60,7 +60,9 @@ class TRAD_Icon_Card extends Widget_Base {
         $this->add_control('card-image', [
             'label' => esc_html__('Upload Image', 'turbo-addons-elementor'),
             'type' => Controls_Manager::MEDIA,
-            'default' => ['url' => Utils::get_placeholder_image_src()],
+            'default' => [
+                'url' => \trad_get_placeholder_image(),
+            ],
             'condition' => ['icon_type' => 'image'],
         ]);
     
