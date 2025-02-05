@@ -140,6 +140,14 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version upcoming
+
+   1.
+   2.
+   3. 
+
+
 ### Version 1.6.6
 
    1. Added 2 free widgets (Image Flip Book, cookie-consent)

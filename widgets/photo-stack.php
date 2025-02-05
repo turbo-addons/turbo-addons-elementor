@@ -45,7 +45,7 @@ class Trad_Photo_Stack extends Widget_Base {
                 'label'   => esc_html__('Image', 'turbo-addons-elementor'),
                 'type'    => Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    'url' => trad_get_placeholder_image(),
                 ],
                 'dynamic' => [
                     'active' => true,
@@ -201,7 +201,7 @@ class Trad_Photo_Stack extends Widget_Base {
                 'default'     => [
                     [
                         'image' => [
-                            'url' => \Elementor\Utils::get_placeholder_image_src(),
+                            'url' => trad_get_placeholder_image(),
                         ],
 
                         'image_width' => [
@@ -219,7 +219,7 @@ class Trad_Photo_Stack extends Widget_Base {
                     ],
                     [
                         'image'=> [
-                            'url' => \Elementor\Utils::get_placeholder_image_src(),
+                            'url' => trad_get_placeholder_image(),
                         ],
                         
                         'image_width' => [
@@ -237,7 +237,7 @@ class Trad_Photo_Stack extends Widget_Base {
                     ],
                     [
                         'image' => [
-                            'url' => \Elementor\Utils::get_placeholder_image_src(),
+                            'url' => trad_get_placeholder_image(),
                         ],
                         
                         'image_width' => [

@@ -71,7 +71,7 @@ class TRAD_Read_More extends Widget_Base {
                     'active' => true,
                 ],
                 'default' => [
-                    'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    'url' => trad_get_placeholder_image(),
                 ],
                 'condition' => [
                     'show_image' => 'yes', // Show heading only if the switcher is enabled
