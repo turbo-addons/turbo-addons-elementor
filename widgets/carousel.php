@@ -56,11 +56,11 @@ class Turbo_Carousel_Widget extends Widget_Base {
                     ],
                     [
                         'breakpoint' => '1024',
-                        'items' => 1,
+                        'items' => 2,
                     ],
                     [
                         'breakpoint' => '1366',
-                        'items' => 1,
+                        'items' => 2,
                     ],
                 ],
                 'fields' => [
@@ -114,10 +114,13 @@ class Turbo_Carousel_Widget extends Widget_Base {
                 'fields' => $repeater->get_controls(),
                 'default' => [
                     [
-                        'carousel_image' => Utils::get_placeholder_image_src(),
+                        'carousel_image' => trad_get_placeholder_image(),
                     ],
                     [
-                        'carousel_image' => Utils::get_placeholder_image_src(),
+                        'carousel_image' => trad_get_placeholder_image(),
+                    ],
+                    [
+                        'carousel_image' => trad_get_placeholder_image(),
                     ],
                 ],
                 'title_field' => '{{{ carousel_image.url }}}',
@@ -456,7 +459,7 @@ class Turbo_Carousel_Widget extends Widget_Base {
                 ],
                 'default' => [
                     'unit' => '%',
-                    'size' => 34,
+                    'size' => 50,
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-container-wrapper .owl-nav button' => 'top: {{SIZE}}{{UNIT}};',
@@ -491,8 +494,8 @@ class Turbo_Carousel_Widget extends Widget_Base {
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px', 'em', '%'],
                 'default' => [
-                    'unit' => 'px',
-                    'size' => -7, // Default value
+                    'unit' => '%',
+                    'size' => 100, // Default value
                 ],
                 'range' => [
                     'px' => [
