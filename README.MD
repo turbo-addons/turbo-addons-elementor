@@ -38,7 +38,7 @@ Turbo Addons includes **64(more are coming) highly customizable widgets** for El
     <li><a target="_blank" href="https://turbo-addons.com/top-bar/"><strong>Top Bar –</strong></a> Easily add a sticky top information bar with customizable content, links, and buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/call-to-action/"><strong>Call To Action –</strong></a> Create compelling call-to-action boxes that drive user engagement.</li>
     <li><a target="_blank" href="https://turbo-addons.com/team-slider/"><strong>Team Slider –</strong></a> Introduce your team members with an attractive slider layout, including social media profiles.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/turbo-carousel/"><strong>Turbo Carousel –</strong></a> Create responsive and highly customizable carousels for your images or content.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/turbo-carousel/"><strong>Image Carousel –</strong></a> Create responsive and highly customizable carousels for your images or content.</li>
     <li><a target="_blank" href="https://turbo-addons.com/review-star/"><strong>Review Star –</strong></a> Showcase ratings and reviews using customizable stars.</li>
     <li><a target="_blank" href="https://turbo-addons.com/turbo-timer/"><strong>Count Down Timer –</strong></a> Use timers for promotions, events, and countdowns on your site.</li>
     <li><a target="_blank" href="https://turbo-addons.com/pricing-table/"><strong>Pricing Table –</strong></a> Create attractive pricing tables with monthly/yearly toggle switches and highlighted popular plans.</li>

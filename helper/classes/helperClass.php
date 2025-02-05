@@ -81,7 +81,7 @@ class Helper {
             'dual-header'              => 'Dual Header',
             'info-box'                 => 'Info Box',
             'business-hour'            => 'Business Hour',
-            'carousel'                 => 'Carousel',
+            'carousel'                 => 'Image Carousel',
             'call-to-action'           => 'Call To Action',
             'accordion'                => 'Accordion',
             'tooltip'                  => 'Turbo Tooltip',
