@@ -468,7 +468,7 @@ class Turbo_Carousel_Widget extends Widget_Base {
         ); 
 
         $this->add_control(
-            'nav_display',
+            'trad_nav_display',
             [
                 'label' => esc_html__('Show Navigation', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SWITCHER,
@@ -576,7 +576,7 @@ class Turbo_Carousel_Widget extends Widget_Base {
         );
 
         $this->add_control(
-            'dots_display',
+            'trad_dots_display',
             [
                 'label' => esc_html__('Show Dots', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SWITCHER,
@@ -696,8 +696,8 @@ class Turbo_Carousel_Widget extends Widget_Base {
                             autoHeight: true,
                             autoplayTimeout: 7000,
                             smartSpeed: 800,
-                            nav: <?php echo ($settings['nav_display'] === 'yes') ? 'true' : 'false'; ?>,
-                            dots: <?php echo ($settings['dots_display'] === 'yes') ? 'true' : 'false'; ?>,
+                            nav: <?php echo ($settings['trad_nav_display'] === 'yes') ? 'true' : 'false'; ?>,
+                            dots: <?php echo ($settings['trad_dots_display'] === 'yes') ? 'true' : 'false'; ?>,
                             navText: [
                                 '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg>',
                                 '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>'],
