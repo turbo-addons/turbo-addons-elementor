@@ -27,7 +27,7 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 				'remote_site' => 'http://localhost/library-management-system/',
 				'remote_page_site' => 'http://localhost/library-management-system/',
 				'widget' => 'ta-items',
-				'mgaddon_import_data' => 'ta-widget'
+				'trad_turbo_import_data' => 'ta-widget'
 			);
 			// Anik Icon Show ...........................................................................................................................................................
 			add_action('elementor/editor/before_enqueue_scripts', array($this, 'editor_script'));
@@ -199,8 +199,8 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 						echo '</ul></div></div>';
 					}
 				} else {
-					$mgnot_template_found = esc_html__('No template found', 'magical-addons-for-elementor');
-					echo '<h3 class="no-found">' . esc_html($mgnot_template_found) . '</h3>';
+					$trad_turbo_template_found = esc_html__('No template found', 'turbo-addons-elementor');
+					echo '<h3 class="no-found">' . esc_html($trad_turbo_template_found) . '</h3>';
 				}
 				die();
 			}

@@ -38,26 +38,26 @@ if (did_action('elementor/loaded')) {
 		public function xl_tab_import_data()
 		{
 			if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'trad_turbo_lib_nonce')) {
-				wp_send_json_error(array('error' => __('Invalid nonce. You are not allowed to perform this action.', 'magical-addons-for-elementor')), 403);
+				wp_send_json_error(array('error' => __('Invalid nonce. You are not allowed to perform this action.', 'turbo-addons-elementor')), 403);
 				wp_die();
 			}
 			///anik..................................need tochange with live url.............................................
 			$id = isset($_POST['id']) ? sanitize_text_field($_POST['id']) : '';
 			$remote = isset($_POST['parent_site']) ? 'http://localhost/library-management-system/' : '';
-			$end_point = \TRAD_Turbo_Template_Library::$plugin_data["mgaddon_import_data"];
+			$end_point = \TRAD_Turbo_Template_Library::$plugin_data["trad_turbo_import_data"];
 
 			$url = esc_url_raw($remote . 'api/ta/v1/' . $end_point . '/?id=' . urlencode($id));
 			$response = wp_safe_remote_get($url, ['timeout' => 120]);
 
 			if (is_wp_error($response)) {
-				wp_send_json_error(array('message' => __('Failed to fetch data', 'magical-addons-for-elementor')));
+				wp_send_json_error(array('message' => __('Failed to fetch data', 'turbo-addons-elementor')));
 				wp_die();
 			}
 
 			$data = json_decode(wp_remote_retrieve_body($response), true);
 
 			if (!isset($data['content'])) {
-				wp_send_json_error(array('message' => __('Invalid data received', 'magical-addons-for-elementor')));
+				wp_send_json_error(array('message' => __('Invalid data received', 'turbo-addons-elementor')));
 				wp_die();
 			}
 
