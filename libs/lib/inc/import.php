@@ -12,7 +12,7 @@ if (did_action('elementor/loaded')) {
 		public function __construct()
 		{
 			parent::__construct();
-			add_action('wp_ajax_magical_addon_import_template', array($this, 'xl_tab_import_data'));
+			add_action('wp_ajax_trad_turbo_addon_import_template', array($this, 'xl_tab_import_data'));
 		}
 
 		public function get_id() {}
@@ -37,7 +37,7 @@ if (did_action('elementor/loaded')) {
 
 		public function xl_tab_import_data()
 		{
-			if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'mg_nonce')) {
+			if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'trad_turbo_lib_nonce')) {
 				wp_send_json_error(array('error' => __('Invalid nonce. You are not allowed to perform this action.', 'magical-addons-for-elementor')), 403);
 				wp_die();
 			}

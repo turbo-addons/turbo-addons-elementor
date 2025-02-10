@@ -23,7 +23,7 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 
 			self::$plugin_data = array(
 				'root_file' =>  __FILE__,
-				'pro-link' => 'https://magic.wpcolors.net/pricing-plan/#mgpricing',
+				'pro-link' => 'https://turbo-addons.com/turbo-addons-pricing/',
 				'remote_site' => 'http://localhost/library-management-system/',
 				'remote_page_site' => 'http://localhost/library-management-system/',
 				'widget' => 'ta-items',
@@ -32,9 +32,9 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 			// Anik Icon Show ...........................................................................................................................................................
 			add_action('elementor/editor/before_enqueue_scripts', array($this, 'editor_script'));
 			// Anik Load 
-			add_action('wp_ajax_process_ajax', array($this, 'ajax_data'));
+			add_action('wp_ajax_trad_turbo_addon_process_ajax', array($this, 'ajax_data'));
 
-			add_action('wp_ajax_xl_tab_reload_template', array($this, 'reload_library'));
+			add_action('wp_ajax_trad_turbo_addon_xl_tab_reload_template', array($this, 'reload_library'));
 		}
 
 		public function __clone()
@@ -58,13 +58,13 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 		public function editor_script()
 		{
 
-			wp_enqueue_script('mg-elibrary',  plugins_url('/assets/js/elementor-manage-library.js', __FILE__), ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true);
-			wp_localize_script('mg-elibrary', 'mg_lib_params', [
+			wp_enqueue_script('trad-template-library-script',  plugins_url('/assets/js/elementor-manage-library.js', __FILE__), ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true);
+			wp_localize_script('trad-template-library-script', 'trad_turbo_lib_params', [
 				'site' => site_url(),
-				'nonce' => wp_create_nonce('mg_nonce'),
+				'nonce' => wp_create_nonce('trad_turbo_lib_nonce'),
 			]);
 			wp_enqueue_script('masonry');
-			wp_enqueue_style('mgaddon_lib',  plugins_url('/assets/css/style.css', __FILE__));
+			wp_enqueue_style('trad-template-library-style',  plugins_url('/assets/css/style.css', __FILE__));
 		}
 
 		function reload_library()
@@ -160,14 +160,13 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 				if (count($paged_products)) {
 					
 					foreach ($paged_products as $product) {
-						$pro = $product['pro'] ? '<span class="pro">pro</span>' : '';
+						$template_type = $product['pro'] == 'on' ? '<span class="pro">pro</span>' : '<span class="free">free</span>';
 						
 						$parent_site = substr($product['thumb'], 0, strpos($product['thumb'], 'wp-content'));
 						// var_dump($parent_site);
-						if ($product['pro'] && !class_exists('magicalAddonsProMain')) {
+						if ($product['pro'] == 'on' && !class_exists('TRAD_Turbo_Addons_Pro')) {
 
-							// $btn = '<a target="_blank" href="' . self::$plugin_data['pro-link'] . '" class="buy-tmpl"><i class="eicon-external-link-square"></i> Buy pro</a>';
-							$btn = '<a href="#" data-parentsite="' . $parent_site . '" data-id="' . $product['id'] . '" class="insert-tmpl"><i class="eicon-file-download"></i> Insert</a>';
+							$btn = '<a target="_blank" href="' . self::$plugin_data['pro-link'] . '" class="buy-tmpl"><i class="eicon-external-link-square"></i> Buy pro</a>';
 
 						} else {
 							$btn = '<a href="#" data-parentsite="' . $parent_site . '" data-id="' . $product['id'] . '" class="insert-tmpl"><i class="eicon-file-download"></i> Insert</a>';
@@ -178,7 +177,7 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 						<div class="item">
 							<div class="product">
 								<div data-preview='<?php echo esc_attr($product['preview']); ?>' class='lib-img-wrap'>
-									<?php echo wp_kses_post($pro); ?>
+									<?php echo wp_kses_post($template_type); ?>
 									<img src="<?php echo esc_url($product['thumb']); ?>">
 									<i class="eicon-zoom-in-bold"></i>
 								</div>

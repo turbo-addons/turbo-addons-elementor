@@ -1,29 +1,29 @@
 (function ($) {
 	"use strict";
 
-    var MGADDON_LIB;
+    var TRAD_TURBO_LIB;
 
-    MGADDON_LIB = {
+    TRAD_TURBO_LIB = {
 
         init: function () {
 
             window.elementor.on(
                 'document:loaded',
-                window._.bind(MGADDON_LIB.onPreviewLoaded, MGADDON_LIB)
+                window._.bind(TRAD_TURBO_LIB.onPreviewLoaded, TRAD_TURBO_LIB)
             );
         },
 
         onPreviewLoaded: function () {
 
             var main_wrap = $('#elementor-preview-iframe').contents();
-            var wrapper_html = "<div style='display:none;' class='mg-lib-wrap'>"
-                                    +"<div class='lib-inner'>"
-                                        +"<div class='header'>"
-                                            +"<div class='lhead'>"
-                                                +"<h2 class='lib-logo'>Library</h2>"
-                                                +"<h2 class='back-to-home'>Back to template</h2>"
+            var wrapper_html = "<div style='display:none;' class='trad-lib-wrap'>"
+                                    +"<div class='trad-lib-inner'>"
+                                        +"<div class='trad-lib-header'>"
+                                            +"<div class='trad-lib-lhead'>"
+                                                +"<h2 class='trad-lib-logo'>Library</h2>"
+                                                +"<h2 class='trad-lib-back-to-home'>Back to template</h2>"
                                             +"</div>"
-                                            +"<div class='centerhead'>"
+                                            +"<div class='trad-lib-centerhead'>"
                                                 +"<ul>"
                                                    +"<li data-type='element' class='active'>Elements</li>"
                                                    +"<li data-type='section'>Section</li>"
@@ -32,30 +32,30 @@
                                                    +*/"<li data-type='page'>Page</li>"
                                                 +"<ul>"
                                             +"</div>"                                            
-                                            +"<div class='rhead'>"
+                                            +"<div class='trad-lib-rhead'>"
                                                 +"<i class='eicon-sync'></i>"
-                                                +"<i class='lib-close eicon-close'></i>"
+                                                +"<i class='trad-lib-close eicon-close'></i>"
                                             +"</div>"                                            
                                         +"</div>"
-                                        +"<div class='lib-inner'>"
-                                            +"<div class='search-input'>"
-                                                +"<input class='xl-search' type='text' placeholder='Type & hit enter'>"
+                                        +"<div class='trad-lib-inner'>"
+                                            +"<div class='trad-lib-search-input'>"
+                                                +"<input class='trad-lib-xl-search' type='text' placeholder='Type & hit enter'>"
                                             +"</div>"
-                                            +"<div class='lib-content'>"
+                                            +"<div class='trad-lib-content'>"
                                             +"</div>"
                                         +"</div>"
                                     +"</div>"
-                                    +"<div data-type='element' class='xl-settings'></div>"
+                                    +"<div data-type='element' class='trad-lib-xl-settings'></div>"
                                 +"</div>";
 
             
-                                main_wrap.find('.elementor-add-template-button').after("<div class='elementor-add-section-area-button magical-add-button trad-turbobtn' style='margin-left:5px; margin-right:5px;'></div>");
+                                main_wrap.find('.elementor-add-template-button').after("<div class='elementor-add-section-area-button trad-turbo-add-button trad-turbobtn' style='margin-left:5px; margin-right:5px;'></div>");
 
             $('#elementor-editor-wrapper').append(wrapper_html);
-            $('#elementor-editor-wrapper').append('<div class="mg-preview"><div>');
-            main_wrap.find('.magical-add-button').click(function(){
+            $('#elementor-editor-wrapper').append('<div class="trad-turbo-lib-preview"><div>');
+            main_wrap.find('.trad-turbo-add-button').click(function(){
 
-                $('#elementor-editor-wrapper').find('.mg-lib-wrap').show();
+                $('#elementor-editor-wrapper').find('.trad-lib-wrap').show();
                 var ajax_data = {
                     page : '1',
                     category:'',
@@ -72,13 +72,13 @@
                 var parent_site = $(this).data('parentsite');
                 console.log('parent_site', parent_site);
 
-                $('.lib-content').addClass('loading');
+                $('.trad-lib-content').addClass('loading');
                 $.ajax({
                     type: 'POST',
                     url: ajaxurl, 
                     data: {
-                      action: 'magical_addon_import_template',
-                      nonce: mg_lib_params.nonce,
+                      action: 'trad_turbo_addon_import_template',
+                      nonce: trad_turbo_lib_params.nonce,
                       id: tmpl_id,
                       parent_site: parent_site,
                     },
@@ -86,8 +86,8 @@
                         console.log('data', data);
                         var xl_data = JSON.parse(data); 
                         elementor.getPreviewView().addChildModel(xl_data, {silent: 0});
-                        $('.lib-content').removeClass('loading');
-                        $('#elementor-editor-wrapper').find('.mg-lib-wrap').hide();
+                        $('.trad-lib-content').removeClass('loading');
+                        $('#elementor-editor-wrapper').find('.trad-lib-wrap').hide();
                     },
                     error: function (jqXHR, exception) {
                         console.log(exception);
@@ -96,14 +96,14 @@
                   });
             });
 
-            $(document).on('click', '.rhead .eicon-sync', function(e) {
-                $('.lib-content').addClass('loading');
-                $('.xl-search').val('');
+            $(document).on('click', '.trad-lib-rhead .eicon-sync', function(e) {
+                $('.trad-lib-content').addClass('loading');
+                $('.trad-lib-xl-search').val('');
                 $.ajax({
                     type: 'POST',
                     url: ajaxurl,
                     data: {
-                      action: 'xl_tab_reload_template',
+                      action: 'trad_turbo_addon_xl_tab_reload_template',
                     },
                     success: function(data, textStatus, XMLHttpRequest) {
                         $('.xl-loader').hide();
@@ -123,29 +123,30 @@
                 if (win) {
                     //Browser has allowed it to be opened
                     win.focus();
-                } else {
-                    //Browser has blocked it
-                    alert('Please allow popups for this website');
-                }
+                } 
+                //Browser has blocked it
+                // else {
+                //     alert('Please allow popups for this website');
+                // }
             });
 
-            $(document).on('click', '.mg-preview .close', function(e) {
+            $(document).on('click', '.trad-turbo-lib-preview .close', function(e) {
             
-                $('.mg-preview .inner').html('');
-                $('.mg-preview').removeClass('loading');
-                $('.back-to-home').hide();
-                $('.lib-content').show();
-                $('.lib-logo').show();
+                $('.trad-turbo-lib-preview .inner').html('');
+                $('.trad-turbo-lib-preview').removeClass('loading');
+                $('.trad-lib-back-to-home').hide();
+                $('.trad-lib-content').show();
+                $('.trad-lib-logo').show();
 
             });
 
             $(document).on('click', '.page-link', function(e) {
-                $('.lib-content').addClass('loading');
+                $('.trad-lib-content').addClass('loading');
                 var page_no = $(this).data('page-number');
-                var category = $('#elementor-editor-wrapper').find('.xl-settings').attr('data-catsettings');
-                var type = $('#elementor-editor-wrapper').find('.xl-settings').attr('data-type');
-                var search = $('#elementor-editor-wrapper').find('.xl-settings').attr('data-search');
-                $('#elementor-editor-wrapper').find('.xl-settings').attr('data-pagesettings', page_no);
+                var category = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-catsettings');
+                var type = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-type');
+                var search = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-search');
+                $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-pagesettings', page_no);
                 var ajax_data = {
                     page: page_no,
                     category: category,
@@ -157,8 +158,8 @@
 
             $(document).on('click', '.filter-wrap a', function(e) {
                 var category = $(this).data('cat');
-                $('#elementor-editor-wrapper').find('.xl-settings').attr('data-catsettings', category);
-                $('.lib-content').addClass('loading');
+                $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-catsettings', category);
+                $('.trad-lib-content').addClass('loading');
                 var ajax_data = {
                     page : '1',
                     category:category,
@@ -166,12 +167,12 @@
                 process_data(ajax_data);
             });
 
-            $(document).on('keypress', '.xl-search', function(e) {
+            $(document).on('keypress', '.trad-lib-xl-search', function(e) {
                 if(e.which == 13) {
                     var search = $(this).val();
-                    $('#elementor-editor-wrapper').find('.xl-settings').attr('data-search', search);
-                    var type = $('#elementor-editor-wrapper').find('.xl-settings').attr('data-type');
-                    $('.lib-content').addClass('loading');
+                    $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-search', search);
+                    var type = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-type');
+                    $('.trad-lib-content').addClass('loading');
                     var ajax_data = {
                         page : '1',
                         type : type,
@@ -182,13 +183,13 @@
             });
 
             // Top type filter
-            $(document).on('click', '.centerhead li', function(e) {
+            $(document).on('click', '.trad-lib-centerhead li', function(e) {
                 var type = $(this).data('type');
                 $(this).addClass("active").siblings().removeClass("active");
-                $('#elementor-editor-wrapper').find('.xl-settings').attr('data-type', type);
-                $('.lib-content').addClass('loading');
-                $('.xl-search').val('');
-                $('#elementor-editor-wrapper').find('.xl-settings').attr('data-search','');
+                $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-type', type);
+                $('.trad-lib-content').addClass('loading');
+                $('.trad-lib-xl-search').val('');
+                $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-search','');
                 var ajax_data = {
                     page : '1',
                     category:'',
@@ -203,14 +204,14 @@
                     type: 'POST',
                     url: ajaxurl,
                     data: {
-                      action: 'process_ajax',
+                      action: 'trad_turbo_addon_process_ajax',
                       data : $data,
                     },
 
                     success: function(data, textStatus, XMLHttpRequest) {
 
-                        $('.lib-content').removeClass('loading');
-                        $('.lib-content').html(data);
+                        $('.trad-lib-content').removeClass('loading');
+                        $('.trad-lib-content').html(data);
 
                         $('.item-wrap').masonry({
                             itemSelector: '.item',
@@ -229,17 +230,17 @@
                   });
             }
 
-            $('#elementor-editor-wrapper').find('.lib-close').click(function(){
-                $('#elementor-editor-wrapper').find('.mg-lib-wrap').hide();
+            $('#elementor-editor-wrapper').find('.trad-lib-close').click(function(){
+                $('#elementor-editor-wrapper').find('.trad-lib-wrap').hide();
                 $('.live-preview').html('');
-                $('.lib-content').show();
-                $('.back-to-home').hide();
+                $('.trad-lib-content').show();
+                $('.trad-lib-back-to-home').hide();
             });
         },
 
     };
 
-    $(window).on('elementor:init', MGADDON_LIB.init);
+    $(window).on('elementor:init', TRAD_TURBO_LIB.init);
 
 }(jQuery));	
 
