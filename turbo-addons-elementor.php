@@ -259,6 +259,7 @@ final class TRAD_Turbo_Addons {
                 'vision-card',
                 'flipbook-img',
                 'cookie-consent',
+                'navigation-menu',
                 
             ];
         }
