@@ -457,32 +457,6 @@ class Trad_Navigation_Menu extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'trad_navmenu_pointer_height',
-			[
-				'label' => esc_html__( 'Pointer Height', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::SLIDER,
-				'devices' => [ self::RESPONSIVE_DESKTOP, self::RESPONSIVE_TABLET ],
-				'default' => [
-					'size' => 2,
-				],
-				'range' => [
-					'px' => [
-						'min' => 1,
-						'max' => 10,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}}.trad-pointer-underline .trad-menu-item:after,
-					 {{WRAPPER}}.trad-pointer-overline .trad-menu-item:before,
-					 {{WRAPPER}}.trad-pointer-double-line .trad-menu-item:before,
-					 {{WRAPPER}}.trad-pointer-double-line .trad-menu-item:after' => 'height: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.trad-pointer-border-fx .trad-menu-item:before' => 'border-width: {{SIZE}}{{UNIT}};',
-				],
-				'separator' => 'before',
-			]
-		);
-
 		$this->add_responsive_control(
 			'trad_navmenu_items_padding_hr',
 			[
@@ -594,21 +568,6 @@ class Trad_Navigation_Menu extends Widget_Base {
 					 {{WRAPPER}} .trad-nav-menu > .menu-item-has-children:hover > .trad-sub-icon,
 					 {{WRAPPER}} .trad-nav-menu .trad-menu-item.trad-active-menu-item,
 					 {{WRAPPER}} .trad-nav-menu > .menu-item-has-children.current_page_item > .trad-sub-icon' => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'trad_navmenu_pointer_color_hover',
-			[
-				'label' => esc_html__( 'Pointer Color', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::COLOR,
-				'default' => '#2e3194',
-				'selectors' => [
-					'{{WRAPPER}}.trad-pointer-line-fx .trad-menu-item:before,
-					 {{WRAPPER}}.trad-pointer-line-fx .trad-menu-item:after' => 'background-color: {{VALUE}};',
-					'{{WRAPPER}}.trad-pointer-border-fx .trad-menu-item:before' => 'border-color: {{VALUE}};',
-					'{{WRAPPER}}.trad-pointer-background-fx .trad-menu-item:before' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
