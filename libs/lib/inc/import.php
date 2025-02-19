@@ -43,7 +43,7 @@ if (did_action('elementor/loaded')) {
 			}
 			///anik..................................need tochange with live url.............................................
 			$id = isset($_POST['id']) ? sanitize_text_field($_POST['id']) : '';
-			$remote = isset($_POST['parent_site']) ? 'http://localhost/library-management-system/' : '';
+			$remote = isset($_POST['parent_site']) ? 'https://mt.turbo-addons.com/' : '';
 			$end_point = \TRAD_Turbo_Template_Library::$plugin_data["trad_turbo_import_data"];
 
 			$url = esc_url_raw($remote . 'api/ta/v1/' . $end_point . '/?id=' . urlencode($id));

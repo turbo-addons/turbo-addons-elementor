@@ -24,8 +24,8 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 			self::$plugin_data = array(
 				'root_file' =>  __FILE__,
 				'pro-link' => 'https://turbo-addons.com/turbo-addons-pricing/',
-				'remote_site' => 'http://localhost/library-management-system/',
-				'remote_page_site' => 'http://localhost/library-management-system/',
+				'remote_site' => 'https://mt.turbo-addons.com/',
+				'remote_page_site' => 'https://mt.turbo-addons.com/',
 				'widget' => 'ta-items',
 				'trad_turbo_import_data' => 'ta-widget'
 			);
