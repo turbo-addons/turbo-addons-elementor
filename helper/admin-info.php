@@ -17,7 +17,7 @@ class TRAD_ADMIN_INFO
 
 ?>
         <div class="trad-hero">
-            <div class="mge-info-content">
+            <div class="trad-info-content">
                 <div class="trad-info-hello">
                     <?php
                     $addons_name = esc_html__('Turbo Addons Elementor, ', 'turbo-addons-elementor');
@@ -37,16 +37,13 @@ class TRAD_ADMIN_INFO
                     <div class="trad-offer"><?php printf(esc_html__('Upgrade to Turbo Addons Pro today and unlock endless possibilities—all for just $39.98! 🚀', 'turbo-addons-elementor'), esc_html($addons_name)); ?></div>
                 </div>
                 <div class="trad-info-actions">
-                    <a href="<?php echo esc_url($pro_link); ?>" target="_blank" class="button button-primary upgrade-btn">
+                    <a href="<?php echo esc_url($pro_link); ?>" target="_blank" class="button button-primary upgrade-btn trad-upgarde-btn-message">
                         <?php esc_html_e('Upgrade Now', 'turbo-addons-elementor'); ?>
                     </a>
-                    <a href="<?php echo esc_url($pricing_link); ?>" target="_blank" class="button button-primary demo-btn">
-                        <?php esc_html_e('View Details', 'turbo-addons-elementor'); ?>
-                    </a>
-                    <button class="button button-info trad-dismiss"><?php esc_html_e('Dismiss this notice', 'turbo-addons-elementor') ?></button>
+                    <button class="button button-info trad-dismiss"><?php esc_html_e('Close Notice', 'turbo-addons-elementor') ?></button>
                 </div>
             </div>
-
+            <canvas id="trad-notice-confetti"></canvas>
         </div>
     <?php
     }
@@ -65,7 +62,7 @@ class TRAD_ADMIN_INFO
             }
         }
 
-        $install_date = get_option('mg_install_date');
+        $install_date = get_option('trad_install_date');
         if (!empty($install_date)) {
             $install_day = round((time() - strtotime($install_date)) / 24 / 60 / 60);
             if ($install_day < 5) {
@@ -73,7 +70,7 @@ class TRAD_ADMIN_INFO
             }
         }
     ?>
-        <div class="mgadin-notice notice notice-success mgadin-theme-dashboard mgadin-theme-dashboard-notice mge is-dismissible meis-dismissible">
+        <div class="trad-notice notice trad-notice-success read-theme-dashboard trad-theme-dashboard-notice is-dismissible tradis-dismissible">
             <?php TRAD_ADMIN_INFO::trad_display_admin_info_output(); ?>
         </div>
 
@@ -96,6 +93,10 @@ class TRAD_ADMIN_INFO
         wp_enqueue_style('trad-admin-info',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/trad-admin-info.css', array(), TRAD_TURBO_ADDONS_PLUGIN_VERSION, 'all');
 
         wp_enqueue_script('trad-admin-info',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/trad-admin-info.js', array('jquery'), TRAD_TURBO_ADDONS_PLUGIN_VERSION, true);
+
+        wp_enqueue_script('trad-confetti-script',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/confetti/confetti.min.js', array(), TRAD_TURBO_ADDONS_PLUGIN_VERSION, true);
+
+        wp_enqueue_script('trad-confetti-custom-script',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/confetti/confetti-init.js', array('trad-confetti-script', 'jquery'), TRAD_TURBO_ADDONS_PLUGIN_VERSION, true);
     }
 }
 TRAD_ADMIN_INFO::init();
