@@ -22,7 +22,7 @@ function get_promotion_widgets_data() {
         ],
         [
             'name' => 'visitor-count',
-            'title' => __('Active Visitor Count', 'turbo-addons-elementor'),
+            'title' => __('Live Visitor Counter', 'turbo-addons-elementor'),
             'icon' => 'eicon-person trad-icon',
             'categories' => '["' . $category . '"]',
         ],
