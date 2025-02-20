@@ -58,6 +58,7 @@ class Helper {
                 'vision-card',
                 'flipbook-img',
                 'cookie-consent',
+                'navigation-menu',
             ];
         }
 
@@ -81,7 +82,7 @@ class Helper {
             'dual-header'              => 'Dual Header',
             'info-box'                 => 'Info Box',
             'business-hour'            => 'Business Hour',
-            'carousel'                 => 'Carousel',
+            'carousel'                 => 'Image Carousel',
             'call-to-action'           => 'Call To Action',
             'accordion'                => 'Accordion',
             'tooltip'                  => 'Turbo Tooltip',
@@ -107,6 +108,7 @@ class Helper {
             'vision-card'              => 'vision Card',
             'flipbook-img'             => 'Filp Book',
             'cookie-consent'           => 'Cookie Consent',
+            'navigation-menu'          => 'Navigation Menu',
            
         ];
 
@@ -131,6 +133,7 @@ class Helper {
                 'contact-info',
                 'nav-menu',
                 'vision-card',
+                'navigation-menu'
             ],
             
             'DYNAMIC CONTENT' => [

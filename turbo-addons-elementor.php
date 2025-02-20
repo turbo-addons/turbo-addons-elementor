@@ -49,9 +49,11 @@ final class TRAD_Turbo_Addons {
      */
     public function __construct() {
         $this->define_constants();
+        $this->call_main_file();
         // Include the helper file
         include_once plugin_dir_path(__FILE__) . 'helper/helper.php';
         require_once plugin_dir_path(__FILE__) . 'helper/classes/helperClass.php';
+        include_once plugin_dir_path(__FILE__) . 'helper/admin-info.php';
         add_action( 'wp_enqueue_scripts', 'trad_enqueue_scripts_styles' );
         add_action( 'init', [ $this, 'trad_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
@@ -59,8 +61,6 @@ final class TRAD_Turbo_Addons {
         // add_action( 'elementor/frontend/before_enqueue_styles', [$this, 'trad_add_turbo_icon'], 1 );
         add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'trad_enqueue_panel_scripts' ], 999 );
 
-        // Hook into plugin update process
-        add_action( 'upgrader_process_complete', [ $this, 'trad_update_json_files_on_plugin_update' ], 10, 2 );
         // Register activation and deactivation hooks for tracking
         register_activation_hook(__FILE__, [$this, 'trad_turbo_on_activation']);
         register_deactivation_hook(__FILE__, [$this, 'trad_turbo_on_deactivation']);
@@ -141,89 +141,8 @@ final class TRAD_Turbo_Addons {
 			[ 'jquery'],
 			TRAD_TURBO_ADDONS_PLUGIN_PATH,
 			true
-		);  
-
-        // Enqueue the editor.js script for Elementor Editor
-        wp_enqueue_script(
-            'trad-add-template-script',
-            TRAD_TURBO_ADDONS_PLUGIN_URL . 'library/assets/editor.js',
-            [ 'jquery', 'elementor-editor' ], // Dependencies
-            TURBO_ADDONS_VERSION, // Version for cache busting
-            true // Load in footer
-        );
-
-        // Localize the script to pass PHP variables to JavaScript
-        if( TRAD_TURBO_ADDONS_PRO_PLUGIN_IS_ACTIVE == true ) {
-            wp_localize_script(
-                'trad-add-template-script',
-                'tradAddonsData',
-                [
-                    'pluginURL'         => TRAD_TURBO_ADDONS_PLUGIN_URL, // Base URL of your plugin
-                    'iconURL'           => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/icon.png',
-                    'isProActive'      => 'pro',
-                ]
-            );
-        }else{
-            wp_localize_script(
-                'trad-add-template-script',
-                'tradAddonsData',
-                [
-                    'pluginURL'         => TRAD_TURBO_ADDONS_PLUGIN_URL, // Base URL of your plugin
-                    'iconURL'           => TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/icon.png',
-                    'isProActive'      => 'free',
-                ]
-            );
-        }
-
-        // Enqueue the custom CSS file for styling
-
-        wp_enqueue_style(
-            'trad-add-template-style',
-            TRAD_TURBO_ADDONS_PLUGIN_URL . 'library/assets/editor.css', // CSS file path
-            [],
-            TURBO_ADDONS_VERSION // Version for cache busting
-        );
+		); 
 	}
-
-    /**
-     * Update JSON file on plugin update
-     * @since 1.0.0
-     */
-    public function trad_update_json_files_on_plugin_update( $upgrader_object, $options ) {
-        if ( $options['action'] === 'update' && $options['type'] === 'plugin' ) {
-            if ( isset( $options['plugins'] ) && in_array( plugin_basename( __FILE__ ), $options['plugins'] ) ) {
-                // Define URLs for JSON files
-                $blocks_json_url = TRAD_TURBO_ADDONS_PLUGIN_URL . 'library/templates/blocks/index.json';
-                $pages_json_url = TRAD_TURBO_ADDONS_PLUGIN_URL . 'library/templates/pages/index.json';
-
-                // Call the JSON URLs to update cache
-                $this->fetch_json_data($blocks_json_url);
-                $this->fetch_json_data($pages_json_url);
-            }
-        }
-    }
-
-    /**
-     * Fetch JSON data and bypass cache by adding a query string.
-     *
-     * @param string $url The URL to fetch.
-     */
-    private function fetch_json_data( $url ) {
-        // Add a cache-busting query string
-        $url_with_cache_buster = $url . '?v=' . time();
-
-        // Perform the GET request
-        $response = wp_remote_get( $url_with_cache_buster );
-
-        // Log errors if any
-        if ( is_wp_error( $response ) ) {
-            // error_log( 'Failed to fetch JSON from: ' . $url_with_cache_buster );
-            return;
-        }
-
-        // Log the success for debugging (Optional)
-        // error_log( 'Successfully fetched JSON from: ' . $url_with_cache_buster );
-    }
 
     /**
      * Load Text Domain for Translations
@@ -270,6 +189,10 @@ final class TRAD_Turbo_Addons {
             }
             
         }
+
+        //Anik Template Library Logo ...............................................................................................................
+
+		add_action('elementor/preview/enqueue_styles', [$this, 'trad_editor_preview_widget_styles']);
     }
     
     /**
@@ -337,6 +260,7 @@ final class TRAD_Turbo_Addons {
                 'vision-card',
                 'flipbook-img',
                 'cookie-consent',
+                'navigation-menu',
                 
             ];
         }
@@ -521,6 +445,26 @@ final class TRAD_Turbo_Addons {
         );
 
     }
+
+	function trad_editor_preview_widget_styles()
+	{
+        wp_enqueue_style( 'trad-editor-prev-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'libs/lib/assets/css/trad-editor-style-preview.css', [], TRAD_TURBO_ADDONS_PLUGIN_VERSION, 'all');
+	}
+
+    /**
+	 * Call base file
+	 *
+	 * Include  files 
+	 *
+	 * @since 1.0.0
+	 *
+	 * @access public
+	 */
+	public function call_main_file()
+	{
+		//............................................. Added Template Library .............................................
+		require_once(TRAD_TURBO_ADDONS_PLUGIN_PATH . '/libs/lib/index.php');
+	}
 }
 
 /**

@@ -1,0 +1,102 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+class TRAD_ADMIN_INFO
+{
+    public static function init()
+    {
+
+        add_action('admin_notices', [__CLASS__, 'trad_display_admin_info']);
+        add_action('init', [__CLASS__, 'trad_display_admin_info_init']);
+        add_action('admin_enqueue_scripts', [__CLASS__, 'trad_admin_info_scripts']);
+    }
+
+    static function trad_display_admin_info_output()
+    {
+
+?>
+        <div class="trad-hero">
+            <div class="trad-info-content">
+                <div class="trad-info-hello">
+                    <?php
+                    $addons_name = esc_html__('Turbo Addons Elementor, ', 'turbo-addons-elementor');
+                    $current_user = wp_get_current_user();
+
+                    $pro_link = esc_url('https://turbo-addons.com/pricing/');
+                    $pricing_link = esc_url('https://turbo-addons.com');
+
+                    esc_html_e('Hello, ', 'turbo-addons-elementor');
+                    echo esc_html($current_user->display_name);
+                    ?>
+
+                    <?php esc_html_e('👋🏻', 'turbo-addons-elementor'); ?>
+                </div>
+                <div class="trad-info-desc">
+                    <div><?php printf(esc_html__('Thank you for choosing Turbo Addons! ✨ We\'re excited to share that our Pro version is now available, loaded with advanced features to take your web design to the next level. Plus, our library keeps growing, so you’ll always have the latest and best tools at your fingertips🔥', 'turbo-addons-elementor'), esc_html($addons_name)); ?></div>
+                    <div class="trad-offer"><?php printf(esc_html__('Upgrade to Turbo Addons Pro today and unlock endless possibilities—all for just $39.98! 🚀', 'turbo-addons-elementor'), esc_html($addons_name)); ?></div>
+                </div>
+                <div class="trad-info-actions">
+                    <a href="<?php echo esc_url($pro_link); ?>" target="_blank" class="button button-primary upgrade-btn trad-upgarde-btn-message">
+                        <?php esc_html_e('Upgrade Now', 'turbo-addons-elementor'); ?>
+                    </a>
+                    <button class="button button-info trad-dismiss"><?php esc_html_e('Close Notice', 'turbo-addons-elementor') ?></button>
+                </div>
+            </div>
+            <canvas id="trad-notice-confetti"></canvas>
+        </div>
+    <?php
+    }
+
+
+
+
+    public static function trad_display_admin_info()
+    {
+
+        $hide_date = get_option('trad_info_text_date');
+        if (!empty($hide_date)) {
+            $clickhide = round((time() - strtotime($hide_date)) / 24 / 60 / 60);
+            if ($clickhide < 25) {
+                return;
+            }
+        }
+
+        $install_date = get_option('trad_install_date');
+        if (!empty($install_date)) {
+            $install_day = round((time() - strtotime($install_date)) / 24 / 60 / 60);
+            if ($install_day < 5) {
+                return;
+            }
+        }
+    ?>
+        <div class="trad-notice notice trad-notice-success read-theme-dashboard trad-theme-dashboard-notice is-dismissible tradis-dismissible">
+            <?php TRAD_ADMIN_INFO::trad_display_admin_info_output(); ?>
+        </div>
+
+<?php
+
+
+    }
+
+    public static function trad_display_admin_info_init()
+    {
+        if (isset($_GET['traddismissed']) && $_GET['traddismissed'] == 1) {
+            update_option('trad_info_text_date', current_time('mysql'));
+        }
+        if (isset($_GET['tinfohide']) && $_GET['tinfohide'] == 1) {
+            update_option('trad_hide_tinfo1', current_time('mysql'));
+        }
+    }
+    public static function trad_admin_info_scripts()
+    {
+        wp_enqueue_style('trad-admin-info',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/trad-admin-info.css', array(), TRAD_TURBO_ADDONS_PLUGIN_VERSION, 'all');
+
+        wp_enqueue_script('trad-admin-info',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/trad-admin-info.js', array('jquery'), TRAD_TURBO_ADDONS_PLUGIN_VERSION, true);
+
+        wp_enqueue_script('trad-confetti-script',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/confetti/confetti.min.js', array(), TRAD_TURBO_ADDONS_PLUGIN_VERSION, true);
+
+        wp_enqueue_script('trad-confetti-custom-script',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/confetti/confetti-init.js', array('trad-confetti-script', 'jquery'), TRAD_TURBO_ADDONS_PLUGIN_VERSION, true);
+    }
+}
+TRAD_ADMIN_INFO::init();
