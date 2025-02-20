@@ -91,7 +91,9 @@ class Trad_Navigation_Menu extends Widget_Base {
 				'trad_nav_menu_select',
 				[
 					'type' => Controls_Manager::RAW_HTML,
-					'raw' => sprintf( __( '<span>Make Your Menu First - </span> <strong><a href="%s" target="_blank">Click Here</a> </strong>', 'turbo-addons-elementor' ), admin_url( 'nav-menus.php?action=edit&menu=0' ) ),
+					'raw' => sprintf(
+						/* translators: %s is the admin URL for creating a menu */
+						 __( '<span>Make Your Menu First - </span> <strong><a href="%s" target="_blank">Click Here</a> </strong>', 'turbo-addons-elementor' ), admin_url( 'nav-menus.php?action=edit&menu=0' ) ),
 					'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 				]
 			);
@@ -198,7 +200,7 @@ class Trad_Navigation_Menu extends Widget_Base {
         $this->start_controls_tab(
             'trad_navmenu_mobile_section_dropdown_normal_tab',
             [
-                'label' => esc_html__( 'Dropdown', 'turbo-addons-elementor-pro' ),
+                'label' => esc_html__( 'Dropdown', 'turbo-addons-elementor' ),
             ]
         );
         $breakpoints = \Elementor\Plugin::$instance->breakpoints->get_active_breakpoints();
@@ -327,7 +329,7 @@ class Trad_Navigation_Menu extends Widget_Base {
         $this->start_controls_tab(
             'trad_navmenu_mobile_section_dropdown_humburger_tab',
             [
-                'label' => esc_html__( 'Hamburger', 'turbo-addons-elementor-pro' ),
+                'label' => esc_html__( 'Hamburger', 'turbo-addons-elementor' ),
             ]
         );
 
@@ -779,7 +781,7 @@ class Trad_Navigation_Menu extends Widget_Base {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'trad_navmenu_sub_menu_box_shadow',
-				'exclude' => [
+				'remove' => [
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .trad-sub-menu',

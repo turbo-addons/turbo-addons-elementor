@@ -717,7 +717,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $this->start_controls_tab(
             'trad_team_slider_social_icon_normal_tab',
             [
-                'label' => esc_html__( 'Normal', 'turbo-addons-elementor-pro' ),
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
             ]
         );
         // Font size control for .trad-team-slider-social-link
@@ -866,7 +866,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $this->start_controls_tab(
             'trad_team_slider_social_icon_hover_tab',
             [
-                'label' => esc_html__( 'Hover', 'turbo-addons-elementor-pro' ),
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
             ]
         );
         //Social Icons Background

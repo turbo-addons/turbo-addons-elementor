@@ -23,7 +23,7 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 
 			self::$plugin_data = array(
 				'root_file' =>  __FILE__,
-				'pro-link' => 'https://turbo-addons.com/turbo-addons-pricing/',
+				'pro-link' => 'https://turbo-addons.com/pricing/',
 				'remote_site' => 'https://mt.turbo-addons.com/',
 				'remote_page_site' => 'https://mt.turbo-addons.com/',
 				'widget' => 'ta-items',
@@ -40,13 +40,13 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 		public function __clone()
 		{
 
-			_doing_it_wrong(__FUNCTION__, esc_html__('Cheatin&#8217; huh?', 'xlmega'), '1.0.0');
+			_doing_it_wrong(__FUNCTION__, esc_html__('Cheatin&#8217; huh?', 'turbo-addons-elementor'), '1.0.0');
 		}
 
 		public function __wakeup()
 		{
 
-			_doing_it_wrong(__FUNCTION__, esc_html__('Cheatin&#8217; huh?', 'xlmega'), '1.0.0');
+			_doing_it_wrong(__FUNCTION__, esc_html__('Cheatin&#8217; huh?', 'turbo-addons-elementor'), '1.0.0');
 		}
 
 		public function include_files()
@@ -64,7 +64,7 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 				'nonce' => wp_create_nonce('trad_turbo_lib_nonce'),
 			]);
 			wp_enqueue_script('masonry');
-			wp_enqueue_style('trad-template-library-style',  plugins_url('/assets/css/style.css', __FILE__));
+			wp_enqueue_style('trad-template-library-style',  plugins_url('/assets/css/style.css', __FILE__),[],TRAD_TURBO_ADDONS_PLUGIN_VERSION);
 		}
 
 		function reload_library()
