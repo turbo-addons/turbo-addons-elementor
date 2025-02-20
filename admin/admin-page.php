@@ -60,14 +60,13 @@ function turbo_addons_admin_page() {
                  background-repeat:none;
                 ">
                         <div class="trad-header-section trad-general-p">
-                            <h1><?php esc_html_e(" What's New In Turbo Addons in 1.6.6?", 'turbo-addons-elementor'); ?></h1>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Flip Book"</span>. <a href="https://turbo-addons.com/flip-book/" target="_blank">
+                            <h1><?php esc_html_e(" What's New In Turbo Addons 1.6.7?", 'turbo-addons-elementor'); ?></h1>
+                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Navigation Menu"</span>. <a href="https://turbo-addons.com/navigation-menu/" target="_blank">
                                <span style="color:">See Preview</span>
                             </a> </p>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Cookie Consent"</span>. <a href="https://turbo-addons.com/cookie-consent/" target="_blank">
-                               <span style="color:">See Preview</span>
-                            </a> </p>
-                            <p>☞ Updated UI & Features</p>                   
+                            <p>☞ Improved widgets Controller and UI for more easy customization.</p>
+                            <p>☞ Include extra widgets features</p>     
+                            <p>☞ Updated template Kit Library</p>               
                         </div>
                         <div class="trad-widgets-section">
                           <a href="https://wordpress.org/plugins/turbo-addons-elementor/#developers" target="_blank"> <button>See the changelog</button></a>
@@ -75,7 +74,7 @@ function turbo_addons_admin_page() {
                     </div>
                     <div class="trad-dashboard-tab-general-right">
                         <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/comming_BANNER.gif'); ?>" alt="<?php echo esc_attr('Banner of coming soon'); ?>"> 
-                        <a href="https://turbo-addons.com/turbo-addons-pricing/" target="blank">
+                        <a href="https://turbo-addons.com/pricing/" target="blank">
                             <button class="trad-dashboard-general-tabs-top-btn" >Upgrade To Pro</button> 
                         </a>
                     </div>
@@ -93,7 +92,7 @@ function turbo_addons_admin_page() {
                 ">
                 <div class="trad-header-section">
                     <h1><?php esc_html_e('Elements', 'turbo-addons-elementor'); ?></h1>
-                    <p>New features, improvements, and updates for Turbo Addons.</p>
+                    <p>Essential elements to structure and style your website. Easily add headings, text, images, buttons, and more with full customization to match your brand.</p>
                 </div>
                 <div class="trad-widgets-section">
                     <h2><?php esc_html_e('Manage Widgets', 'turbo-addons-elementor'); ?></h2>
@@ -307,12 +306,12 @@ function turbo_addons_admin_page() {
                             Elevate Your Elementor Experience
                         </h2>
                         <h1>
-                            Unlock the power of 40+ Advanced widgets Elements <br/> and dive into <span style="color:#aa0088">15+ Premium PRO Features</span> <br/> designed to transform your website’s potential.
+                            Unlock the power of 65+ Advanced widgets Elements <br/> and dive into <span style="color:#aa0088">20+ Premium PRO Features</span> <br/> designed to transform your website’s potential.
                         </h1>
                         <p>
                             With Turbo Addons, you’ll gain access to powerful, flexible tools tailored for creatives, woocommerce, marketers, and businesses alike. Supercharge your Elementor toolkit and bring your ideas to life like never before!
                         </p>
-                        <a href="https://turbo-addons.com/turbo-addons-pricing/" target="blank">
+                        <a href="https://turbo-addons.com/pricing/" target="blank">
                            <button class="trad-dashboard-pro-tabs-top-btn" >Upgrade To Pro</button> 
                         </a>
                     </div>

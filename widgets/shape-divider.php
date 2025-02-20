@@ -6,14 +6,14 @@ if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
 }
 
-class TRAD_section_shap_divider extends Widget_Base {
+class TRAD_Shape_Divider extends Widget_Base {
 
     public function get_name() {
-        return 'trad_section_divider';
+        return 'trad_shape_divider';
     }
 
     public function get_title() {
-        return esc_html__('Section Divider', 'turbo-addons-elementor');
+        return esc_html__('Shape Divider', 'turbo-addons-elementor');
     }
 
     public function get_icon() {
@@ -133,4 +133,4 @@ class TRAD_section_shap_divider extends Widget_Base {
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_section_shap_divider() );
+\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Shape_Divider() );

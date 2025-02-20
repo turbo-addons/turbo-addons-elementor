@@ -1,10 +1,10 @@
 === Turbo Addons Elementor ===  
 Contributors: TurboAddons, siraji2017, wpanik, sharifok, rabiulalam01833
-Tags: elementor, addons, turbo-addons, elementor-widgets, turbo-plugins  
+Tags: elementor, elementor addon, turbo addon, advance search, elements, widgets, free elementor widgets, elementor responsive menu
 Requires at least: 3.0  
-Tested up to: 6.7.1
+Tested up to: 6.7.2
 Requires PHP: 7.4
-Stable tag: 1.6.6
+Stable tag: 1.6.7
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -19,9 +19,9 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **64(more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **65+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>44 FREE ADVANCED WIDGETS:</h4>
+<h4>45 FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -38,14 +38,14 @@ Turbo Addons includes **64(more are coming) highly customizable widgets** for El
     <li><a target="_blank" href="https://turbo-addons.com/top-bar/"><strong>Top Bar –</strong></a> Easily add a sticky top information bar with customizable content, links, and buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/call-to-action/"><strong>Call To Action –</strong></a> Create compelling call-to-action boxes that drive user engagement.</li>
     <li><a target="_blank" href="https://turbo-addons.com/team-slider/"><strong>Team Slider –</strong></a> Introduce your team members with an attractive slider layout, including social media profiles.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/turbo-carousel/"><strong>Image Carousel –</strong></a> Create responsive and highly customizable carousels for your images or content.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/image-carousel/"><strong>Image Carousel –</strong></a> Create responsive and highly customizable carousels for your images or content.</li>
     <li><a target="_blank" href="https://turbo-addons.com/review-star/"><strong>Review Star –</strong></a> Showcase ratings and reviews using customizable stars.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/turbo-timer/"><strong>Count Down Timer –</strong></a> Use timers for promotions, events, and countdowns on your site.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/countdown-timer/"><strong>Count Down Timer –</strong></a> Use timers for promotions, events, and countdowns on your site.</li>
     <li><a target="_blank" href="https://turbo-addons.com/pricing-table/"><strong>Pricing Table –</strong></a> Create attractive pricing tables with monthly/yearly toggle switches and highlighted popular plans.</li>
     <li><a target="_blank" href="https://turbo-addons.com/contact-info/"><strong>Contact Info –</strong></a> Add a beautifully designed block for contact details such as address, phone number, and email.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/heading/"><strong>Heading –</strong></a> Customize your headings with different styles for sections or paragraphs.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/advance-header/"><strong>Heading –</strong></a> Customize your headings with different styles for sections or paragraphs.</li>
     <li><a target="_blank" href="https://turbo-addons.com/popular-posts/"><strong>Popular Post –</strong></a> Display popular blog posts or news dynamically anywhere on your website.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/section-divider/"><strong>Section Divider –</strong></a> Stylish dividers to separate content between sections and enhance visual aesthetics.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/shape-divider/"><strong>Section Divider –</strong></a> Stylish dividers to separate content between sections and enhance visual aesthetics.</li>
     <li><a target="_blank" href="https://turbo-addons.com/turbo-tooltip/"><strong>Turbo Tooltip –</strong></a> Add informative tooltips that appear on hover or click to provide more context to users. Also this tooltip allow you to add html code direactly for add tooltip in your own section or style</li>
     <li><a target="_blank" href="https://turbo-addons.com/food-menu/"><strong>Food Menu –</strong></a>  Create attractive and customizable food menus for your website. Display menu items with details like name, price, and description in a visually appealing layout. Perfect for restaurants, cafes, or food delivery services.</li>
     <li><a target="_blank" href="https://turbo-addons.com/coupon-code/"><strong>Coupon Code –</strong></a>  Design and display attractive coupon codes on your website to boost engagement and conversions. Customize the appearance, add unique codes, and allow users to copy codes effortlessly with a click. Ideal for promotions, discounts, and special offers to enhance your marketing strategy.</li>
@@ -63,16 +63,16 @@ Turbo Addons includes **64(more are coming) highly customizable widgets** for El
     <li><a target="_blank" href="https://turbo-addons.com/event-calendar/"><strong>Event Calendar –</strong></a> The Event Calendar Widget helps you display upcoming events in a visually appealing and interactive calendar format, complete with options for event details, dates, and responsive layouts.</li>
     <li><a target="_blank" href="https://turbo-addons.com/scroll-to-top/"><strong>Scroll To Top –</strong> </a> Scroll To Top Widget enables users to quickly return to the top of the page with a smooth scroll effect. It enhances user navigation, improves website accessibility, and can be customized for seamless integration with your design.
     </li>
-    <li> <a target="_blank" href="https://turbo-addons.com/one-page-navigation/"><strong>Scroll Navigation –</strong></a>Scroll Navigation Widget allows user to create interactive page navigation with anchor links for specific sections. Ideal for long pages, it enhances user experience by providing an intuitive way to jump between content.
+    <li> <a target="_blank" href="https://turbo-addons.com/scroll-navigation/"><strong>Scroll Navigation –</strong></a>Scroll Navigation Widget allows user to create interactive page navigation with anchor links for specific sections. Ideal for long pages, it enhances user experience by providing an intuitive way to jump between content.
     </li>
-    <li><a target="_blank" href="https://turbo-addons.com/responsive-menu/"><strong>Nav Menu – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Nav Menu Widget allows you to create fully customizable navigation menus with advanced styling options, suitable for headers, sidebars, and mobile menus.</li>
-   
+    <li><a target="_blank" href="https://turbo-addons.com/nav-menu/"><strong>Nav Menu – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Nav Menu Widget allows you to create fully customizable navigation menus with advanced styling options, suitable for headers, sidebars, and mobile menus.</li>
+   <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> Navigation Menu Widget give you more flexibility that allows you to create fully customizable navigation menus with advanced styling options like sub menu style, alignment,and mobile menus.</li>
    <li><a target="_blank" href="https://turbo-addons.com/vision-card/"><strong>Vision Card - <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Vision Card Widget allows you to create fully customizable card for showing information about your misiion/vision/our goal sections with advanced styling options, heading, image and description</li>
    <li><a target="_blank" href="https://turbo-addons.com/flip-book/"><strong>Flip Book – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Flip Book Widget allows you to create an interactive and visually engaging flipbook effect for showcasing brochures, catalogs, magazines, or portfolios with smooth animations and advanced styling options.</li>
    <li><a target="_blank" href="https://turbo-addons.com/cookie-consent/"><strong>Cookie Consent – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Cookie Consent Widget enables you to display a customizable cookie consent banner on your website, allowing users to accept or decline cookies while ensuring compliance with privacy regulations.</li>
 </ul>
 
-<h4>20 Pro Features(more are coming): </h4>
+<h4>20+ Pro Features(more are coming): </h4>
 <ul>
     <li><strong>Turbo Testimonial Slider Pro –</strong> Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.</li>
     <li><strong>3D Carousel Pro –</strong> A very attractive 3D carousel slider widget in Turbo Addons, allowing users to fully customize its style.</li>
@@ -94,6 +94,10 @@ Turbo Addons includes **64(more are coming) highly customizable widgets** for El
    <li><strong>Tour Guide –</strong>  Provide a helpful, interactive guide to new visitors on your website, showcasing key features and navigation tips with pop-up highlights and step-by-step instructions.</li>
    <li><strong>Flip Book –</strong> Design digital flip books that replicate the experience of flipping through physical pages, perfect for catalogs, brochures, and interactive documents.</li>
    <li><strong>Text Gradient –</strong>  The Text Gradient Widget allows you to enhance your typography with stunning gradient effects and image-based text styling, offering advanced customization options for unique and eye-catching designs.</li>
+   
+   <li><strong>Live Visitor Counter –</strong> Display the number of active visitors on your website in real-time. Enhance engagement by showing live user activity. </li>
+   <li><strong>Word Counter –</strong>  Instantly count words your text or you can count word of any section of your page pointing sections ID. Ideal for bloggers, writers, and content creators. </li>
+
    <li><strong>Woo Products Card –</strong> Display your WooCommerce products in a visually appealing and organized card layout, with options to showcase product details, pricing, and purchase buttons or add to cart button.</li>
 </ul>
 
@@ -141,11 +145,13 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ## Changelog
 
-### Version upcoming
+### Version 1.6.7
 
-   1.
-   2.
-   3. 
+   1. Added navigation menu widget.
+   2. Updated template Library.
+   3. Improve widgets features and settengs
+   4. Updated widgets deshboard
+   5. Updated typography styles.
 
 
 ### Version 1.6.6
