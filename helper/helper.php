@@ -137,14 +137,14 @@ function get_expert_widgets_data() {
 
 function get_widget_lists() {
     return [
-        'advanced-heading'            => 'advanced-heading.php' ,               // advance heading
+        'advanced-heading'            => 'advanced-heading.php' ,              // advance heading
         'contact-info'                => 'contact-info.php',                  // contact info widget
         'popular-post'                => 'popular-post.php',                  // Popular Post Widget
         'preview-card'                => 'preview-card.php',                  // Preview card widget
         'pricing-table'               => 'pricing-table.php',                 // Pricing Table Widget
         'animated_text_effects'       => 'animated_text_effects.php',         // Animated Text Widget
-        'icon-button'                 => 'icon-button.php',                   // Section shape divider
-        'section-shape-divider'       => 'section-shape-divider.php',         // Section Shape Divider Widget
+        'icon-button'                 => 'icon-button.php',                   // icon button
+        'shape-divider'               => 'shape-divider.php',                 // Section Shape Divider Widget
         'countdown-timer'             => 'countdown-timer.php',               // Countdown timer Widget
         'social-bar'                  => 'social-bar.php',                    // Social bar Widget
         'review-star'                 => 'review-star.php',                   // Review star Widget

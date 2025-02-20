@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: Turbo Addons Elementor
- * Plugin URI: https://turbo-addons.com/turbo-addons
- * Description: Turbo-Addons is towards limitless Elementor Addons with 60+ Elementor Free & Pro Widgets Coming for easy Customization.
- * Version: 1.6.6
+ * Plugin URI: https://turbo-addons.com/
+ * Description: Turbo-Addons is towards limitless Elementor Addons with 65+ Elementor Free & Pro Widgets Coming for easy Customization.
+ * Version: 1.6.7
  * Author: Turbo Addons
  * Author URI: https://turbo-addons.com/
  * License: GPLv3
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define the free version's constant
 if ( ! defined( 'TURBO_ADDONS_VERSION' ) ) {
-    define( 'TURBO_ADDONS_VERSION', '1.0.0' ); // Update the version as necessary
+    define( 'TURBO_ADDONS_VERSION', '1.6.7' ); // Update the version as necessary
 }
 
 /**
@@ -26,7 +26,7 @@ if ( ! defined( 'TURBO_ADDONS_VERSION' ) ) {
  */
 final class TRAD_Turbo_Addons {
 
-    const TRAD_TURBO_ADDONS_PLUGIN_VERSION = '1.0.0';
+    const TRAD_TURBO_ADDONS_PLUGIN_VERSION = '1.6.7';
     const TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION = '3.0.0';
     const TRAD_TURBO_ADDONS_MIN_PHP_VERSION = '7.4';
     
@@ -223,7 +223,7 @@ final class TRAD_Turbo_Addons {
                 'pricing-table',          
                 'animated_text_effects', 
                 'icon-button',              
-                'section-shape-divider', 
+                'shape-divider', 
                 'countdown-timer',      
                 'social-bar',                 
                 'review-star',               

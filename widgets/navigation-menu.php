@@ -28,7 +28,7 @@ class Trad_Navigation_Menu extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-info-circle trad-icon'; 
+        return 'eicon-text-align-right trad-icon'; 
     }
 
     public function get_categories() {
@@ -1281,11 +1281,11 @@ class Trad_Navigation_Menu extends Widget_Base {
 		if ( strpos( $args->menu_id, 'mobile-menu' ) === false ) {
 		    $main 	= 'trad-menu-item trad-pointer-item';
 		    $sub 	= 'trad-sub-menu-item';
-		    $active = $settings['menu_item_highlight'] === 'yes' ? ' trad-active-menu-item' : '';
+		    $active = $settings['trad_navmenu_item_highlight'] === 'yes' ? ' trad-active-menu-item' : '';
 		} else {
 		    $main 	= 'trad-mobile-menu-item';
 		    $sub 	= 'trad-mobile-sub-menu-item';
-		    $active = $settings['mobile_menu_highlight'] === 'yes' ? ' trad-active-menu-item' : '';
+		    $active = $settings['trad_navmenu_mobile_menu_highlight'] === 'yes' ? ' trad-active-menu-item' : '';
 		}
 
 		$classes = $depth ? $sub : $main;
