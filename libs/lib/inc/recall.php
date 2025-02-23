@@ -61,6 +61,15 @@ class TRAD_Turbo_Addons_Recall_Class
 				update_option('trad_turbo_addons_template_items', $library_data);
 				// error_log("Library data re-fetched and updated due to version change.");
 			}
+		}else {
+			// Fetch and update data again if version changed
+			$response = wp_safe_remote_get($remote . 'api/ta/v1/' . $endpoint);
+			$library_data = json_decode(wp_remote_retrieve_body($response), true);
+
+			if (!empty($library_data)) {
+				update_option('trad_turbo_addons_template_items', $library_data);
+				// error_log("Library data re-fetched and updated due to version change.");
+			}
 		}
 
 		
