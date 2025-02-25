@@ -180,24 +180,38 @@ class TRAD_Heading_Widget extends Widget_Base {
 				'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
 				'type' => \Elementor\Controls_Manager::CHOOSE,
 				'options' => [
-					'start' => [
-						'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-						'icon' => 'eicon-text-align-left',
-					],
-					'center' => [
-						'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-						'icon' => 'eicon-text-align-center',
-					],
-					'flex-end' => [
-						'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-						'icon' => 'eicon-text-align-right',
-					],
-				],
-				'default' => 'center',
+					// 'start' => [
+					// 	'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+					// 	'icon' => 'eicon-text-align-left',
+					// ],
+					// 'center' => [
+					// 	'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+					// 	'icon' => 'eicon-text-align-center',
+					// ],
+					// 'flex-end' => [
+					// 	'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+					// 	'icon' => 'eicon-text-align-right',
+					// ],
+
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+
+				'default' => 'left',
 				'toggle' => true,
 				'selectors' => [
-					'{{WRAPPER}} .trad-heading-widget' => 'align-items: {{VALUE}} !important',
-					'{{WRAPPER}} .trad-advance-heading-underline' => 'align-items: {{VALUE}} !important',
+					'{{WRAPPER}} .trad-heading-widget' => 'text-align: {{VALUE}} !important',
+					'{{WRAPPER}} .trad-heading-widget-title' => 'text-align: {{VALUE}} !important',
 				],
 			]
 		);
@@ -328,7 +342,7 @@ class TRAD_Heading_Widget extends Widget_Base {
 	}
 
 
-	// --------------------------divider style section-----------------------------4
+	// ----divider style section-----------------------------4
 	protected function trad_register_underline_style_controls() {
 		$this->start_controls_section(
 			'trad_divider_style_section',
@@ -340,6 +354,33 @@ class TRAD_Heading_Widget extends Widget_Base {
 				],
 			]
 		);	
+		$this->add_responsive_control(
+			'layout_content_underline_alignment',
+			[
+				'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'start' => [
+						'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+						'icon' => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+						'icon' => 'eicon-text-align-center',
+					],
+					'flex-end' => [
+						'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+						'icon' => 'eicon-text-align-right',
+					],
+                ],
+
+				'default' => 'left',
+				'toggle' => true,
+				'selectors' => [
+					'{{WRAPPER}} .trad-advance-heading-underline' => 'align-items: {{VALUE}} !important',
+				],
+			]
+		);
 		$this->add_responsive_control(
 			'divider_style',
 			[
@@ -409,7 +450,7 @@ class TRAD_Heading_Widget extends Widget_Base {
             ]
         );
 		$this->add_responsive_control(
-			'divider_margin',
+			'underline_margin',
 			[
 				'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::DIMENSIONS,
