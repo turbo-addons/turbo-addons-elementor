@@ -99,6 +99,7 @@
             $(document).on('click', '.trad-lib-rhead .eicon-sync', function(e) {
                 $('.trad-lib-content').addClass('loading');
                 $('.trad-lib-xl-search').val('');
+                var type = $('.trad-lib-centerhead li.active').data('type') || 'element';
                 $.ajax({
                     type: 'POST',
                     url: ajaxurl,
@@ -110,7 +111,7 @@
                         var ajax_data = {
                             page : '1',
                             category:'',
-                            type : 'element',
+                            type : type,
                         };
                         process_data(ajax_data);                        
                     },
@@ -167,19 +168,17 @@
                 process_data(ajax_data);
             });
 
-            $(document).on('keypress', '.trad-lib-xl-search', function(e) {
-                if(e.which == 13) {
-                    var search = $(this).val();
-                    $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-search', search);
-                    var type = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-type');
-                    $('.trad-lib-content').addClass('loading');
-                    var ajax_data = {
-                        page : '1',
-                        type : type,
-                        search : search,
-                    };
-                    process_data(ajax_data);
-                }
+            $(document).on('keyup', '.trad-lib-xl-search', function(e) {
+                var search = $(this).val();
+                $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-search', search);
+                var type = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-type');
+                $('.trad-lib-content').addClass('loading');
+                var ajax_data = {
+                    page : '1',
+                    type : type,
+                    search : search,
+                };
+                process_data(ajax_data);
             });
 
             // Top type filter
