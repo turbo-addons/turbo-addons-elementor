@@ -4,6 +4,7 @@ use Elementor\Controls_Manager;
 use Elementor\Utils;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Border;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -391,7 +392,7 @@ class TRAD_Fancy_Card extends Widget_Base {
                 'label' => esc_html__( 'Content Alignment', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
-                    'flex-start' => [
+                    'left' => [
                         'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-left',
                     ],
@@ -399,14 +400,14 @@ class TRAD_Fancy_Card extends Widget_Base {
                         'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-center',
                     ],
-                    'flex-end' => [
-                        'title' => esc_html__( 'End', 'turbo-addons-elementor' ),
+                    'right' => [
+                        'title' => esc_html__( 'right', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-right',
                     ],
                 ],
                 'default' => 'flex-start',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card-content' => 'align-items: {{VALUE}};',
+                    '{{WRAPPER}} .trad-fancy-card-content' => 'text-align: {{VALUE}};',
                 ],
             ]
         );
@@ -560,6 +561,15 @@ class TRAD_Fancy_Card extends Widget_Base {
             ]
         );
 
+        $this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name' => 'fancy_card_button_typography',
+				'label' => __('Typography', 'turbo-addons-elementor'),
+				'selector' => '{{WRAPPER}} .trad-fancy-card-button',
+			]
+		);
+
         $this->add_control(
             'button_background_color',
             [
@@ -567,7 +577,7 @@ class TRAD_Fancy_Card extends Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#0073e6',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-button' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-fancy-card-button' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -579,7 +589,37 @@ class TRAD_Fancy_Card extends Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#fff',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-card .trad-fancy-card-button' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-fancy-card-button' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+        //button width-----
+        $this->add_control(
+            'fancy_card_button_width',
+            [
+                'label' => esc_html__( 'Width', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em', '%'],
+				'range'      => [
+					'px' => [
+						'min' => 10,
+						'max' => 450,
+					],
+					'em' => [
+						'min' => 1,
+						'max' => 10,
+					],
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'default'    => [
+					'unit' => 'px',
+					'size' => 120,
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-card-button' => 'width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -598,10 +638,32 @@ class TRAD_Fancy_Card extends Widget_Base {
 					'unit'   => 'px',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .trad-fancy-card .trad-fancy-card-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-fancy-card-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
+         // -------- Border
+         $this->add_group_control(
+            Group_Control_Border::get_type(),
+                [
+                    'name'      => 'trad_fancy_widget_border',
+                    'label'     => esc_html__( 'Border', 'turbo-addons-elementor' ),
+                    'selector'  => '{{WRAPPER}} .trad-fancy-card-button',
+                ]
+            );
+            // -------------- Border Radius
+            $this->add_responsive_control(
+                'trad_fancy_widget_border_radius',
+                [
+                    'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                    'type' => Controls_Manager::DIMENSIONS,
+                    'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                    'size_units' => [ 'px', '%', 'em' ],
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-fancy-card-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                    ],
+                ]
+            );
         $this->end_controls_section();
     }
 
@@ -629,7 +691,9 @@ class TRAD_Fancy_Card extends Widget_Base {
                 <h2 class="trad-fancy-card-title"><?php echo esc_html($title); ?></h2>
                 <span class="trad-fancy-card-description"><?php echo wp_kses_post($description); ?></span>
                 <?php if ('yes' === $show_button) : // Only render the button if the switcher is "yes" ?>
-                    <a class="trad-fancy-card-button" href="<?php echo esc_url($button_url); ?>"><?php echo esc_html($button_text); ?></a>
+                    <div class="trad-fancy-card-button-wrapper">
+                        <a class="trad-fancy-card-button" href="<?php echo esc_url($button_url); ?>"><?php echo esc_html($button_text); ?></a>
+                    </div>
                 <?php endif; ?>
             </div>
         </div>
