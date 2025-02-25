@@ -6,6 +6,7 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Background;
 use Elementor\Utils;
 use Elementor\Plugin;
+use Elementor\Group_Control_Typography;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -47,18 +48,32 @@ class Trad_Advance_Search extends Widget_Base {
                 'default' => __( 'Search...', 'turbo-addons-elementor' ),
             ]
         );
+        $this->add_control(
+            'trad_advance_search_icon',
+            [
+                'label' => esc_html__('Search Icon', 'plugin-name'),
+                'type' => \Elementor\Controls_Manager::ICONS,
+                'default' => [
+                    'value' => 'fas fa-search', // Default FontAwesome icon
+                    'library' => 'solid',
+                ],
+            ]
+        );
 
         $this->end_controls_section();
 
+
+        // -----------------------------style section---------------------------------
+        //============================================================================
         $this->start_controls_section(
             'trad_advance_search_style_section',
             [
-                'label' => esc_html__('Advance Search Style', 'turbo-addons-elementor'),
+                'label' => esc_html__('Box Style', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
-        // ----------------- Width--------------
+        // ---- Width-----
         $this->add_responsive_control(
             'trad_advance_search_widget_width',
             [
@@ -85,7 +100,19 @@ class Trad_Advance_Search extends Widget_Base {
                 ],
             ]
         ); 
-        // -------------- Padding
+        // ---Background Color---
+        $this->add_control(
+            'trad_advance_search_bar_box_background',
+            [
+                'label' => __( 'Background', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffffff', // Default background color (white)
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-search-widget' => 'background-color: {{VALUE}} !important;',
+                ],
+            ]
+        );
+        // -------- Padding
         $this->add_responsive_control(
             'trad_advance_search_widget_padding',
             [
@@ -98,20 +125,7 @@ class Trad_Advance_Search extends Widget_Base {
                 ],
             ]
         );
-        // -------------- Margin
-        $this->add_responsive_control(
-            'trad_advance_search_widget_margin',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-widget' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-        // -------------- Border
+        // -------- Border
         $this->add_group_control(
         Group_Control_Border::get_type(),
             [
@@ -142,44 +156,45 @@ class Trad_Advance_Search extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad-advance-search-widget',
             ]
         ); 
-        // -------------Map Background
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
-            [
-                'name' => 'trad_advance_search_widget_background',
-                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
-                'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-advance-search-widget',
-            ]
-        );
-
         $this->end_controls_section();
+
+
+        // ------------------------------input filed------------------------
         $this->start_controls_section(
             'trad_advance_search_input_style_section',
             [
-                'label' => esc_html__('Advance Search Input Style', 'turbo-addons-elementor'),
+                'label' => esc_html__('Input Field', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
-        // Input Background Color
-        $this->add_control(
-            'trad_advance_search_bar_box_background',
+         // --Background Color------
+         $this->add_control(
+            'trad_advance_search_bar_input_field_background',
             [
-                'label' => __( 'Input Background Color', 'turbo-addons-elementor' ),
+                'label' => __( 'Background', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#ffffff', // Default background color (white)
+                'default' => '#ffffff',
                 'selectors' => [
                     '{{WRAPPER}} .trad-advance-search-bar-box' => 'background-color: {{VALUE}} !important;',
                 ],
             ]
         );
 
+        $this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'trad_search-text_typography',
+				'label'    => esc_html__( 'Typography', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-advance-search-bar-box',
+			]
+		);
+
         // Input Text Color
         $this->add_control(
             'trad_advance_search_bar_box_text_color',
             [
-                'label' => __( 'Input Text Color', 'turbo-addons-elementor' ),
+                'label' => __( 'Text Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
                 'default' => '#000000', // Default text color (black)
                 'selectors' => [
@@ -187,201 +202,113 @@ class Trad_Advance_Search extends Widget_Base {
                 ],
             ]
         );
-
-
-        // -------------- Border
-        // Border control
-        // Border Style
         $this->add_control(
-            'trad_advance_search_bar_box_border_style',
+            'trad_advance_search_placeholder_color',
             [
-                'label' => __( 'Border Style', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SELECT,
-                'options' => [
-                    'solid' => __( 'Solid', 'turbo-addons-elementor' ),
-                    'dashed' => __( 'Dashed', 'turbo-addons-elementor' ),
-                    'dotted' => __( 'Dotted', 'turbo-addons-elementor' ),
-                    'double' => __( 'Double', 'turbo-addons-elementor' ),
-                    'none' => __( 'None', 'turbo-addons-elementor' ),
-                ],
-                'default' => 'solid',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-bar-box' => 'border-style: {{VALUE}} !important;',
-                ],
-            ]
-        );
-
-        // Border Width
-        $this->add_responsive_control(
-            'trad_advance_search_bar_box_border_width',
-            [
-                'label' => __( 'Border Width', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%' ],
-                'default' => [
-                    'top' => 2,     // Default top border width
-                    'right' => 2,   // Default right border width
-                    'bottom' => 2,  // Default bottom border width
-                    'left' => 2,    // Default left border width
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-bar-box' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                ],
-            ]
-        );
-
-        // Border Color
-        $this->add_control(
-            'trad_advance_search_bar_box_border_color',
-            [
-                'label' => __( 'Border Color', 'turbo-addons-elementor' ),
+                'label' => __( 'Placeholder Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#000000',
+                'default' => '#888888', // Default gray color
                 'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-bar-box' => 'border-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .trad-advance-search-bar-box::placeholder' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-advance-search-bar-box::-webkit-input-placeholder' => 'color: {{VALUE}};', // Safari & Chrome
+                    '{{WRAPPER}} .trad-advance-search-bar-box:-ms-input-placeholder' => 'color: {{VALUE}};', // IE
+                    '{{WRAPPER}} .trad-advance-search-bar-box::-moz-placeholder' => 'color: {{VALUE}};', // Firefox
                 ],
             ]
         );
-
-        // Border radius control
-        $this->add_responsive_control(
-            'trad_advance_search_bar_box_radius',
-            [
-                'label' => __( 'Border Radius', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-bar-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                ],
-            ]
-        );   
 
         $this->end_controls_section();
 
+
+        //---------------------------------------icon style--------------------------------------
         $this->start_controls_section(
-            'trad_advance_search_style_focus_section',
+            'trad_advance_search_style_icon_section',
             [
-                'label' => __( 'Advance Search Focus Style', 'turbo-addons-elementor' ),
+                'label' => __( 'Icon', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
         $this->add_control(
-            'trad_advance_search_bar_box_focus_background_color',
+            'trad_advance_search_icon_size',
             [
-                'label' => __( 'Focus Background Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#f0f0f0', // Default focus background color
-                'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-bar-box:focus' => 'background-color: {{VALUE}} !important;',
+                'label' => esc_html__('Icon Size', 'plugin-name'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em', 'rem'],
+                'range' => [
+                    'px' => ['min' => 10, 'max' => 100, 'step' => 1],
+                    'em' => ['min' => 0.5, 'max' => 5, 'step' => 0.1],
+                    'rem' => ['min' => 0.5, 'max' => 5, 'step' => 0.1],
                 ],
-            ]
-        );
-        
-        $this->add_control(
-            'trad_advance_search_bar_box_focus_text_color',
-            [
-                'label' => __( 'Focus Text Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#333333', // Default focus text color
-                'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-bar-box:focus' => 'color: {{VALUE}} !important;',
-                ],
-            ]
-        );
-        
-        $this->add_responsive_control(
-            'trad_advance_search_bar_box_focus_border_width',
-            [
-                'label' => __( 'Focus Border Width', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%' ],
                 'default' => [
-                    'top' => 2,
-                    'right' => 2,
-                    'bottom' => 2,
-                    'left' => 2,
+                    'size' => 20,
+                    'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-bar-box:focus' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .trad-search-advance-icon i' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .trad-search-advance-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}} !important;', // Works for SVG icons
                 ],
             ]
         );
-        
+
+        //advance search spacing/ margin
+        $this->add_responsive_control(
+			'trad_advance_search_icon_spacing',
+			[
+				'label' => esc_html__( 'Spacing', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default' => [
+					'top' => 0,
+					'right' => 8,
+					'bottom' =>0 ,
+					'left' => 8,
+					'unit' => 'px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-search-advance-icon i' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-search-advance-icon svg' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+        //icon color
         $this->add_control(
-            'trad_advance_search_bar_box_focus_border_color',
+            'trad_advance_search_bar_box_icon_color',
             [
-                'label' => __( 'Focus Border Color', 'turbo-addons-elementor' ),
+                'label' => __( 'Icon Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#0073e6', // Default focus border color
+                'default' => '#ffffff', 
                 'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-bar-box:focus' => 'border-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .trad-search-advance-icon i' => 'color: {{VALUE}};', /* For FontAwesome */
+                    '{{WRAPPER}} .trad-search-advance-icon svg' => 'fill: {{VALUE}} !important;', /* For SVG icons */
+                    '{{WRAPPER}} .trad-search-advance-icon' => 'color: {{VALUE}};', /* For span wrapper */
                 ],
             ]
         );
-        
-        $this->add_control(
-            'trad_advance_search_bar_box_focus_border_style',
-            [
-                'label' => __( 'Focus Border Style', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SELECT,
-                'options' => [
-                    'solid' => __( 'Solid', 'turbo-addons-elementor' ),
-                    'dashed' => __( 'Dashed', 'turbo-addons-elementor' ),
-                    'dotted' => __( 'Dotted', 'turbo-addons-elementor' ),
-                    'double' => __( 'Double', 'turbo-addons-elementor' ),
-                    'none' => __( 'None', 'turbo-addons-elementor' ),
-                ],
-                'default' => 'solid',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-bar-box:focus' => 'border-style: {{VALUE}} !important;',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'trad_advance_search_bar_box_focus_outline_style',
-            [
-                'label' => __( 'Focus Outline Style', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SELECT,
-                'options' => [
-                    'none' => __( 'None', 'turbo-addons-elementor' ),
-                    'solid' => __( 'Solid', 'turbo-addons-elementor' ),
-                    'dashed' => __( 'Dashed', 'turbo-addons-elementor' ),
-                    'dotted' => __( 'Dotted', 'turbo-addons-elementor' ),
-                    'double' => __( 'Double', 'turbo-addons-elementor' ),
-                ],
-                'default' => 'none', // Default outline style
-                'selectors' => [
-                    '{{WRAPPER}} .trad-advance-search-bar-box:focus' => 'outline-style: {{VALUE}};',
-                ],
-            ]
-        );
-        
         $this->end_controls_section();
-
+        
     }
 
         // The main render method for your widget
         protected function render() {
             $settings = $this->get_settings_for_display();
             ?>
-            <div class="trad-advance-search-widget">
-                <input type="text" class="trad-advance-search-bar-box" id="trad-advance-search-bar" placeholder="<?php echo esc_attr( $settings['trad_advance_search_placeholder_text'] ); ?>" />
-                <div id="trad-advance-search-results" class="trad-advance-search-results-container"></div>
+            <div>
+                 <div class="trad-advance-search-widget">
+                     <input type="text" class="trad-advance-search-bar-box" id="trad-advance-search-bar" placeholder="<?php echo esc_attr( $settings['trad_advance_search_placeholder_text'] ); ?>" />
+                            <?php if (!empty($settings['trad_advance_search_icon']['value'])) : ?>
+                     <span class="trad-search-advance-icon elementor-icon">
+                             <?php \Elementor\Icons_Manager::render_icon($settings['trad_advance_search_icon'], ['aria-hidden' => 'true']); ?>
+                     </span>
+                        <?php endif; ?>
+                </div>
+            <div id="trad-advance-search-results" class="trad-advance-search-results-container"></div>
             </div>
             <?php
-        }
-
-        protected function _content_template() {
-            ?>
-            <div class="trad-advance-search-widget">
-                <input type="text" class="trad-advance-search-bar-box" id="trad-advance-search-bar" placeholder="{{{ settings.trad_advance_search_placeholder_text }}}" />
-                <div id="trad-advance-search-results" class="trad-advance-search-results-container"></div>
-            </div>
-            <?php
-        }
+        } 
 }
 
 // Register the widget with Elementor.
 Plugin::instance()->widgets_manager->register_widget_type( new Trad_Advance_Search() );
+

@@ -1,17 +1,22 @@
 .trad-advance-search-widget {
+    display: flex;
+    align-items: center;
     position: relative;
     max-width: 100%;
-    margin: 20px auto;
+    color: #999;
+    overflow: hidden;
+    
 }
 
-#trad-advance-search-bar {
+.trad-advance-search-bar-box {
+    position: relative;
     width: 100%;
     padding: 10px;
     font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    border: none !important;
+    outline: none !important;
+    border-radius: 0px !important;
 }
-
 .trad-advance-search-results-container {
     position: absolute;
     top: 100%;
@@ -20,7 +25,6 @@
     background: white;
     border: 1px solid #ccc;
     border-radius: 5px;
-    max-height: 200px;
     overflow-y: auto;
     z-index: 1000;
 }
@@ -48,3 +52,13 @@
     display: none;
 }
 
+.trad-search-advance-icon i,
+.trad-search-advance-icon svg{
+    position: absolute;
+    color: #999;
+    font-size: 30px;
+    height: 100%;
+    width: 100%;
+    margin-right: 5px;
+    margin-left: 5px;
+}
