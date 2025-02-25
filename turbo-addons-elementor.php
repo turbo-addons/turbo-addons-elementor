@@ -73,7 +73,8 @@ final class TRAD_Turbo_Addons {
             add_action( 'admin_init', [ $this, 'handle_activation_redirect' ] );
         } else {
             add_action( 'admin_notices', [ $this, 'trad_admin_notice_missing_main_plugin' ] );
-        }      
+        } 
+        add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'trad_enqueue_warn_scripts' ] );     
     }
 
     /**
@@ -108,6 +109,16 @@ final class TRAD_Turbo_Addons {
         }
 
         define( 'TRAD_TURBO_ADDONS_PRO_PLUGIN_IS_ACTIVE', $pro_plugin_found );
+    }
+
+    public function trad_enqueue_warn_scripts() {
+        wp_enqueue_style( 
+            'trad-turbo-editor-warning-style',
+            TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/editor-warning.css',
+            [],
+            filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/editor-warning.css' ),
+            'all'
+        );
     }
 
     // Register activation hook to redirect after plugin activation
@@ -261,6 +272,7 @@ final class TRAD_Turbo_Addons {
                 'flipbook-img',
                 'cookie-consent',
                 'navigation-menu',
+                'contact-form-7',
                 
             ];
         }

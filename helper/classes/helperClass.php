@@ -59,6 +59,7 @@ class Helper {
                 'flipbook-img',
                 'cookie-consent',
                 'navigation-menu',
+                'contact-form-7',
             ];
         }
 
@@ -109,6 +110,7 @@ class Helper {
             'flipbook-img'             => 'Filp Book',
             'cookie-consent'           => 'Cookie Consent',
             'navigation-menu'          => 'Navigation Menu',
+            'contact-form-7'           => 'Contact Form 7',
            
         ];
 
@@ -141,6 +143,7 @@ class Helper {
                 'read-more',
                 'copy-right-footer',
                 'popular-post',
+                'contact-form-7',
             ],
             'MARKETING' => [
                 'debit-card',
