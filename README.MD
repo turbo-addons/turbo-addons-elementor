@@ -4,7 +4,7 @@ Tags: elementor, elementor addon, turbo addon, advance search, elements, widgets
 Requires at least: 3.0  
 Tested up to: 6.7.2
 Requires PHP: 7.4
-Stable tag: 1.6.7
+Stable tag: 1.6.8
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -70,6 +70,10 @@ Turbo Addons includes **65+ (more are coming) highly customizable widgets** for 
    <li><a target="_blank" href="https://turbo-addons.com/vision-card/"><strong>Vision Card - <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Vision Card Widget allows you to create fully customizable card for showing information about your misiion/vision/our goal sections with advanced styling options, heading, image and description</li>
    <li><a target="_blank" href="https://turbo-addons.com/flip-book/"><strong>Flip Book – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Flip Book Widget allows you to create an interactive and visually engaging flipbook effect for showcasing brochures, catalogs, magazines, or portfolios with smooth animations and advanced styling options.</li>
    <li><a target="_blank" href="https://turbo-addons.com/cookie-consent/"><strong>Cookie Consent – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Cookie Consent Widget enables you to display a customizable cookie consent banner on your website, allowing users to accept or decline cookies while ensuring compliance with privacy regulations.</li>
+
+   <li><a target="_blank" href="#"><strong>Contact Form 7 – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> Turbo Addons Contact Form 7 Widget lets you design and customize any type of form effortlessly. With advanced styling options, you can adjust colors, typography, spacing, and layout to match your website’s design. Create stunning, fully responsive forms with ease—no coding required! </li>
+
+   <li><a target="_blank" href="#"><strong>Live Visitor – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> Turbo Addons Live Visitor Widget displays real-time visitor counts on your website, creating a sense of urgency and social proof. Customize the design, animation, and display style to match your brand. Boost engagement and conversions effortlessly!</li>
 </ul>
 
 <h4>20+ Pro Features(more are coming): </h4>
@@ -144,6 +148,13 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.6.8
+
+   1. Added Contact Form 7 Widget.
+   2. Added Live visitor counter Widget
+   3. Template library updated - Filter, search, Category
+   4. Widgets updated - Social bar, Fancy Card, Advance Heading
 
 ### Version 1.6.7
 
