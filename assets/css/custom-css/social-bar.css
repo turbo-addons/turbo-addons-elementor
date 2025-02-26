@@ -27,3 +27,7 @@
 .trad-social-title {
     display: none; /* Hide title by default */
 }
+
+.trad-social-icon-bar .social-icon-separate {
+    display: inline-block;
+}

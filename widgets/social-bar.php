@@ -113,6 +113,7 @@ class TRAD_Social_Bar extends Widget_Base {
 
         //==========================================style sections====================================
         //============================================================================================
+
         $this->start_controls_section(
             'social_background_style',
             [
@@ -169,6 +170,21 @@ class TRAD_Social_Bar extends Widget_Base {
             ]
         );
 
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'icon_background_color',
+                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-social-icon-bar .social-icon-separate',
+                'fields_options' => [
+                    'background' => [
+                        'default' => 'classic',
+                    ],
+                ],
+            ]
+        );
+
         $this->add_responsive_control(
 			'socail_icons_padding',
 			[
@@ -176,14 +192,14 @@ class TRAD_Social_Bar extends Widget_Base {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em' ],
 				'default'    => [
-					'top'    => '10',
-					'right'  => '10',
-					'bottom' => '10',
-					'left'   => '10',
+					'top'    => '5',
+					'right'  => '5',
+					'bottom' => '5',
+					'left'   => '5',
 					'unit'   => 'px',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .trad-social-icons .trad-social-icon-bar> a ' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .social-icon-separate ' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -228,6 +244,26 @@ class TRAD_Social_Bar extends Widget_Base {
             ]
         );    
 
+        // border radious
+        $this->add_responsive_control(
+            'social_icon_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'default'    => [
+					'top'    => '7',
+					'right'  => '7',
+					'bottom' => '7',
+					'left'   => '7',
+					'unit'   => 'px',
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-social-icon-bar .social-icon-separate' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
     }
 
@@ -244,24 +280,26 @@ class TRAD_Social_Bar extends Widget_Base {
             $icon_color_style = ! empty( $item['icon_color'] ) ? 'fill: ' . esc_attr( $item['icon_color'] ) . ';' : '';
             ?>
                 <div class="elementor-icon trad-social-icon-bar">
-                <?php if ( ! empty( $item['icon']['value'] ) ) :
-                    $icon_link = $item['icon_link']['url'] ?? '';
-                    $icon_target = $item['icon_link']['is_external'] ? ' target="_blank"' : '';
-                    $icon_nofollow = $item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
-                ?>
-            <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo esc_attr($icon_target) . ' ' . esc_attr($icon_nofollow); ?>>
-                <?php
-                            // Render the icon with inline color directly on the icon element
-                    Icons_Manager::render_icon(
-                        $item['icon'],
-                            [
-                                'aria-hidden' => 'true',
-                                'style' => $icon_color_style
-                            ]
-                    );
-                ?>
-            </a>
-            <?php endif; ?>
+                    <?php if ( ! empty( $item['icon']['value'] ) ) :
+                        $icon_link = $item['icon_link']['url'] ?? '';
+                        $icon_target = $item['icon_link']['is_external'] ? ' target="_blank"' : '';
+                        $icon_nofollow = $item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
+                    ?>
+                        <span class="social-icon-separate">
+                        <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo esc_attr($icon_target) . ' ' . esc_attr($icon_nofollow); ?>>
+                            <?php
+                                        // Render the icon with inline color directly on the icon element
+                                Icons_Manager::render_icon(
+                                    $item['icon'],
+                                        [
+                                            'aria-hidden' => 'true',
+                                            'style' => $icon_color_style
+                                        ]
+                                );
+                            ?>
+                        </a>
+                        </span>
+                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
         <?php endif; ?>
