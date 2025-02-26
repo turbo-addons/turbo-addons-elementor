@@ -141,7 +141,7 @@ class TRAD_Social_Bar extends Widget_Base {
         $this->start_controls_section(
             'icon_style',
             [
-                'label' => esc_html__('Icon Style', 'turbo-addons-elementor'),
+                'label' => esc_html__('Icon', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -168,6 +168,25 @@ class TRAD_Social_Bar extends Widget_Base {
                 ],
             ]
         );
+
+        $this->add_responsive_control(
+			'socail_icons_padding',
+			[
+				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '10',
+					'right'  => '10',
+					'bottom' => '10',
+					'left'   => '10',
+					'unit'   => 'px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-social-icons .trad-social-icon-bar> a ' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
 
         $this->add_control(
             'icon_space',
