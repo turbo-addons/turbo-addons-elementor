@@ -51,7 +51,7 @@ class Trad_Advance_Search extends Widget_Base {
         $this->add_control(
             'trad_advance_search_icon',
             [
-                'label' => esc_html__('Search Icon', 'plugin-name'),
+                'label' => esc_html__('Search Icon', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::ICONS,
                 'default' => [
                     'value' => 'fas fa-search', // Default FontAwesome icon
@@ -232,7 +232,7 @@ class Trad_Advance_Search extends Widget_Base {
         $this->add_control(
             'trad_advance_search_icon_size',
             [
-                'label' => esc_html__('Icon Size', 'plugin-name'),
+                'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => ['px', 'em', 'rem'],
                 'range' => [
