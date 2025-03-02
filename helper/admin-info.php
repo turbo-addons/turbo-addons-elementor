@@ -34,7 +34,7 @@ class TRAD_ADMIN_INFO
                 </div>
                 <div class="trad-info-desc">
                     <div><?php printf(esc_html__('Thank you for choosing Turbo Addons! ✨ We\'re excited to share that our Pro version is now available, loaded with advanced features to take your web design to the next level. Plus, our library keeps growing, so you’ll always have the latest and best tools at your fingertips🔥', 'turbo-addons-elementor'), esc_html($addons_name)); ?></div>
-                    <div class="trad-offer"><?php printf(esc_html__('Upgrade to Turbo Addons Pro today and unlock endless possibilities—all for just $39.98! 🚀', 'turbo-addons-elementor'), esc_html($addons_name)); ?></div>
+                    <div class="trad-offer"><?php printf(esc_html__('Upgrade to Turbo Addons Pro today and unlock endless possibilities.', 'turbo-addons-elementor'), esc_html($addons_name)); ?></div>
                 </div>
                 <div class="trad-info-actions">
                     <a href="<?php echo esc_url($pro_link); ?>" target="_blank" class="button button-primary upgrade-btn trad-upgarde-btn-message">
