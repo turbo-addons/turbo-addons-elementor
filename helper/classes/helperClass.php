@@ -60,6 +60,7 @@ class Helper {
                 'cookie-consent',
                 'navigation-menu',
                 'contact-form-7',
+                'category-post-widget',
             ];
         }
 
@@ -111,6 +112,7 @@ class Helper {
             'cookie-consent'           => 'Cookie Consent',
             'navigation-menu'          => 'Navigation Menu',
             'contact-form-7'           => 'Contact Form 7',
+            'category-post-widget'     => 'Category Post Widget',
            
         ];
 
@@ -135,7 +137,8 @@ class Helper {
                 'contact-info',
                 'nav-menu',
                 'vision-card',
-                'navigation-menu'
+                'navigation-menu',
+                'category-post-widget',
             ],
             
             'DYNAMIC CONTENT' => [

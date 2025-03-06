@@ -25,11 +25,11 @@
                                             +"</div>"
                                             +"<div class='trad-lib-centerhead'>"
                                                 +"<ul>"
-                                                   +"<li data-type='element' class='active'>Elements</li>"
+                                                   +"<li data-type='page' class='active'>Page</li>"
                                                    +"<li data-type='section'>Section</li>"
                                                    + /*"<li data-type='header-footer'>Header footer</li>"
                                                    +"<li data-type='theme-builder'>Theme builder</li>"
-                                                   +*/"<li data-type='page'>Page</li>"
+                                                   +*/"<li data-type='element'>Elements</li>"
                                                 +"<ul>"
                                             +"</div>"                                            
                                             +"<div class='trad-lib-rhead'>"
@@ -39,7 +39,7 @@
                                         +"</div>"
                                         +"<div class='trad-lib-inner'>"
                                             +"<div class='trad-lib-search-input'>"
-                                                +"<input class='trad-lib-xl-search' type='text' placeholder='Type & hit enter'>"
+                                                +"<input class='trad-lib-xl-search' type='text' placeholder='Find Your Best Match'>"
                                             +"</div>"
                                             +"<div class='trad-lib-content'>"
                                             +"</div>"
@@ -59,7 +59,7 @@
                 var ajax_data = {
                     page : '1',
                     category:'',
-                    type : 'element',
+                    type : 'page',
                 };
                 process_data(ajax_data);
 
@@ -68,9 +68,9 @@
             $(document).on('click', '.insert-tmpl', function(e) {
 
                 var tmpl_id = $(this).data('id');
-                console.log('tmpl_id', tmpl_id);
+                // console.log('tmpl_id', tmpl_id);
                 var parent_site = $(this).data('parentsite');
-                console.log('parent_site', parent_site);
+                // console.log('parent_site', parent_site);
 
                 $('.trad-lib-content').addClass('loading');
                 $.ajax({
@@ -83,14 +83,14 @@
                       parent_site: parent_site,
                     },
                     success: function(data, textStatus, XMLHttpRequest) {
-                        console.log('data', data);
+                        // console.log('data', data);
                         var xl_data = JSON.parse(data); 
                         elementor.getPreviewView().addChildModel(xl_data, {silent: 0});
                         $('.trad-lib-content').removeClass('loading');
                         $('#elementor-editor-wrapper').find('.trad-lib-wrap').hide();
                     },
                     error: function (jqXHR, exception) {
-                        console.log(exception);
+                        // console.log(exception);
                     }, 
 
                   });
@@ -99,7 +99,7 @@
             $(document).on('click', '.trad-lib-rhead .eicon-sync', function(e) {
                 $('.trad-lib-content').addClass('loading');
                 $('.trad-lib-xl-search').val('');
-                var type = $('.trad-lib-centerhead li.active').data('type') || 'element';
+                var type = $('.trad-lib-centerhead li.active').data('type') || 'page';
                 $.ajax({
                     type: 'POST',
                     url: ajaxurl,
@@ -145,7 +145,8 @@
                 $('.trad-lib-content').addClass('loading');
                 var page_no = $(this).data('page-number');
                 var category = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-catsettings');
-                var type = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-type');
+                // var type = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-type');
+                var type = $('.trad-lib-centerhead li.active').data('type') || 'page';
                 var search = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-search');
                 $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-pagesettings', page_no);
                 var ajax_data = {
@@ -171,7 +172,8 @@
             $(document).on('keyup', '.trad-lib-xl-search', function(e) {
                 var search = $(this).val();
                 $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-search', search);
-                var type = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-type');
+                // var type = $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-type');
+                var type = $('.trad-lib-centerhead li.active').data('type') || 'page';
                 $('.trad-lib-content').addClass('loading');
                 var ajax_data = {
                     page : '1',
