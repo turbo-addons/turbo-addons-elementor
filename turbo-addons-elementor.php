@@ -183,6 +183,8 @@ final class TRAD_Turbo_Addons {
             return;
         }
 
+        require_once plugin_dir_path(__FILE__) . 'includes/call-admin-ajax.php';
+
         add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
         add_action( 'elementor/widgets/widgets_registered', [ $this, 'trad_init_widgets' ] );
 
@@ -273,6 +275,7 @@ final class TRAD_Turbo_Addons {
                 'cookie-consent',
                 'navigation-menu',
                 'contact-form-7',
+                'category-post-widget',
                 
             ];
         }

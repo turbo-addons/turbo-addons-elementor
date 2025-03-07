@@ -92,16 +92,12 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 
 		function choose_option_table($table_name)
 		{
-			if ($table_name == 'element') {
-				$out = 'widget';
+			if ($table_name == 'page') {
+				$out = 'pages';
 			} elseif ($table_name == 'section') {
 				$out = 'section';
-			} elseif ($table_name == 'header-footer') {
-				$out = 'header_footer';
-			} elseif ($table_name == 'theme-builder') {
-				$out = 'themebuilder';
 			} else {
-				$out = 'pages';
+				$out = 'widget';
 			}
 			return $out;
 		}
@@ -111,6 +107,7 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 			$direct_data = json_decode(wp_remote_retrieve_body(wp_safe_remote_get(self::$plugin_data['remote_site'] . 'api/ta/v1/' . self::$plugin_data['widget'])), true);
 			
 			$option_type = $this->choose_option_table($_POST['data']['type']);
+			
 			$nav = '';
 			$data = get_option('trad_turbo_addons_template_items');
 
@@ -125,7 +122,7 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 				$category = isset($_POST['data']['category']) ? $_POST['data']['category'] : '';
 				$page_number = esc_attr($_POST['data']['page']);
 				$search = isset($_POST['data']['search']) ? $_POST['data']['search'] : '';
-				$limit = 30;
+				$limit = 16;
 				$offset = 0;
 
 				$current_page = 1;

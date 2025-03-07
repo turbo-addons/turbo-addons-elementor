@@ -195,6 +195,7 @@ function get_widget_lists() {
         'cookie-consent'              => 'cookie-consent.php',                // cookie consent
         'navigation-menu'             => 'navigation-menu.php',               // Navigation Menu
         'contact-form-7'              => 'contact-form-7.php',                // Conatct Form 7
+        'category-post-widget'        => 'category-post-widget.php',          // Category Post
     ];
 }
 
