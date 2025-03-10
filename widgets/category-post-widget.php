@@ -17,7 +17,7 @@ class Trad_Category_Post_Widget extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-folder'; // Elementor icon
+        return 'eicon-folder';
     }
 
     public function get_categories() {
