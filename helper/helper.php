@@ -352,6 +352,9 @@ function trad_enqueue_scripts_styles() {
     //Contact Form 7
     wp_enqueue_style( 'trad-contact-form-7-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/trad-contact-form-7.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/trad-contact-form-7.css' ), 'all' );
 
+    //pricing table
+    wp_enqueue_style( 'pricing-table', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/pricing-table.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/pricing-table.css' ), 'all' );
+
 }
 
 
