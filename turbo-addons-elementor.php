@@ -274,9 +274,7 @@ final class TRAD_Turbo_Addons {
                 'flipbook-img',
                 'cookie-consent',
                 'navigation-menu',
-                'contact-form-7',
-                'category-post-widget',
-                
+                'contact-form-7', 
             ];
         }
 
