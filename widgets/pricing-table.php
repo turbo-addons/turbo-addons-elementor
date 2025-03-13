@@ -443,7 +443,8 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				],
 			]
 		);
-		// label colr//
+		// -------------label color---------------//
+		
 		$this->add_responsive_control(
 			'pricing_table_label_background_color',
 			[

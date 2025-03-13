@@ -36,12 +36,13 @@ function turbo_addons_admin_page() {
             </div>
             
             <div class="trad-dashboard-top-banner-container-40">
-                
-                <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/add10.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">    
+                <div>
+                <a href="https://appsumo.com/products/turbo-addons-elementor?utm_source=partner-badge&utm_medium=referral&utm_campaign=partner-232459" target="_blank" rel="noopener"><img src="https://appsumo2ppnuxt.b-cdn.net/img/as-badge-featured.2433f63.png" alt="AppSumo badge"></a>
+                </div>
                 <div class="turbo-dashboard-banner-branding">
                    <img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/turbo-logo.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">
-                    <a href="https://turbo-addons.com/pricing/" target="blank">
-                                <button class="trad-dashboard-top-banner-button" >Get Pro</button> 
+                    <a href="https://appsumo.com/products/turbo-addons-elementor/" target="blank">
+                                <button class="trad-dashboard-top-banner-button" >Explore</button> 
                     </a>
                 </div>
 
