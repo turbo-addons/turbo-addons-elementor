@@ -14,22 +14,45 @@ add_action('admin_enqueue_scripts', 'turbo_addons_admin_enqueue_styles_scripts')
 // Function to render the admin page
 function turbo_addons_admin_page() {
     ?>
+
+    <!-- ----------------------dashboard top section-----------------------------------
+     --------------------------------------------------------------------------------// -->
     <div id="turbo-dashboard-navbar">
-        <div>
-        <img class="turbo-dashboard-navbar-logo" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/turbo-logo.png' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">
-        </div>
-        <div>
-            <input type="checkbox" id="turbo-dashboard-navbar-theme-input">
-            <label for="turbo-dashboard-navbar-theme-input" id="turbo-dashboard-navbar-theme-label">
-                <span>
-                    <img id="turbo-dashboard-navbar-theme-sun" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/sun.png' ); ?>" alt="<?php echo esc_attr( 'sun-icon' ); ?>">
-                </span>
-                <span>
-                    <img id="turbo-dashboard-navbar-theme-moon" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/moon.png' ); ?>" alt="<?php echo esc_attr( 'moon-icon' ); ?>">
-                </span>
-            </label>
+        <div class="trad-dashboard-top-banner-container">
+            <div class="trad-dashboard-top-banner-container-60">
+                <h3>
+                   <?php 
+                    $current_user = wp_get_current_user();
+                    esc_html_e('Hello, ', 'turbo-addons-elementor');
+                    echo esc_html($current_user->display_name);
+                   ?>
+                👋🏻</h3>
+                <p>Thank you for choosing Turbo Addons! ✨
+                    We're excited to share that our Pro version is now available,
+                    loaded with advanced features to take your web design to the next level.
+                    Plus, our library keeps growing, so you’ll always have the latest and best tools at your fingertips🔥
+                </p>
+                <p>Upgrade to Turbo Addons Pro today and unlock endless possibilities 🚀</p>
+            </div>
+            
+            <div class="trad-dashboard-top-banner-container-40">
+                <div>
+                <a href="https://appsumo.com/products/turbo-addons-elementor?utm_source=partner-badge&utm_medium=referral&utm_campaign=partner-232459" target="_blank" rel="noopener"><img src="https://appsumo2ppnuxt.b-cdn.net/img/as-badge-featured.2433f63.png" alt="AppSumo badge"></a>
+                </div>
+                <div class="turbo-dashboard-banner-branding">
+                   <img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/turbo-logo.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">
+                    <a href="https://appsumo.com/products/turbo-addons-elementor/" target="blank">
+                                <button class="trad-dashboard-top-banner-button" >Explore</button> 
+                    </a>
+                </div>
+
+            </div>
+
         </div>
     </div>
+
+      <!-- ----------------------dashboard tab section-----------------------------------
+     --------------------------------------------------------------------------------// -->
 
     <div class="trad_wrap_dashboard turbo-addons-dashboard">
         <?php 
@@ -38,7 +61,7 @@ function turbo_addons_admin_page() {
 
         <div class="turbo-addons-sidebar" id="turbo-addons-sidebar-menu">
             <ul class="trad-turbo-dashboard-menu-list">
-                <li class="trad-tab-link tab-link active" data-tab="general-tab"><a href="#"><?php esc_html_e('General', 'turbo-addons-elementor'); ?></a></li>
+                <li class="trad-tab-link tab-link active" data-tab="general-tab"><a href="#"><?php esc_html_e('Dashboard', 'turbo-addons-elementor'); ?></a></li>
                 <li class="trad-tab-link tab-link" data-tab="elements-tab"><a href="#"><?php esc_html_e('Elements', 'turbo-addons-elementor'); ?></a></li>
                 <li class="trad-tab-link tab-link" data-tab="premium-tab"><a href="#"><?php esc_html_e('Go Premium', 'turbo-addons-elementor'); ?></a></li>
             </ul>
@@ -48,59 +71,132 @@ function turbo_addons_admin_page() {
         <div class="turbo-addons-content" id="turbo-addons-content-details">
 
 
-            <!-- ==tab1======================General Tab Content
+            <!-- ==tab1======================Dashboard Tab Content
              ============================================================================== -->
              <div id="general-tab" class="trad-tab-content tab-content trad-dashboard-tab <?php echo $current_tab === 'general-tab' ? 'active' : ''; ?>">
-                <div class="trad-dashboard-tab-general-wraper">
-                <div class="trad-dashboard-tab-general-left" 
-                style=
-                "background-image: url('<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/fourcolorbg.png'); ?>');
-                 background-position:center-center;
-                 background-size:cover;
-                 background-repeat:none;
-                ">
-                        <div class="trad-header-section trad-general-p">
-                            <h1><?php esc_html_e(" What's New In Turbo Addons 1.6.7?", 'turbo-addons-elementor'); ?></h1>
-                            <p>☞ Added New Widgets <span style="color:rgb(0, 3, 124)">"Navigation Menu"</span>. <a href="https://turbo-addons.com/navigation-menu/" target="_blank">
-                               <span style="color:">See Preview</span>
-                            </a> </p>
-                            <p>☞ Improved widgets Controller and UI for more easy customization.</p>
-                            <p>☞ Include extra widgets features</p>     
-                            <p>☞ Updated template Kit Library</p>               
+
+             <!-- ------------------tab1-----section  1// ---------------------------->
+                <div class="trad-dashboard-sec-one">
+                    <div class="trad-dashboard-sec-one-left">
+                        <h3 class="trad-dashboard-sub-heading">What's New</h3>
+                        <hr>
+                        <div class="trad-updated-list">
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
+                            <div class="trad-updated-list-typography">
+                                <h4>Upgrade to Turbo Addons Pro today and unlock endless possibilities</h4>
+                                <p>Customize product, archive, cart, checkout, post, myaccount page</p>
+                            </div>
                         </div>
-                        <div class="trad-widgets-section">
-                          <a href="https://wordpress.org/plugins/turbo-addons-elementor/#developers" target="_blank"> <button>See the changelog</button></a>
+                        <hr>
+                        <div class="trad-updated-list">
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
+                            <div class="trad-updated-list-typography">
+                                <h4>Upgrade to Turbo Addons Pro today and unlock endless possibilities</h4>
+                                <p>Customize product, archive, cart, checkout, post, myaccount page</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="trad-updated-list">
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
+                            <div class="trad-updated-list-typography">
+                                <h4>Upgrade to Turbo Addons Pro today and unlock endless possibilities</h4>
+                                <p>Customize product, archive, cart, checkout, post, myaccount page</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="trad-updated-list">
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
+                            <div class="trad-updated-list-typography">
+                                <h4>Upgrade to Turbo Addons Pro today and unlock endless possibilities</h4>
+                                <p>Customize product, archive, cart, checkout, post, myaccount page</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="trad-dashboard-sec-one-right">
+                        <h3 class="trad-dashboard-sub-heading">New Template</h3>
+                        <hr>
+                        <div class="trad-dashboard-sec1-template-add">
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/Logistic-Tarnsport1.webp'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/Pharmachy-Shop2.webp'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/Ai-Genarate3.webp'); ?>" alt="<?php echo esc_attr('update icon'); ?>">   
+                        </div>
+                        <div class="trad-dashboard-center-btn">
+                            <a href="https://turbo-addons.com/templates/" target="_blank">Explore All Template ⤴</a>
                         </div>
                     </div>
-                    <div class="trad-dashboard-tab-general-right">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/comming_BANNER.gif'); ?>" alt="<?php echo esc_attr('Banner of coming soon'); ?>"> 
-                        <a href="https://turbo-addons.com/pricing/" target="blank">
-                            <button class="trad-dashboard-general-tabs-top-btn" >Upgrade To Pro</button> 
-                        </a>
+                </div>
+                <!-- ------------------tab1-----section  2// ---------------------------->
+                <div class="trad-dashboard-sec-two">
+                    <div class="trad-dashboard-sec-two-content">
+                        <h3 class="trad-dashboard-sub-heading">Share Your Thoughts</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur. Accumsan tortor posuere amet sagittis erat sem leo mauris. Suspendisse <br/>suscipit et scelerisque risus venenatis elit malesuada magna. At nunc lectus hendrerit quam.</p>
+                        <div class="trad-dashboard-center-btn">
+                                <a href="https://wordpress.org/plugins/turbo-addons-elementor/#reviews" target="_blank">Request for Review</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ------------------tab1-----section 3// ---------------------------->
+                <div class="trad-dashboard-sec-three">
+                    <div class="trad-dashboard-sec-three-promotion-bnr">
+                        <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/add10.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">    
+                        <div class="turbo-dashboard-banner-branding">
+                        <h2>🚀 Supercharge with Turbo Addons! 🎨✨</h2>
+                        <p>
+                            Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping you <br/>create professional, interactive websites easily and quickly.
+                        </p>   
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ------------------tab1-----section  4// ---------------------------->
+
+                <div class="trad-dashboard-sec-four">
+                    <div class="trad-dashboard-sec-four-card">
+                        <h3 class="trad-dashboard-sub-heading">Documentation</h3>
+                        <p>
+                        Thank you for choosing Turbo Addons! ✨ We're excited to share that our Pro version is now available, loaded with advanced features to take your web design to the next level.
+                        </p>  
+                        <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/documentation.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
+                        <div class="trad-dashboard-center-btn">
+                            <a href="https://turbo-addons.com/docs/" target="_blank">Documentation ⤴</a>
+                        </div>
+                    </div>
+
+                    <div class="trad-dashboard-sec-four-card">
+                        <h3 class="trad-dashboard-sub-heading">Explore 60+ Widgets</h3>
+                        <p>
+                        Discover a powerful collection of 60+ versatile widgets designed to enhance your website’s functionality, creativity, and user experience.
+                        </p>  
+                        <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/widgets.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
+                        <div class="trad-dashboard-center-btn">
+                            <a href="https://turbo-addons.com/widgets/" target="_blank">Explore⤴</a>
+                        </div>
+                    </div>
+
+                    <div class="trad-dashboard-sec-four-card">
+                        <h3 class="trad-dashboard-sub-heading">Get Support</h3>
+                        <p>
+                        Get expert guidance, instant support, and personalized insights to troubleshoot issues, explore features, and achieve your goals effortlessly.
+                        </p>  
+                        <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/support.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
+                        <div class="trad-dashboard-center-btn">
+                            <a href="https://turbo-addons.com/contact/" target="_blank">Get Support ⤴</a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- ====tab-2============================Elements Tab Content
+            <!-- ======================tab-2===Elements Tab Content
              ================================================================================ -->
-            <div id="elements-tab" class="trad-tab-content tab-content trad-dashboard-elements-tab <?php echo $current_tab === 'elements-tab' ? 'active' : ''; ?>" 
-            style=
-                "background-image: url('<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/fourcolorbg.png'); ?>');
-                 background-position:center-center;
-                 background-size:cover;
-                 background-repeat:none;
-                ">
-                <div class="trad-header-section">
-                    <h1><?php esc_html_e('Elements', 'turbo-addons-elementor'); ?></h1>
-                    <p>Essential elements to structure and style your website. Easily add headings, text, images, buttons, and more with full customization to match your brand.</p>
-                </div>
+            <div id="elements-tab" class="trad-tab-content tab-content trad-dashboard-elements-tab <?php echo $current_tab === 'elements-tab' ? 'active' : ''; ?>" >
+                
                 <div class="trad-widgets-section">
-                    <h2><?php esc_html_e('Manage Widgets', 'turbo-addons-elementor'); ?></h2>
-                    <!-- Master Checkbox -->
-                    <label>
-                        <input type="checkbox" id="select-all-widgets" />
-                        <span><?php esc_html_e('Select All', 'turbo-addons-elementor'); ?></span>
-                    </label>
+                    
+
                     <form method="post" action="">
                         <?php
                         wp_nonce_field('save_turbo_addons_widgets', 'turbo_addons_nonce');
@@ -122,122 +218,7 @@ function turbo_addons_admin_page() {
                             </div>';
 
                         }
-                        /*
-                        // Retrieve the current widget settings
-                        $widgets = get_option('turbo_addons_widgets', []);
-
-                        if (empty($widgets)) {
-                            $widgets = [
-                                'contact-info',            
-                                'Heading',                        
-                                'popular-post',            
-                                'preview-card',            
-                                'pricing-table',          
-                                'animated_text_effects', 
-                                'icon-button',              
-                                'section-shape-divider', 
-                                'countdown-timer',      
-                                'social-bar',                 
-                                'review-star',               
-                                'most-top-bar',             
-                                'team-slider',              
-                                'fancy-card',                
-                                'fancy-alert',             
-                                'dual-header',               
-                                'info-box',                     
-                                'business-hour',           
-                                'carousel',                     
-                                'call-to-action',       
-                                'accordion',                 
-                                'tooltip',                      
-                                'floating-effect',       
-                                'image-overlay-effects',
-                                'food-menu',
-                                'coupon-code',
-                                'single-testimonial',
-                                'data-table',
-                                'photo-stack',
-                                'debit-card',
-                                'icon_card',
-                                'image_icon_card' ,
-                                'copy-right-footer' ,
-                                'read-more',
-                                'google-map',
-                                'event-calender',
-                                'image-compare',
-                                'advance-search',
-                                'scroll-to-top',
-                                'scroll-navigation',
-                                'nav-menu',
-                            ];
-                        }
-
-                        // If no widgets are saved, default to all widgets being active
-                        if (empty($widgets)) {
-                            $widgets = array_keys($all_widgets); // This sets all widgets as active by default
-                        } 
-
-                        $all_widgets = [
-                            'contact-info'             => 'Contact Info',            
-                            'Heading'                  => 'Heading',                        
-                            'popular-post'             => 'Popular Posts',            
-                            'preview-card'             => 'Preview Card',            
-                            'pricing-table'            => 'Pricing Table',          
-                            'animated_text_effects'    => 'Text Animation', 
-                            'icon-button'              => 'Icon Button',              
-                            'section-shape-divider'    => 'Shape Divider', 
-                            'countdown-timer'          => 'Count Down',      
-                            'social-bar'               => 'Social Bar',                 
-                            'review-star'              => 'Review Star',               
-                            'most-top-bar'             => 'Top Bar',             
-                            'team-slider'              => 'Team Slider',              
-                            'fancy-card'               => 'Fancy Card',                
-                            'fancy-alert'              => 'Fancy Alert',             
-                            'dual-header'              => 'Dual Header',               
-                            'info-box'                 => 'Info Box',                     
-                            'business-hour'            => 'Business Hour',           
-                            'carousel'                 => 'Carousel',                     
-                            'call-to-action'           => 'Call To Action',       
-                            'accordion'                => 'Accordion',                 
-                            'tooltip'                  => 'Turbo Tooltip',                      
-                            'floating-effect'          => 'Floating Effect',       
-                            'image-overlay-effects'    => 'Hover Overlay',  
-                            'food-menu'                => 'Food Menu List',
-                            'coupon-code'              => 'Coupon Code',
-                            'single-testimonial'       => 'Single Testimonial',
-                            'data-table'               => 'Data Table',
-                            'photo-stack'              => 'Photo Stack',
-                            'debit-card'               => 'Banking Card',
-                            'icon_card'                => 'Icon Card', 
-                            'image_icon_card'          => 'Image Icon Card',
-                            'copy-right-footer'        => 'Copy Right ',
-                            'read-more'                => 'Read More',
-                            'google-map'               => 'Google Map',
-                            'event-calender'           => 'Event Calender',
-                            'image-compare'            => 'Image Compare',
-                            'advance-search'           => 'Advance Search',
-                            'scroll-to-top'            => 'Scroll To Top',
-                            'scroll-navigation'        => 'Scroll Navigation',
-                            'nav-menu'                 => 'Nav Menu',
-                        ];
-                        */
-
-                        /*
-                        echo '<div class="trad-widgets-grid">';
-                        foreach ($all_widgets as $widget_key => $widget_name) {
-                            $is_active = in_array($widget_key, $widgets);
-                            ?>
-                            <div class="trad-widget-card">
-                                <label class="trad-elements-tab-icon-text">
-                                    <input type="checkbox" name="widgets[]" value="<?php echo esc_attr($widget_key); ?>" <?php checked($is_active); ?> />
-                                    <span><?php echo esc_html($widget_name); ?></span>
-                                </label>
-                            </div>
-                            <?php
-                        }
-                        echo '</div>';
-                        */
-
+                      
                         $widget_data = Turbo_Addons\Helper::get_the_widget_lists();
                         $widgets = $widget_data['widgets'];
                         $all_widgets = $widget_data['all_widgets'];
@@ -245,13 +226,28 @@ function turbo_addons_admin_page() {
                         
                         // Display the widgets in categories
                         echo '<div class="trad-widget-tabs-container">'; // 
-                        echo '<ul class="trad-widget-tabs-list" >'; // Tab list Added container for sticky styling
+                        
+                        echo '<div class="trad-dashboard-elements-tab-wraper">';
+                        echo '<ul class="trad-widget-tabs-list" >'; 
                         $tab_count = 0; // For generating unique tab IDs
                         foreach ($widget_categories as $category => $widgets_in_category) {
                             echo '<li class="trad-widget-filter-tab-item" data-tab="trad-widget-tab' . esc_attr($tab_count) . '">' . esc_html($category) . '</li>';
                             $tab_count++;
                         }
-                        echo '</ul>'; // Close tab list
+                        echo '</ul>'; 
+                       
+                        echo '<div class="trad-dashboard-select-widget-btn">';
+                            echo '<label>';
+                            echo '<input type="checkbox" id="select-all-widgets" />';
+                            echo '<span>';
+                            ?>
+
+                            <?php esc_html_e('Select All', 'turbo-addons-elementor'); ?>
+                            <?php
+                            echo '</span>';
+                            echo '</label>';
+                        echo '</div>';
+                        echo '</div>';
                         
                         // Generate the tab content
                         echo '<div class="trad-widget-tabs-content">'; // Updated tab content container class
@@ -266,15 +262,16 @@ function turbo_addons_admin_page() {
                                 ?>
                                 <div class="trad-widget-card">
                                     <label class="trad-elements-tab-icon-text">
-                                        <input type="checkbox" class="widget-checkbox" name="widgets[]" value="<?php echo esc_attr($widget_key); ?>" <?php checked($is_active); ?> />
-                                        <span><?php echo esc_html($all_widgets[$widget_key] ?? $widget_key); ?></span> <!-- Display widget name -->
+                                        <input type="checkbox" class="widget-checkbox trad-dashboard-toggle-switch" name="widgets[]" value="<?php echo esc_attr($widget_key); ?>" <?php checked($is_active); ?> />
+                                        <span class="trad-dashboard-toggle-slider"></span>
+                                        <span class="trad-dashboard-widget-label"><?php echo esc_html($all_widgets[$widget_key] ?? $widget_key); ?></span>
                                     </label>
                                 </div>
                                 <?php
                             }
                         
-                            echo '</div>'; // Close widget list
-                            echo '</div>'; // Close tab-content
+                            echo '</div>'; 
+                            echo '</div>'; 
                             $tab_count++;
                         }
                         echo '</div>'; // Close tabs-content
@@ -290,8 +287,12 @@ function turbo_addons_admin_page() {
                 </div>
             </div>
 
+
+
             <!-- ======tab-3/// ========================================Premium tabs=========================
              ====================================================================================================-->
+
+
 
             <div id="premium-tab" class="trad-tab-content tab-content trad-dashboard-premium-tab <?php echo $current_tab === 'premium-tab' ? 'active' : ''; ?>"
             style=
