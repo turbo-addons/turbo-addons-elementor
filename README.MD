@@ -4,7 +4,7 @@ Tags: elementor, elementor addon, turbo addon, advance search, elements, widgets
 Requires at least: 3.0  
 Tested up to: 6.7.2
 Requires PHP: 7.4
-Stable tag: 1.6.8
+Stable tag: 1.6.9
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -19,9 +19,9 @@ Turbo Addons is your go-to solution if you are looking for extra widgets to enha
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **65+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **70+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>45 FREE ADVANCED WIDGETS:</h4>
+<h4>46 FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -76,33 +76,58 @@ Turbo Addons includes **65+ (more are coming) highly customizable widgets** for 
    <li><a target="_blank" href="#"><strong>Live Visitor – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> Turbo Addons Live Visitor Widget displays real-time visitor counts on your website, creating a sense of urgency and social proof. Customize the design, animation, and display style to match your brand. Boost engagement and conversions effortlessly!</li>
 </ul>
 
-<h4>20+ Pro Features(more are coming): </h4>
+<h4>25 Pro Features(more are coming): </h4>
 <ul>
-    <li><strong>Turbo Testimonial Slider Pro –</strong> Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.</li>
-    <li><strong>3D Carousel Pro –</strong> A very attractive 3D carousel slider widget in Turbo Addons, allowing users to fully customize its style.</li>
-    <li><strong>3D Flip Box Pro –</strong> Add interactive 3D flip animations to content boxes, providing a modern touch.</li>
-    <li><strong>Turbo Timeline Pro –</strong> A powerful widget in the Turbo Addons Plugin where users can add a complete timeline/roadmap in one click.</li>
-    <li><strong>Progress Milestones Pro –</strong> Showcase project progress or achievements using progress bars and milestones.</li>
-    <li><strong>Turbo Review Archive Pro –</strong> Display a responsive review section with multiple template options.</li>
-    <li><strong>Local Date Pro –</strong> Display the current date based on the user’s local time and language.</li>
-    <li><strong>Post Date Pro –</strong> Show the publication date of posts or custom post types in a customizable format and support multi language.</li>
-    <li><strong>Post List Pro –</strong> Display posts or products with clean and professional layouts, perfect for e-commerce or service listings, with advanced filtering options.</li>
+   <li><strong>Turbo Testimonial Slider Pro –</strong> Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.</li>
+
+   <li><strong>3D Carousel Pro –</strong> A very attractive 3D carousel slider widget in Turbo Addons, allowing users to fully customize its style.</li>
+
+   <li><strong>3D Flip Box Pro –</strong> Add interactive 3D flip animations to content boxes, providing a modern touch.</li>
+
+   <li><strong>Turbo Timeline Pro –</strong> A powerful widget in the Turbo Addons Plugin where users can add a complete timeline/roadmap in one click.</li>
+
+   <li><strong>Progress Milestones Pro –</strong> Showcase project progress or achievements using progress bars and milestones.</li>
+
+   <li><strong>Turbo Review Archive Pro –</strong> Display a responsive review section with multiple template options.</li>
+
+   <li><strong>Local Date Pro –</strong> Display the current date based on the user’s local time and language.</li>
+
+   <li><strong>Post Date Pro –</strong> Show the publication date of posts or custom post types in a customizable format and support multi language.</li>
+
+   <li><strong>Post List Pro –</strong> Display posts or products with clean and professional layouts, perfect for e-commerce or service listings, with advanced filtering options.</li>
+
    <li><strong>List Icon Widget Pro –</strong> Create visually appealing bullet lists using custom icons and unique styling, enhancing readability and design.</li>
+
    <li><strong>Category Filter Tab Pro –</strong> Enable users to filter and view posts dynamically by selecting specific categories, displaying all posts within the chosen category instantly.<li>
+
    <li><strong>Image Auto Scrolling Pro –</strong> Enable smooth, automatic image scrolling for banners or galleries, enhancing user engagement with dynamic visuals.</li>
+
    <li><strong>Category Post Counter Pro –</strong> Dynamically display post counts within categories, helping users navigate content more effectively.</li>
+
    <li><strong>Advanced Featured Card Pro –</strong> Highlight features or services using visually rich, animated cards with modern designs and flexible customization options.</li>
+
    <li><strong>Advanced Pricing Table Pro –</strong> Create engaging, modern pricing tables with advanced customization features and interactive designs.</li>
   
    <li><strong>Hero Slider –</strong> Create stunning, full-screen sliders with image, heading, button, description smooth transitions and custom content overlays to highlight key messages or promotions.</li>
+
    <li><strong>Tour Guide –</strong>  Provide a helpful, interactive guide to new visitors on your website, showcasing key features and navigation tips with pop-up highlights and step-by-step instructions.</li>
+
    <li><strong>Flip Book –</strong> Design digital flip books that replicate the experience of flipping through physical pages, perfect for catalogs, brochures, and interactive documents.</li>
+
    <li><strong>Text Gradient –</strong>  The Text Gradient Widget allows you to enhance your typography with stunning gradient effects and image-based text styling, offering advanced customization options for unique and eye-catching designs.</li>
    
    <li><strong>Live Visitor Counter –</strong> Display the number of active visitors on your website in real-time. Enhance engagement by showing live user activity. </li>
+
    <li><strong>Word Counter –</strong>  Instantly count words your text or you can count word of any section of your page pointing sections ID. Ideal for bloggers, writers, and content creators. </li>
 
+   <li><strong>Advanced Post Filter –</strong> Allow users to filter posts dynamically based on both categories and subcategories for a more refined content browsing experience. This widget enhances content discoverability by enabling seamless navigation through hierarchical post structures, ensuring users find relevant posts quickly and efficiently.</li>
+
    <li><strong>Woo Products Card –</strong> Display your WooCommerce products in a visually appealing and organized card layout, with options to showcase product details, pricing, and purchase buttons or add to cart button.</li>
+
+   <li><strong>WOO Product Pagination –</strong> Enhance your WooCommerce store with seamless product pagination, allowing customers to navigate through products effortlessly.</li>
+
+   <li><strong>WOO Category –</strong> Display your WooCommerce product categories in a stylish and organized layout. Choose from multiple design options to showcase category images, titles, and product counts, making it easier for customers to explore and navigate your store.</li>
+   
 </ul>
 
 
@@ -148,6 +173,13 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.6.9
+
+   1. Added More New Templates.
+   2. Enhanced Pricing Table Widget.
+   3. Updated Plugin Dashboard.
+   4. Added More New Woo Widget in Pro Plugin.
 
 ### Version 1.6.8
 
