@@ -131,7 +131,7 @@ function turbo_addons_admin_page() {
                 <div class="trad-dashboard-sec-two">
                     <div class="trad-dashboard-sec-two-content">
                         <h3 class="trad-dashboard-sub-heading">Share Your Thoughts</h3>
-                        <p>Lorem ipsum dolor sit amet consectetur. Accumsan tortor posuere amet sagittis erat sem leo mauris. Suspendisse <br/>suscipit et scelerisque risus venenatis elit malesuada magna. At nunc lectus hendrerit quam.</p>
+                        <p>We’d love to hear your feedback! Share your experience with us and help us improve. Your insights make a difference. <br/> Click below to request a review</p>
                         <div class="trad-dashboard-center-btn">
                                 <a href="https://wordpress.org/plugins/turbo-addons-elementor/#reviews" target="_blank">Request for Review</a>
                         </div>

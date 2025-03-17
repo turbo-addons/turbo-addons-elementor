@@ -72,8 +72,6 @@ Turbo Addons includes **70+ (more are coming) highly customizable widgets** for 
    <li><a target="_blank" href="https://turbo-addons.com/cookie-consent/"><strong>Cookie Consent – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Cookie Consent Widget enables you to display a customizable cookie consent banner on your website, allowing users to accept or decline cookies while ensuring compliance with privacy regulations.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/contact-form-7/"><strong>Contact Form 7 – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> Turbo Addons Contact Form 7 Widget lets you design and customize any type of form effortlessly. With advanced styling options, you can adjust colors, typography, spacing, and layout to match your website’s design. Create stunning, fully responsive forms with ease—no coding required! </li>
-
-   <li><a target="_blank" href="#"><strong>Live Visitor – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> Turbo Addons Live Visitor Widget displays real-time visitor counts on your website, creating a sense of urgency and social proof. Customize the design, animation, and display style to match your brand. Boost engagement and conversions effortlessly!</li>
 </ul>
 
 <h4>25 Pro Features(more are coming): </h4>
