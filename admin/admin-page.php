@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 
 // Enqueue necessary styles and scripts
 function turbo_addons_admin_enqueue_styles_scripts() {
-    wp_enqueue_style('turbo-addons-admin-style', plugin_dir_url(__FILE__) . 'assets/css/admin-style.css', array(), '1.0.0');
+    wp_enqueue_style( 'turbo-addons-admin-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'admin/assets/css/style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'admin/assets/css/style.css' ), 'all' );
     wp_enqueue_script('turbo-addons-admin-script', plugin_dir_url(__FILE__) . 'assets/js/admin-script.js', array('jquery'), '1.0.0', true);
 }
 add_action('admin_enqueue_scripts', 'turbo_addons_admin_enqueue_styles_scripts');
