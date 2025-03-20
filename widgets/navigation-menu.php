@@ -158,6 +158,23 @@ class Trad_Navigation_Menu extends Widget_Base {
 		);
 
 		$this->add_control(
+			'trad_menu_items_submenu_position',
+			[
+				'label' => esc_html__( 'Sub Menu Position', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::SELECT,
+				'default' => 'inline',
+				'options' => [
+					'inline' => esc_html__( 'Inline', 'turbo-addons-elementor' ),
+					'absolute' => esc_html__( 'Absolute', 'turbo-addons-elementor' ),
+				],
+				'prefix_class' => 'trad-sub-menu-position-',
+				'condition' => [
+					'menu_layout' => 'vertical',
+				],
+			]
+		);
+
+		$this->add_control(
 			'trad_nav_menu_dropdown_style',
 			[
 				'label' => esc_html__( 'Dropdown Display Style', 'turbo-addons-elementor' ),
@@ -1355,13 +1372,13 @@ class Trad_Navigation_Menu extends Widget_Base {
 
 
 				if ( $depth > 0 ) {
-					if ( 'inline' === $settings['menu_items_submenu_position'] ) {
+					if ( 'inline' === $settings['trad_menu_items_submenu_position'] ) {
 						$output .='<i class="trad-sub-icon fas" aria-hidden="true"></i>';
 					} else {
 						$output .='<i class="trad-sub-icon fas trad-sub-icon-rotate" aria-hidden="true"></i>';
 					}
 				} else {
-					if ( 'absolute' === $settings['menu_items_submenu_position'] ) {
+					if ( 'absolute' === $settings['trad_menu_items_submenu_position'] ) {
 						$output .='<i class="trad-sub-icon fas trad-sub-icon-rotate" aria-hidden="true"></i>';
 					} else {
 						$output .='<i class="trad-sub-icon fas" aria-hidden="true"></i>';
