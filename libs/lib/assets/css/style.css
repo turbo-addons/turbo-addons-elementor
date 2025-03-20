@@ -389,52 +389,37 @@ margin-bottom: 20px;
 
 .trad-lib-content.loading {
   position: relative;
-  height: 10px;
-  width: 50%;
-  border: 10px solid #2271b1;
+  width: 200px;
+  height: 200px;
   border-radius: 15px;
-  margin:
-    auto;
-  top: 40%;
+  margin:auto;
+  top: 20%;
+  background-color: #ffffff00;
+  transition: all .3s;
 }
 
 .trad-lib-content.loading:after {
   content: "";
   position: absolute;
-  background-color: #ffffff;
   width: 0px;
   height: 10px;
   border-radius: 15px;
-  animation: progres 4s infinite linear;
-}
-
-.trad-lib-content.loading:before {
-  content:
-    'Loading...';
-  position:
-    absolute;
-  top: 18px;
+  animation: progres 2s infinite linear;
+  background-image: url("../../../../admin/assets/images/updatelist-icon.svg");
+  background-position: center center;
+  background-size: contain;
+  background-repeat:no-repeat ;
+  width: 120px;
+  height: 120px;
+  transition: all .3s;
 }
 
 @keyframes progres {
   0% {
-    width: 0%;
+    top: 18%;
   }
-
-  25% {
-    width: 50%;
-  }
-
-  50% {
-    width: 75%;
-  }
-
-  75% {
-    width: 85%;
-  }
-
   100% {
-    width: 100%;
+    top: 20%;
   }
 }
 
