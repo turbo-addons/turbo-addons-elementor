@@ -88,6 +88,15 @@
                         elementor.getPreviewView().addChildModel(xl_data, {silent: 0});
                         $('.trad-lib-content').removeClass('loading');
                         $('#elementor-editor-wrapper').find('.trad-lib-wrap').hide();
+
+                        //Added Reset =================================
+                        // Reset tab selection and set "Page" as active
+                        $('.trad-lib-centerhead li').removeClass('active');
+                        $('.trad-lib-centerhead li[data-type="page"]').addClass('active');
+
+                        // Clear any stored content to force reload
+                        $('.trad-lib-content').html('');
+
                     },
                     error: function (jqXHR, exception) {
                         // console.log(exception);
@@ -236,6 +245,14 @@
                 $('.live-preview').html('');
                 $('.trad-lib-content').show();
                 $('.trad-lib-back-to-home').hide();
+
+                //Added Reset =================================
+                // Reset tab selection and set "Page" as active
+                $('.trad-lib-centerhead li').removeClass('active');
+                $('.trad-lib-centerhead li[data-type="page"]').addClass('active');
+
+                // Clear any stored content to force reload
+                $('.trad-lib-content').html('');
             });
         },
 
