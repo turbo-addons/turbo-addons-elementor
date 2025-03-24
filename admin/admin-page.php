@@ -87,24 +87,24 @@ function turbo_addons_admin_page() {
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>New Template Additions</h4>
-                                <p>We've added new templates for industries like Plumbing, Crypto, Local Business, Medical, Health, and more.</p>
+                                <h4>Added 20+ new block sections</h4>
+                                <p>New stylish and flexible block sections for faster design.</p>
                             </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Enhanced Pricing Table Widget</h4>
-                                <p>The Pricing Table widget has been upgraded with new design options and customization features.</p>
+                                <h4>Updated Template Kit Library</h4>
+                                <p>Refined for a more user-friendly experience with smoother functionality.</p>
                             </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Updated Plugin Dashboard</h4>
-                                <p>The plugin dashboard is revamped for a smoother, more user-friendly experience, simplifying settings management and progress tracking.</p>
+                                <h4>Updated PDF flip book widgets(pro)</h4>
+                                <p>TMore responsive design with enhanced usage flexibility.</p>
                             </div>
                         </div>
                         <hr>
