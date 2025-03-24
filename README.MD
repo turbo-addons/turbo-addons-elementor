@@ -4,7 +4,7 @@ Tags: elementor, elementor addon, turbo addon, advance search, elements, widgets
 Requires at least: 3.0  
 Tested up to: 6.7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -18,6 +18,10 @@ Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping
 ## Why Choose Turbo Addons for Elementor?
 
 Turbo Addons is your go-to solution if you are looking for extra widgets to enhance your Elementor-powered website. Our widgets are fast, lightweight, and fully customizable, helping you create stunning web pages without touching a line of code. Best of all, they work perfectly with both the free and Pro versions of Elementor.
+
+## 100+ Ready-to-Use Elementor Templates, Sections & Blocks for Effortless Website Design
+
+https://youtu.be/AuFtapU3G2s?feature=shared
 
 ## Key Features of Turbo Addons for Elementor
 
@@ -174,12 +178,16 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ## Changelog
 
+### Version 1.7.1
+
+   1. Updated Template Kit Library
+   2. Added 20+ new block sections
+   3. Updated PDF flip book widgets(pro)
 
 ### Version 1.7.0
 
    1. Updated user dashboard.
   
-
 ### Version 1.6.9
 
    1. Added More New Templates.
