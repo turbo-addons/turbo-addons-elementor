@@ -26,100 +26,49 @@
         }
 
         // Rating (Top)
-        if(!empty($settings['author_rating_visibility'])) {
-            if (!empty($settings['testimonial_rating']) && $settings['rating_alignment'] === 'top') {
-                echo '<div class="trad-testimonial-rating">';
-                echo '<div class="elementor-icon">';
-                $rating = $settings['testimonial_rating'];
-                $starRating = '';
-                $j = 0;
-
-                if ($rating == 'none') {
-                    for ($i = 0; $i <= 4; $i++) {
-                        $starRating .= '<span class="trad-testimonial-star">';
-                        \Elementor\Icons_Manager::render_icon(
-                            [
-                                'value' => 'far fa-star',  // Static icon value
-                                'library' => 'fa-regular'          // Font Awesome solid library
-                            ],
-                            [
-                                'aria-hidden' => 'true'           // Accessibility feature
-                            ]
-                        );
-                        $starRating .= '</span>';
-                    }
+        if (!empty($settings['testimonial_rating']) && $settings['rating_alignment'] === 'top') {
+            echo '<div class="trad-testimonial-rating">';
+            echo '<div class="elementor-icon">';
+            $rating = $settings['testimonial_rating'];
+            $j = 0;
+        
+            for ($i = 0; $i <= 4; $i++) {
+                $j++;
+        
+                echo '<span class="trad-testimonial-star">';
+                ob_start();
+        
+                if ($rating === 'none') {
+                    \Elementor\Icons_Manager::render_icon(
+                        ['value' => 'far fa-star', 'library' => 'fa-regular'],
+                        ['aria-hidden' => 'true']
+                    );
+                } elseif ($rating >= $j || $rating == '5') {
+                    \Elementor\Icons_Manager::render_icon(
+                        ['value' => 'fas fa-star', 'library' => 'fa-solid'],
+                        ['aria-hidden' => 'true']
+                    );
+                } elseif ($rating < $j && $rating > $i) {
+                    \Elementor\Icons_Manager::render_icon(
+                        ['value' => 'fas fa-star-half-alt', 'library' => 'fa-solid'],
+                        ['aria-hidden' => 'true']
+                    );
                 } else {
-                    for ($i = 0; $i <= 4; $i++) {
-                        $j++;
-                
-                        // Define icon color style (optional, based on your requirements)
-                
-                        if ($rating >= $j || $rating == '5') {
-                            // Full star
-                            $starRating .= '<span class="trad-testimonial-star">';
-                            \Elementor\Icons_Manager::render_icon(
-                                [
-                                    'value' => 'fas fa-star',  // Static icon value
-                                    'library' => 'fa-solid'          // Font Awesome solid library
-                                ],
-                                [
-                                    'aria-hidden' => 'true'           // Accessibility feature
-                                ]
-                            );
-                            $starRating .= '</span>';
-                        } 
-                        elseif ($rating < $j && $rating > $i) {
-                            // Half star
-                            $starRating .= '<span class="trad-testimonial-star">';
-                            \Elementor\Icons_Manager::render_icon(
-                                [
-                                    'value' => 'fas fa-star-half-alt',  // Static icon value
-                                    'library' => 'fa-solid'          // Font Awesome solid library
-                                ],
-                                [
-                                    'aria-hidden' => 'true'           // Accessibility feature
-                                ]
-                            );
-                            $starRating .= '</span>';
-                        } 
-                        elseif ($rating == 'none') {
-                            // Empty star
-                            $starRating .= '<span class="trad-testimonial-star">';
-                            \Elementor\Icons_Manager::render_icon(
-                                [
-                                    'value' => 'far fa-star',  // Static icon value
-                                    'library' => 'fa-regular'          // Font Awesome solid library
-                                ],
-                                [
-                                    'aria-hidden' => 'true'           // Accessibility feature
-                                ]
-                            );
-                            $starRating .= '</span>';
-                        } 
-                        else {
-                            // Empty star
-                            $starRating .= '<span class="trad-testimonial-star">';
-                            \Elementor\Icons_Manager::render_icon(
-                                [
-                                    'value' => 'far fa-star',  // Static icon value
-                                    'library' => 'fa-regular'          // Font Awesome solid library
-                                ],
-                                [
-                                    'aria-hidden' => 'true'           // Accessibility feature
-                                ]
-                            );
-                            $starRating .= '</span>';
-                        }
-                    }
+                    \Elementor\Icons_Manager::render_icon(
+                        ['value' => 'far fa-star', 'library' => 'fa-regular'],
+                        ['aria-hidden' => 'true']
+                    );
                 }
-            
-                // Output the generated star rating HTML
-                echo $starRating;
-            
-                echo '</div>';
-                echo '</div>';
+        
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- safe Elementor icon HTML
+                echo ob_get_clean();
+                echo '</span>';
             }
+        
+            echo '</div>';
+            echo '</div>';
         }
+        
         
         
         
@@ -140,7 +89,9 @@
                 $rightQuote = '<span class="trad-testimonial-right-quote">' . ob_get_clean() . '</span>';
             }
 
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- safe icon HTML from Elementor
             echo '<div class="trad-testimonial-text"><p class="elementor-icon">' . $leftQuote . wp_kses_post($settings['testimonial_desc']) . $rightQuote . '</p></div>';
+
         }
         ?>
         <div class="trad-testimonial-author">
@@ -170,100 +121,52 @@
             }
 
             // Rating (Bottom)
-            if(!empty($settings['author_rating_visibility'])) {
-                if (!empty($settings['testimonial_rating']) && $settings['rating_alignment'] === 'bottom') {
+            if ( ! empty( $settings['author_rating_visibility'] ) ) {
+                if ( ! empty( $settings['testimonial_rating'] ) && $settings['rating_alignment'] === 'bottom' ) {
                     echo '<div class="trad-testimonial-rating">';
                     echo '<div class="elementor-icon">';
+                    
                     $rating = $settings['testimonial_rating'];
-                    $starRating = '';
                     $j = 0;
-        
-                    if ($rating == 'none') {
-                        for ($i = 0; $i <= 4; $i++) {
-                            $starRating .= '<span class="trad-testimonial-star">';
+
+                    for ( $i = 0; $i <= 4; $i++ ) {
+                        $j++;
+
+                        echo '<span class="trad-testimonial-star">';
+                        ob_start();
+
+                        if ( $rating === 'none' ) {
                             \Elementor\Icons_Manager::render_icon(
-                                [
-                                    'value' => 'far fa-star',  // Static icon value
-                                    'library' => 'fa-regular'          // Font Awesome solid library
-                                ],
-                                [
-                                    'aria-hidden' => 'true'           // Accessibility feature
-                                ]
+                                [ 'value' => 'far fa-star', 'library' => 'fa-regular' ],
+                                [ 'aria-hidden' => 'true' ]
                             );
-                            $starRating .= '</span>';
+                        } elseif ( $rating >= $j || $rating == '5' ) {
+                            \Elementor\Icons_Manager::render_icon(
+                                [ 'value' => 'fas fa-star', 'library' => 'fa-solid' ],
+                                [ 'aria-hidden' => 'true' ]
+                            );
+                        } elseif ( $rating < $j && $rating > $i ) {
+                            \Elementor\Icons_Manager::render_icon(
+                                [ 'value' => 'fas fa-star-half-alt', 'library' => 'fa-solid' ],
+                                [ 'aria-hidden' => 'true' ]
+                            );
+                        } else {
+                            \Elementor\Icons_Manager::render_icon(
+                                [ 'value' => 'far fa-star', 'library' => 'fa-regular' ],
+                                [ 'aria-hidden' => 'true' ]
+                            );
                         }
-                    } else {
-                        for ($i = 0; $i <= 4; $i++) {
-                            $j++;
-                    
-                            // Define icon color style (optional, based on your requirements)
-                    
-                            if ($rating >= $j || $rating == '5') {
-                                // Full star
-                                $starRating .= '<span class="trad-testimonial-star">';
-                                \Elementor\Icons_Manager::render_icon(
-                                    [
-                                        'value' => 'fas fa-star',  // Static icon value
-                                        'library' => 'fa-solid'          // Font Awesome solid library
-                                    ],
-                                    [
-                                        'aria-hidden' => 'true'           // Accessibility feature
-                                    ]
-                                );
-                                $starRating .= '</span>';
-                            } 
-                            elseif ($rating < $j && $rating > $i) {
-                                // Half star
-                                $starRating .= '<span class="trad-testimonial-star">';
-                                \Elementor\Icons_Manager::render_icon(
-                                    [
-                                        'value' => 'fas fa-star-half-alt',  // Static icon value
-                                        'library' => 'fa-solid'          // Font Awesome solid library
-                                    ],
-                                    [
-                                        'aria-hidden' => 'true'           // Accessibility feature
-                                    ]
-                                );
-                                $starRating .= '</span>';
-                            } 
-                            elseif ($rating == 'none') {
-                                // Empty star
-                                $starRating .= '<span class="trad-testimonial-star">';
-                                \Elementor\Icons_Manager::render_icon(
-                                    [
-                                        'value' => 'far fa-star',  // Static icon value
-                                        'library' => 'fa-regular'          // Font Awesome solid library
-                                    ],
-                                    [
-                                        'aria-hidden' => 'true'           // Accessibility feature
-                                    ]
-                                );
-                                $starRating .= '</span>';
-                            } 
-                            else {
-                                // Empty star
-                                $starRating .= '<span class="trad-testimonial-star">';
-                                \Elementor\Icons_Manager::render_icon(
-                                    [
-                                        'value' => 'far fa-star',  // Static icon value
-                                        'library' => 'fa-regular'          // Font Awesome solid library
-                                    ],
-                                    [
-                                        'aria-hidden' => 'true'           // Accessibility feature
-                                    ]
-                                );
-                                $starRating .= '</span>';
-                            }
-                        }
+
+                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- safe Elementor icon HTML
+                        echo ob_get_clean();
+                        echo '</span>';
                     }
-                
-                    // Output the generated star rating HTML
-                    echo $starRating;
-                
+
                     echo '</div>';
                     echo '</div>';
                 }
             }
+
 
             ?>
         </div>
