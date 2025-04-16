@@ -37,12 +37,24 @@ if (did_action('elementor/loaded')) {
 
 		public function xl_tab_import_data()
 		{
-			if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'trad_turbo_lib_nonce')) {
+			// error handle
+			// if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'trad_turbo_lib_nonce')) {
+			// 	wp_send_json_error(array('error' => __('Invalid nonce. You are not allowed to perform this action.', 'turbo-addons-elementor')), 403);
+			// 	wp_die();
+			// }
+			// ✅ Sanitize nonce after unslash
+			$nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+
+			if (!wp_verify_nonce($nonce, 'trad_turbo_lib_nonce')) {
 				wp_send_json_error(array('error' => __('Invalid nonce. You are not allowed to perform this action.', 'turbo-addons-elementor')), 403);
 				wp_die();
 			}
-			///anik..................................need tochange with live url.............................................
-			$id = isset($_POST['id']) ? sanitize_text_field($_POST['id']) : '';
+			//end error handle
+			//.................................need tochange with live url.............................................
+			//error handle
+			// $id = isset($_POST['id']) ? sanitize_text_field($_POST['id']) : '';
+			$id = isset($_POST['id']) ? sanitize_text_field(wp_unslash($_POST['id'])) : '';
+			//end error handle
 			$remote = isset($_POST['parent_site']) ? 'https://mt.turbo-addons.com/' : '';
 			$end_point = \TRAD_Turbo_Template_Library::$plugin_data["trad_turbo_import_data"];
 

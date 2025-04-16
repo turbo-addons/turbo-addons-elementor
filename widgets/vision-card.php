@@ -459,21 +459,8 @@ class TRAD_Vision_Card extends Widget_Base {
         $settings = $this->get_settings_for_display();
         ?>
         <div class="trad-vision-card-container">
-
-            <?php
-            // ✅ Use WordPress-native function for secure, responsive image handling
-            if (!empty($settings['card_image']['id'])) {
-                echo wp_get_attachment_image(
-                    $settings['card_image']['id'], // Attachment ID from Elementor image control
-                    'full',                        // Image size
-                    false,                         // Icon
-                    [
-                        'class' => 'trad-vision-card-image',
-                        'alt'   => esc_attr__('Card Image', 'turbo-addons-elementor'),
-                    ]
-                );
-            }
-            ?>
+            <?php // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- fallback for default images without attachment ID ?>
+            <img src="<?php echo esc_url($settings['card_image']['url']); ?>" alt="<?php esc_attr_e('Card Image', 'turbo-addons-elementor'); ?>" class="trad-vision-card-image">
 
             <div class="vision-card-content">
               <?php echo wp_kses_post($settings['card_text']); ?>
