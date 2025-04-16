@@ -6,6 +6,7 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Plugin;
 
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
@@ -110,7 +111,7 @@ class TRAD_Vision_Card extends Widget_Base {
             'vision_card_image_text_direction',
             [
                 'label' => esc_html__('Content Direction', 'turbo-addons-elementor'),
-                'type' => \Elementor\Controls_Manager::SELECT,
+                'type' => Controls_Manager::SELECT,
                 'options' => [
                     'row' => esc_html__('Row', 'turbo-addons-elementor'),
                     'row-reverse' => esc_html__('Row Reverse', 'turbo-addons-elementor'),
@@ -215,7 +216,7 @@ class TRAD_Vision_Card extends Widget_Base {
         );
 
         $this->add_group_control(
-            \Elementor\Group_Control_Background::get_type(),
+            Group_Control_Background::get_type(),
             [
                 'name' => 'vision_card_text_background',
                 'label' => esc_html__('Card Background', 'turbo-addons-elementor'),
@@ -399,7 +400,7 @@ class TRAD_Vision_Card extends Widget_Base {
             'vision_card_label_horizontal_position',
             [
                 'label' => esc_html__( 'Horizontal Position', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -427,7 +428,7 @@ class TRAD_Vision_Card extends Widget_Base {
             'vision_card_label_vertical_position',
             [
                 'label' => esc_html__( 'Vertical Position', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', '%' ],
                 'range' => [
                     'px' => [
@@ -486,4 +487,4 @@ class TRAD_Vision_Card extends Widget_Base {
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Vision_Card());
+Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Vision_Card());
