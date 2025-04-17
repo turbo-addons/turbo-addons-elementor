@@ -550,45 +550,49 @@
 ================================================================// */
 .trad-dashboard-premium-tab{
     background-color: rgb(255, 255, 255) !important;
-    width: 90%;
     padding: 40px 30px;
     border-radius: 10px;
     box-shadow: 0 0 6px 2px hsla(0, 0%, 70%, 0.226);
 }
-.trad-dashboard-pro-tabs-top>h2{
-    color: #4b4a4a !important;
-    background-color: #85e6f744;
-    padding: 5px 10px;
-    display: inline-block;
-    border-radius: 10px;
+.trad-dashboard-premium-tab img{
+    width: 100%;
 }
-.trad-dashboard-pro-tabs-top h1{
-    color: #4b4a4a;
-    line-height: 40px;
-    font-size: 2rem;
-    width: auto;
+.trad_dashboard_pro_tabs_cta{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: 20px;
+    background-image: linear-gradient(90deg, #18A6FF 0%, #BD07EB 100%);
+    padding: 20px;
+    border-radius: 8px;
+    color: #eee;
 }
 
-.trad-dashboard-pro-tabs-top p{
-    color: #333;
-    font-size: 1rem !important;
-    padding-top: 20px;
+.trad_dashboard_pro_tabs_cta h3{
+    font-size: 24px;
+    color: #eee;
+}
+.trad_dashboard_copun code{
+    font-size: 28px;
+    background-color: #f5f830;
+    border-radius: 5px;
+    color: #121212;
 }
 .trad-dashboard-pro-tabs-top-btn{
     font-size: 1.2rem;
-    background-color: #08007e;
+    background-color: #ffffff;
     border-radius:8px;
     padding: 10px 20px;
-    color: #eee !important;
+    color: #121212 !important;
     font-weight: 500;
     border: none;
     outline: none;
-    margin-top: 20px;
     cursor: pointer;
 }
 
-/* Tab Content ----------------------------------------------------------------------------------------------------- */
 
+
+/* Tab Content ----------------------------------------------------------------------------------------------------- */
 
     /* commor css */
     .trad-dashboard-sub-heading{

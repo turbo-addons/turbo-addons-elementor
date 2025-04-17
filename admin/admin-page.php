@@ -300,25 +300,17 @@ function turbo_addons_admin_page() {
 
             <div id="premium-tab" class="trad-tab-content tab-content trad-dashboard-premium-tab <?php echo $current_tab === 'premium-tab' ? 'active' : ''; ?>"
             style=
-                "background-image: url('<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/fourcolorbg.png'); ?>');
-                 background-position:center-center;
+                "background-position:center-center;
                  background-size:cover;
                  background-repeat:none;
             ">
                 <div class="trad-header-section">
-                    <div class="trad-dashboard-pro-tabs-top">
-                        <h2>
-                            Elevate Your Elementor Experience
-                        </h2>
-                        <h1>
-                            Unlock the power of 65+ Advanced widgets Elements <br/> and dive into <span style="color:#aa0088">20+ Premium PRO Features</span> <br/> designed to transform your website’s potential.
-                        </h1>
-                        <p>
-                            With Turbo Addons, you’ll gain access to powerful, flexible tools tailored for creatives, woocommerce, marketers, and businesses alike. Supercharge your Elementor toolkit and bring your ideas to life like never before!
-                        </p>
-                        <a href="https://turbo-addons.com/pricing/" target="blank">
-                           <button class="trad-dashboard-pro-tabs-top-btn" >Upgrade To Pro</button> 
-                        </a>
+                    <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/DashboardBanner.webp'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
+                    
+                    <div class="trad_dashboard_pro_tabs_cta">
+                        <h3>Discover Our Lates Creation Enjoy Flat 20% Off copy coupon ( Limited Time ) <span class="trad_dashboard_copun"><code>TURBO20</code></span></h3>
+                        <a href="https://turbo-addons.com/pricing/" target="blank"><button class="trad-dashboard-pro-tabs-top-btn">Upgrade Now</button></a>
+                     
                     </div>
                 </div>
 
