@@ -81,18 +81,44 @@ class TRAD_ADMIN_INFO
 
     public static function trad_display_admin_info_init()
     {
-        if (isset($_GET['traddismissed']) && $_GET['traddismissed'] == 1) {
-            update_option('trad_info_text_date', current_time('mysql'));
+        if (
+            isset($_GET['traddismissed'], $_GET['trad_nonce']) &&
+            $_GET['traddismissed'] === '1'
+        ) {
+            $nonce = sanitize_text_field(wp_unslash($_GET['trad_nonce']));
+    
+            if (wp_verify_nonce($nonce, 'trad_dismiss_info')) {
+                update_option('trad_info_text_date', current_time('mysql'));
+                wp_safe_redirect(remove_query_arg(['traddismissed', 'trad_nonce']));
+                exit;
+            }
         }
-        if (isset($_GET['tinfohide']) && $_GET['tinfohide'] == 1) {
-            update_option('trad_hide_tinfo1', current_time('mysql'));
+    
+        if (
+            isset($_GET['tinfohide'], $_GET['trad_nonce']) &&
+            $_GET['tinfohide'] === '1'
+        ) {
+            $nonce = sanitize_text_field(wp_unslash($_GET['trad_nonce']));
+    
+            if (wp_verify_nonce($nonce, 'trad_dismiss_info')) {
+                update_option('trad_hide_tinfo1', current_time('mysql'));
+                wp_safe_redirect(remove_query_arg(['tinfohide', 'trad_nonce']));
+                exit;
+            }
         }
     }
+    
+
     public static function trad_admin_info_scripts()
     {
         wp_enqueue_style('trad-admin-info',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/trad-admin-info.css', array(), TRAD_TURBO_ADDONS_PLUGIN_VERSION, 'all');
 
         wp_enqueue_script('trad-admin-info',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/trad-admin-info.js', array('jquery'), TRAD_TURBO_ADDONS_PLUGIN_VERSION, true);
+
+        // ✅ Pass nonce to JS for secure URL generation
+        wp_localize_script('trad-admin-info', 'tradData', [
+            'nonce' => wp_create_nonce('trad_dismiss_info')
+        ]);
 
         wp_enqueue_script('trad-confetti-script',  TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/confetti/confetti.min.js', array(), TRAD_TURBO_ADDONS_PLUGIN_VERSION, true);
 

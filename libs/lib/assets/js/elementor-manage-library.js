@@ -216,6 +216,7 @@
                     data: {
                       action: 'trad_turbo_addon_process_ajax',
                       data : $data,
+                      nonce: trad_turbo_lib_nonce_verify.nonce,
                     },
 
                     success: function(data, textStatus, XMLHttpRequest) {

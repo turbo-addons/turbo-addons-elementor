@@ -63,6 +63,11 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 				'site' => site_url(),
 				'nonce' => wp_create_nonce('trad_turbo_lib_nonce'),
 			]);
+			//Error Handle
+			wp_localize_script('trad-template-library-script', 'trad_turbo_lib_nonce_verify', [
+				'site' => site_url(),
+				'nonce' => wp_create_nonce('trad_turbo_lib_nonce_verify'),
+			]);
 			wp_enqueue_script('masonry');
 			wp_enqueue_style('trad-template-library-style',  plugins_url('/assets/css/style.css', __FILE__),[],TRAD_TURBO_ADDONS_PLUGIN_VERSION);
 		}
@@ -82,12 +87,16 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 					$instance->init();
 
 					die();
-				} else {
-					error_log("clss exist!");
-				}
-			} else {
-				error_log("File not found: " . $file);
-			}
+				} 
+				//error handle
+				// else {
+				// 	error_log("clss exist!");
+				// }
+			} 
+			//error handle
+			// else {
+			// 	error_log("File not found: " . $file);
+			// }
 		}
 
 		function choose_option_table($table_name)
@@ -104,10 +113,35 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 
 		function ajax_data()
 		{
-			$direct_data = json_decode(wp_remote_retrieve_body(wp_safe_remote_get(self::$plugin_data['remote_site'] . 'api/ta/v1/' . self::$plugin_data['widget'])), true);
-			
-			$option_type = $this->choose_option_table($_POST['data']['type']);
-			
+			// error handle
+			// $direct_data = json_decode(wp_remote_retrieve_body(wp_safe_remote_get(self::$plugin_data['remote_site'] . 'api/ta/v1/' . self::$plugin_data['widget'])), true);
+
+			$remote_site = isset(self::$plugin_data['remote_site']) ? esc_url_raw(self::$plugin_data['remote_site']) : '';
+			$widget      = isset(self::$plugin_data['widget']) ? sanitize_key(wp_unslash(self::$plugin_data['widget'])) : '';
+
+			$request_url = trailingslashit($remote_site) . 'api/ta/v1/' . $widget;
+
+			$response = wp_safe_remote_get($request_url);
+
+			$direct_data = [];
+
+			if (!is_wp_error($response)) {
+				$direct_data = json_decode(wp_remote_retrieve_body($response), true);
+			}
+			// start error handle
+			// $option_type = $this->choose_option_table($_POST['data']['type']);
+			$option_data_item = '';
+
+			if (
+				isset( $_POST['data']['type'], $_POST['nonce'] ) &&
+				wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'trad_turbo_lib_nonce_verify' ) &&
+				is_string( $_POST['data']['type'] )
+			) {
+				$option_data_item = sanitize_text_field( wp_unslash( $_POST['data']['type'] ) );
+
+			}
+			$option_type = $this->choose_option_table($option_data_item);
+			//end error handle
 			$nav = '';
 			$data = get_option('trad_turbo_addons_template_items');
 
@@ -119,9 +153,14 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 
 
 			if (is_array($products)) {
-				$category = isset($_POST['data']['category']) ? $_POST['data']['category'] : '';
-				$page_number = esc_attr($_POST['data']['page']);
-				$search = isset($_POST['data']['search']) ? $_POST['data']['search'] : '';
+				//error handle 
+				// $category = isset($_POST['data']['category']) ? $_POST['data']['category'] : '';
+				// $page_number = esc_attr($_POST['data']['page']);
+				// $search = isset($_POST['data']['search']) ? $_POST['data']['search'] : '';
+				$category = isset($_POST['data']['category']) ? sanitize_text_field(wp_unslash($_POST['data']['category'])) : '';
+				$page_number = isset($_POST['data']['page']) ? sanitize_text_field(wp_unslash($_POST['data']['page'])) : '';
+				$search = isset($_POST['data']['search']) ? sanitize_text_field(wp_unslash($_POST['data']['search'])) : '';
+				//error handle end
 				$limit = 16;
 				$offset = 0;
 
