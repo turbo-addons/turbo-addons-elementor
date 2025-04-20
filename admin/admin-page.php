@@ -107,16 +107,15 @@ function turbo_addons_admin_page() {
                                 <p>A fresh collection of modern and versatile templates to speed up your design workflow.</p>
                             </div>
                         </div>
-
                     </div>
 
                     <div class="trad-dashboard-sec-one-right">
                         <h3 class="trad-dashboard-sub-heading">New Template</h3>
                         <hr>
                         <div class="trad-dashboard-sec1-template-add">
-                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/Logistic-Tarnsport1.webp'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
-                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/Pharmachy-Shop2.webp'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
-                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/Ai-Genarate3.webp'); ?>" alt="<?php echo esc_attr('update icon'); ?>">   
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/template1.webp'); ?>" alt="<?php echo esc_attr('new template'); ?>"> 
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/template2.webp'); ?>" alt="<?php echo esc_attr('new template'); ?>"> 
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/template3.webp'); ?>" alt="<?php echo esc_attr('new template'); ?>">   
                         </div>
                         <div class="trad-dashboard-center-btn">
                             <a href="https://turbo-addons.com/templates/" target="_blank">Explore All Template ⤴</a>
