@@ -1,6 +1,6 @@
 === Turbo Addons Elementor ===  
 Contributors: TurboAddons, siraji2017, wpanik, sharifok, rabiulalam01833
-Tags: elementor, elementor addon, turbo addon, advance search, elements, widgets, free elementor widgets, elementor responsive menu
+Tags: elementor, elementor addon, turbo addons, advance search, elements, widgets, free elementor widgets, elementor responsive menu
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -180,8 +180,10 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ### Version 1.7.2
 
-   1. Added 10+ new templates
-   2. Bug Fix and update UI
+   1. Tested Compatibility: Fully compatible with WordPress 6.8
+   2. New Templates: Added 10+ professionally designed templates
+   3. Improvements: Bug fixes and UI enhancements for a smoother experience
+   
 
 ### Version 1.7.1
 

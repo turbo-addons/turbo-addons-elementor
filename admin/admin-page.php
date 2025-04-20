@@ -85,34 +85,26 @@ function turbo_addons_admin_page() {
                         <h3 class="trad-dashboard-sub-heading">What's New</h3>
                         <hr>
                         <div class="trad-updated-list">
-                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
+                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Added 20+ new block sections</h4>
-                                <p>New stylish and flexible block sections for faster design.</p>
+                                <h4>Tested with WordPress 6.8</h4>
+                                <p>Now fully compatible with the latest WordPress version (6.8), ensuring top-notch performance.</p>
                             </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Updated Template Kit Library</h4>
-                                <p>Refined for a more user-friendly experience with smoother functionality.</p>
+                                <h4>UI Improvement & More Secure Optimization</h4>
+                                <p>Enhanced user interface and performance optimizations for better speed and security.</p>
                             </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Updated PDF flip book widgets(pro)</h4>
-                                <p>TMore responsive design with enhanced usage flexibility.</p>
-                            </div>
-                        </div>
-                        <hr>
-                        <div class="trad-updated-list">
-                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
-                            <div class="trad-updated-list-typography">
-                                <h4>WooCommerce Widgets in Pro Version</h4>
-                                <p>Unlock advanced WooCommerce widgets in the Pro version to enhance your store’s functionality and user experience.</p>
+                                <h4>10+ New Templates Added</h4>
+                                <p>Fresh, professionally crafted templates to help you design faster and more beautifully.</p>
                             </div>
                         </div>
 
