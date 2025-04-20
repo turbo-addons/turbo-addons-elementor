@@ -82,13 +82,13 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.7.2</h3>
                         <hr>
                         <div class="trad-updated-list">
                         <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
                                 <h4>Tested with WordPress 6.8</h4>
-                                <p>Now fully compatible with the latest WordPress version (6.8), ensuring top-notch performance.</p>
+                                <p>Now fully tested and compatible with the latest WordPress 6.8 release, ensuring smooth functionality.</p>
                             </div>
                         </div>
                         <hr>
@@ -104,7 +104,7 @@ function turbo_addons_admin_page() {
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
                                 <h4>10+ New Templates Added</h4>
-                                <p>Fresh, professionally crafted templates to help you design faster and more beautifully.</p>
+                                <p>A fresh collection of modern and versatile templates to speed up your design workflow.</p>
                             </div>
                         </div>
 
