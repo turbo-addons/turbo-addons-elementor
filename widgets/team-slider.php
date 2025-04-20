@@ -1198,6 +1198,7 @@ class TRAD_Team_Slider extends Widget_Base {
             <div class="trad-team-slider owl-carousel">
                 <?php foreach ($settings['team_member_items'] as $member) : ?>
                     <div class="trad-team-slider-member">
+                    <?php // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- fallback for default images without attachment ID ?>
                         <img class="trad-team-slider-image" src="<?php echo esc_url($member['team_member_image']['url']); ?>" alt="<?php echo esc_attr($member['team_member_name']); ?>">
                         <div class="trad-team-slider-overlay">
                             <h3 class="trad-team-slider-name"><?php echo esc_html($member['team_member_name']); ?></h3>

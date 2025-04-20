@@ -2,9 +2,9 @@
 Contributors: TurboAddons, siraji2017, wpanik, sharifok, rabiulalam01833
 Tags: elementor, elementor addon, turbo addon, advance search, elements, widgets, free elementor widgets, elementor responsive menu
 Requires at least: 3.0  
-Tested up to: 6.7.2
+Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -177,6 +177,11 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.7.2
+
+   1. Added 10+ new templates
+   2. Bug Fix and update UI
 
 ### Version 1.7.1
 
