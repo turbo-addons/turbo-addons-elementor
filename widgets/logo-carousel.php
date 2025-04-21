@@ -245,6 +245,7 @@ class Trad_Logo_Carousel extends Widget_Base {
         );
 
         $this->end_controls_section();
+
         $this->start_controls_section('carousel_logo_container_style', [
             'label' => esc_html__('Box', 'turbo-addons-elementor'),
             'tab' => Controls_Manager::TAB_STYLE,
@@ -319,6 +320,22 @@ class Trad_Logo_Carousel extends Widget_Base {
         );
 
         $this->end_controls_section();
+
+        $this->start_controls_section('carousel_logo_arrow_container_style', [
+            'label' => esc_html__('Arrow', 'turbo-addons-elementor'),
+            'tab' => Controls_Manager::TAB_STYLE,
+        ]);
+
+        $this->end_controls_section();
+
+        $this->start_controls_section('carousel_logo_dot_container_style', [
+            'label' => esc_html__('Dot', 'turbo-addons-elementor'),
+            'tab' => Controls_Manager::TAB_STYLE,
+        ]);
+
+        $this->end_controls_section();
+
+
     }
 
     protected function render() {
@@ -352,99 +369,6 @@ class Trad_Logo_Carousel extends Widget_Base {
                 ?>
             </div>
         </div>
-        <style>
-            .owl-carousel.trad-logo-carousel-main, .owl-carousel.version-2{
-                position: relative;
-                padding: 15px 35px 0;
-            }
-            .trad-logo-carousel, .logo-slider-2{
-                width: 100%;
-                max-width: 1000px;
-                margin: 0 auto 40px;
-                text-align: center;
-            }
-            .owl-carousel .owl-item {
-                background: #fff;
-                padding: 0 20px;
-            }
-            .owl-nav button {
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                width: 30px;
-                height: 30px;
-                background: #fff !important;
-                border-radius: 50%;
-                margin: auto 0;
-                box-shadow: 0px 0px 5px #00000069;
-            }
-            .owl-nav button.owl-next{
-                right: 0;
-            }
-            .owl-nav button.owl-prev{
-                left: 0;
-            }
-            .version-2 h2 {
-                margin: 0px;
-                font-size: 20px;
-            }
-            .version-2 p {
-                font-size: 15px;
-            }
-            .version-2 .owl-item{
-                text-align: center;
-                padding: 10px 20px 20px;
-            }
-            .version-2 .owl-item img{
-                width: 160px;
-                margin: 0 auto;
-            }
-            .owl-dots {
-                text-align: center;
-                /* margin-top: 20px; */
-            }
-            .owl-dot {
-                display: inline-block;
-                width: 10px;
-                height: 10px;
-                background: #999;
-                margin: 0 5px;
-                border-radius: 50%;
-                transition: background 0.3s ease;
-            }
-            .owl-dot.active {
-                background: red !important;
-            }
-
-            .owl-dot {
-                background: black !important;
-            }
-            .owl-nav button {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border-radius: 50%;
-    background: #fff !important;
-    box-shadow: 0 0 6px rgba(0,0,0,0.2);
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    overflow: hidden;
-}
-
-.owl-nav i,
-.owl-nav .elementor-icon {
-    font-size: 16px !important;
-    width: 16px;
-    height: 16px;
-    line-height: 1;
-    text-align: center;
-    color: #000;
-    display: inline-block;
-}
-
-        </style>
         <script>
             jQuery(document).ready(function($){
                 $('.owl-carousel.trad-logo-carousel-main').owlCarousel({
