@@ -213,6 +213,7 @@ function get_widget_lists() {
         'cookie-consent'              => 'cookie-consent.php',                // cookie consent
         'navigation-menu'             => 'navigation-menu.php',               // Navigation Menu
         'contact-form-7'              => 'contact-form-7.php',                // Conatct Form 7
+        'logo-carousel'               => 'logo-carousel.php',                 // Logo Carousel
     ];
 }
 
@@ -373,7 +374,10 @@ function trad_enqueue_scripts_styles() {
 
     //pricing table
     wp_enqueue_style( 'pricing-table', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/pricing-table.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/pricing-table.css' ), 'all' );
-
+    
+    //logo carousel
+    wp_enqueue_style( 'logo-carousel-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/logo-carousel.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/logo-carousel.css' ), 'all' );
+    wp_enqueue_script( 'logo-carousel-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/logo-carousel.js',[], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 }
 
 

@@ -160,7 +160,7 @@ final class TRAD_Turbo_Addons {
      * @since 1.0.0
      */
     public function trad_load_textdomain() {
-        load_plugin_textdomain( 'turbo-addons', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+        load_plugin_textdomain( 'turbo-addons-elementor', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
     }
 
     /**
@@ -275,6 +275,7 @@ final class TRAD_Turbo_Addons {
                 'cookie-consent',
                 'navigation-menu',
                 'contact-form-7', 
+                'logo-carousel',
             ];
         }
 

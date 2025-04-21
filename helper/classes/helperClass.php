@@ -60,6 +60,7 @@ class Helper {
                 'cookie-consent',
                 'navigation-menu',
                 'contact-form-7',
+                'logo-carousel',
             ];
         }
 
@@ -111,6 +112,7 @@ class Helper {
             'cookie-consent'           => 'Cookie Consent',
             'navigation-menu'          => 'Navigation Menu',
             'contact-form-7'           => 'Contact Form 7',
+            'logo-carousel'            => 'Logo Carousel'
         ];
 
         $widget_categories = [
@@ -135,6 +137,7 @@ class Helper {
                 'nav-menu',
                 'vision-card',
                 'navigation-menu',
+                'logo-carousel',
             ],
             
             'DYNAMIC CONTENT' => [
