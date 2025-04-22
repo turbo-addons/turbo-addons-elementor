@@ -1,18 +1,18 @@
-.owl-carousel.trad-logo-carousel-main, .owl-carousel{
+.trad-logo-carousel .owl-carousel{
     position: relative;
     padding: 15px 35px 0;
 }
 .trad-logo-carousel {
     width: 100%;
-    max-width: 1000px;
+    /* max-width: 1000px; */
     margin: 0 auto 40px;
     text-align: center;
 }
-.owl-carousel .owl-item {
+.trad-logo-carousel .owl-carousel .owl-item {
     background: #fff;
     padding: 0 20px;
 }
-.owl-nav button {
+.trad-logo-carousel .owl-nav button {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -23,18 +23,18 @@
     margin: auto 0;
     box-shadow: 0px 0px 5px #00000069;
 }
-.owl-nav button.owl-next{
+.trad-logo-carousel .owl-nav button.owl-next{
     right: 0;
 }
-.owl-nav button.owl-prev{
+.trad-logo-carousel .owl-nav button.owl-prev{
     left: 0;
 }
 
-.owl-dots {
+.trad-logo-carousel .owl-dots {
     text-align: center;
     /* margin-top: 20px; */
 }
-.owl-dot {
+.trad-logo-carousel .owl-dot {
     display: inline-block;
     width: 10px;
     height: 10px;
@@ -42,7 +42,7 @@
     border-radius: 50%;
     transition: background 0.3s ease;
 }
-.owl-nav button {
+.trad-logo-carousel .owl-nav button {
     width: 50px;
     height: 50px;
     padding: 0;

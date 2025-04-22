@@ -25,7 +25,7 @@ class Trad_Logo_Carousel extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-info-circle trad-icon'; // Choose an appropriate icon
+        return 'eicon-logo trad-icon'; // Choose an appropriate icon
     }
 
     public function get_categories() {
@@ -257,10 +257,10 @@ class Trad_Logo_Carousel extends Widget_Base {
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em' ],
 				'default'    => [
-					'top'    => '20',
-					'right'  => '20',
-					'bottom' => '25',
-					'left'   => '20',
+					'top'    => '0',
+					'right'  => '0',
+					'bottom' => '0',
+					'left'   => '0',
 					'unit'   => 'px',
 				],
                 'selectors' => [
@@ -276,10 +276,10 @@ class Trad_Logo_Carousel extends Widget_Base {
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em' ],
 				'default'    => [
-					'top'    => '20',
-					'right'  => '20',
-					'bottom' => '25',
-					'left'   => '20',
+					'top'    => '0',
+					'right'  => '0',
+					'bottom' => '0',
+					'left'   => '0',
 					'unit'   => 'px',
 				],
                 'selectors' => [
@@ -347,7 +347,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				],
 				'default'    => [
 					'unit' => 'px',
-					'size' => 35,
+					'size' => 30,
 				],
                 'selectors' => [
                     '{{WRAPPER}} .trad-logo-carousel .owl-nav button' => 'width: {{SIZE}}{{UNIT}};',
@@ -377,7 +377,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				],
 				'default'    => [
 					'unit' => 'px',
-					'size' => 35,
+					'size' => 30,
 				],
                 'selectors' => [
                     '{{WRAPPER}} .trad-logo-carousel .owl-nav button' => 'height: {{SIZE}}{{UNIT}};',
@@ -456,7 +456,7 @@ class Trad_Logo_Carousel extends Widget_Base {
                 ],
 
                 'default' => [
-                        'size' => 64,
+                        'size' => 30,
                         'unit' => 'px',
                     ],
                 
