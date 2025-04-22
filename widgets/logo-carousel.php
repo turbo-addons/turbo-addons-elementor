@@ -116,7 +116,6 @@ class Trad_Logo_Carousel extends Widget_Base {
                         'logo_link' => [ 'url' => '#' ],
                     ],
                 ],
-                'title_field' => '{{{ logo_image.url }}}',
             ]
         );
         $this->end_controls_section();
@@ -326,12 +325,319 @@ class Trad_Logo_Carousel extends Widget_Base {
             'tab' => Controls_Manager::TAB_STYLE,
         ]);
 
+        $this->add_control(
+            'carousel_logo_arrow_width',
+            [
+                'label' => esc_html__( 'Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em', '%'],
+				'range'      => [
+					'px' => [
+						'min' => 10,
+						'max' => 1920,
+					],
+					'em' => [
+						'min' => 1,
+						'max' => 10,
+					],
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'default'    => [
+					'unit' => 'px',
+					'size' => 35,
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-nav button' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'carousel_logo_arrow_height',
+            [
+                'label' => esc_html__( 'Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em', '%'],
+				'range'      => [
+					'px' => [
+						'min' => 10,
+						'max' => 1920,
+					],
+					'em' => [
+						'min' => 1,
+						'max' => 10,
+					],
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'default'    => [
+					'unit' => 'px',
+					'size' => 35,
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-nav button' => 'height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'carousel_logo_arrow_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '0',
+					'right'  => '0',
+					'bottom' => '0',
+					'left'   => '0',
+					'unit'   => 'px',
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-nav button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'carousel_logo_arrow_shadow',
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-logo-carousel .owl-nav button',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'carousel_logo_arrow_border',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-logo-carousel .owl-nav button',
+            ]
+        );
+
+        $this->add_control(
+            'carousel_logo_arrow_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-nav button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'trad_carousel_logo_icon_style',
+            [
+				'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+                'separator' => 'before',
+				'type'  => Controls_Manager::HEADING
+            ]
+        );
+
+        $this->add_control(
+            'icon_size',
+            [
+                'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 300,
+                    ],
+                ],
+
+                'default' => [
+                        'size' => 64,
+                        'unit' => 'px',
+                    ],
+                
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad-logo-carousel svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'icon_color',
+            [
+                'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad-logo-carousel svg' => 'fill: {{VALUE}};', // SVG icons
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         $this->start_controls_section('carousel_logo_dot_container_style', [
             'label' => esc_html__('Dot', 'turbo-addons-elementor'),
             'tab' => Controls_Manager::TAB_STYLE,
         ]);
+
+        $this->add_control(
+            'carousel_logo_dot_background_color',
+            [
+                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#1C3389',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-dot' => 'background-color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'carousel_logo_dot_background_active_color',
+            [
+                'label' => esc_html__( 'Active Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#878DA3',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-dot.active' => 'background-color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'carousel_logo_dot_width',
+            [
+                'label' => esc_html__( 'Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'separator' => 'before',
+                'size_units' => ['px', 'em', '%'],
+				'range'      => [
+					'px' => [
+						'min' => 10,
+						'max' => 1920,
+					],
+					'em' => [
+						'min' => 1,
+						'max' => 10,
+					],
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'default'    => [
+					'unit' => 'px',
+					'size' => 10,
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-dot' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'carousel_logo_dot_height',
+            [
+                'label' => esc_html__( 'Height', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em', '%'],
+				'range'      => [
+					'px' => [
+						'min' => 10,
+						'max' => 1920,
+					],
+					'em' => [
+						'min' => 1,
+						'max' => 10,
+					],
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'default'    => [
+					'unit' => 'px',
+					'size' => 10,
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-dot' => 'height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'carousel_logo_dot_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '0',
+					'right'  => '0',
+					'bottom' => '0',
+					'left'   => '0',
+					'unit'   => 'px',
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-dot' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'carousel_logo_dot_margin',
+            [
+                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '0',
+					'right'  => '5',
+					'bottom' => '0',
+					'left'   => '0',
+					'unit'   => 'px',
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-dot' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'carousel_logo_dot_shadow',
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-logo-carousel .owl-dot',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'carousel_logo_dot_border',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-logo-carousel .owl-dot',
+            ]
+        );
+
+        $this->add_control(
+            'carousel_logo_dot_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-logo-carousel .owl-dot' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
 
         $this->end_controls_section();
 
