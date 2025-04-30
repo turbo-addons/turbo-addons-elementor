@@ -117,33 +117,56 @@ class TRAD_Social_Bar extends Widget_Base {
         $this->start_controls_section(
             'social_background_style',
             [
-                'label' => esc_html__('Box', 'turbo-addons-elementor'),
+                'label' => esc_html__('Icon', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
-
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
+         //Icon Alignment
+         $this->add_responsive_control(
+            'trad_social_icon_alignment',
             [
-                'name' => 'background_color',
-                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
-                'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .trad-social-icons',
-                'fields_options' => [
-                    'background' => [
-                        'default' => 'classic',
+                'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-left',
                     ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-social-icons' => 'justify-content: {{VALUE}} !important;',
                 ],
             ]
         );
 
-        $this->end_controls_section();
-        
-        $this->start_controls_section(
-            'icon_style',
+        $this->add_control(
+            'icon_space',
             [
-                'label' => esc_html__('Icon', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_STYLE,
+                'label' => esc_html__('Icons Spacing', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 50,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 20,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-social-icons' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
             ]
         );
 
@@ -170,23 +193,8 @@ class TRAD_Social_Bar extends Widget_Base {
             ]
         );
 
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
-            [
-                'name' => 'icon_background_color',
-                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
-                'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .trad-social-icon-bar .social-icon-separate',
-                'fields_options' => [
-                    'background' => [
-                        'default' => 'classic',
-                    ],
-                ],
-            ]
-        );
-
         $this->add_responsive_control(
-			'socail_icons_padding',
+			'socail_single_icons_padding',
 			[
 				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::DIMENSIONS,
@@ -199,50 +207,25 @@ class TRAD_Social_Bar extends Widget_Base {
 					'unit'   => 'px',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .social-icon-separate ' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-social-single-icon ' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
 
-        $this->add_control(
-            'icon_space',
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
             [
-                'label' => esc_html__('Space Between Icons', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px'],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 50,
-                        'step' => 1,
+                'name' => 'icon_background_color',
+                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-social-single-icon',
+                'fields_options' => [
+                    'background' => [
+                        'default' => 'classic',
                     ],
-                ],
-                'default' => [
-                    'size' => 10,
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-social-icon-bar' => 'margin-right: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
-
-        // New Icon Alignment Control
-        $this->add_control(
-            'icon_alignment',
-            [
-                'label' => esc_html__('Icon Alignment', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SELECT,
-                'options' => [
-                    'flex-start' => esc_html__('Left', 'turbo-addons-elementor'),
-                    'center' => esc_html__('Center', 'turbo-addons-elementor'),
-                    'flex-end' => esc_html__('Right', 'turbo-addons-elementor'),
-                ],
-                'default' => 'center', // Set default to 'center'
-                'selectors' => [
-                    '{{WRAPPER}} .trad-social-icons' => 'display: flex; justify-content: {{VALUE}};',
-                ],
-            ]
-        );    
 
         // border radious
         $this->add_responsive_control(
@@ -259,13 +242,14 @@ class TRAD_Social_Bar extends Widget_Base {
 					'unit'   => 'px',
 				],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-social-icon-bar .social-icon-separate' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-social-single-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
 
         $this->end_controls_section();
     }
+
 
     protected function render() {
         $settings = $this->get_settings_for_display();
@@ -279,13 +263,12 @@ class TRAD_Social_Bar extends Widget_Base {
             // Set icon color using inline styles if available
             $icon_color_style = ! empty( $item['icon_color'] ) ? 'fill: ' . esc_attr( $item['icon_color'] ) . ';' : '';
             ?>
-                <div class="elementor-icon trad-social-icon-bar">
+                <span class="elementor-icon trad-social-single-icon">
                     <?php if ( ! empty( $item['icon']['value'] ) ) :
                         $icon_link = $item['icon_link']['url'] ?? '';
                         $is_external = ! empty( $item['icon_link']['is_external'] );
                         $nofollow = ! empty( $item['icon_link']['nofollow'] );
                     ?>
-                        <span class="social-icon-separate">
                             <a 
                                 href="<?php echo esc_url( $icon_link ); ?>"
                                 <?php if ( $is_external ) : ?>target="_blank"<?php endif; ?>
@@ -302,9 +285,8 @@ class TRAD_Social_Bar extends Widget_Base {
                                 );
                                 ?>
                             </a>
-                        </span>
                     <?php endif; ?>
-                </div>
+                </span>
             <?php endforeach; ?>
         <?php endif; ?>
         </div>
