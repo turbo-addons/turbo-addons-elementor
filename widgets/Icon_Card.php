@@ -6,6 +6,7 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Border;
 use Elementor\Utils;
+use Elementor\Plugin;
 
 if (!defined('ABSPATH')) exit;
 
@@ -795,7 +796,7 @@ class TRAD_Icon_Card extends Widget_Base {
                     <a class="trad-icon-card-button" 
                     href="<?php echo esc_url($settings['button_url']['url']); ?>"
                     <?php if (!empty($settings['button_url']['is_external'])) : ?>target="_blank"<?php endif; ?>
-                    <?php if (!empty($settings['button_url']['nofollow'])) : ?>rel="nofollow"<?php endif; ?>>
+                    <?php if (!empty($settings['button_url']['nofollow'])) : ?>rel="noopener nofollow"<?php endif; ?>>
                         <?php echo esc_html($settings['button_text']); ?>
                     </a>
                 </div>
@@ -806,4 +807,4 @@ class TRAD_Icon_Card extends Widget_Base {
     }
 }
 
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Icon_Card());
+Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Icon_Card());

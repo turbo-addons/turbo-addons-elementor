@@ -3,6 +3,7 @@ use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Utils;
 use Elementor\Group_Control_Typography;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -1622,7 +1623,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Preview_Card_Widget() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Preview_Card_Widget() );
 
 
 

@@ -6,6 +6,7 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Repeater;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -938,7 +939,7 @@ class TRAD_Team_Slider extends Widget_Base {
                 'label' => esc_html__('Nav Icon Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} trad-team-slider-wrapper-main .owl-nav button svg' => 'fill: {{VALUE}};', // Apply the color to the SVG icons
+                    '{{WRAPPER}} .trad-team-slider-wrapper-main .owl-nav button svg' => 'fill: {{VALUE}};', // Apply the color to the SVG icons
                 ],
             ]
         );
@@ -1206,19 +1207,19 @@ class TRAD_Team_Slider extends Widget_Base {
                             <p class="trad-team-slider-text-description"><?php echo wp_kses_post($member['team_member_other_info']); ?></p>
                             <div class="trad-team-slider-social-icons">
                                 <?php if (!empty($member['team_member_facebook_link']['url'])) : ?>
-                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_facebook_link']['url']); ?>" target="_blank"><i class="fab fa-facebook"></i></a>
+                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_facebook_link']['url']); ?>" target="_blank" rel="noopener" ><i class="fab fa-facebook"></i></a>
                                 <?php endif; ?>
                                 <?php if (!empty($member['team_member_twiter_link']['url'])) : ?>
-                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_twiter_link']['url']); ?>" target="_blank"><i class="fab fa-twitter"></i></a>
+                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_twiter_link']['url']); ?>" target="_blank" rel="noopener" ><i class="fab fa-twitter"></i></a>
                                 <?php endif; ?>
                                 <?php  if (!empty($member['team_member_linkedin_link']['url'])) : ?>
-                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_linkedin_link']['url']); ?>" target="_blank"><i class="fab fa-linkedin"></i></a>
+                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_linkedin_link']['url']); ?>" target="_blank" rel="noopener" ><i class="fab fa-linkedin"></i></a>
                                 <?php endif; ?>
                                 <?php if (!empty($member['team_member_instagram_link']['url'])) : ?>
-                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_instagram_link']['url']); ?>" target="_blank"><i class="fab fa-instagram"></i></a>
+                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_instagram_link']['url']); ?>" target="_blank" rel="noopener" ><i class="fab fa-instagram"></i></a>
                                 <?php endif; ?>
                                 <?php if (!empty($member['team_member_additional_link']['url'])) : ?>
-                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_additional_link']['url']); ?>" target="_blank"><i class="fas fa-info-circle"></i></a>
+                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_additional_link']['url']); ?>" target="_blank" rel="noopener" ><i class="fas fa-info-circle"></i></a>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -1227,111 +1228,6 @@ class TRAD_Team_Slider extends Widget_Base {
             </div>
         </div>
 
-        <style>
-            .trad-team-slider {
-                max-width: 1200px;
-                margin: auto;
-            }
-            .trad-team-slider-member {
-                position: relative;
-                overflow: hidden;
-                border-radius: 10px;
-            }
-            .trad-team-slider-member .trad-team-slider-image {
-                width: 100%;
-                border-radius: 10px;
-                display: block;
-            }
-            .trad-team-slider-overlay {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0, 0, 0, 0.33);
-                color: white;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                opacity: 0;
-                transition: opacity 0.4s ease-in-out;
-                text-align: center;
-                padding: 15px;
-            }
-            .trad-team-slider-member:hover .trad-team-slider-overlay {
-                opacity: 1;
-            }
-            .trad-team-slider-overlay .trad-team-slider-name {
-                margin: 10px 0 5px;
-            }
-            .trad-team-slider-overlay .trad-team-slider-text {
-                margin: 5px 0;
-                font-size: 14px;
-            }
-            .trad-team-slider-overlay p {
-                margin: 5px 0;
-                font-size: 14px;
-            }
-            .trad-team-slider-social-icons {
-                display: flex;
-                gap: 10px;
-                margin-top: -8px;
-            }
-            .trad-team-slider-social-icons .trad-team-slider-social-link {
-                color: white;
-                font-size: 18px;
-                transition: color 0.5s;
-            }
-            .trad-team-slider-social-icons .trad-team-slider-social-link:hover {
-                color:rgb(22, 32, 175);
-            }
-
-             /* Added navigation button styles */
-            .trad-team-slider .owl-nav button {
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                background: rgba(0, 0, 0, 0.7);
-                color: #fff;
-                padding: 10px 15px;
-                border-radius: 50%;
-                transition: all 0.3s ease-in-out;
-                font-size: 24px;
-            }
-            .trad-team-slider .owl-nav button.owl-prev {
-                left: 20px;
-            }
-            .trad-team-slider .owl-nav button.owl-next {
-                right: 20px;
-            }
-            .trad-team-slider .owl-nav button:hover {
-                background: rgba(255, 255, 255, 0.8);
-                color: #000;
-            }
-            .trad-team-slider-wrapper-main .owl-nav button {
-                border-radius: 5px;
-            }
-            .trad-team-slider-wrapper-main .owl-dots {
-                text-align: center;
-                padding-top: 15px;
-            }
-            .trad-team-slider-wrapper-main .owl-dots button.owl-dot {
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
-                display: inline-block;
-                background: #ccc;
-                margin: 0 3px;
-            }
-            .trad-team-slider-wrapper-main .owl-dots button.owl-dot.active {
-                background-color: #000;
-            }
-            .trad-team-slider-wrapper-main .owl-dots button.owl-dot:focus {
-                outline: none;
-            }
-        </style>
-
         <script>
         jQuery(document).ready(function(){
             jQuery(".trad-team-slider").owlCarousel({
@@ -1339,8 +1235,8 @@ class TRAD_Team_Slider extends Widget_Base {
                 margin: 20,
                 autoplay: true,
                 autoplayTimeout: 3000,
-                nav: <?php echo ($settings['team_slider_nav_display'] === 'yes') ? 'true' : 'false'; ?>,
-                dots: <?php echo ($settings['team_slider_dots_display'] === 'yes') ? 'true' : 'false'; ?>,
+                nav: <?php echo esc_js($settings['team_slider_nav_display'] === 'yes' ? 'true' : 'false'); ?>,
+                dots: <?php echo esc_js($settings['team_slider_dots_display'] === 'yes' ? 'true' : 'false'); ?>,
                 navText: [
                                 '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg>',
                                 '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>'],
@@ -1360,4 +1256,4 @@ class TRAD_Team_Slider extends Widget_Base {
 }
 
 // Register the widget with Elementor.
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Team_Slider() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Team_Slider() );

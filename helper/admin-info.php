@@ -37,7 +37,7 @@ class TRAD_ADMIN_INFO
                     <div class="trad-offer"><?php printf(esc_html__('Upgrade to Turbo Addons Pro today and unlock endless possibilities.', 'turbo-addons-elementor'), esc_html($addons_name)); ?></div>
                 </div>
                 <div class="trad-info-actions">
-                    <a href="<?php echo esc_url($pro_link); ?>" target="_blank" class="button button-primary upgrade-btn trad-upgarde-btn-message">
+                    <a href="<?php echo esc_url($pro_link); ?>" target="_blank" rel="noopener" class="button button-primary upgrade-btn trad-upgarde-btn-message">
                         <?php esc_html_e('Upgrade Now', 'turbo-addons-elementor'); ?>
                     </a>
                     <button class="button button-info trad-dismiss"><?php esc_html_e('Close Notice', 'turbo-addons-elementor') ?></button>

@@ -195,26 +195,32 @@ class Trad_Image_Compare extends Widget_Base {
 	}
 
     protected function render() {
-
-        // get settings
         $settings = $this->get_settings_for_display();
-
-        // Tema template render
-        $orientation  = !empty( $settings['orientation'] ) ? $settings['orientation'] : '';
-        $originalText = !empty( $settings['img_compare_original_title'] ) ? $settings['img_compare_original_title'] : '';
-        $originalImg  = !empty( $settings['original_image']['url'] ) ? $settings['original_image']['url'] : '';
+    
+        $orientation        = ! empty( $settings['orientation'] ) ? $settings['orientation'] : '';
+        $originalText       = ! empty( $settings['img_compare_original_title'] ) ? $settings['img_compare_original_title'] : '';
+        $originalImg        = ! empty( $settings['original_image']['url'] ) ? $settings['original_image']['url'] : '';
         $originalImgAltText = \Elementor\Control_Media::get_image_alt( $settings['original_image'] );
-
-        $modifiedText = !empty( $settings['img_compare_modified_title'] ) ? $settings['img_compare_modified_title'] : '';
-        $modifiedImg  = !empty( $settings['modified_image']['url'] ) ? $settings['modified_image']['url'] : '';
+    
+        $modifiedText       = ! empty( $settings['img_compare_modified_title'] ) ? $settings['img_compare_modified_title'] : '';
+        $modifiedImg        = ! empty( $settings['modified_image']['url'] ) ? $settings['modified_image']['url'] : '';
         $modifiedImgAltText = \Elementor\Control_Media::get_image_alt( $settings['modified_image'] );
-
-        echo '<div class="trad-image-compare" data-orientation="'.esc_attr( $orientation ).'" data-original-text="'.esc_html( $originalText ).'" data-modified-text="'.esc_html( $modifiedText ).'">
-                <img src="'.esc_url( $originalImg ).'" alt="'.esc_attr( $originalImgAltText ).'">
-                <img src="'.esc_url( $modifiedImg ).'" alt="'.esc_attr( $modifiedImgAltText ).'">
-            </div>';
-
+    
+        printf(
+            '<div class="trad-image-compare" data-orientation="%s" data-original-text="%s" data-modified-text="%s">
+                <img src="%s" alt="%s">
+                <img src="%s" alt="%s">
+            </div>',
+            esc_attr( $orientation ),
+            esc_html( $originalText ),
+            esc_html( $modifiedText ),
+            esc_url( $originalImg ),
+            esc_attr( $originalImgAltText ),
+            esc_url( $modifiedImg ),
+            esc_attr( $modifiedImgAltText )
+        );
     }
+    
 
     public function get_script_depends() {
         return [ 'trad-image-compare-script', 'twentytwenty', 'event-move' ];

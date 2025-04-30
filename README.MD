@@ -4,7 +4,7 @@ Tags: elementor, elementor addon, turbo addons, advance search, elements, widget
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.7.2
+Stable tag: 1.7.3
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -27,7 +27,7 @@ https://youtu.be/AuFtapU3G2s?feature=shared
 
 Turbo Addons includes **70+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>46 FREE ADVANCED WIDGETS:</h4>
+<h4>47 FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -71,13 +71,16 @@ Turbo Addons includes **70+ (more are coming) highly customizable widgets** for 
     </li>
     <li> <a target="_blank" href="https://turbo-addons.com/scroll-navigation/"><strong>Scroll Navigation –</strong></a>Scroll Navigation Widget allows user to create interactive page navigation with anchor links for specific sections. Ideal for long pages, it enhances user experience by providing an intuitive way to jump between content.
     </li>
-    <li><a target="_blank" href="https://turbo-addons.com/nav-menu/"><strong>Nav Menu – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Nav Menu Widget allows you to create fully customizable navigation menus with advanced styling options, suitable for headers, sidebars, and mobile menus.</li>
-   <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> Navigation Menu Widget give you more flexibility that allows you to create fully customizable navigation menus with advanced styling options like sub menu style, alignment,and mobile menus.</li>
-   <li><a target="_blank" href="https://turbo-addons.com/vision-card/"><strong>Vision Card - <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Vision Card Widget allows you to create fully customizable card for showing information about your misiion/vision/our goal sections with advanced styling options, heading, image and description</li>
-   <li><a target="_blank" href="https://turbo-addons.com/flip-book/"><strong>Flip Book – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Flip Book Widget allows you to create an interactive and visually engaging flipbook effect for showcasing brochures, catalogs, magazines, or portfolios with smooth animations and advanced styling options.</li>
-   <li><a target="_blank" href="#"><strong>Cookie Consent – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> The Cookie Consent Widget enables you to display a customizable cookie consent banner on your website, allowing users to accept or decline cookies while ensuring compliance with privacy regulations.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/nav-menu/"><strong>Nav Menu</strong></a> The Nav Menu Widget allows you to create fully customizable navigation menus with advanced styling options, suitable for headers, sidebars, and mobile menus.</li>
+   <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu</strong></a> Navigation Menu Widget give you more flexibility that allows you to create fully customizable navigation menus with advanced styling options like sub menu style, alignment,and mobile menus.</li>
+   <li><a target="_blank" href="https://turbo-addons.com/vision-card/"><strong>Vision Card</strong></a> The Vision Card Widget allows you to create fully customizable card for showing information about your misiion/vision/our goal sections with advanced styling options, heading, image and description</li>
+   <li><a target="_blank" href="https://turbo-addons.com/flip-book/"><strong>Flip Book </strong></a> The Flip Book Widget allows you to create an interactive and visually engaging flipbook effect for showcasing brochures, catalogs, magazines, or portfolios with smooth animations and advanced styling options.</li>
+   <li><a target="_blank" href="#"><strong>Cookie Consent</strong></a> The Cookie Consent Widget enables you to display a customizable cookie consent banner on your website, allowing users to accept or decline cookies while ensuring compliance with privacy regulations.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/contact-form-7/"><strong>Contact Form 7 – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong></a> Turbo Addons Contact Form 7 Widget lets you design and customize any type of form effortlessly. With advanced styling options, you can adjust colors, typography, spacing, and layout to match your website’s design. Create stunning, fully responsive forms with ease—no coding required! </li>
+   <li><a target="_blank" href="https://turbo-addons.com/contact-form-7/"><strong>Contact Form 7 </strong></a> Turbo Addons Contact Form 7 Widget lets you design and customize any type of form effortlessly. With advanced styling options, you can adjust colors, typography, spacing, and layout to match your website’s design. Create stunning, fully responsive forms with ease—no coding required! </li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/logo-carousel/"><strong>Logo Carousel – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong> Showcase client or brand logos in a responsive, customizable slider with navigation controls.</a> </li>
+
 </ul>
 
 <h4>25 Pro Features(more are coming): </h4>
@@ -101,8 +104,6 @@ Turbo Addons includes **70+ (more are coming) highly customizable widgets** for 
    <li><strong>Post List Pro –</strong> Display posts or products with clean and professional layouts, perfect for e-commerce or service listings, with advanced filtering options.</li>
 
    <li><strong>List Icon Widget Pro –</strong> Create visually appealing bullet lists using custom icons and unique styling, enhancing readability and design.</li>
-
-   <li><strong>Category Filter Tab Pro –</strong> Enable users to filter and view posts dynamically by selecting specific categories, displaying all posts within the chosen category instantly.<li>
 
    <li><strong>Image Auto Scrolling Pro –</strong> Enable smooth, automatic image scrolling for banners or galleries, enhancing user engagement with dynamic visuals.</li>
 
@@ -131,6 +132,8 @@ Turbo Addons includes **70+ (more are coming) highly customizable widgets** for 
    <li><strong>WOO Product Pagination –</strong> Enhance your WooCommerce store with seamless product pagination, allowing customers to navigate through products effortlessly.</li>
 
    <li><strong>WOO Category –</strong> Display your WooCommerce product categories in a stylish and organized layout. Choose from multiple design options to showcase category images, titles, and product counts, making it easier for customers to explore and navigate your store.</li>
+
+   <li><strong>WOO Mini Cart –</strong> Show a stylish, floating cart summary with product details and quick checkout access for smoother shopping</li>
    
 </ul>
 
@@ -177,6 +180,14 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.7.3
+
+   1. Fixed: Authenticated Stored XSS vulnerability in widgets (Contributor+ role).
+   2. Improved: Sanitization and escaping in various widgets and admin panel for better security.
+   3. Other minor bug fixes and code improvements.
+   4. Added One widget Logo Carousel
+   5. Added More Templates
 
 ### Version 1.7.2
 

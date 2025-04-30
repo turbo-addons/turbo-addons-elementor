@@ -3,7 +3,7 @@
  * Plugin Name: Turbo Addons Elementor
  * Plugin URI: https://turbo-addons.com/
  * Description: Turbo-Addons is towards limitless Elementor Addons with 65+ Elementor Free & Pro Widgets Coming for easy Customization.
- * Version: 1.7.2
+ * Version: 1.7.3
  * Author: Turbo Addons
  * Author URI: https://turbo-addons.com/
  * License: GPLv3
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define the free version's constant
 if ( ! defined( 'TURBO_ADDONS_VERSION' ) ) {
-    define( 'TURBO_ADDONS_VERSION', '1.7.2' ); // Update the version as necessary
+    define( 'TURBO_ADDONS_VERSION', '1.7.3' ); // Update the version as necessary
 }
 
 /**
@@ -26,7 +26,7 @@ if ( ! defined( 'TURBO_ADDONS_VERSION' ) ) {
  */
 final class TRAD_Turbo_Addons {
 
-    const TRAD_TURBO_ADDONS_PLUGIN_VERSION = '1.7.2';
+    const TRAD_TURBO_ADDONS_PLUGIN_VERSION = '1.7.3';
     const TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION = '3.0.0';
     const TRAD_TURBO_ADDONS_MIN_PHP_VERSION = '7.4';
     
@@ -84,7 +84,7 @@ final class TRAD_Turbo_Addons {
     private function define_constants() {
         define( 'TRAD_TURBO_ADDONS_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TRAD_TURBO_ADDONS_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-        define( 'TRAD_TURBO_ADDONS_PLUGIN_VERSION', '1.7.2' );
+        define( 'TRAD_TURBO_ADDONS_PLUGIN_VERSION', '1.7.3' );
 
         // Include the necessary plugin management functions if not already included
         if ( ! function_exists( 'get_plugins' ) ) {
@@ -160,7 +160,7 @@ final class TRAD_Turbo_Addons {
      * @since 1.0.0
      */
     public function trad_load_textdomain() {
-        load_plugin_textdomain( 'turbo-addons', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+        load_plugin_textdomain( 'turbo-addons-elementor', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
     }
 
     /**
@@ -275,6 +275,7 @@ final class TRAD_Turbo_Addons {
                 'cookie-consent',
                 'navigation-menu',
                 'contact-form-7', 
+                'logo-carousel',
             ];
         }
 

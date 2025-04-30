@@ -1,6 +1,7 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Plugin;
 
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
@@ -107,7 +108,10 @@ class TRAD_Shape_Divider extends Widget_Base {
         $settings = $this->get_settings_for_display();
         $shape = sanitize_html_class($settings['divider_shape']);
         $color = sanitize_hex_color($settings['divider_color']);
-        $height = isset($settings['divider_height']['size']) ? absint($settings['divider_height']['size']) . esc_attr($settings['divider_height']['unit']) : '50px';
+        $allowed_units = ['px', '%'];
+        $unit = in_array($settings['divider_height']['unit'], $allowed_units, true) ? $settings['divider_height']['unit'] : 'px';
+        $height = isset($settings['divider_height']['size']) ? absint($settings['divider_height']['size']) . $unit : '50px';
+        
         $animation = $settings['enable_animation'] === 'yes' ? 'trad-divider-animate' : '';
 
         // Output the divider with proper escaping
@@ -115,22 +119,7 @@ class TRAD_Shape_Divider extends Widget_Base {
         echo '<div class="' . esc_attr('trad-divider ' . $shape . ' ' . $animation) . '" style="background-color: ' . esc_attr($color) . '; height: ' . esc_attr($height) . ';"></div>';
         echo '</div>';
     }
-
-    protected function _content_template() {
-        ?>
-        <#
-        var shape = settings.divider_shape;
-        var color = settings.divider_color;
-        var height = settings.divider_height.size + settings.divider_height.unit;
-        var animation = settings.enable_animation === 'yes' ? 'trad-divider-animate' : '';
-
-        #>
-        <div class="trad-divider-wrapper">
-            <div class="trad-divider {{ shape }} {{ animation }}" style="background-color: {{ color }}; height: {{ height }};"></div>
-        </div>
-        <?php
-    }
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Shape_Divider() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Shape_Divider() );

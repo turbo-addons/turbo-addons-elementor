@@ -1,6 +1,10 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -29,14 +33,14 @@ class TRAD_Dual_Header extends Widget_Base {
                 'content_section',
                 [
                     'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
-                    'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+                    'tab' => Controls_Manager::TAB_CONTENT,
                 ]
         );
         $this->add_control(
                 'primary_text',
                 [
                     'label' => esc_html__( 'Primary Text', 'turbo-addons-elementor' ),
-                    'type' => \Elementor\Controls_Manager::TEXT,
+                    'type' => Controls_Manager::TEXT,
                     'default' => esc_html__( 'Change', 'turbo-addons-elementor' ),
                 ]
         );
@@ -45,19 +49,132 @@ class TRAD_Dual_Header extends Widget_Base {
                 'secondary_text',
                 [
                     'label' => esc_html__( 'Secondary Text', 'turbo-addons-elementor' ),
-                    'type' => \Elementor\Controls_Manager::TEXT,
+                    'type' => Controls_Manager::TEXT,
                     'default' => esc_html__( 'Headers', 'turbo-addons-elementor' ),
                 ]
         );
 
 
         $this->end_controls_section();
+        $this->start_controls_section(
+                'box_style_section',
+                [
+                    'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
+                    'tab' => Controls_Manager::TAB_STYLE,
+                ]
+        );
+
+        $this->add_control(
+            'trad_dual_header_alignment',
+            [
+                'label' => esc_html__('Alignment', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-text' => 'display: flex; justify-content: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'trad_dual_header_background',
+                'label' => esc_html__('Card Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-fancy-text',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_dual_header_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '0',
+					'right'  => '0',
+					'bottom' => '0',
+					'left'   => '0',
+					'unit'   => 'px',
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_dual_header_margin',
+            [
+                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '0',
+					'right'  => '0',
+					'bottom' => '0',
+					'left'   => '0',
+					'unit'   => 'px',
+				],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'trad_dual_header_border',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-fancy-text',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_dual_header_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-fancy-text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'trad_dual_header_boxshadow',
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-fancy-text',
+            ]
+        );
+
+        $this->end_controls_section();
 
         $this->start_controls_section(
-                'style_section',
+                'primary_style_section',
                 [
-                    'label' => esc_html__( 'Style', 'turbo-addons-elementor' ),
-                    'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                    'label' => esc_html__( 'Primary Text', 'turbo-addons-elementor' ),
+                    'tab' => Controls_Manager::TAB_STYLE,
                 ]
         );
 
@@ -65,7 +182,7 @@ class TRAD_Dual_Header extends Widget_Base {
             'primary_text_color',
             [
                 'label' => esc_html__( 'Primary Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-fancy-text .primary' => 'color: {{VALUE}};',
                 ],
@@ -76,7 +193,7 @@ class TRAD_Dual_Header extends Widget_Base {
             'primary_font_size',
             [
                 'label' => esc_html__( 'Primary Font Size', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
                         'min' => 10,
@@ -94,7 +211,7 @@ class TRAD_Dual_Header extends Widget_Base {
             'primary_font_style',
             [
                 'label' => esc_html__( 'Primary Font Style', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SELECT,
+                'type' => Controls_Manager::SELECT,
                 'options' => [
                     'normal' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
                     'italic' => esc_html__( 'Italic', 'turbo-addons-elementor' ),
@@ -111,7 +228,7 @@ class TRAD_Dual_Header extends Widget_Base {
             'primary_font_weight',
             [
                 'label' => esc_html__( 'Primary Font Weight', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SELECT,
+                'type' => Controls_Manager::SELECT,
                 'options' => [
                     '100' => esc_html__( '100', 'turbo-addons-elementor' ),
                     '200' => esc_html__( '200', 'turbo-addons-elementor' ),
@@ -129,14 +246,22 @@ class TRAD_Dual_Header extends Widget_Base {
                 ],
             ]
         );
+        $this->end_controls_section();
 
-
+        $this->start_controls_section(
+                'secondary_style_section',
+                [
+                    'label' => esc_html__( 'Secondary Text', 'turbo-addons-elementor' ),
+                    'tab' => Controls_Manager::TAB_STYLE,
+                ]
+        );
+       
         // Secondary Text Styling
         $this->add_control(
             'secondary_text_color',
             [
                 'label' => esc_html__( 'Secondary Text Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-fancy-text .secondary' => 'color: {{VALUE}};',
                 ],
@@ -147,7 +272,7 @@ class TRAD_Dual_Header extends Widget_Base {
             'secondary_font_size',
             [
                 'label' => esc_html__( 'Secondary Font Size', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
+                'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
                         'min' => 10,
@@ -165,7 +290,7 @@ class TRAD_Dual_Header extends Widget_Base {
             'secondary_font_style',
             [
                 'label' => esc_html__( 'Secondary Font Style', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SELECT,
+                'type' => Controls_Manager::SELECT,
                 'options' => [
                     'normal' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
                     'italic' => esc_html__( 'Italic', 'turbo-addons-elementor' ),
@@ -182,7 +307,7 @@ class TRAD_Dual_Header extends Widget_Base {
             'secondary_font_weight',
             [
                 'label' => esc_html__( 'Secondary Font Weight', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::SELECT,
+                'type' => Controls_Manager::SELECT,
                 'options' => [
                     '100' => esc_html__( '100', 'turbo-addons-elementor' ),
                     '200' => esc_html__( '200', 'turbo-addons-elementor' ),
@@ -206,7 +331,7 @@ class TRAD_Dual_Header extends Widget_Base {
                 'letter_spacing',
                 [
                     'label' => esc_html__( 'Letter Spacing', 'turbo-addons-elementor' ),
-                    'type' => \Elementor\Controls_Manager::SLIDER,
+                    'type' => Controls_Manager::SLIDER,
                     'range' => [
                         'px' => [
                             'min' => -10,
@@ -249,4 +374,4 @@ class TRAD_Dual_Header extends Widget_Base {
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Dual_Header() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Dual_Header() );

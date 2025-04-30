@@ -6,6 +6,7 @@ use Elementor\Icons_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Plugin;
 
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
@@ -802,7 +803,7 @@ class TRAD_Info_Box extends Widget_Base {
                            target="_blank"
                        <?php endif; ?>
                        <?php if ( isset( $settings['button_url']['nofollow'] ) && $settings['button_url']['nofollow'] ) : ?>
-                           rel="nofollow"
+                           rel="noopener nofollow"
                        <?php endif; ?>>
                         <?php echo esc_html( $settings['button_text'] ); ?>
                     </a>
@@ -816,5 +817,5 @@ class TRAD_Info_Box extends Widget_Base {
     }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Info_Box() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Info_Box() );
 

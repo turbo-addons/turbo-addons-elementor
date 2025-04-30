@@ -1,39 +1,65 @@
-// Observe DOM changes for the appearance of the element
-const observer = new MutationObserver(() => {
-    const copyBtn = document.getElementById("trad_copy_button");
-    if (copyBtn) {
-        copyBtn.addEventListener("click", () => {
-            // Perform the copying logic here
-            let target = copyBtn.getAttribute('data-target');
-            if (target === '3') {
-                let code = copyBtn.getAttribute('data-code');
-                
-                // Add active class
-                copyBtn.classList.add('active');
-                // Copy the code to clipboard
-                navigator.clipboard.writeText(code);
-                // Change the text to 'copied' message
-                copyBtn.textContent = copyBtn.getAttribute('data-copied');
-                // Revert to original code after 5 seconds
-                setTimeout(function() {
-                    copyBtn.textContent = code;
-                }, 3000);
-            } 
-            else {
-                let codeElement = copyBtn.closest('.trad-coupon-code-inner').querySelector('.trad-coupon-code');
-                let code = codeElement ? codeElement.textContent : '';
-                // Set the text to 'copied' message
-                copyBtn.textContent = copyBtn.getAttribute('data-copied');
-                // Copy the text to clipboard
-                navigator.clipboard.writeText(code);
+document.addEventListener("DOMContentLoaded", function () {
+
+    function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+        } else {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.left = "-9999px";
+            textarea.setAttribute("readonly", "");
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                document.body.removeChild(textarea);
+                return Promise.resolve(true);
+            } catch (err) {
+                document.body.removeChild(textarea);
+                return Promise.resolve(false);
             }
+        }
+    }
+
+    const observer = new MutationObserver(() => {
+        document.querySelectorAll(".trad_copy_button_text").forEach(copyBtn => {
+            if (copyBtn.dataset.bound === "true") return;
+            copyBtn.dataset.bound = "true";
+
+            copyBtn.addEventListener("click", async () => {
+                let target = copyBtn.getAttribute('data-target');
+                let copiedText = copyBtn.getAttribute('data-copied') || 'COPIED';
+                let code = '';
+
+                if (target === '3') {
+                    code = copyBtn.getAttribute('data-code') || '';
+                } else {
+                    const codeElement = copyBtn.closest('.trad-coupon-code-inner')?.querySelector('.trad-coupon-code');
+                    code = codeElement?.textContent?.trim() || '';
+                }
+
+                if (!code) return;
+
+                const originalText = copyBtn.textContent;
+                copyBtn.classList.add('active');
+
+                const success = await copyTextToClipboard(code);
+
+                if (success) {
+                    copyBtn.textContent = copiedText;
+                    setTimeout(() => {
+                        copyBtn.textContent = originalText;
+                        copyBtn.classList.remove('active');
+                    }, 3000);
+                }
+            });
         });
 
-        // Stop observing after the button is found and event is attached 
-        observer.disconnect();
-    }
+        if (document.querySelectorAll(".trad_copy_button_text").length > 0) {
+            observer.disconnect();
+        }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
 });
-
-// Start observing the document for changes
-observer.observe(document.body, { childList: true, subtree: true });
-

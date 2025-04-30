@@ -1,6 +1,8 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Typography;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -38,7 +40,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'content_section',
             [
                 'label' => esc_html__( 'Content', 'turbo-addons-elementor' ), // Escaped output
-                'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+                'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
     
@@ -46,7 +48,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'static_text',
             [
                 'label' => esc_html__( 'Static Text', 'turbo-addons-elementor' ), // Escaped output
-                'type' => \Elementor\Controls_Manager::TEXT,
+                'type' => Controls_Manager::TEXT,
                 'default' => esc_html__( "We have", 'turbo-addons-elementor' ), // Escaped output
                 'placeholder' => esc_html__( 'Enter your static text', 'turbo-addons-elementor' ), // Escaped output
             ]
@@ -56,7 +58,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'animated_texts',
             [
                 'label' => esc_html__( 'Animated Texts', 'turbo-addons-elementor' ), // Escaped output
-                'type' => \Elementor\Controls_Manager::TEXTAREA,
+                'type' => Controls_Manager::TEXTAREA,
                 'default' => esc_html__( "Not_Remove_this_text,Graphics Designer, Web Designer,Web Developer", 'turbo-addons-elementor' ), // Escaped output
                 'placeholder' => esc_html__( 'Enter animated texts separated by commas', 'turbo-addons-elementor' ), // Escaped output
             ]
@@ -66,7 +68,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'type_speed',
             [
                 'label' => esc_html__( 'Type Speed', 'turbo-addons-elementor' ), // Escaped output
-                'type' => \Elementor\Controls_Manager::NUMBER,
+                'type' => Controls_Manager::NUMBER,
                 'default' => 100,
             ]
         );
@@ -75,7 +77,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'back_speed',
             [
                 'label' => esc_html__( 'Back Speed', 'turbo-addons-elementor' ), // Escaped output
-                'type' => \Elementor\Controls_Manager::NUMBER,
+                'type' => Controls_Manager::NUMBER,
                 'default' => 40,
             ]
         );
@@ -84,7 +86,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'loop',
             [
                 'label' => esc_html__( 'Loop', 'turbo-addons-elementor' ), // Escaped output
-                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'type' => Controls_Manager::SWITCHER,
                 'label_on' => esc_html__( 'Yes', 'turbo-addons-elementor' ), // Escaped output
                 'label_off' => esc_html__( 'No', 'turbo-addons-elementor' ), // Escaped output
                 'return_value' => 'yes',
@@ -99,7 +101,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'style_section',
             [
                 'label' => esc_html__( 'Style', 'turbo-addons-elementor' ), // Escaped output
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
     
@@ -108,7 +110,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'static_text_style',
             [
                 'label' => esc_html__( 'Static Text', 'turbo-addons-elementor' ), // Escaped output
-                'type' => \Elementor\Controls_Manager::HEADING,
+                'type' => Controls_Manager::HEADING,
             ]
         );
     
@@ -116,7 +118,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'static_text_color',
             [
                 'label' => esc_html__( 'Color', 'turbo-addons-elementor' ), // Escaped output
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'type' => Controls_Manager::COLOR,
                 'default' => '#222222',
                 'selectors' => [
                     '{{WRAPPER}} .trad-text-animation-widget .trad-iam' => 'color: {{VALUE}};',
@@ -125,7 +127,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
         );
     
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'static_text_typography',
                 'selector' => '{{WRAPPER}} .trad-text-animation-widget .trad-iam',
@@ -137,7 +139,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'animated_text_style',
             [
                 'label' => esc_html__( 'Animated Text', 'turbo-addons-elementor' ), // Escaped output
-                'type' => \Elementor\Controls_Manager::HEADING,
+                'type' => Controls_Manager::HEADING,
                 'separator' => 'before',
             ]
         );
@@ -146,7 +148,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'animated_text_color',
             [
                 'label' => esc_html__( 'Color', 'turbo-addons-elementor' ), // Escaped output
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'type' => Controls_Manager::COLOR,
                 'default' => '#ff1e00',
                 'selectors' => [
                     '{{WRAPPER}} .trad-text-animation-widget .trad-text' => 'color: {{VALUE}};',
@@ -158,7 +160,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             'animated_text_cursor_color',
             [
                 'label' => esc_html__( 'Cursor Color', 'turbo-addons-elementor' ), // Escaped output
-                'type' => \Elementor\Controls_Manager::COLOR,
+                'type' => Controls_Manager::COLOR,
                 'default' => '#ff1e00',
                 'selectors' => [
                     '{{WRAPPER}} .trad-typed-cursor' => 'color: {{VALUE}};',
@@ -167,7 +169,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
         );
     
         $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+            Group_Control_Typography::get_type(),
             [
                 'name' => 'animated_text_typography',
                 'selector' => '{{WRAPPER}} .trad-text-animation-widget .trad-text',
@@ -205,4 +207,4 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
 }
 
 // Register the widget with Elementor.
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Text_Animation_Widget() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Text_Animation_Widget() );

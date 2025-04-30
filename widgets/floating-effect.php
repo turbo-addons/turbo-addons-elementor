@@ -3,6 +3,7 @@ use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Plugin;
 
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -318,4 +319,4 @@ class TRAD_Image_Floating_Effect extends Widget_Base {
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Image_Floating_Effect() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Image_Floating_Effect() );

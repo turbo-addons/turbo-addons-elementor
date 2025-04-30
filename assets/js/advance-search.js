@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const resultContainer = document.getElementById('trad-advance-search-results');
 
         if (!searchInput || !resultContainer) {
-            console.warn('Search elements not found.');
+            // console.warn('Search elements not found.');
             return;
         }
 
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const response = await fetch(`/wp-json/wp/v2/search?search=${query}`);
                 return await response.json();
             } catch (error) {
-                console.error('Error fetching search data:', error);
+                // console.error('Error fetching search data:', error);
                 return [];
             }
         };
@@ -49,13 +49,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     // Redirect to the result's URL when clicked
                     resultItem.addEventListener('click', () => {
-                        window.location.href = item.url;
+                        try {
+                            const parsedUrl = new URL(item.url, window.location.origin);
+                            if (parsedUrl.origin === window.location.origin) {
+                                window.location.href = parsedUrl.href;
+                            }
+                            // Else: do nothing silently
+                        } catch (e) {
+                            // Silently ignore invalid URL
+                        }
                     });
-
+                    
                     resultContainer.appendChild(resultItem);
                 });
             } else {
-                console.log('No matches found');
+                // console.log('No matches found');
                 // Show a no results message if no matches were found
                 resultContainer.style.display = "block"; // Ensure the container is visible
                 resultContainer.innerHTML = '<div class="trad-advance-search-no-results">No results found</div>';

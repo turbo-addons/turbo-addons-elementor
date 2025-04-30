@@ -3,6 +3,7 @@ use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Border;
+use Elementor\Plugin;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
@@ -699,4 +700,4 @@ class TRAD_Read_More extends Widget_Base {
     }
 }
 
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Read_More());
+Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Read_More());

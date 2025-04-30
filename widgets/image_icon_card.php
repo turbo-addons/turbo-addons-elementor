@@ -9,6 +9,7 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Icons_Manager;
+use Elementor\Plugin;
 
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) {
@@ -928,7 +929,7 @@ class TRAD_image_Icon_Card extends Widget_Base {
                        echo'<a href="'.esc_url( $settings['icon_link']['url'] ).'" target="'.esc_attr( $target ).'">';
                     }
        
-                    echo '<div class="trad-icon-image-card-icons' . esc_attr($settings['image_icon_card_icon_position']) . '">';
+                    echo '<div class="trad-icon-image-card-icons ' . esc_attr($settings['image_icon_card_icon_position']) . '">';
                     if (!empty($settings['image_icon_card_icon'])) {
                         echo '<span>';
                         \Elementor\Icons_Manager::render_icon($settings['image_icon_card_icon'], ['aria-hidden' => 'true']);
@@ -950,4 +951,4 @@ class TRAD_image_Icon_Card extends Widget_Base {
 
 }
 
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type(new TRAD_image_Icon_Card());
+Plugin::instance()->widgets_manager->register_widget_type(new TRAD_image_Icon_Card());
