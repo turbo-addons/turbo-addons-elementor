@@ -649,30 +649,32 @@ class Trad_Logo_Carousel extends Widget_Base {
         ?>
         <div class="trad-logo-carousel">
             <div class="owl-carousel trad-logo-carousel-main">
-                <?php
+            <?php
                 if ( ! empty( $settings['logos'] ) ) :
                     foreach ( $settings['logos'] as $logo ) :
-                        $link_attrs = '';
-                        if ( ! empty( $logo['logo_link']['url'] ) ) {
-                            $target = $logo['logo_link']['is_external'] ? ' target="_blank"' : '';
-                            $nofollow = $logo['logo_link']['nofollow'] ? ' rel="nofollow"' : '';
-                            $link_attrs = 'href="' . esc_url( $logo['logo_link']['url'] ) . '"' . $target . $nofollow;
-                        }
                         ?>
                         <div>
                             <?php if ( ! empty( $logo['logo_link']['url'] ) ) : ?>
-                                <a <?php echo $link_attrs; ?>>
+                                <a 
+                                    href="<?php echo esc_url( $logo['logo_link']['url'] ); ?>"
+                                    <?php if ( ! empty( $logo['logo_link']['is_external'] ) ) : ?>
+                                        target="_blank"
+                                    <?php endif; ?>
+                                    <?php if ( ! empty( $logo['logo_link']['nofollow'] ) ) : ?>
+                                        rel="nofollow noopener"
+                                    <?php endif; ?>
+                                >
                             <?php endif; ?>
-    
+
                                 <img src="<?php echo esc_url( $logo['logo_image']['url'] ); ?>" alt="logo">
-    
+
                             <?php if ( ! empty( $logo['logo_link']['url'] ) ) : ?>
                                 </a>
                             <?php endif; ?>
                         </div>
                     <?php endforeach;
                 endif;
-                ?>
+            ?>
             </div>
         </div>
         <script>

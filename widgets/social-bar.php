@@ -280,24 +280,28 @@ class TRAD_Social_Bar extends Widget_Base {
             $icon_color_style = ! empty( $item['icon_color'] ) ? 'fill: ' . esc_attr( $item['icon_color'] ) . ';' : '';
             ?>
                 <div class="elementor-icon trad-social-icon-bar">
-                        <?php if ( ! empty( $item['icon']['value'] ) ) :
-                            $icon_link = $item['icon_link']['url'] ?? '';
-                            $icon_target = !empty($item['icon_link']['is_external']) ? ' target="_blank"' : '';
-                            $icon_nofollow = !empty($item['icon_link']['nofollow']) ? ' rel="nofollow"' : '';
-                        ?>
+                    <?php if ( ! empty( $item['icon']['value'] ) ) :
+                        $icon_link = $item['icon_link']['url'] ?? '';
+                        $is_external = ! empty( $item['icon_link']['is_external'] );
+                        $nofollow = ! empty( $item['icon_link']['nofollow'] );
+                    ?>
                         <span class="social-icon-separate">
-                        <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo $icon_target; ?><?php echo $icon_nofollow; ?>>
-                            <?php
-                                        // Render the icon with inline color directly on the icon element
+                            <a 
+                                href="<?php echo esc_url( $icon_link ); ?>"
+                                <?php if ( $is_external ) : ?>target="_blank"<?php endif; ?>
+                                <?php if ( $nofollow ) : ?>rel="nofollow noopener"<?php endif; ?>
+                            >
+                                <?php
+                                // Render the icon with inline color directly on the icon element
                                 Icons_Manager::render_icon(
                                     $item['icon'],
-                                        [
-                                            'aria-hidden' => 'true',
-                                            'style' => $icon_color_style
-                                        ]
+                                    [
+                                        'aria-hidden' => 'true',
+                                        'style' => $icon_color_style,
+                                    ]
                                 );
-                            ?>
-                        </a>
+                                ?>
+                            </a>
                         </span>
                     <?php endif; ?>
                 </div>
