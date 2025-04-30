@@ -9,7 +9,7 @@
 			var widgets = {
 				'trad-navigation-menu.default' : TradTurbo.widgetNavMenu,
 			};
-			console.log('Turbo', widgets);
+			// console.log('Turbo', widgets);
 			$.each( widgets, function( widget, callback ) {
 				window.elementorFrontend.hooks.addAction( 'frontend/element_ready/' + widget, callback );
 			});

@@ -460,7 +460,7 @@ class TRAD_Vision_Card extends Widget_Base {
         ?>
         <div class="trad-vision-card-container">
             <?php // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- fallback for default images without attachment ID ?>
-            <img src="<?php echo esc_url($settings['card_image']['url']); ?>" alt="<?php esc_attr_e('Card Image', 'turbo-addons-elementor'); ?>" class="trad-vision-card-image">
+            <img src="<?php echo esc_url($settings['card_image']['url']); ?>" alt="<?php echo esc_attr__('Card Image', 'turbo-addons-elementor'); ?>" class="trad-vision-card-image">
 
             <div class="vision-card-content">
               <?php echo wp_kses_post($settings['card_text']); ?>

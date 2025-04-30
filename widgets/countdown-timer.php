@@ -1,6 +1,7 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Plugin;
 
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
@@ -326,4 +327,4 @@ class TRAD_Countdown_Timer extends Widget_Base {
 }
 
 // Register the widget with Elementor
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Countdown_Timer());
+Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Countdown_Timer());

@@ -5,6 +5,7 @@ use Elementor\Icons_Manager;
 use Elementor\Group_Control_Box_Shadow; 
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Border;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
@@ -601,4 +602,4 @@ class TRAD_Icon_Button extends Widget_Base {
 }
 
 // Register the widget with Elementor.
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Icon_Button() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Icon_Button() );

@@ -32,12 +32,6 @@ function get_promotion_widgets_data() {
             'icon' => 'eicon-number-field trad-icon',
             'categories' => '["' . $category . '"]',
         ],
-        [
-            'name' => 'advanced-post-filter-widget',
-            'title' => __('Advanced Post Filter', 'turbo-addons-elementor'),
-            'icon' => 'eicon-taxonomy-filter trad-icon',
-            'categories' => '["' . $category . '"]',
-        ],
         // Add additional promotion widgets here
     ];
 }
@@ -100,7 +94,7 @@ function get_expert_widgets_data() {
             'categories' => '["' . $category . '"]',
         ],
         [
-            'name' => 'post-filter',
+            'name' => 'category-filter-tab',
             'title' => __('Advance Post Filter', 'turbo-addons-elementor'),
             'icon' => 'eicon-filter trad-icon',
             'categories' => '["' . $category . '"]',
@@ -157,6 +151,12 @@ function get_expert_widgets_data() {
         [
             'name' => 'woo-category',
             'title' => __('WOO Category', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-categories trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-mini-cart',
+            'title' => __('WOO Mini Cart', 'turbo-addons-elementor'),
             'icon' => 'eicon-product-categories trad-icon',
             'categories' => '["' . $category . '"]',
         ],

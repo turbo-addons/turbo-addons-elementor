@@ -82,28 +82,28 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.7.2</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.7.3</h3>
                         <hr>
                         <div class="trad-updated-list">
                         <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
+                        <div class="trad-updated-list-typography">
+                            <h4>New Widget Added</h4>
+                            <p>Introduced the Logo Carousel widget to elegantly showcase client or brand logos with smooth scrolling and customizable styles.</p>
+                        </div>
+                        </div>
+                        <hr>
+                        <div class="trad-updated-list">
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Tested with WordPress 6.8</h4>
-                                <p>Now fully tested and compatible with the latest WordPress 6.8 release, ensuring smooth functionality.</p>
+                                <h4>Security Enhancements & Bug Fixes</h4>
+                                <p>Resolved known issues and applied critical security patches to ensure safer and smoother performance.</p>
                             </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>UI Improvement & More Secure Optimization</h4>
-                                <p>Enhanced user interface and performance optimizations for better speed and security.</p>
-                            </div>
-                        </div>
-                        <hr>
-                        <div class="trad-updated-list">
-                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
-                            <div class="trad-updated-list-typography">
-                                <h4>10+ New Templates Added</h4>
+                                <h4>Added More New Templates</h4>
                                 <p>A fresh collection of modern and versatile templates to speed up your design workflow.</p>
                             </div>
                         </div>
@@ -118,7 +118,7 @@ function turbo_addons_admin_page() {
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/template3.webp'); ?>" alt="<?php echo esc_attr('new template'); ?>">   
                         </div>
                         <div class="trad-dashboard-center-btn">
-                            <a href="https://turbo-addons.com/templates/" target="_blank">Explore All Template ⤴</a>
+                            <a href="https://turbo-addons.com/templates/" target="_blank" rel="noopener" >Explore All Template ⤴</a>
                         </div>
                     </div>
                 </div>
@@ -128,7 +128,7 @@ function turbo_addons_admin_page() {
                         <h3 class="trad-dashboard-sub-heading">Share Your Thoughts</h3>
                         <p>We’d love to hear your feedback! Share your experience with us and help us improve. Your insights make a difference. <br/> Click below to request a review</p>
                         <div class="trad-dashboard-center-btn">
-                                <a href="https://wordpress.org/plugins/turbo-addons-elementor/#reviews" target="_blank">Request for Review</a>
+                                <a href="https://wordpress.org/plugins/turbo-addons-elementor/#reviews" target="_blank" rel="noopener" >Request for Review</a>
                         </div>
                     </div>
                 </div>
@@ -157,7 +157,7 @@ function turbo_addons_admin_page() {
                         </p>  
                         <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/documentation.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
                         <div class="trad-dashboard-center-btn">
-                            <a href="https://turbo-addons.com/docs/" target="_blank">Documentation ⤴</a>
+                            <a href="https://turbo-addons.com/docs/" target="_blank" rel="noopener" >Documentation ⤴</a>
                         </div>
                     </div>
 
@@ -168,7 +168,7 @@ function turbo_addons_admin_page() {
                         </p>  
                         <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/widgets.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
                         <div class="trad-dashboard-center-btn">
-                            <a href="https://turbo-addons.com/widgets/" target="_blank">Explore⤴</a>
+                            <a href="https://turbo-addons.com/widgets/" target="_blank" rel="noopener" >Explore⤴</a>
                         </div>
                     </div>
 
@@ -179,7 +179,7 @@ function turbo_addons_admin_page() {
                         </p>  
                         <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/support.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
                         <div class="trad-dashboard-center-btn">
-                            <a href="https://turbo-addons.com/contact/" target="_blank">Get Support ⤴</a>
+                            <a href="https://turbo-addons.com/contact/" target="_blank" rel="noopener" >Get Support ⤴</a>
                         </div>
                     </div>
                 </div>

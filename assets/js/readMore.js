@@ -1,10 +1,8 @@
 (function ($) {
 
     const initializeReadMoreFunctionality = function (scope) {
-        // Find all 'Read More' buttons in the given scope
         const readMoreButtons = $(scope).find('.trad-read-more-button');
 
-        // Add click event listeners to buttons
         readMoreButtons.each(function () {
             const button = $(this);
             const parent = button.closest('.trad-read-more-description-wrapper');
@@ -14,20 +12,23 @@
                 const isExpanded = description.toggleClass('expanded').hasClass('expanded');
 
                 if (isExpanded) {
+                    const icon = $('<i>').addClass(button.data('less-icon'));
+                    const text = document.createTextNode(' ' + button.data('less-text'));
+                    button.empty().append(icon).append(text);
                     description.text(description.data('full-text'));
-                    button.html(`<i class="${button.data('less-icon')}"></i> ${button.data('less-text')}`);
                 } else {
+                    const icon = $('<i>').addClass(button.data('more-icon'));
+                    const text = document.createTextNode(' ' + button.data('more-text'));
+                    button.empty().append(icon).append(text);
                     description.text(description.data('short-text'));
-                    button.html(`<i class="${button.data('more-icon')}"></i> ${button.data('more-text')}`);
                 }
             });
         });
     };
 
-    // Bind the function to Elementor's events
     $(window).on('elementor/frontend/init', function () {
-        // Run functionality when widgets are rendered or updated
         elementorFrontend.hooks.addAction('frontend/element_ready/global', initializeReadMoreFunctionality);
-        elementorFrontend.hooks.addAction('frontend/element_ready/your_widget_name.default', initializeReadMoreFunctionality);
+        elementorFrontend.hooks.addAction('frontend/element_ready/trad-read-more.default', initializeReadMoreFunctionality);
     });
+
 })(jQuery);

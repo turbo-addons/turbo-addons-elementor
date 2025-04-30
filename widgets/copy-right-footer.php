@@ -4,6 +4,7 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
+use Elementor\Plugin;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
@@ -148,4 +149,4 @@ class TRAD_Copy_Right extends Widget_Base {
 }
 
 // Register the widget with Elementor.
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Copy_Right());
+Plugin::instance()->widgets_manager->register_widget_type(new TRAD_Copy_Right());

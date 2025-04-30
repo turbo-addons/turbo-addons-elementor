@@ -5,6 +5,7 @@ use Elementor\Utils;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -678,7 +679,7 @@ class TRAD_Fancy_Card extends Widget_Base {
         $description = isset($settings['description']) ? wp_kses_post($settings['description']) : '';
         $button_url = isset($settings['button_url']['url']) ? esc_url_raw($settings['button_url']['url']) : '';
         $button_text = isset($settings['button_text']) ? sanitize_text_field($settings['button_text']) : '';
-        $show_button = isset($settings['show_button']) ? $settings['show_button'] : 'yes'; // Get the value of the switcher control
+        $show_button = isset($settings['show_button_fancy_card']) ? $settings['show_button_fancy_card'] : 'yes'; // Get the value of the switcher control
     
         ?>
         <div class="trad-fancy-card">
@@ -702,4 +703,4 @@ class TRAD_Fancy_Card extends Widget_Base {
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Fancy_Card() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Fancy_Card() );

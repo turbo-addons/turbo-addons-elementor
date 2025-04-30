@@ -1,6 +1,7 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Plugin;
 
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
@@ -193,4 +194,4 @@ class TRAD_Review_Star extends Widget_Base {
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Review_Star() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Review_Star() );

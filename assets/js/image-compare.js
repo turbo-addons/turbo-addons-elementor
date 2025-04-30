@@ -1,7 +1,7 @@
 (function ($) {
     var imageCompare = function ($scope) {
         var s = $scope.find(".trad-image-compare");
-        console.log('s', s);
+        // console.log('s', s);
         if (s.length > 0) {
             var o = s.data('orientation'),
                 ot = s.data('original-text'),

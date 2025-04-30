@@ -7,6 +7,7 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Background;
 use Elementor\Icons_Manager;
 use Elementor\Repeater;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -667,4 +668,4 @@ class TRAD_ContactInfo extends Widget_Base {
 }
 
 // Register the widget with Elementor.
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_ContactInfo() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_ContactInfo() );

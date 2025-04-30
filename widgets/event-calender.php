@@ -814,8 +814,8 @@
 <script>
    jQuery(document).ready(function($) {
        const events = <?php echo json_encode($events); ?>;
-        var prevIconHtml = '<?php echo esc_html($prevIconHtml); ?>';
-        var nextIconHtml = '<?php echo esc_html($nextIconHtml); ?>';
+       var prevIconHtml = <?php echo json_encode($prevIconHtml); ?>;
+       var nextIconHtml = <?php echo json_encode($nextIconHtml); ?>;
        // Initialize FullCalendar
        $('#calendar').fullCalendar({
            themeSystem: 'jquery-ui',

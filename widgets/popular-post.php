@@ -1,6 +1,7 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -139,13 +140,10 @@ class TRAD_Popular_Posts extends Widget_Base {
 		} else {
 			echo '<p>' . esc_html__( 'No popular posts found.', 'turbo-addons-elementor' ) . '</p>';
 		}
-
-		// Reset post data
-		wp_reset_postdata();
 	}
 
 	
 }
 
 // Register widget
-\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Popular_Posts() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Popular_Posts() );
