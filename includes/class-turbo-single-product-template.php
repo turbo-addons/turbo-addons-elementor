@@ -16,6 +16,15 @@ add_action('init', function () {
     ]);
 });
 
+
+// Enqueue Elementor styles for single product template
+add_action('wp_enqueue_scripts', function () {
+    if (is_product()) {
+        // Load Elementor frontend styles
+        \Elementor\Plugin::instance()->frontend->enqueue_styles();
+    }
+});
+
 // Make Custom Post Type editable with Elementor
 add_action('elementor/init', function () {
     add_post_type_support('trad_single_template', 'elementor');
@@ -57,24 +66,31 @@ function trad_render_template_settings_page() {
 }
 
 // Render template on WooCommerce single product pages
-add_action('template_redirect', function () {
-    if (!is_product()) return;
+add_filter('template_include', function ($template) {
+    // Make sure we're on a single product page
+    if (is_singular('product') && !is_admin() && class_exists('\Elementor\Plugin')) {
+        // Fetch the selected template ID
+        $template_id = get_option('trad_selected_single_template_id');
+        
+        // Only override if a template is selected
+        if ($template_id) {
+            // Build the full path to the custom template
+            $custom_template = plugin_dir_path(__DIR__) . 'includes/single-product-render.php';
 
-    $template_id = get_option('trad_selected_single_template_id');
-    if ($template_id && class_exists('\Elementor\Plugin')) {
-        $content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display($template_id);
-        if (!empty($content)) {
-            // Remove Woo default output
-            remove_all_actions('woocommerce_before_main_content');
-            remove_all_actions('woocommerce_after_main_content');
-            remove_all_actions('woocommerce_sidebar');
-            remove_all_actions('woocommerce_before_single_product');
-            remove_all_actions('woocommerce_after_single_product');
-            remove_all_actions('woocommerce_single_product_summary');
+            // Debugging line
+            error_log("Custom template path: " . $custom_template);
 
-            // Render our template
-            echo $content;
-            exit;
+            // Force the template override
+            if (file_exists($custom_template)) {
+                error_log("Custom template loaded");
+                return $custom_template;
+            } else {
+                error_log("Custom template not found: " . $custom_template);
+            }
+        } else {
+            error_log("No template ID selected");
         }
     }
-});
+    
+    return $template;
+}, 9999);  // Use a high priority to override other hooks
