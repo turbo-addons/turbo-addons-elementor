@@ -68,3 +68,8 @@ i.notice-icon.dashicons-before.dashicons-smiley {
 }
 
 
+#menu-posts-trad_single_template .wp-menu-image img {
+    width: 20px;
+    height: 20px;
+    margin-top: -3px;
+}

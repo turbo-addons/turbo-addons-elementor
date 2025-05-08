@@ -3,7 +3,7 @@
 add_action('init', function () {
     register_post_type('trad_single_template', [
         'labels' => [
-            'name' => __('Single Product Templates', 'turbo-addons-elementor'),
+            'name' => __('TA Templates', 'turbo-addons-elementor'),
             'singular_name' => __('Single Product Template', 'turbo-addons-elementor'),
         ],
         'public' => true,
@@ -12,7 +12,8 @@ add_action('init', function () {
         'supports' => ['title', 'editor', 'elementor'],
         'show_in_rest' => true,
         'rewrite' => false,
-        'menu_icon' => 'dashicons-products',
+        'menu_icon' => plugin_dir_url(dirname(__FILE__)) . '/assets/images/ta-custom-tem-icon.png',
+        'menu_position' => 21,
     ]);
 });
 
@@ -43,26 +44,42 @@ add_action('admin_menu', function () {
 });
 
 function trad_render_template_settings_page() {
+    // Handle form submission securely
     if (isset($_POST['trad_selected_template'])) {
+        // Check for nonce
+        if (!isset($_POST['_trad_nonce']) || !wp_verify_nonce($_POST['_trad_nonce'], 'trad_template_settings_nonce')) {
+            wp_die('Nonce verification failed. Please try again.');
+        }
+
+        // Update the selected template ID
         update_option('trad_selected_single_template_id', intval($_POST['trad_selected_template']));
         echo '<div class="updated"><p>Template saved!</p></div>';
     }
 
-    $selected_id = get_option('trad_selected_single_template_id');
+    // Fetch the current selected template ID
+    $selected_id = intval(get_option('trad_selected_single_template_id'));
     $templates = get_posts([
         'post_type' => 'trad_single_template',
         'posts_per_page' => -1,
         'post_status' => 'publish'
     ]);
 
-    echo '<div class="wrap"><h1>Select Single Product Template</h1><form method="post">';
+    // Render the settings page
+    echo '<div class="wrap"><h1>Select Single Product Template</h1>';
+    echo '<form method="post">';
+    
+    // Add nonce field for security (must be inside the form)
+    wp_nonce_field('trad_template_settings_nonce', '_trad_nonce');
+    
     echo '<select name="trad_selected_template">';
     echo '<option value="">-- Select Template --</option>';
     foreach ($templates as $template) {
         $selected = selected($selected_id, $template->ID, false);
         echo "<option value='{$template->ID}' $selected>{$template->post_title}</option>";
     }
-    echo '</select><br><br><input type="submit" class="button button-primary" value="Save Template"></form></div>';
+    echo '</select><br><br>';
+    echo '<input type="submit" class="button button-primary" value="Save Template">';
+    echo '</form></div>';
 }
 
 // Render template on WooCommerce single product pages
