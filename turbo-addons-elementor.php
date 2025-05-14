@@ -184,11 +184,7 @@ final class TRAD_Turbo_Addons {
         }
 
         require_once plugin_dir_path(__FILE__) . 'includes/call-admin-ajax.php';
-        // single product page//
-        require_once plugin_dir_path(__FILE__) . 'includes/class-turbo-single-product-template.php';
-       
-
-
+        
         
         add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
         add_action( 'elementor/widgets/widgets_registered', [ $this, 'trad_init_widgets' ] );
