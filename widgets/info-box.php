@@ -116,6 +116,9 @@ class TRAD_Info_Box extends Widget_Base {
                 'label' => esc_html__('Button Text', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::TEXT,
                 'default' => esc_html__('Info Button', 'turbo-addons-elementor'),
+                'condition' => [
+                    'show_button' => 'yes',
+                ],
             ]
         );
 
@@ -131,8 +134,24 @@ class TRAD_Info_Box extends Widget_Base {
                     'is_external' => true,
                     'nofollow' => true,
                 ],
+                'condition' => [
+                'show_button' => 'yes',
+        ],
             ]
         );
+
+        $this->add_control(
+        'show_button',
+        [
+            'label' => esc_html__('Show Button', 'turbo-addons-elementor'),
+            'type' => Controls_Manager::SWITCHER,
+            'label_on' => esc_html__('Yes', 'turbo-addons-elementor'),
+            'label_off' => esc_html__('No', 'turbo-addons-elementor'),
+            'return_value' => 'yes',
+            'default' => 'yes',
+            // 'condition' => [ 'show_button' => 'yes' ]
+        ]
+    );
 
         $this->end_controls_section();
 
@@ -580,12 +599,17 @@ class TRAD_Info_Box extends Widget_Base {
 
         $this->end_controls_section();
 
+
+
         // -----------------------------------------------------------Button------------------
         $this->start_controls_section(
 			'button_style_section',
 			[
 				'label' => esc_html__( 'Button', 'turbo-addons-elementor' ),
 				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'show_button' => 'yes',
+                ],
 			]
 		);
 
@@ -795,16 +819,15 @@ class TRAD_Info_Box extends Widget_Base {
             </div>
             <?php endif; ?>
     
-            <!-- Button Rendering -->
-            <?php if ( ! empty( $settings['button_text'] ) && ! empty( $settings['button_url']['url'] ) ) : ?>
+           <?php if ( 'yes' === $settings['show_button'] && ! empty( $settings['button_text'] ) && ! empty( $settings['button_url']['url'] ) ) : ?>
                 <div class="trad-infobox-button-wrapper">
                     <a class="trad-infobox-button" href="<?php echo esc_url( $settings['button_url']['url'] ); ?>"
-                       <?php if ( isset( $settings['button_url']['is_external'] ) && $settings['button_url']['is_external'] ) : ?>
-                           target="_blank"
-                       <?php endif; ?>
-                       <?php if ( isset( $settings['button_url']['nofollow'] ) && $settings['button_url']['nofollow'] ) : ?>
-                           rel="noopener nofollow"
-                       <?php endif; ?>>
+                    <?php if ( isset( $settings['button_url']['is_external'] ) && $settings['button_url']['is_external'] ) : ?>
+                        target="_blank"
+                    <?php endif; ?>
+                    <?php if ( isset( $settings['button_url']['nofollow'] ) && $settings['button_url']['nofollow'] ) : ?>
+                        rel="noopener nofollow"
+                    <?php endif; ?>>
                         <?php echo esc_html( $settings['button_text'] ); ?>
                     </a>
                 </div>

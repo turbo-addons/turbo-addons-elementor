@@ -3,6 +3,7 @@
     border-radius: 10px;
     text-align: center;
     transition: all .3s ease-in-out;
+    border: 1px solid #cacaca;
 }
 
 .trad-infobox-heading {
@@ -12,7 +13,6 @@
 
 .trad-infobox-description {
     font-size: 16px;
-    color: #232323;
     margin-bottom: 20px;
 }
 
@@ -27,12 +27,11 @@
     display: inline-flex;
     align-items: center;
     border-radius: 10px;
-    border: 1px solid #dbdbdb;
     transition: all .3s ease-in-out;
 }
 .trad-infobox-icon svg,
 .trad-infobox-icon i{
     background-color: transparent;
-    border: none;
+    border: 0 #fff;
     transition: all .3s ease-in-out;
 }

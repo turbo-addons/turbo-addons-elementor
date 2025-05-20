@@ -167,12 +167,12 @@ function get_expert_widgets_data() {
 
 function get_widget_lists() {
     return [
-        'advanced-heading'            => 'advanced-heading.php' ,              // advance heading
+        'advanced-heading'            => 'advanced-heading.php' ,             // advance heading
         'contact-info'                => 'contact-info.php',                  // contact info widget
         'popular-post'                => 'popular-post.php',                  // Popular Post Widget
         'preview-card'                => 'preview-card.php',                  // Preview card widget
         'pricing-table'               => 'pricing-table.php',                 // Pricing Table Widget
-        'animated_text_effects'       => 'animated_text_effects.php',         // Animated Text Widget
+        'text-animation'              => 'text-animation.php',                // Animated Text Widget
         'icon-button'                 => 'icon-button.php',                   // icon button
         'shape-divider'               => 'shape-divider.php',                 // Section Shape Divider Widget
         'countdown-timer'             => 'countdown-timer.php',               // Countdown timer Widget
@@ -207,7 +207,6 @@ function get_widget_lists() {
         'advance-search'              => 'advance-search.php',                // Advance Search
         'scroll-to-top'               => 'scroll-to-top.php',                 // Scroll To Top
         'scroll-navigation'           => 'scroll-navigation.php',             // Scroll Navigation
-        'nav-menu'                    => 'nav-menu.php',                      // Nav Menu
         'vision-card'                 => 'vision-card.php',                   // vision card
         'flipbook-img'                => 'flipbook-img.php',                  // flip box
         'cookie-consent'              => 'cookie-consent.php',                // cookie consent
@@ -233,7 +232,7 @@ function trad_enqueue_scripts_styles() {
     // min.js for textanimation widget//
     wp_enqueue_script( 'typed-js', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/typed.min.js', [], '2.0.12', true );
     // Enqueue jquery JS
-    wp_enqueue_script( 'animated-text-effect', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/animated_text_effects.js', [ 'jquery', 'typed-js' ], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+    wp_enqueue_script( 'animated-text-effect', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/text-animation.js', [ 'jquery', 'typed-js' ], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
     // countdown-timer css
     wp_enqueue_style( 'countdown-timer-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/countdown-timer.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/countdown-timer.css' ), 'all' );
@@ -349,9 +348,6 @@ function trad_enqueue_scripts_styles() {
 
     // Scroll Navigation
     wp_enqueue_style( 'trad-scroll-navigation-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/scroll-navigation.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/scroll-navigation.css' ), 'all' );
-    // Nav Menu
-    wp_enqueue_style( 'trad-nav-menu-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/nav-menu.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/nav-menu.css' ), 'all' );
-    wp_enqueue_script( 'trad-nav-menu-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/nav-menu.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     // vision card
     wp_enqueue_style( 'trad-vision-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/vision-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/vision-card.css' ), 'all' );

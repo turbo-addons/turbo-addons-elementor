@@ -59,7 +59,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             [
                 'label' => esc_html__( 'Animated Texts', 'turbo-addons-elementor' ), // Escaped output
                 'type' => Controls_Manager::TEXTAREA,
-                'default' => esc_html__( "Not_Remove_this_text,Graphics Designer, Web Designer,Web Developer", 'turbo-addons-elementor' ), // Escaped output
+                'default' => esc_html__( "Graphics Designer, Web Designer,Web Developer", 'turbo-addons-elementor' ), // Escaped output
                 'placeholder' => esc_html__( 'Enter animated texts separated by commas', 'turbo-addons-elementor' ), // Escaped output
             ]
         );
@@ -91,6 +91,18 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
                 'label_off' => esc_html__( 'No', 'turbo-addons-elementor' ), // Escaped output
                 'return_value' => 'yes',
                 'default' => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'pause_on_hover',
+            [
+                'label' => esc_html__( 'Pause on Hover', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__( 'Yes', 'turbo-addons-elementor' ),
+                'label_off' => esc_html__( 'No', 'turbo-addons-elementor' ),
+                'return_value' => 'yes',
+                'default' => '',
             ]
         );
     
@@ -155,18 +167,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
                 ],
             ]
         );
-    
-        $this->add_control(
-            'animated_text_cursor_color',
-            [
-                'label' => esc_html__( 'Cursor Color', 'turbo-addons-elementor' ), // Escaped output
-                'type' => Controls_Manager::COLOR,
-                'default' => '#ff1e00',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-typed-cursor' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
+
     
         $this->add_group_control(
             Group_Control_Typography::get_type(),
@@ -180,29 +181,39 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
     }
     
     protected function render() {
-        $settings = $this->get_settings_for_display();
-    
-        // Prepare variables with escaping
-        $static_text = esc_html( $settings['static_text'] );
-        $animated_texts = array_map( 'esc_js', explode( ',', $settings['animated_texts'] ) );
-        $type_speed = absint( $settings['type_speed'] );
-        $back_speed = absint( $settings['back_speed'] );
-        $loop = $settings['loop'] === 'yes' ? 'true' : 'false';
-    
-        // Prepare JSON-encoded strings and other data attributes
-        $data_strings = esc_attr( json_encode( $animated_texts ) );
-        ?>
-        <div class="trad-text-animation-widget">
-            <div class="trad-iam"><?php echo esc_html( $static_text ); ?></div>
-            <div class="trad-text"
-                 data-strings="<?php echo esc_attr( $data_strings ); ?>"
-                 data-type-speed="<?php echo esc_attr( $type_speed ); ?>"
-                 data-back-speed="<?php echo esc_attr( $back_speed ); ?>"
-                 data-loop="<?php echo esc_attr( $loop ); ?>">
-            </div>
-        </div>
-        <?php
+    $settings = $this->get_settings_for_display();
+
+    $static_text = esc_html( $settings['static_text'] );
+    $type_speed = absint( $settings['type_speed'] );
+    $back_speed = absint( $settings['back_speed'] );
+    $loop = $settings['loop'] === 'yes' ? 'true' : 'false';
+    $data_pause_hover = $settings['pause_on_hover'] === 'yes' ? 'true' : 'false';
+
+    // Clean and filter animated texts
+    $animated_texts_raw = explode(',', $settings['animated_texts']);
+    $animated_texts = [];
+
+    foreach ($animated_texts_raw as $text) {
+        $trimmed = trim($text);
+        if (!empty($trimmed) && strtolower($trimmed) !== 'not_remove_this_text') {
+            $animated_texts[] = esc_js($trimmed);
+        }
     }
+
+    $data_strings = esc_attr(json_encode($animated_texts));
+    ?>
+    <div class="trad-text-animation-widget">
+        <div class="trad-iam"><?php echo esc_html($static_text); ?></div>
+        <div class="trad-text"
+            data-strings="<?php echo esc_attr($data_strings); ?>"
+            data-type-speed="<?php echo esc_attr($type_speed); ?>"
+            data-back-speed="<?php echo esc_attr($back_speed); ?>"
+            data-loop="<?php echo esc_attr($loop); ?>"
+            data-pause-hover="<?php echo esc_attr($data_pause_hover); ?>">
+        </div>
+    </div>
+    <?php
+}
 
 }
 

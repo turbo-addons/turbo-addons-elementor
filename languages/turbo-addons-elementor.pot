@@ -615,8 +615,8 @@ msgstr ""
 #: widgets/Icon_Card.php:480 widgets/Icon_Card.php:563
 #: widgets/Icon_Card.php:592 widgets/advanced-heading.php:234
 #: widgets/advanced-heading.php:268 widgets/advanced-heading.php:320
-#: widgets/advanced-heading.php:346 widgets/animated_text_effects.php:118
-#: widgets/animated_text_effects.php:148 widgets/contact-info.php:443
+#: widgets/advanced-heading.php:346 widgets/text-animation.php:118
+#: widgets/text-animation.php:148 widgets/contact-info.php:443
 #: widgets/data-table.php:550 widgets/data-table.php:580
 #: widgets/data-table.php:932 widgets/data-table.php:1311
 #: widgets/data-table.php:1339 widgets/single-testimonial.php:681
@@ -717,7 +717,7 @@ msgid "Accordion Title"
 msgstr ""
 
 #: widgets/accordion.php:55 widgets/accordion.php:223
-#: widgets/advanced-heading.php:62 widgets/animated_text_effects.php:40
+#: widgets/advanced-heading.php:62 widgets/text-animation.php:40
 #: widgets/call-to-action.php:32 widgets/contact-info.php:72
 #: widgets/contact-info.php:435 widgets/copy-right-footer.php:32
 #: widgets/countdown-timer.php:47 widgets/data-table.php:171
@@ -795,7 +795,7 @@ msgstr ""
 msgid "First Item Open"
 msgstr ""
 
-#: widgets/accordion.php:210 widgets/animated_text_effects.php:88
+#: widgets/accordion.php:210 widgets/text-animation.php:88
 #: widgets/business-hour.php:103 widgets/carousel.php:226
 #: widgets/carousel.php:238 widgets/event-calender.php:176
 #: widgets/food-menu.php:69 widgets/image_icon_card.php:115
@@ -805,7 +805,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: widgets/accordion.php:211 widgets/animated_text_effects.php:89
+#: widgets/accordion.php:211 widgets/text-animation.php:89
 #: widgets/business-hour.php:104 widgets/carousel.php:227
 #: widgets/carousel.php:239 widgets/event-calender.php:177
 #: widgets/food-menu.php:70 widgets/image_icon_card.php:116
@@ -1060,47 +1060,47 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: widgets/animated_text_effects.php:16
+#: widgets/text-animation.php:16
 msgid "Text Animation"
 msgstr ""
 
-#: widgets/animated_text_effects.php:48 widgets/animated_text_effects.php:110
+#: widgets/text-animation.php:48 widgets/text-animation.php:110
 msgid "Static Text"
 msgstr ""
 
-#: widgets/animated_text_effects.php:50
+#: widgets/text-animation.php:50
 msgid "We have"
 msgstr ""
 
-#: widgets/animated_text_effects.php:51
+#: widgets/text-animation.php:51
 msgid "Enter your static text"
 msgstr ""
 
-#: widgets/animated_text_effects.php:58
+#: widgets/text-animation.php:58
 msgid "Animated Texts"
 msgstr ""
 
-#: widgets/animated_text_effects.php:60
+#: widgets/text-animation.php:60
 msgid "Not_Remove_this_text,Graphics Designer, Web Designer,Web Developer"
 msgstr ""
 
-#: widgets/animated_text_effects.php:61
+#: widgets/text-animation.php:61
 msgid "Enter animated texts separated by commas"
 msgstr ""
 
-#: widgets/animated_text_effects.php:68
+#: widgets/text-animation.php:68
 msgid "Type Speed"
 msgstr ""
 
-#: widgets/animated_text_effects.php:77
+#: widgets/text-animation.php:77
 msgid "Back Speed"
 msgstr ""
 
-#: widgets/animated_text_effects.php:86
+#: widgets/text-animation.php:86
 msgid "Loop"
 msgstr ""
 
-#: widgets/animated_text_effects.php:101 widgets/call-to-action.php:82
+#: widgets/text-animation.php:101 widgets/call-to-action.php:82
 #: widgets/copy-right-footer.php:80 widgets/countdown-timer.php:138
 #: widgets/coupon-code.php:44 widgets/debit-card.php:168
 #: widgets/dual-header.php:60 widgets/fancy-card.php:120
@@ -1108,11 +1108,11 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
-#: widgets/animated_text_effects.php:139
+#: widgets/text-animation.php:139
 msgid "Animated Text"
 msgstr ""
 
-#: widgets/animated_text_effects.php:160
+#: widgets/text-animation.php:160
 msgid "Cursor Color"
 msgstr ""
 
