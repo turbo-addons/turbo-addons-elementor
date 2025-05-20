@@ -270,7 +270,6 @@ final class TRAD_Turbo_Addons {
                 'advance-search',
                 'scroll-to-top',
                 'scroll-navigation',
-                'nav-menu',
                 'vision-card',
                 'flipbook-img',
                 'cookie-consent',
