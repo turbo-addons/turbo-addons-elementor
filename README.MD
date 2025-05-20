@@ -8,7 +8,7 @@ Stable tag: 1.7.4
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
-Turbo Addons for Elementor | The Ultimate Elementor Widget Library
+Turbo Addons is a powerful widget library for Elementor with fast, lightweight, and creative elements for any kind of website.
 
 == Description ==
 Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping you create professional, interactive websites easily and quickly.
