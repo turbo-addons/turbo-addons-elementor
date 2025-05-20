@@ -235,7 +235,7 @@ final class TRAD_Turbo_Addons {
                 'popular-post',            
                 'preview-card',            
                 'pricing-table',          
-                'animated_text_effects', 
+                'text-animation', 
                 'icon-button',              
                 'shape-divider', 
                 'countdown-timer',      
