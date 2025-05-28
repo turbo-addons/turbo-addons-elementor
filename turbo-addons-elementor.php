@@ -276,6 +276,7 @@ final class TRAD_Turbo_Addons {
                 'navigation-menu',
                 'contact-form-7', 
                 'logo-carousel',
+                'counter',
             ];
         }
 

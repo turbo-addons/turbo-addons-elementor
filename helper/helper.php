@@ -213,6 +213,7 @@ function get_widget_lists() {
         'navigation-menu'             => 'navigation-menu.php',               // Navigation Menu
         'contact-form-7'              => 'contact-form-7.php',                // Conatct Form 7
         'logo-carousel'               => 'logo-carousel.php',                 // Logo Carousel
+        'counter'                     => 'counter.php'                        // Counter
     ];
 }
 
@@ -374,6 +375,9 @@ function trad_enqueue_scripts_styles() {
     //logo carousel
     wp_enqueue_style( 'logo-carousel-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/logo-carousel.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/logo-carousel.css' ), 'all' );
     wp_enqueue_script( 'logo-carousel-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/logo-carousel.js',[], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+
+    //Counter
+    wp_enqueue_script( 'trad-counter-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/counter.js',['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 }
 
 

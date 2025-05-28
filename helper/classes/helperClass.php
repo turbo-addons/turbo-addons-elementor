@@ -60,6 +60,7 @@ class Helper {
                 'navigation-menu',
                 'contact-form-7',
                 'logo-carousel',
+                'counter',
             ];
         }
 
@@ -110,7 +111,8 @@ class Helper {
             'cookie-consent'           => 'Cookie Consent',
             'navigation-menu'          => 'Navigation Menu',
             'contact-form-7'           => 'Contact Form 7',
-            'logo-carousel'            => 'Logo Carousel'
+            'logo-carousel'            => 'Logo Carousel',
+            'counter'                  => 'Counter',
         ];
 
         $widget_categories = [
@@ -163,6 +165,7 @@ class Helper {
                 'countdown-timer',
                 'text-animation',
                 'flipbook-img',
+                'counter',
             ],
             'SOCIAL' => [
                 'most-top-bar',
