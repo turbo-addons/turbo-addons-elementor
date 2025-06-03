@@ -160,6 +160,90 @@ function get_expert_widgets_data() {
             'icon' => 'eicon-product-categories trad-icon',
             'categories' => '["' . $category . '"]',
         ],
+        [
+            'name' => 'woo-product-breadcrumb',
+            'title' => __('WOO Product Breadcrumb', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-breadcrumbs trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-button',
+            'title' => __('WOO BuyNow Button', 'turbo-addons-elementor'),
+            'icon' => 'eicon-button trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-cart',
+            'title' => __('WOO Product Add to Cart', 'turbo-addons-elementor'),
+            'icon' => 'eicon-woo-cart trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-description',
+            'title' => __('WOO Product Description', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-description trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-image',
+            'title' => __('WOO Product Image', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-images trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-meta',
+            'title' => __('WOO Product Meta', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-meta trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-navigation',
+            'title' => __('WOO Product Navigation', 'turbo-addons-elementor'),
+            'icon' => 'eicon-post-navigation trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-price',
+            'title' => __('WOO Product Price', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-price trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-rating',
+            'title' => __('WOO Product Rating', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-rating trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-related',
+            'title' => __('WOO Product Related', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-related trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-short-description',
+            'title' => __('WOO Product Short Description', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-description trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-stock',
+            'title' => __('WOO Product Stock', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-stock trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-tab',
+            'title' => __('WOO Product Tabs', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-tabs trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'woo-product-title',
+            'title' => __('WOO Product Title', 'turbo-addons-elementor'),
+            'icon' => 'eicon-product-title trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
        
         // Add additional expert widgets here
     ];
