@@ -25,9 +25,9 @@ https://youtu.be/AuFtapU3G2s?feature=shared
 
 ## Key Features of Turbo Addons for Elementor
 
-Turbo Addons includes **70+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **85+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>47 FREE ADVANCED WIDGETS:</h4>
+<h4>48 FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -81,9 +81,12 @@ Turbo Addons includes **70+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/logo-carousel/"><strong>Logo Carousel – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong> Showcase client or brand logos in a responsive, customizable slider with navigation controls.</a> </li>
 
+   <li><a target="_blank" href="https://turbo-addons.com/counter/"><strong>Counter</strong> – Animate numbers to highlight stats, achievements, or milestones with customizable styles and icons.</a></li>
+
+
 </ul>
 
-<h4>25 Pro Features(more are coming): </h4>
+<h4>39 Pro Features(more are coming): </h4>
 <ul>
    <li><strong>Turbo Testimonial Slider Pro –</strong> Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.</li>
 
@@ -134,7 +137,35 @@ Turbo Addons includes **70+ (more are coming) highly customizable widgets** for 
    <li><strong>WOO Category –</strong> Display your WooCommerce product categories in a stylish and organized layout. Choose from multiple design options to showcase category images, titles, and product counts, making it easier for customers to explore and navigate your store.</li>
 
    <li><strong>WOO Mini Cart –</strong> Show a stylish, floating cart summary with product details and quick checkout access for smoother shopping</li>
-   
+
+   <li><strong>WOO Product Title –</strong> Display the product title with full typography and styling options.</li>
+
+   <li><strong>WOO Product Short Description –</strong> Show the short summary of a product just below the title or price.</li>
+
+   <li><strong>WOO Product Description –</strong> Add the full product description with support for custom styling.</li>
+
+   <li><strong>WOO Product Price –</strong> Display the product’s sale and regular prices with style controls.</li>
+
+   <li><strong>WOO Product Meta –</strong> Show SKU, categories, and tags in a customizable format.</li>
+
+   <li><strong>WOO Product Related –</strong> Display related products to encourage cross-selling.</li>
+
+   <li><strong>WOO Product Breadcrumb –</strong> Add navigation breadcrumbs for better product hierarchy visibility.</li>
+
+   <li><strong>WOO Product Rating –</strong> Display the average star rating and total number of reviews.</li>
+
+   <li><strong>WOO Product Stock –</strong> Show real-time stock availability for each product.</li>
+
+   <li><strong>WOO Product Navigation –</strong> Add next/previous product navigation for smoother browsing.</li>
+
+   <li><strong>WOO Product Tabs –</strong> Display WooCommerce tabs like description, reviews, and more with style control.</li>
+
+   <li><strong>WOO Product Image –</strong> Show the main product image with zoom and lightbox options.</li>
+
+   <li><strong>WOO Product Button –</strong> Add a “Buy Now” button that links directly to checkout or product page.</li>
+
+   <li><strong>WOO Product Cart –</strong> Show the “Add to Cart” button with quantity and style customizations.</li>
+
 </ul>
 
 
@@ -183,6 +214,10 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ### Version 1.7.5
 
+   1. Added counter widget
+   2. Added More Free Templates
+   3. Update Design
+   4. Check upto elementor latest version 
 
 ### Version 1.7.4
 

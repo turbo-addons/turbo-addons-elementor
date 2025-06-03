@@ -38,14 +38,13 @@ function turbo_addons_admin_page() {
             <div class="trad-dashboard-top-banner-container-40">
                 <div>
                     <?php 
-                        // $appsumoAppiliateLink = 'https://appsumo.com/products/turbo-addons-elementor?utm_source=partner-badge&utm_medium=referral&utm_campaign=partner-232459';
-                        $appsumoBadge = 'https://appsumo2ppnuxt.b-cdn.net/img/as-badge-featured.2433f63.png';
+                        $offerBadge = plugin_dir_url( __FILE__ ) . 'assets/images/seventyoffer.webp';
                     ?> 
-                <a href="https://appsumo.com/products/turbo-addons-elementor?utm_source=partner-badge&utm_medium=referral&utm_campaign=partner-232459" target="_blank" rel="noopener"><img src="<?php echo esc_url($appsumoBadge);?>" alt="AppSumo badge"></a>
+                <img style="width: 200px" src="<?php echo esc_url($offerBadge);?>" alt="badge">
                 </div>
                 <div class="turbo-dashboard-banner-branding">
                    <img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/turbo-logo.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">
-                    <a href="https://appsumo.com/products/turbo-addons-elementor/" target="blank">
+                    <a href="https://turbo-addons.com/pricing/" target="blank">
                                 <button class="trad-dashboard-top-banner-button" >Explore</button> 
                     </a>
                 </div>
@@ -82,13 +81,13 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.7.3</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.7.5</h3>
                         <hr>
                         <div class="trad-updated-list">
                         <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                         <div class="trad-updated-list-typography">
                             <h4>New Widget Added</h4>
-                            <p>Introduced the Logo Carousel widget to elegantly showcase client or brand logos with smooth scrolling and customizable styles.</p>
+                            <p>Introduced the Counter widget to dynamically display animated numbers for stats, achievements, or milestones with customizable icons and styles.</p>
                         </div>
                         </div>
                         <hr>
@@ -136,7 +135,7 @@ function turbo_addons_admin_page() {
                 <!-- ------------------tab1-----section 3// ---------------------------->
                 <div class="trad-dashboard-sec-three">
                     <div class="trad-dashboard-sec-three-promotion-bnr">
-                        <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/add10.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">    
+                        <img style="width: 360px" class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/seventyoffer.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">    
                         <div class="turbo-dashboard-banner-branding">
                         <h2>🚀 Supercharge with Turbo Addons! 🎨✨</h2>
                         <p>
@@ -162,9 +161,9 @@ function turbo_addons_admin_page() {
                     </div>
 
                     <div class="trad-dashboard-sec-four-card">
-                        <h3 class="trad-dashboard-sub-heading">Explore 60+ Widgets</h3>
+                        <h3 class="trad-dashboard-sub-heading">Explore 80+ Widgets</h3>
                         <p>
-                        Discover a powerful collection of 60+ versatile widgets designed to enhance your website’s functionality, creativity, and user experience.
+                        Discover a powerful collection of 80+ versatile widgets designed to enhance your website’s functionality, creativity, and user experience.
                         </p>  
                         <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/widgets.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
                         <div class="trad-dashboard-center-btn">
