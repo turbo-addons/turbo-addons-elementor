@@ -4,7 +4,7 @@ Tags: elementor, elementor addon, turbo addons, advance search, elements, widget
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.7.4
+Stable tag: 1.7.5
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -180,6 +180,9 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.7.5
+
 
 ### Version 1.7.4
 
