@@ -55,6 +55,7 @@ final class TRAD_Turbo_Addons {
         require_once plugin_dir_path(__FILE__) . 'helper/classes/helperClass.php';
         include_once plugin_dir_path(__FILE__) . 'helper/admin-info.php';
         add_action( 'wp_enqueue_scripts', 'trad_enqueue_scripts_styles' );
+        add_action( 'elementor/editor/after_enqueue_scripts', [$this, 'trad_after_enqueue_scripts_styles'] );
         add_action( 'init', [ $this, 'trad_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
         add_action( 'elementor/editor/wp_head', [ $this, 'trad_editor_icon_enqueue_scripts' ] );
@@ -154,7 +155,13 @@ final class TRAD_Turbo_Addons {
 			true
 		); 
 	}
+    public function trad_after_enqueue_scripts_styles() {
+        wp_enqueue_style('trad-ent-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/ticker/css/ent-style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/vendor/ticker/css/ent-style.css' ), 'all' );
+        wp_enqueue_script( 'trad-ent-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/ticker/js/ent-script.min.js', ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
+        // Custom JS
+        wp_enqueue_script( 'trad-news-ticker-init', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/news-ticker.js', ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+    }
     /**
      * Load Text Domain for Translations
      * @since 1.0.0
@@ -277,6 +284,7 @@ final class TRAD_Turbo_Addons {
                 'contact-form-7', 
                 'logo-carousel',
                 'counter',
+                'news-ticker',
             ];
         }
 

@@ -297,7 +297,8 @@ function get_widget_lists() {
         'navigation-menu'             => 'navigation-menu.php',               // Navigation Menu
         'contact-form-7'              => 'contact-form-7.php',                // Conatct Form 7
         'logo-carousel'               => 'logo-carousel.php',                 // Logo Carousel
-        'counter'                     => 'counter.php'                        // Counter
+        'counter'                     => 'counter.php',                       // Counter
+        'news-ticker'                 => 'news-ticker.php'                    // News Ticker
     ];
 }
 
@@ -462,6 +463,26 @@ function trad_enqueue_scripts_styles() {
 
     //Counter
     wp_enqueue_script( 'trad-counter-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/counter.js',['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+
+    //News Ticker
+    // Load ticker styles
+    wp_enqueue_style('trad-ent-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/ticker/css/ent-style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/vendor/ticker/css/ent-style.css' ), 'all' );
+
+    wp_enqueue_style( 'trad-ent-admin', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/ticker/css/ent-admin.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/vendor/ticker/css/ent-admin.css' ), 'all' );
+
+    wp_enqueue_style( 'trad-ent-style-main', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/ticker/css/style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/vendor/ticker/css/style.css' ), 'all' );
+
+
+    // Prevent WebFont dependency error
+    wp_enqueue_script( 'trad-ticker-webfont', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/ticker/js/webfont.js', [], TRAD_TURBO_ADDONS_PLUGIN_VERSION, false );
+
+    // Load ticker JS
+    wp_enqueue_script( 'trad-ent-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/ticker/js/ent-script.min.js', ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+    wp_enqueue_script( 'trad-ent-admin-js', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/ticker/js/ent-admin.js', ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+
+    // Your custom ticker init
+    wp_enqueue_script( 'trad-news-ticker-init', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/news-ticker.js', ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+
 }
 
 

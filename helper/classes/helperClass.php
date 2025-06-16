@@ -61,6 +61,7 @@ class Helper {
                 'contact-form-7',
                 'logo-carousel',
                 'counter',
+                'news-ticker',
             ];
         }
 
@@ -113,6 +114,7 @@ class Helper {
             'contact-form-7'           => 'Contact Form 7',
             'logo-carousel'            => 'Logo Carousel',
             'counter'                  => 'Counter',
+            'news-ticker'              => 'News Ticker',
         ];
 
         $widget_categories = [
@@ -166,6 +168,7 @@ class Helper {
                 'text-animation',
                 'flipbook-img',
                 'counter',
+                'news-ticker',
             ],
             'SOCIAL' => [
                 'most-top-bar',
