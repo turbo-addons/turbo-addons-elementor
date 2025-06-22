@@ -83,8 +83,7 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/counter/"><strong>Counter</strong> – Animate numbers to highlight stats, achievements, or milestones with customizable styles and icons.</a></li>
 
-   <li><a target="_blank" href="#"><strong>News Ticker</strong> – Display scrolling or animated headlines to capture attention and share breaking updates or important announcements.</a></li>
-
+   <li><a target="_blank" href="https://turbo-addons.com/news-ticker/"><strong>News Ticker</strong> – Display scrolling or animated headlines to capture attention and share breaking updates or important announcements.</a></li>
 </ul>
 
 <h4>39 Pro Features(more are coming): </h4>
