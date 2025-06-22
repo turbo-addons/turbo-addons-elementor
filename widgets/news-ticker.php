@@ -72,7 +72,7 @@ class Trad_News_Ticker extends Widget_Base {
             [
                 'label' => esc_html__('Date', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::TEXT,
-                'default' => date('F j, Y'),
+                'default' => gmdate('F j, Y'),
             ]
         );
 
@@ -111,19 +111,19 @@ class Trad_News_Ticker extends Widget_Base {
                 'fields' => $repeater->get_controls(),
                 'default' => [
                     [
-                        'trad_news_tricker_date' => date('F j, Y'),
+                        'trad_news_tricker_date' => gmdate('F j, Y'),
                         'trad_news_tricker_prefix' => 'BBC: News',
                         'trad_news_tricker_heading' => 'Breaking: Major event shakes the world!',
                         'url' => ['url' => '#'],
                     ],
                     [
-                        'trad_news_tricker_date' => date('F j, Y', strtotime('-1 day')),
+                        'trad_news_tricker_date' => gmdate('F j, Y', strtotime('-1 day')),
                         'trad_news_tricker_prefix' => 'CNN: Alert',
                         'trad_news_tricker_heading' => 'Weather update: Heavy rain expected.',
                         'url' => ['url' => '#'],
                     ],
                     [
-                        'trad_news_tricker_date' => date('F j, Y', strtotime('-2 days')),
+                        'trad_news_tricker_date' => gmdate('F j, Y', strtotime('-2 days')),
                         'trad_news_tricker_prefix' => 'Reuters',
                         'trad_news_tricker_heading' => 'Markets rally amid positive economic news.',
                         'url' => ['url' => '#'],
@@ -981,18 +981,18 @@ class Trad_News_Ticker extends Widget_Base {
             $id = 'ta-news-ticker-' . esc_attr($this->get_id());
             ?>
             <div class="trad-news-ticker-wrapper">
-                <div class="trad-news-ticker-init" id="<?php echo $id; ?>"></div>
+                <div class="trad-news-ticker-init" id="<?php echo esc_attr( $id ); ?>"></div>
                 <script type="text/javascript">
                     (function () {
                         window.taNewsTickers = window.taNewsTickers || [];
                         window.taNewsTickers.push({
-                            id: "<?php echo $id; ?>",
+                            id: "<?php echo esc_attr( $id ); ?>",
                             effect: "<?php echo esc_attr($effect); ?>",
                             data: <?php echo wp_json_encode($news_data); ?>
                         });
 
                         jQuery(document).ready(function ($) {
-                            const $el = $("#" + "<?php echo $id; ?>");
+                            const $el = $("#" + "<?php echo esc_attr( $id ); ?>");
 
                             if ($el.length && typeof $el.easyNewsTicker === 'function' && !$el.data('initialized')) {
                                 $el.data('initialized', true);
@@ -1005,7 +1005,7 @@ class Trad_News_Ticker extends Widget_Base {
                                     data: <?php echo wp_json_encode($news_data); ?>
                                 });
                                 // 👇 Change the default label text after init
-                                $el.closest('.trad-news-ticker-wrapper').find('.ent_label span').text("<?php echo $label_text; ?>");
+                                $el.closest('.trad-news-ticker-wrapper').find('.ent_label span').text("<?php echo esc_js($label_text); ?>");
                                 // ✅ Label background color from Elementor control
                                 let $label = $el.closest('.trad-news-ticker-wrapper').find('.ent_label');
 
@@ -1020,7 +1020,7 @@ class Trad_News_Ticker extends Widget_Base {
                                 let $labelSpan = $el.closest('.trad-news-ticker-wrapper').find('.ent_label span');
 
                                 // First, apply the label text in lowercase
-                                $labelSpan.text("<?php echo strtolower($label_text); ?>");
+                                $labelSpan.text("<?php echo esc_js( strtolower( $label_text ) ); ?>");
 
                                 // Then apply styles
                                 $labelSpan.css({

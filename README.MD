@@ -4,7 +4,7 @@ Tags: elementor, elementor addon, turbo addons, advance search, elements, widget
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.7.5
+Stable tag: 1.7.6
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -13,7 +13,7 @@ Turbo Addons is a powerful widget library for Elementor with fast, lightweight, 
 == Description ==
 Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping you create professional, interactive websites easily and quickly.
 
-## TURBO ADDONS ELEMENTOR HAS 70+ ADVANCED FREE AND PRO ELEMENTOR WIDGETS WITH 100+ READY TEMPLATES, SECTIONS, ELEMENTS & BEST WOOCOMMERCE WIDGETS FOR ELEMENTOR.
+## TURBO ADDONS ELEMENTOR HAS 85+ ADVANCED FREE AND PRO ELEMENTOR WIDGETS WITH 100+ READY TEMPLATES, SECTIONS, ELEMENTS & BEST WOOCOMMERCE WIDGETS FOR ELEMENTOR.
 
 ## Why Choose Turbo Addons for Elementor?
 
@@ -27,7 +27,7 @@ https://youtu.be/AuFtapU3G2s?feature=shared
 
 Turbo Addons includes **85+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>48 FREE ADVANCED WIDGETS:</h4>
+<h4>49 FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
     <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
@@ -83,6 +83,7 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/counter/"><strong>Counter</strong> – Animate numbers to highlight stats, achievements, or milestones with customizable styles and icons.</a></li>
 
+   <li><a target="_blank" href="#"><strong>News Ticker</strong> – Display scrolling or animated headlines to capture attention and share breaking updates or important announcements.</a></li>
 
 </ul>
 
@@ -211,6 +212,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.7.6
+
+   1. Added news ticker widget
+   2. Added More Free Templates
+   3. Update Design
 
 ### Version 1.7.5
 
