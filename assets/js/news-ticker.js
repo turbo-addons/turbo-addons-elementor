@@ -1,6 +1,6 @@
 jQuery(window).on('elementor/frontend/init', function () {
     function initNewsTicker($scope) {
-        const $ticker = $scope.find('.ta-news-ticker-init');
+        const $ticker = $scope.find('.trad-news-ticker-init');
 
         $ticker.each(function () {
             const id = jQuery(this).attr('id');
@@ -41,7 +41,7 @@ jQuery(window).on('elementor/frontend/init', function () {
     if (window.elementorFrontend?.isEditMode()) {
         elementorFrontend.on('elementor/panel/open_editor', () => {
             setTimeout(() => {
-                jQuery('.ta-news-ticker-init').removeData('initialized');
+                jQuery('.trad-news-ticker-init').removeData('initialized');
                 jQuery('.elementor-widget-trad-news-ticker').each(function () {
                     initNewsTicker(jQuery(this));
                 });
