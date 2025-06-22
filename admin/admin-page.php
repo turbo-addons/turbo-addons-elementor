@@ -27,12 +27,9 @@ function turbo_addons_admin_page() {
                     echo esc_html($current_user->display_name);
                    ?>
                 👋🏻</h3>
-                <p>Thank you for choosing Turbo Addons! ✨
-                    We're excited to share that our Pro version is now available,
-                    loaded with advanced features to take your web design to the next level.
-                    Plus, our library keeps growing, so you’ll always have the latest and best tools at your fingertips🔥
+                <p style="font-size:18px">Turbo Addons Pro is now available with full <strong>WooCommerce support, custom header and footer builder, and custom product pages.</strong> You’ll also get 80+ widgets and 100+ ready templates to speed up your design process.
                 </p>
-                <p>Upgrade to Turbo Addons Pro today and unlock endless possibilities 🚀</p>
+                <p style="font-size:18px">Upgrade to Turbo Addons Pro today and unlock the full potential! 🚀 🚀</p>
             </div>
             
             <div class="trad-dashboard-top-banner-container-40">
