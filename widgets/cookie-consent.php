@@ -887,31 +887,30 @@ class Trad_Cookie_Consent extends Widget_Base {
     
         // Manually add the Reject button regardless of Elementor settings
         $reject_button_text = isset($settings['trad_cookie_consent_reject_button']) && !empty($settings['trad_cookie_consent_reject_button'])
-            ? esc_html($settings['trad_cookie_consent_reject_button'])
+            ? sanitize_text_field($settings['trad_cookie_consent_reject_button'])
             : 'Reject';
     
         $this->add_render_attribute('cookie-consent', 'class', 'trad-cookie-consent');
         $this->add_render_attribute('cookie-consent', 'data-settings', wp_json_encode([
-            'position' => $settings['trad_cookie_consent_alignment'],
+            'position' => sanitize_text_field($settings['trad_cookie_consent_alignment']),
             'content'  => [
-                'message' => $settings['trad_cookie_consent_text'],
-                'dismiss' => $settings['trad_cookie_consent_accept_button'],
-                'reject'  => $reject_button_text, // Force reject button setting
-                'link'    => $settings['trad_cookie_readmore_text'],
-                'href'    => esc_url($settings['trad_cookie_readmore_link']['url'])
+                'message' => sanitize_text_field($settings['trad_cookie_consent_text']),
+                'dismiss' => sanitize_text_field($settings['trad_cookie_consent_accept_button']),
+                'reject'  => sanitize_text_field($reject_button_text), // already sanitized earlier
+                'link'    => sanitize_text_field($settings['trad_cookie_readmore_text']),
+                'href'    => esc_url($settings['trad_cookie_readmore_link']['url']),
             ],
             'cookie'   => [
                 'name'       => 'trad_cookie_widget',
-                // 'domain'     => $_SERVER['HTTP_HOST'],
                 'domain' => esc_url_raw( wp_unslash( isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '' ) ),
-                'expiryDays' => esc_attr($settings['trad_cookie_expiry_days']['size'])
+                'expiryDays' => absint($settings['trad_cookie_expiry_days']['size']),
             ]
         ]));
     
         if (\Elementor\Plugin::$instance->editor->is_edit_mode()) : ?>
             <div role="dialog" aria-live="polite" aria-label="cookieconsent" aria-describedby="cookieconsent:desc" class="cc-window <?php echo esc_attr($cc_position); ?> cc-type-info cc-banner cc-theme-block">
                 <span id="cookieconsent:desc" class="cc-message">
-                    <?php echo wp_kses_post($settings['trad_cookie_consent_text']); ?>
+                    <?php echo esc_html($settings['trad_cookie_consent_text']); ?>
                     <a aria-label="learn more about cookies" role="button" tabindex="0" class="cc-link" href="<?php echo esc_url($settings['trad_cookie_readmore_link']['url']); ?>" rel="noopener noreferrer nofollow" target="_blank">
                         <?php echo esc_html($settings['trad_cookie_readmore_text']); ?>
                     </a>
