@@ -88,7 +88,7 @@ class Trad_Scroll_Navigation extends Widget_Base {
                         'label' => 'Contact',
                     ],
                 ],
-                'title_field' => '{{{ label }}}',
+                'title_field' => '{{ label }}',
             ]
         );
 
@@ -578,20 +578,35 @@ class Trad_Scroll_Navigation extends Widget_Base {
     protected function render() {
         $settings = $this->get_settings_for_display();
 
-        $menu_items = $settings['menu_items'];
-        $position = $settings['sidebar_position'];
+        // Sanitize sidebar position
+        $position = isset( $settings['sidebar_position'] ) ? sanitize_html_class( $settings['sidebar_position'] ) : 'left';
+
+        // Sanitize repeater fields
+        $menu_items = [];
+        if ( ! empty( $settings['menu_items'] ) && is_array( $settings['menu_items'] ) ) {
+            foreach ( $settings['menu_items'] as $item ) {
+                $menu_items[] = [
+                    'section_id' => sanitize_title_with_dashes( $item['section_id'] ?? '' ),
+                    'label'      => sanitize_text_field( $item['label'] ?? '' ),
+                ];
+            }
+        }
+
         ?>
-        <div class="trad-scroll-nav trad-scroll-<?php echo esc_attr($position); ?>">
+        <div class="trad-scroll-nav trad-scroll-<?php echo esc_attr( $position ); ?>">
             <ul class="trad-scroll-navigation-ul">
                 <?php foreach ( $menu_items as $item ) : ?>
                     <li class="trad-scroll-navigation-li">
-                        <a href="#<?php echo esc_attr($item['section_id']); ?>" class="trad-scroll-link">
-                            <span class="trad-scroll-label"><?php echo esc_html($item['label']); ?></span>
+                        <a href="#<?php echo esc_attr( $item['section_id'] ); ?>" class="trad-scroll-link">
+                            <span class="trad-scroll-label">
+                                <?php echo esc_html( $item['label'] ); ?>
+                            </span>
                         </a>
                     </li>
                 <?php endforeach; ?>
             </ul>
         </div>
+
         <script>
             (function ($) {
                 $(document).ready(function () {
@@ -605,7 +620,6 @@ class Trad_Scroll_Navigation extends Widget_Base {
                         $(this).addClass('active');
                     });
 
-                    // Highlight active section
                     $(window).on('scroll', function () {
                         $('.trad-scroll-link').each(function () {
                             let target = $(this).attr('href');
@@ -620,6 +634,7 @@ class Trad_Scroll_Navigation extends Widget_Base {
         </script>
         <?php
     }
+
     
 }
 // Register the widget with Elementor.
