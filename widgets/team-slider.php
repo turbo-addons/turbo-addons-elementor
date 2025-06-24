@@ -84,7 +84,7 @@ class TRAD_Team_Slider extends Widget_Base {
                         'max' => 10,
                     ],
                 ],
-                'title_field' => '{{{ breakpoint }}}',
+                'title_field' => '{{ breakpoint }}',
             ]
         );
 
@@ -268,7 +268,7 @@ class TRAD_Team_Slider extends Widget_Base {
                         'team_member_additional_link' => ['url' => '#'],
                     ],
                 ],
-                'title_field' => '{{{ team_member_name }}}',
+                'title_field' => '{{ team_member_name }}',
             ]
         );
         
@@ -1200,10 +1200,10 @@ class TRAD_Team_Slider extends Widget_Base {
                 <?php foreach ($settings['team_member_items'] as $member) : ?>
                     <div class="trad-team-slider-member">
                     <?php // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- fallback for default images without attachment ID ?>
-                        <img class="trad-team-slider-image" src="<?php echo esc_url($member['team_member_image']['url']); ?>" alt="<?php echo esc_attr($member['team_member_name']); ?>">
+                        <img class="trad-team-slider-image" src="<?php echo esc_url($member['team_member_image']['url']); ?>" alt="<?php echo esc_attr(sanitize_text_field($member['team_member_name'])); ?>">
                         <div class="trad-team-slider-overlay">
-                            <h3 class="trad-team-slider-name"><?php echo esc_html($member['team_member_name']); ?></h3>
-                            <h4 class="trad-team-slider-text"><?php echo esc_html($member['team_member_designation']); ?></h4>
+                            <h3 class="trad-team-slider-name"><?php echo esc_html(sanitize_text_field($member['team_member_name'])); ?></h3>
+                            <h4 class="trad-team-slider-text"><?php echo esc_html(sanitize_text_field($member['team_member_designation'])); ?></h4>
                             <p class="trad-team-slider-text-description"><?php echo wp_kses_post($member['team_member_other_info']); ?></p>
                             <div class="trad-team-slider-social-icons">
                                 <?php if (!empty($member['team_member_facebook_link']['url'])) : ?>
@@ -1243,7 +1243,11 @@ class TRAD_Team_Slider extends Widget_Base {
                 responsive: {
                     <?php
                         foreach ($team_responsive as $breakpoint => $items) {
-                            echo esc_js($breakpoint) . ': { items: ' . esc_js($items) . ' },';
+                            $clean_breakpoint = preg_replace('/[^a-zA-Z0-9_-]/', '', $breakpoint);
+                            $clean_items = intval($items);
+                            if ($clean_breakpoint !== '') {
+                                echo "'" . esc_js($clean_breakpoint) . "': { items: " . esc_js($clean_items) . " },";
+                            }
                         }
                     ?>
                 }
