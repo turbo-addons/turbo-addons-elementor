@@ -8,11 +8,9 @@ Stable tag: 1.7.7
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
-<a href="https://turbo-addons.com/" target="_blank">Turbo Addons</a> for Elementor is your all-in-one toolkit to supercharge Elementor with powerful widgets, seamless <strong>WooCommerce</strong> support, a drag-and-drop <strong>Header and Footer Builder</strong>, and a growing library of pre-designed <strong>Elementor templates</strong>. Easily create fast, responsive, and professional WordPress websites—ideal for designers, developers, and business owners.
-
 
 == Description ==
-Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping you create professional, interactive websites easily and quickly.
+<a href="https://turbo-addons.com/" target="_blank">Turbo Addons</a> for Elementor is your all-in-one toolkit to supercharge Elementor with powerful widgets, seamless <strong>WooCommerce</strong> support, a drag-and-drop <strong>Header and Footer Builder</strong>, and a growing library of pre-designed <strong>Elementor templates</strong>. Easily create fast, responsive, and professional WordPress websites—ideal for designers, developers, and business owners.
 
 ## TURBO ADDONS ELEMENTOR HAS 85+ ADVANCED FREE AND PRO ELEMENTOR WIDGETS WITH 100+ READY TEMPLATES, SECTIONS, ELEMENTS & BEST WOOCOMMERCE WIDGETS FOR ELEMENTOR.
 
