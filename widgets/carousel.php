@@ -79,7 +79,7 @@ class Turbo_Carousel_Widget extends Widget_Base {
                         'max' => 10,
                     ],
                 ],
-                'title_field' => '{{{ breakpoint }}}',
+                'title_field' => '{{ breakpoint }}',
             ]
         );
 
@@ -123,7 +123,6 @@ class Turbo_Carousel_Widget extends Widget_Base {
                         'carousel_image' => trad_get_placeholder_image(),
                     ],
                 ],
-                'title_field' => '{{{ carousel_image.url }}}',
             ]
         );
 
@@ -704,10 +703,17 @@ class Turbo_Carousel_Widget extends Widget_Base {
                             responsive: {
                                 <?php
                                     foreach ($responsive as $breakpoint => $items) {
-                                        echo esc_js($breakpoint) . ': { items: ' . esc_js($items) . ' },';
+                                        // ✅ Sanitize the breakpoint key
+                                        $clean_breakpoint = preg_replace('/[^a-zA-Z0-9_-]/', '', $breakpoint);
+                                        $clean_items = intval($items);
+
+                                        if ($clean_breakpoint !== '') {
+                                            echo "'" . esc_js($clean_breakpoint) . "': { items: " . esc_js($clean_items) . " },";
+                                        }
                                     }
                                 ?>
                             }
+
                             });
                 }
             });
