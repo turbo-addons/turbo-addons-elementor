@@ -205,6 +205,13 @@ class Trad_Image_Compare extends Widget_Base {
         $modifiedText       = ! empty( $settings['img_compare_modified_title'] ) ? $settings['img_compare_modified_title'] : '';
         $modifiedImg        = ! empty( $settings['modified_image']['url'] ) ? $settings['modified_image']['url'] : '';
         $modifiedImgAltText = \Elementor\Control_Media::get_image_alt( $settings['modified_image'] );
+
+        //sanitize all text-based settings
+        $orientation        = sanitize_text_field( $orientation );
+        $originalText       = sanitize_text_field( $originalText );
+        $modifiedText       = sanitize_text_field( $modifiedText );
+        $originalImgAltText = sanitize_text_field( $originalImgAltText );
+        $modifiedImgAltText = sanitize_text_field( $modifiedImgAltText );
     
         printf(
             '<div class="trad-image-compare" data-orientation="%s" data-original-text="%s" data-modified-text="%s">
@@ -212,8 +219,8 @@ class Trad_Image_Compare extends Widget_Base {
                 <img src="%s" alt="%s">
             </div>',
             esc_attr( $orientation ),
-            esc_html( $originalText ),
-            esc_html( $modifiedText ),
+            esc_attr( $originalText ),
+            esc_attr( $modifiedText ),
             esc_url( $originalImg ),
             esc_attr( $originalImgAltText ),
             esc_url( $modifiedImg ),
