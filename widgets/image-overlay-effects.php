@@ -177,7 +177,7 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                         ],
                     ],
                 ],
-                'title_field' => '<i class="{{ icon.value }}"></i> {{{ icon_link.url }}}',
+                'title_field' => '<i class="{{ icon.value }}"></i> {{ icon_link.url }}',
             ]
         );
         

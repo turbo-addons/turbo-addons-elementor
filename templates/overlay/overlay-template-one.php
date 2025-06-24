@@ -2,7 +2,7 @@
     <img src="<?php echo esc_url($settings['trad_overlay_image_upload']['url']); ?>" alt="Avatar" class="trad-image-overlay-template-one-image">
     <div class="trad-image-overlay-template-one-overlay">
         <div class="trad-image-overlay-template-one-text">
-            <h4 class="trad-image-overlay-template-one-text-title"><?php echo esc_html( $settings['trad_overlay_image_title'] ); ?></h4>
+            <h4 class="trad-image-overlay-template-one-text-title"><?php echo esc_html( sanitize_text_field( $settings['trad_overlay_image_title'] ) ); ?></h4>
             <!-- Social Icons Container -->
             <div class="trad-image-overlay-template-one-social-icons">
                 <?php if ( ! empty( $settings['icon_list'] ) ) : ?>
