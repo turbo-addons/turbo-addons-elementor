@@ -70,7 +70,7 @@ class TR_Accordion_Widget extends Widget_Base {
                         'content' => esc_html__( 'Content for Website Design and Development...', 'turbo-addons-elementor' ),
                     ],
                 ],
-                'title_field' => '{{{ title }}}',
+                'title_field' => '{{ title }}',
             ]
         );
 
@@ -369,14 +369,7 @@ class TR_Accordion_Widget extends Widget_Base {
             $is_open = $index == 0 && $settings['first_open'] === 'yes' ? 'is-open' : '';
     
             echo '<div class="trad-accordion ' . esc_attr($is_open) . '" data-index="' . esc_attr($index) . '">';
-            echo '<div class="trad-accordion-title">' . esc_html( $item['title'] );
-    
-            // Render the icon using Elementor's Icons_Manager
-            // if ( ! empty( $item['icon'] ) ) {
-            //     echo '<span class="trad-accordion-icon" style="color: ' . esc_attr( $item['icon_color'] ) . '; font-size: ' . esc_attr( $item['icon_size']['size'] ) . 'px;">';
-            //     Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] );
-            //     echo '</span>';
-            // }
+            echo '<div class="trad-accordion-title">' . esc_html( sanitize_text_field( $item['title'] ) );
 
             // Render the toggle icons
             echo '<span class="trad-accordion-icon elementor-icon">';
