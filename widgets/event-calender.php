@@ -99,7 +99,7 @@
                    'label' => __('Events', 'turbo-addons-elementor'),
                    'type' => Controls_Manager::REPEATER,
                    'fields' => $repeater->get_controls(),
-                   'title_field' => '{{{ event_title }}}',
+                   'title_field' => '{{ event_title }}',
                    'default' => [
                        [
                            'event_title' => __('Default Event', 'turbo-addons-elementor'),
@@ -736,7 +736,7 @@
    
        }
    
-       public function render() {
+    public function render() {
            $settings = $this->get_settings_for_display();
            // Determine if the button should be shown
            $show_button = $settings['show_register_button'] === 'yes';
@@ -755,12 +755,12 @@
            $events = [];
            if (!empty($settings['calendar_events'])) {
                foreach ($settings['calendar_events'] as $event) {
-                   $events[] = [
-                       'title' => $event['event_title'],
-                       'description' => $event['event_description'],
-                       'start' => $event['event_start_datetime'], // Start Date and Time
-                       'end' => $event['event_end_datetime'], // End Date and Time
-                   ];
+                    $events[] = [
+                        'title' => sanitize_text_field($event['event_title']),
+                        'description' => sanitize_textarea_field($event['event_description']),
+                        'start' => sanitize_text_field($event['event_start_datetime']),
+                        'end' => sanitize_text_field($event['event_end_datetime']),
+                    ];
                }
            }
            ob_start();
@@ -776,136 +776,136 @@
            $nextIconHtml = ob_get_clean();
 
            ?>
-<div id="calendar" class="trad-full-calendar-main"></div>
-<!-- Modal Overlay -->
-<div id="trad-event-modal-overlay"></div>
-<!-- Modal for Event Details -->
-<!-- Modal for Event Details -->
-<div id="trad-event-modal">
-   <button id="tradCloseEventModal">
-   <span id="tradCloseIconEventCalendar">&times;</span>
-   </button>
-   <h1 class="trad-event-title" id="event-title">Marketing conference 2021</h1>
-   <div class="trad-event-time">
-      <!-- <p><strong>Start time</strong><span id="event-start-datetime">Sep 12, 5:00 PM</span></p> -->
-      <!-- <p><strong>End time</strong>: <span id="event-end-datetime">Sep 15, 1:00 AM</span></p> -->
-      <div class="trad-event-start-end-time">
-         <span class="trad-event-start-end-time-span">Start time</span>
-         <span class="trad-event-start-end-time-span" id="event-start-datetime">Sep 12, 5:00 PM</span>
-      </div>
-      <div class="trad-event-start-end-time">
-         <span class="trad-event-start-end-time-span">End time</span>
-         <span class="trad-event-start-end-time-span" id="event-end-datetime">Sep 15, 1:00 AM</span>
-      </div>
-   </div>
-   <p id="event-description">Join industry leaders for an insightful conference.</p>
-   <?php if ($show_button): ?>
-   <div class="trad-event-modal-buttons">
-      <a href="<?php echo esc_url($button_link); ?>" 
-         class="trad-event-calender-registration-button" 
-         id="trad-event-register-modal"
-         <?php echo esc_html($is_external); ?> 
-         rel="<?php echo esc_attr($nofollow); ?>">
-      <?php echo esc_html($button_text); ?>
-      </a>
-   </div>
-   <?php endif; ?>
-</div>
-<script>
-   jQuery(document).ready(function($) {
-       const events = <?php echo json_encode($events); ?>;
-       var prevIconHtml = <?php echo json_encode($prevIconHtml); ?>;
-       var nextIconHtml = <?php echo json_encode($nextIconHtml); ?>;
-       // Initialize FullCalendar
-       $('#calendar').fullCalendar({
-           themeSystem: 'jquery-ui',
-           header: {
-               left: 'prev,next today',
-               center: 'title',
-               right: 'month,agendaWeek,agendaDay,listMonth'
-           },
-           customButtons: {
-               prev: {
-                   text: '',
-                   click: function() {
-                       $('#calendar').fullCalendar('prev');
-                   }
-               },
-               next: {
-                   text: '',
-                   click: function() {
-                       $('#calendar').fullCalendar('next');
-                   }
-               }
-           },
-           editable: false,
-           events: events,
-           timeFormat: 'hh:mm A',
-           eventRender: function(event, element) {
-               // Add a custom class to event elements for styling
-               element.addClass('trad-event-caledar-event-pointer');
-           },
-           eventClick: function(event) {
-               // Format the event start datetime to a readable format (e.g., "1:00 PM, 2024-12-25")
-               // var eventStartDatetime = moment(event.start).format('hh:mm A, YYYY-MM-DD');
-               // var eventEndDatetime = moment(event.end).format('hh:mm A, YYYY-MM-DD');
-               const eventStartDatetime = moment(event.start).format('MMM D, h:mmA');
-               const eventEndDatetime = moment(event.end).format('MMM D, h:mmA');
-   
-               // Populate modal with event details
-               $('#event-title').text(event.title);
-               $('#event-description').text(event.description);
-               $('#event-start-datetime').text(eventStartDatetime);
-               $('#event-end-datetime').text(eventStartDatetime);
-   
-               // Show modal and overlay
-               $('#trad-event-modal-overlay').fadeIn();
-               $('#trad-event-modal').fadeIn();
-           },
-           viewRender: function(view) {
-               // Add a custom class to the FullCalendar table
-               $('.fc-view-container').addClass('trad-full-calendar-table-wrapper');
-               $('.fc-view-container table').addClass('trad-full-calendar-table');
-               $('.fc-toolbar.fc-header-toolbar').addClass('trad-full-calendar-table-header-content');
-               $('.fc-left').addClass('trad-full-calendar-table-header-fc-left');
-               $('.fc-right').addClass('trad-full-calendar-table-header-fc-right');
-               $('.fc-button-group').addClass('trad-full-calendar-table-header-button-group');
-               $('.fc-prev-button').addClass('trad-full-calendar-table-header-prev-button-left');
-               $('.fc-prev-button').addClass('elementor-icon');
-               $('.fc-next-button').addClass('trad-full-calendar-table-header-next-button-right');
-               $('.fc-next-button').addClass('elementor-icon');
-               $('.fc-T-button').addClass('trad-full-calendar-table-header-button-right');
-               $('.fc-center h2').addClass('trad-full-calendar-table-header-headline');
-               $('.fc-month-button').addClass('trad-full-calendar-table-header-filter-month');
-               $('.fc-agendaWeek-button').addClass('trad-full-calendar-table-header-filter-week'); 
-               $('.fc-agendaDay-button').addClass('trad-full-calendar-table-header-filter-day');
-               $('.fc-listMonth-button').addClass('trad-full-calendar-table-header-filter-listMonth'); 
-               $('.trad-full-calendar-table thead').addClass('trad-full-calendar-table-week-header'); 
-               $('.fc-sun').addClass('trad-full-calendar-table-week-header-sun'); 
-               $('.fc-mon').addClass('trad-full-calendar-table-week-header-mon'); 
-               $('.fc-tue').addClass('trad-full-calendar-table-week-header-tue'); 
-               $('.fc-wed').addClass('trad-full-calendar-table-week-header-wed'); 
-               $('.fc-thu').addClass('trad-full-calendar-table-week-header-thu'); 
-               $('.fc-fri').addClass('trad-full-calendar-table-week-header-fri'); 
-               $('.fc-sat').addClass('trad-full-calendar-table-week-header-sat'); 
-               $('.fc-day-number').addClass('trad-full-calendar-table-day-number');
-               $('.fc-event, .fc-event-dot').addClass('trad-full-calendar-event-background');
-           }
-       });
-   
-       // Add icons manually after the calendar renders
-       $('.trad-full-calendar-table-header-prev-button-left').html(<?php echo json_encode($prevIconHtml); ?>);
-       $('.trad-full-calendar-table-header-next-button-right').html(<?php echo json_encode($nextIconHtml); ?>);
-   
-       // Close Modal
-       $('#tradCloseEventModal, #trad-event-modal-overlay').on('click', function() {
-           $('#trad-event-modal').fadeOut();
-           $('#trad-event-modal-overlay').fadeOut();
-       });
-   });
-</script>
-<?php
-}
+            <div id="calendar" class="trad-full-calendar-main"></div>
+            <!-- Modal Overlay -->
+            <div id="trad-event-modal-overlay"></div>
+            <!-- Modal for Event Details -->
+            <!-- Modal for Event Details -->
+            <div id="trad-event-modal">
+            <button id="tradCloseEventModal">
+            <span id="tradCloseIconEventCalendar">&times;</span>
+            </button>
+            <h1 class="trad-event-title" id="event-title">Marketing conference 2021</h1>
+            <div class="trad-event-time">
+                <!-- <p><strong>Start time</strong><span id="event-start-datetime">Sep 12, 5:00 PM</span></p> -->
+                <!-- <p><strong>End time</strong>: <span id="event-end-datetime">Sep 15, 1:00 AM</span></p> -->
+                <div class="trad-event-start-end-time">
+                    <span class="trad-event-start-end-time-span">Start time</span>
+                    <span class="trad-event-start-end-time-span" id="event-start-datetime">Sep 12, 5:00 PM</span>
+                </div>
+                <div class="trad-event-start-end-time">
+                    <span class="trad-event-start-end-time-span">End time</span>
+                    <span class="trad-event-start-end-time-span" id="event-end-datetime">Sep 15, 1:00 AM</span>
+                </div>
+            </div>
+            <p id="event-description">Join industry leaders for an insightful conference.</p>
+            <?php if ($show_button): ?>
+            <div class="trad-event-modal-buttons">
+                <a href="<?php echo esc_url($button_link); ?>" 
+                    class="trad-event-calender-registration-button" 
+                    id="trad-event-register-modal"
+                    <?php echo esc_html($is_external); ?> 
+                    rel="<?php echo esc_attr($nofollow); ?>">
+                <?php echo esc_html($button_text); ?>
+                </a>
+            </div>
+            <?php endif; ?>
+            </div>
+            <script>
+            jQuery(document).ready(function($) {
+                const events = <?php echo json_encode($events); ?>;
+                var prevIconHtml = <?php echo json_encode($prevIconHtml); ?>;
+                var nextIconHtml = <?php echo json_encode($nextIconHtml); ?>;
+                // Initialize FullCalendar
+                $('#calendar').fullCalendar({
+                    themeSystem: 'jquery-ui',
+                    header: {
+                        left: 'prev,next today',
+                        center: 'title',
+                        right: 'month,agendaWeek,agendaDay,listMonth'
+                    },
+                    customButtons: {
+                        prev: {
+                            text: '',
+                            click: function() {
+                                $('#calendar').fullCalendar('prev');
+                            }
+                        },
+                        next: {
+                            text: '',
+                            click: function() {
+                                $('#calendar').fullCalendar('next');
+                            }
+                        }
+                    },
+                    editable: false,
+                    events: events,
+                    timeFormat: 'hh:mm A',
+                    eventRender: function(event, element) {
+                        // Add a custom class to event elements for styling
+                        element.addClass('trad-event-caledar-event-pointer');
+                    },
+                    eventClick: function(event) {
+                        // Format the event start datetime to a readable format (e.g., "1:00 PM, 2024-12-25")
+                        // var eventStartDatetime = moment(event.start).format('hh:mm A, YYYY-MM-DD');
+                        // var eventEndDatetime = moment(event.end).format('hh:mm A, YYYY-MM-DD');
+                        const eventStartDatetime = moment(event.start).format('MMM D, h:mmA');
+                        const eventEndDatetime = moment(event.end).format('MMM D, h:mmA');
+            
+                        // Populate modal with event details
+                        $('#event-title').text(event.title);
+                        $('#event-description').text(event.description);
+                        $('#event-start-datetime').text(eventStartDatetime);
+                        $('#event-end-datetime').text(eventEndDatetime);
+            
+                        // Show modal and overlay
+                        $('#trad-event-modal-overlay').fadeIn();
+                        $('#trad-event-modal').fadeIn();
+                    },
+                    viewRender: function(view) {
+                        // Add a custom class to the FullCalendar table
+                        $('.fc-view-container').addClass('trad-full-calendar-table-wrapper');
+                        $('.fc-view-container table').addClass('trad-full-calendar-table');
+                        $('.fc-toolbar.fc-header-toolbar').addClass('trad-full-calendar-table-header-content');
+                        $('.fc-left').addClass('trad-full-calendar-table-header-fc-left');
+                        $('.fc-right').addClass('trad-full-calendar-table-header-fc-right');
+                        $('.fc-button-group').addClass('trad-full-calendar-table-header-button-group');
+                        $('.fc-prev-button').addClass('trad-full-calendar-table-header-prev-button-left');
+                        $('.fc-prev-button').addClass('elementor-icon');
+                        $('.fc-next-button').addClass('trad-full-calendar-table-header-next-button-right');
+                        $('.fc-next-button').addClass('elementor-icon');
+                        $('.fc-T-button').addClass('trad-full-calendar-table-header-button-right');
+                        $('.fc-center h2').addClass('trad-full-calendar-table-header-headline');
+                        $('.fc-month-button').addClass('trad-full-calendar-table-header-filter-month');
+                        $('.fc-agendaWeek-button').addClass('trad-full-calendar-table-header-filter-week'); 
+                        $('.fc-agendaDay-button').addClass('trad-full-calendar-table-header-filter-day');
+                        $('.fc-listMonth-button').addClass('trad-full-calendar-table-header-filter-listMonth'); 
+                        $('.trad-full-calendar-table thead').addClass('trad-full-calendar-table-week-header'); 
+                        $('.fc-sun').addClass('trad-full-calendar-table-week-header-sun'); 
+                        $('.fc-mon').addClass('trad-full-calendar-table-week-header-mon'); 
+                        $('.fc-tue').addClass('trad-full-calendar-table-week-header-tue'); 
+                        $('.fc-wed').addClass('trad-full-calendar-table-week-header-wed'); 
+                        $('.fc-thu').addClass('trad-full-calendar-table-week-header-thu'); 
+                        $('.fc-fri').addClass('trad-full-calendar-table-week-header-fri'); 
+                        $('.fc-sat').addClass('trad-full-calendar-table-week-header-sat'); 
+                        $('.fc-day-number').addClass('trad-full-calendar-table-day-number');
+                        $('.fc-event, .fc-event-dot').addClass('trad-full-calendar-event-background');
+                    }
+                });
+            
+                // Add icons manually after the calendar renders
+                $('.trad-full-calendar-table-header-prev-button-left').html(<?php echo json_encode($prevIconHtml); ?>);
+                $('.trad-full-calendar-table-header-next-button-right').html(<?php echo json_encode($nextIconHtml); ?>);
+            
+                // Close Modal
+                $('#tradCloseEventModal, #trad-event-modal-overlay').on('click', function() {
+                    $('#trad-event-modal').fadeOut();
+                    $('#trad-event-modal-overlay').fadeOut();
+                });
+            });
+            </script>
+            <?php
+    }
 }
 // Register the widget with Elementor.
 Plugin::instance()->widgets_manager->register_widget_type(new Trad_Event_Calendar());
