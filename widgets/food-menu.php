@@ -96,7 +96,7 @@ class Trad_Food_Menu extends Widget_Base {
                 'label' => esc_html__( 'List', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
-                'title_field' => '{{{ title }}}',
+                'title_field' => '{{ title }}',
                 'default' => [
                     [
                         'title' => esc_html__( 'Sliced Bread', 'turbo-addons-elementor' ),
@@ -378,17 +378,20 @@ class Trad_Food_Menu extends Widget_Base {
                     $is_link = isset($list['is_link']) && $list['is_link'] === 'yes';
                     $target = isset($list['link']['is_external']) && $list['link']['is_external'] ? ' target="_blank"' : ' target="_self"';
                     $rel = isset($list['link']['nofollow']) && $list['link']['nofollow'] ? ' rel="nofollow"' : '';
-                    
+
+                    $title      = isset($list['title']) ? sanitize_text_field($list['title']) : ''; // ✅ Sanitize title
+                    $price      = isset($list['price']) ? sanitize_text_field($list['price']) : ''; // ✅ Optional: sanitize price
+
                     $link_open = '';
                     $link_close = '';
                     
                     if ( $is_link && !empty($link) ) {
-                        $link_open = '<a href="' . $link . '"' . $target . $rel . '>';
+                        $link_open  = '<a href="' . $link . '"' . esc_attr($target) . esc_attr($rel) . '>';
                         $link_close = '</a>';
                     }
 
                     echo wp_kses_post($link_open);
-                        echo '<span class="trad-menu-list-item" data-page="' . esc_attr( isset($list['price']) ? $list['price'] : '' ) . '">' . esc_html( isset($list['title']) ? $list['title'] : '' ) . '</span>';
+                        echo '<span class="trad-menu-list-item" data-page="' . esc_attr($price) . '">' . esc_html($title) . '</span>';
                     echo wp_kses_post($link_close);
                       }
                  }
