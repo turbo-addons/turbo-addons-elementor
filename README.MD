@@ -1,14 +1,15 @@
 === Turbo Addons Elementor ===  
 Contributors: TurboAddons, siraji2017, wpanik, sharifok, rabiulalam01833
-Tags: elementor, elementor addon, turbo addons, advance search, elements, widgets, free elementor widgets, elementor responsive menu
+Tags: elementor addons, turbo addons, header footer builder, woocommerce widgets, free templates
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.7.6
+Stable tag: 1.7.7
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
-Turbo Addons is a powerful widget library for Elementor with fast, lightweight, and creative elements for any kind of website.
+<a href="https://turbo-addons.com/" target="_blank">Turbo Addons</a> for Elementor is your all-in-one toolkit to supercharge Elementor with powerful widgets, seamless <strong>WooCommerce</strong> support, a drag-and-drop <strong>Header and Footer Builder</strong>, and a growing library of pre-designed <strong>Elementor templates</strong>. Easily create fast, responsive, and professional WordPress websites—ideal for designers, developers, and business owners.
+
 
 == Description ==
 Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping you create professional, interactive websites easily and quickly.
@@ -29,143 +30,185 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
 <h4>49 FREE ADVANCED WIDGETS:</h4>
 <ul>
-    <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> Showcase content with images, headings, descriptions, and action buttons.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> Create beautiful card designs with flexible layouts and unique hover effects.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/info-box/"><strong>Info Box –</strong></a> Combine icons, headings, and descriptions for modern and stylish content boxes.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/icon-button/"><strong>Icon Button –</strong></a> Add buttons with icons to increase the call-to-action appeal.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/social-bar/"><strong>Social Bar –</strong></a> Display social media links for better engagement and social proof.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/dual-header/"><strong>Dual Header –</strong></a> Dual Header allows users to add dual headings in a single line with style properties.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/text-animation"><strong>Text Animation –</strong></a> Apply stunning text animations to enhance your website’s typography and engage visitors.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/image-floating-effect/"><strong>Image Floating Effect –</strong></a> Apply floating effects to images to make your content stand out with subtle animations.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/image-overlay-effect/"><strong>Image Overlay Effect –</strong></a> Allow you to add multiple image overlay effect templates.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/accordion"><strong>Accordion –</strong></a> Display collapsible content sections in an organized manner using accordions.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/business-hour/"><strong>Business Hour –</strong></a> Show your business operating hours in a clear and visually appealing way.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/fancy-alert/"><strong>Fancy Alert –</strong></a> Add responsive and customizable alert boxes to grab user attention.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/top-bar/"><strong>Top Bar –</strong></a> Easily add a sticky top information bar with customizable content, links, and buttons.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/call-to-action/"><strong>Call To Action –</strong></a> Create compelling call-to-action boxes that drive user engagement.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/team-slider/"><strong>Team Slider –</strong></a> Introduce your team members with an attractive slider layout, including social media profiles.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/image-carousel/"><strong>Image Carousel –</strong></a> Create responsive and highly customizable carousels for your images or content.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/review-star/"><strong>Review Star –</strong></a> Showcase ratings and reviews using customizable stars.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/countdown-timer/"><strong>Count Down Timer –</strong></a> Use timers for promotions, events, and countdowns on your site.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/pricing-table/"><strong>Pricing Table –</strong></a> Create attractive pricing tables with monthly/yearly toggle switches and highlighted popular plans.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/contact-info/"><strong>Contact Info –</strong></a> Add a beautifully designed block for contact details such as address, phone number, and email.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/advance-header/"><strong>Heading –</strong></a> Customize your headings with different styles for sections or paragraphs.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/popular-posts/"><strong>Popular Post –</strong></a> Display popular blog posts or news dynamically anywhere on your website.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/shape-divider/"><strong>Section Divider –</strong></a> Stylish dividers to separate content between sections and enhance visual aesthetics.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/turbo-tooltip/"><strong>Turbo Tooltip –</strong></a> Add informative tooltips that appear on hover or click to provide more context to users. Also this tooltip allow you to add html code direactly for add tooltip in your own section or style</li>
-    <li><a target="_blank" href="https://turbo-addons.com/food-menu/"><strong>Food Menu –</strong></a>  Create attractive and customizable food menus for your website. Display menu items with details like name, price, and description in a visually appealing layout. Perfect for restaurants, cafes, or food delivery services.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/coupon-code/"><strong>Coupon Code –</strong></a>  Design and display attractive coupon codes on your website to boost engagement and conversions. Customize the appearance, add unique codes, and allow users to copy codes effortlessly with a click. Ideal for promotions, discounts, and special offers to enhance your marketing strategy.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/single-testimonial/"><strong>Single Testimonial –</strong></a>  Showcase individual testimonials from your satisfied customers in a sleek and professional layout. Customize the design to match your website's theme and highlight key reviews to build trust and credibility with your audience. Perfect for promoting client satisfaction and boosting conversions.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/data-table/"><strong>Data Table –</strong></a> A dynamic and customizable table widget that allows users to efficiently organize and display data in table format with ease. Perfect for showcasing structured information in a clean, professional layout.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/icon-card/"><strong>Icon Card –</strong></a> The Icon Card Widget lets you create customizable cards with icons, titles, descriptions, and buttons, offering flexible design options and responsive controls.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/photo-stack/"><strong>Photo Stack –</strong></a> The Photo Stack Widget enables you to display stunning images with creative hover effects, captions, and customizable layouts, making it perfect for portfolios and galleries</li>
-    <li><a target="_blank" href="https://turbo-addons.com/image-icon-card/"><strong>Image Icon Card –</strong></a> The Image Icon Card Widget combines images with icons to create visually appealing cards, allowing you to add titles, descriptions, and buttons for interactive and engaging content</li>
-    <li><a target="_blank" href="https://turbo-addons.com/read-more/"><strong>Read More –</strong></a>  The Read More Widget lets you display text previews with a "Read More" button, ideal for managing lengthy content with collapsible or expandable sections</li>
-    <li><a target="_blank" href="https://turbo-addons.com/copy-right/"><strong>Copy Right –</strong></a> The Copy Right Widget provides an easy way to add copyright notices to your website, with options for styling and dynamic year update </li>
-    <li><a target="_blank" href="https://turbo-addons.com/banking-card/"><strong>Banking Card –</strong></a> The Banking card widgets designed for showing virtual Debit Credit Card like Master, Visa, Paypal etc</li>
-    <li><a target="_blank" href="https://turbo-addons.com/google-map/"><strong>Google Map –</strong></a> The Google Map Widget allows you to embed fully interactive maps into your website, with options for zoom levels, and responsive design.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/advanced-search/"><strong>Advanced Search –</strong></a> The Advanced Search Widget enables users to perform precise searches on your website with customizable filters and advanced options, ensuring quick and accurate results.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/image-compare/"><strong>Image Compare –</strong></a> The Image Compare Widget lets you showcase before-and-after images with an interactive slider, ideal for displaying transformations, edits, or comparisons in a sleek and responsive design.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/event-calendar/"><strong>Event Calendar –</strong></a> The Event Calendar Widget helps you display upcoming events in a visually appealing and interactive calendar format, complete with options for event details, dates, and responsive layouts.</li>
-    <li><a target="_blank" href="https://turbo-addons.com/scroll-to-top/"><strong>Scroll To Top –</strong> </a> Scroll To Top Widget enables users to quickly return to the top of the page with a smooth scroll effect. It enhances user navigation, improves website accessibility, and can be customized for seamless integration with your design.
-    </li>
-    <li> <a target="_blank" href="https://turbo-addons.com/scroll-navigation/"><strong>Scroll Navigation –</strong></a>Scroll Navigation Widget allows user to create interactive page navigation with anchor links for specific sections. Ideal for long pages, it enhances user experience by providing an intuitive way to jump between content.
-    </li>
-    <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu</strong></a> The Navigation Menu Widget allows you to create fully customizable navigation menus with advanced styling options, suitable for headers, sidebars, and mobile menus.</li>
-   <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu</strong></a> Navigation Menu Widget give you more flexibility that allows you to create fully customizable navigation menus with advanced styling options like sub menu style, alignment,and mobile menus.</li>
-   <li><a target="_blank" href="https://turbo-addons.com/vision-card/"><strong>Vision Card</strong></a> The Vision Card Widget allows you to create fully customizable card for showing information about your misiion/vision/our goal sections with advanced styling options, heading, image and description</li>
-   <li><a target="_blank" href="https://turbo-addons.com/flip-book/"><strong>Flip Book </strong></a> The Flip Book Widget allows you to create an interactive and visually engaging flipbook effect for showcasing brochures, catalogs, magazines, or portfolios with smooth animations and advanced styling options.</li>
-   <li><a target="_blank" href="#"><strong>Cookie Consent</strong></a> The Cookie Consent Widget enables you to display a customizable cookie consent banner on your website, allowing users to accept or decline cookies while ensuring compliance with privacy regulations.</li>
+    <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> An interactive Elementor widget that lets you showcase content with images, headlines, descriptions, and buttons—perfect for portfolios, features, or product highlights.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/contact-form-7/"><strong>Contact Form 7 </strong></a> Turbo Addons Contact Form 7 Widget lets you design and customize any type of form effortlessly. With advanced styling options, you can adjust colors, typography, spacing, and layout to match your website’s design. Create stunning, fully responsive forms with ease—no coding required! </li>
+   <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> A stylish Elementor widget designed to create elegant card layouts with flexible structures, hover transitions, and eye-catching visuals.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/logo-carousel/"><strong>Logo Carousel – <span style="color:rgba(24, 10, 151, 0.38);">New!</span></strong> Showcase client or brand logos in a responsive, customizable slider with navigation controls.</a> </li>
+   <li><a target="_blank" href="https://turbo-addons.com/info-box/"><strong>Info Box –</strong></a> Highlight important information using this Elementor widget by combining icons, headings, and descriptive text in a clean, modern layout.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/counter/"><strong>Counter</strong> – Animate numbers to highlight stats, achievements, or milestones with customizable styles and icons.</a></li>
+   <li><a target="_blank" href="https://turbo-addons.com/icon-button/"><strong>Icon Button –</strong></a> Add powerful call-to-action buttons to your Elementor pages with built-in icon support, customizable styles, and dynamic behavior.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/news-ticker/"><strong>News Ticker</strong> – Display scrolling or animated headlines to capture attention and share breaking updates or important announcements.</a></li>
+   <li><a target="_blank" href="https://turbo-addons.com/social-bar/"><strong>Social Bar –</strong></a> Connect your Elementor website to your social media profiles with this sleek and customizable widget that boosts sharing and credibility.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/dual-header/"><strong>Dual Header –</strong></a> Craft visually distinct headings in Elementor by combining two styles in a single line—ideal for creating contrast and design emphasis.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/text-animation"><strong>Text Animation –</strong></a> Animate your headlines and messages with this engaging Elementor widget that adds movement and attention-grabbing text effects.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/image-floating-effect/"><strong>Image Floating Effect –</strong></a> Make your visuals stand out by applying subtle floating animations to images within your Elementor layout—great for modern, dynamic pages.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/image-overlay-effect/"><strong>Image Overlay Effect –</strong></a> Transform static images into interactive elements using layered overlay styles, hover effects, and transitions in Elementor.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/accordion"><strong>Accordion –</strong></a> Organize your content with ease using this classic Elementor widget—ideal for FAQs, feature lists, and step-by-step guides.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/business-hour/"><strong>Business Hour –</strong></a> Let visitors know exactly when you're open with a stylish and responsive Business Hour widget for Elementor—great for local businesses and professionals.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/fancy-alert/"><strong>Fancy Alert –</strong></a> Instantly notify users with eye-catching alert messages in Elementor—ideal for limited-time offers, updates, or important site announcements.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/top-bar/"><strong>Top Bar –</strong></a> Add a floating top section to your Elementor site to highlight offers, news, or contact info—fully customizable for color, content, and links.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/call-to-action/"><strong>Call To Action –</strong></a> Encourage users to take action with attention-grabbing CTA boxes in Elementor—perfect for landing pages and marketing campaigns.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/team-slider/"><strong>Team Slider –</strong></a> Introduce your team in a sleek, scrollable slider format using Elementor—complete with images, roles, bios, and social links.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/image-carousel/"><strong>Image Carousel –</strong></a> Showcase product galleries, testimonials, or featured images in an elegant Elementor-powered carousel with smooth transitions.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/review-star/"><strong>Review Star –</strong></a> Display user ratings or testimonials in style with this customizable Elementor widget—ideal for building trust and social proof.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/countdown-timer/"><strong>Count Down Timer –</strong></a> Create urgency and boost conversions with a real-time countdown timer in Elementor—perfect for flash sales and event pages.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/pricing-table/"><strong>Pricing Table –</strong></a> Build beautiful, conversion-focused pricing tables in Elementor—featuring plan highlights, toggles, and badge labels.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/contact-info/"><strong>Contact Info –</strong></a> Display your business contact details clearly using Elementor—include address, phone, email, and even icons for a modern touch.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/advance-header/"><strong>Heading –</strong></a> A free Elementor widget to create stunning and customizable headings with advanced typography and dual-style layouts—perfect for any section.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/popular-posts/"><strong>Popular Post –</strong></a> Automatically show trending blog posts or articles with this smart and responsive Elementor widget—ideal for boosting content visibility.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/shape-divider/"><strong>Section Divider –</strong></a> Visually separate your content using stylish dividers in Elementor. This free widget adds flair to any page with minimal effort.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/turbo-tooltip/"><strong>Turbo Tooltip –</strong></a> Add tooltips to any section in Elementor with support for custom HTML, hover effects, and click triggers—no coding required.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/food-menu/"><strong>Food Menu –</strong></a> Build attractive, mobile-friendly food menus using this Elementor widget—perfect for restaurants, cafes, or food delivery sites.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/coupon-code/"><strong>Coupon Code –</strong></a> Display clickable discount codes in style. This Elementor widget is perfect for marketing deals, offers, and promotions.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/single-testimonial/"><strong>Single Testimonial –</strong></a> Showcase client reviews beautifully with this free Elementor testimonial widget—customizable and responsive for any layout.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/data-table/"><strong>Data Table –</strong></a> Create responsive, sortable data tables in Elementor with ease. A great way to present organized info without any technical skills.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/icon-card/"><strong>Icon Card –</strong></a> A powerful free Elementor widget that combines icons, headings, and buttons to highlight key features or services visually.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/photo-stack/"><strong>Photo Stack –</strong></a> Showcase images with layered stacking and hover animations—an easy-to-use Elementor widget perfect for creative galleries.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/image-icon-card/"><strong>Image Icon Card –</strong></a> A versatile free Elementor widget that lets you combine images and icons into a stylish card layout—complete with title, text, and call-to-action button support.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/read-more/"><strong>Read More –</strong></a> Keep your layouts clean by showing text previews with a “Read More” toggle. This Elementor widget is ideal for blogs, FAQs, or long descriptions.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/copy-right/"><strong>Copy Right –</strong></a> Add dynamic copyright notices to your Elementor footer automatically—customize style, add icons, and keep it up to date without editing each year.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/banking-card/"><strong>Banking Card –</strong></a> Showcase virtual credit/debit cards like Visa or MasterCard using this creative Elementor widget—great for fintech, eCommerce, or membership sites.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/google-map/"><strong>Google Map –</strong></a> Embed responsive and fully interactive Google Maps into your Elementor pages. Adjust zoom levels, pin markers, and more—no code needed.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/advanced-search/"><strong>Advanced Search –</strong></a> Add a smart search feature to your Elementor site with filters, categories, and instant results—perfect for blogs, shops, or directories.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/image-compare/"><strong>Image Compare –</strong></a> A powerful Elementor widget to compare before-and-after images with a draggable slider. Ideal for beauty, design, and case study pages.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/event-calendar/"><strong>Event Calendar –</strong></a> Display events beautifully using this free Elementor calendar widget. Highlight dates, details, and links in a responsive, interactive layout.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/scroll-to-top/"><strong>Scroll To Top –</strong> </a> Improve user experience with a floating Scroll to Top button in Elementor—customizable icon, smooth scroll, and mobile-friendly behavior.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/scroll-navigation/"><strong>Scroll Navigation –</strong></a> Create anchor-based navigation menus in Elementor for one-page or long-form layouts. Help users jump between sections effortlessly.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu</strong></a> Build responsive and fully customizable navigation menus using this advanced Elementor widget—great for headers, sidebars, and mobile layouts.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu</strong></a> Gain complete control over your site's menu design with this Elementor widget—style submenus, align items, and create mobile-ready menus with ease.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/vision-card/"><strong>Vision Card</strong></a> Showcase your mission, vision, or goals with beautifully styled cards in Elementor—complete with headings, images, and detailed descriptions.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/flip-book/"><strong>Flip Book</strong></a> Turn PDFs, brochures, or portfolios into interactive flipbooks with smooth animations—perfect for storytelling and product presentations in Elementor.</li>
+
+   <li><a target="_blank" href="#"><strong>Cookie Consent</strong></a> Stay GDPR-compliant with a fully customizable cookie consent banner. This Elementor widget makes it easy to manage user consent with style and control.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/contact-form-7/"><strong>Contact Form 7</strong></a> Elevate your forms in Elementor with advanced design controls—style your Contact Form 7 fields, buttons, and layout without touching a single line of code.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/logo-carousel/"><strong>Logo Carousel <span style="color:rgba(24, 10, 151, 0.38);">– New!</span></strong></a> Showcase brand or client logos in a sleek, responsive carousel. This Elementor widget supports auto-scroll, navigation arrows, and full customization.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/counter/"><strong>Counter</strong></a> Animate numbers to highlight stats, milestones, or achievements in Elementor—customize icons, styles, and layouts to match your design.</li>
+
+   <li><a target="_blank" href="https://turbo-addons.com/news-ticker/"><strong>News Ticker</strong></a> Grab attention with scrolling headlines or breaking news updates—this free Elementor widget is perfect for announcements and blog highlights.</li>
+
 </ul>
 
 <h4>39 Pro Features(more are coming): </h4>
 <ul>
-   <li><strong>Turbo Testimonial Slider Pro –</strong> Turbo Testimonial Slider allows users to use multiple ready-made and customizable templates.</li>
+  <li><strong>Turbo Testimonial Slider Pro –</strong> Create powerful testimonial sliders with ready-made, fully customizable templates. Ideal for boosting trust and showcasing client feedback in your Elementor site.</li>
 
-   <li><strong>3D Carousel Pro –</strong> A very attractive 3D carousel slider widget in Turbo Addons, allowing users to fully customize its style.</li>
+  <li><strong>3D Carousel Pro –</strong> A visually striking 3D carousel widget for Elementor that lets you rotate content or images with interactive depth effects and complete design control.</li>
 
-   <li><strong>3D Flip Box Pro –</strong> Add interactive 3D flip animations to content boxes, providing a modern touch.</li>
+  <li><strong>3D Flip Box Pro –</strong> Add interactive 3D flip animations to boxes in Elementor, turning basic content into stylish, modern, and engaging visuals.</li>
 
-   <li><strong>Turbo Timeline Pro –</strong> A powerful widget in the Turbo Addons Plugin where users can add a complete timeline/roadmap in one click.</li>
+  <li><strong>Turbo Timeline Pro –</strong> Build roadmaps, company timelines, or history sections with one-click templates. A perfect Elementor widget for startups and project milestones.</li>
 
-   <li><strong>Progress Milestones Pro –</strong> Showcase project progress or achievements using progress bars and milestones.</li>
+  <li><strong>Progress Milestones Pro –</strong> Visually display project progress, goals, or achievements using customizable progress bars and milestone indicators in Elementor.</li>
 
-   <li><strong>Turbo Review Archive Pro –</strong> Display a responsive review section with multiple template options.</li>
+  <li><strong>Turbo Review Archive Pro –</strong> Display responsive user reviews in grid or list views with pre-designed templates. Ideal for service or product-based Elementor sites.</li>
 
-   <li><strong>Local Date Pro –</strong> Display the current date based on the user’s local time and language.</li>
+  <li><strong>Local Date Pro –</strong> Automatically show the current local date and time on your Elementor page, adapting to each visitor's timezone and language.</li>
 
-   <li><strong>Post Date Pro –</strong> Show the publication date of posts or custom post types in a customizable format and support multi language.</li>
+  <li><strong>Post Date Pro –</strong> Show post or custom post type publish dates with localization and styling control—ideal for blogs and news sites built with Elementor.</li>
 
-   <li><strong>Post List Pro –</strong> Display posts or products with clean and professional layouts, perfect for e-commerce or service listings, with advanced filtering options.</li>
+  <li><strong>Post List Pro –</strong> Display posts, products, or custom content in clean card layouts with filtering, sorting, and pagination—fully optimized for Elementor.</li>
 
-   <li><strong>List Icon Widget Pro –</strong> Create visually appealing bullet lists using custom icons and unique styling, enhancing readability and design.</li>
+  <li><strong>List Icon Widget Pro –</strong> Create stylish bullet lists in Elementor using icons, custom alignment, and layout flexibility to improve readability and design appeal.</li>
 
-   <li><strong>Image Auto Scrolling Pro –</strong> Enable smooth, automatic image scrolling for banners or galleries, enhancing user engagement with dynamic visuals.</li>
+  <li><strong>Image Auto Scrolling Pro –</strong> Add smooth auto-scrolling image galleries or banners to your Elementor section for a dynamic and modern visual experience.</li>
 
-   <li><strong>Category Post Counter Pro –</strong> Dynamically display post counts within categories, helping users navigate content more effectively.</li>
+  <li><strong>Category Post Counter Pro –</strong> Show real-time post counts inside categories with this dynamic Elementor widget—perfect for blogs, directories, or WooCommerce stores.</li>
 
-   <li><strong>Advanced Featured Card Pro –</strong> Highlight features or services using visually rich, animated cards with modern designs and flexible customization options.</li>
+  <li><strong>Advanced Featured Card Pro –</strong> Highlight services or features in animated, responsive card layouts with advanced styling controls—all built for Elementor.</li>
 
-   <li><strong>Advanced Pricing Table Pro –</strong> Create engaging, modern pricing tables with advanced customization features and interactive designs.</li>
-  
-   <li><strong>Hero Slider –</strong> Create stunning, full-screen sliders with image, heading, button, description smooth transitions and custom content overlays to highlight key messages or promotions.</li>
+  <li><strong>Advanced Pricing Table Pro –</strong> Create modern and eye-catching pricing tables with toggle support, custom ribbons, and animation effects in Elementor.</li>
 
-   <li><strong>Tour Guide –</strong>  Provide a helpful, interactive guide to new visitors on your website, showcasing key features and navigation tips with pop-up highlights and step-by-step instructions.</li>
+  <li><strong>Hero Slider –</strong> Design full-screen hero sliders in Elementor with headings, images, buttons, and animations to highlight promotions or landing page content.</li>
 
-   <li><strong>Flip Book –</strong> Design digital flip books that replicate the experience of flipping through physical pages, perfect for catalogs, brochures, and interactive documents.</li>
+  <li><strong>Tour Guide –</strong> Onboard users with an interactive tour across your website. This Elementor widget adds pop-up tooltips and step-by-step highlights for better UX.</li>
 
-   <li><strong>Text Gradient –</strong>  The Text Gradient Widget allows you to enhance your typography with stunning gradient effects and image-based text styling, offering advanced customization options for unique and eye-catching designs.</li>
-   
-   <li><strong>Live Visitor Counter –</strong> Display the number of active visitors on your website in real-time. Enhance engagement by showing live user activity. </li>
+  <li><strong>Flip Book –</strong> Turn documents, PDFs, or images into realistic flipbooks with page-turn effects—great for brochures, magazines, and product catalogs in Elementor.</li>
 
-   <li><strong>Word Counter –</strong>  Instantly count words your text or you can count word of any section of your page pointing sections ID. Ideal for bloggers, writers, and content creators. </li>
+  <li><strong>Text Gradient –</strong> Enhance your Elementor typography with gradient text styles and image overlays—offering creative control over each character and word.</li>
 
-   <li><strong>Advanced Post Filter –</strong> Allow users to filter posts dynamically based on both categories and subcategories for a more refined content browsing experience. This widget enhances content discoverability by enabling seamless navigation through hierarchical post structures, ensuring users find relevant posts quickly and efficiently.</li>
+  <li><strong>Live Visitor Counter –</strong> Show how many users are browsing your website in real time. A great Elementor widget for increasing trust and urgency.</li>
 
-   <li><strong>Woo Products Card –</strong> Display your WooCommerce products in a visually appealing and organized card layout, with options to showcase product details, pricing, and purchase buttons or add to cart button.</li>
+  <li><strong>Word Counter –</strong> Instantly count text words live or target content by section ID—ideal for content writers, bloggers, and publishers using Elementor.</li>
 
-   <li><strong>WOO Product Pagination –</strong> Enhance your WooCommerce store with seamless product pagination, allowing customers to navigate through products effortlessly.</li>
+  <li><strong>Advanced Post Filter –</strong> Filter blog posts by category or subcategory dynamically in Elementor. Boost content discovery and improve browsing UX.</li>
 
-   <li><strong>WOO Category –</strong> Display your WooCommerce product categories in a stylish and organized layout. Choose from multiple design options to showcase category images, titles, and product counts, making it easier for customers to explore and navigate your store.</li>
+  <li><strong>Woo Products Card –</strong> Showcase your WooCommerce products in stylish card layouts with pricing, ratings, images, and buy buttons—fully customizable in Elementor.</li>
 
-   <li><strong>WOO Mini Cart –</strong> Show a stylish, floating cart summary with product details and quick checkout access for smoother shopping</li>
+  <li><strong>WOO Product Pagination –</strong> Add AJAX-based pagination to your WooCommerce product listings in Elementor for smoother and faster navigation.</li>
 
-   <li><strong>WOO Product Title –</strong> Display the product title with full typography and styling options.</li>
+  <li><strong>WOO Category –</strong> Display WooCommerce product categories in attractive layouts with image, title, and count. Perfect for WooCommerce storefronts built in Elementor.</li>
 
-   <li><strong>WOO Product Short Description –</strong> Show the short summary of a product just below the title or price.</li>
+  <li><strong>WOO Mini Cart –</strong> Add a floating WooCommerce mini cart to your Elementor pages showing product summary, total price, and quick checkout access.</li>
 
-   <li><strong>WOO Product Description –</strong> Add the full product description with support for custom styling.</li>
+  <li><strong>WOO Product Title –</strong> Customize the WooCommerce product title style with full control over font, color, spacing, and alignment in Elementor.</li>
 
-   <li><strong>WOO Product Price –</strong> Display the product’s sale and regular prices with style controls.</li>
+  <li><strong>WOO Product Short Description –</strong> Show the short WooCommerce product summary just below the title or price—styled your way with Elementor controls.</li>
 
-   <li><strong>WOO Product Meta –</strong> Show SKU, categories, and tags in a customizable format.</li>
+  <li><strong>WOO Product Description –</strong> Display the full WooCommerce product description with Elementor styling options, spacing, and typography enhancements.</li>
 
-   <li><strong>WOO Product Related –</strong> Display related products to encourage cross-selling.</li>
+  <li><strong>WOO Product Price –</strong> Present both regular and sale WooCommerce prices of a product in a beautifully designed format using Elementor widgets.</li>
 
-   <li><strong>WOO Product Breadcrumb –</strong> Add navigation breadcrumbs for better product hierarchy visibility.</li>
+  <li><strong>WOO Product Meta –</strong> Display WooCommerce product SKU, tags, and categories in a clean format with complete styling flexibility in Elementor.</li>
 
-   <li><strong>WOO Product Rating –</strong> Display the average star rating and total number of reviews.</li>
+  <li><strong>WOO Product Related –</strong> Automatically show related WooCommerce products to boost upsells and cross-sells in your Elementor layouts.</li>
 
-   <li><strong>WOO Product Stock –</strong> Show real-time stock availability for each product.</li>
+  <li><strong>WOO Product Breadcrumb –</strong> Add WooCommerce product navigation breadcrumbs to improve SEO and user navigation inside Elementor product pages.</li>
 
-   <li><strong>WOO Product Navigation –</strong> Add next/previous product navigation for smoother browsing.</li>
+  <li><strong>WOO Product Rating –</strong> Showcase WooCommerce product ratings with stars and total review counts—fully customizable in style and alignment.</li>
 
-   <li><strong>WOO Product Tabs –</strong> Display WooCommerce tabs like description, reviews, and more with style control.</li>
+  <li><strong>WOO Product Stock –</strong> Let users see real-time WooCommerce stock availability, including in/out-of-stock status in a styled format.</li>
 
-   <li><strong>WOO Product Image –</strong> Show the main product image with zoom and lightbox options.</li>
+  <li><strong>WOO Product Navigation –</strong> Allow users to move between next and previous WooCommerce products easily using this smart Elementor widget.</li>
 
-   <li><strong>WOO Product Button –</strong> Add a “Buy Now” button that links directly to checkout or product page.</li>
+  <li><strong>WOO Product Tabs –</strong> Display WooCommerce tabs like Description, Reviews, and Additional Info with custom styles and toggles.</li>
 
-   <li><strong>WOO Product Cart –</strong> Show the “Add to Cart” button with quantity and style customizations.</li>
+  <li><strong>WOO Product Image –</strong> Show the main WooCommerce product image with zoom, lightbox, and hover effects using Elementor.</li>
 
+  <li><strong>WOO Product Button –</strong> Add a "Buy Now" button that links directly to the WooCommerce checkout or product detail page—customizable in Elementor.</li>
+
+  <li><strong>WOO Product Cart –</strong> Display the WooCommerce Add to Cart button with quantity controls, icon options, and layout flexibility in Elementor.</li>
 </ul>
 
 
@@ -211,6 +254,10 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.7.7
+
+   1. Security: Patched all widgets to fix potential vulnerabilities and improve overall plugin safety.
 
 ### Version 1.7.6
 
