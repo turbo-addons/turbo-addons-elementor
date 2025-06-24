@@ -830,7 +830,6 @@ class Trad_News_Ticker extends Widget_Base {
 
     }
 
-    //hi
     protected function render() {
         $settings = $this->get_settings_for_display();
         $effect = esc_js($settings['trad_news_tricker_effect']);
@@ -969,10 +968,10 @@ class Trad_News_Ticker extends Widget_Base {
         if (!empty($settings['news_items']) && is_array($settings['news_items'])) {
             foreach ($settings['news_items'] as $item) {
                 $news_data[] = [
-                    'date'    => $item['trad_news_tricker_date'],
-                    'prefix'  => $item['trad_news_tricker_prefix'],
-                    'heading' => $item['trad_news_tricker_heading'],
-                    'url'     => $item['url']['url'] ?? '#',
+                    'date'    => sanitize_text_field($item['trad_news_tricker_date']),
+                    'prefix'  => sanitize_text_field($item['trad_news_tricker_prefix']),
+                    'heading' => sanitize_text_field($item['trad_news_tricker_heading']),
+                    'url'     => esc_url($item['url']['url'] ?? '#'),
                 ];
             }
         }

@@ -227,7 +227,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 						'feature_text' => __( 'Basic statistics', 'turbo-addons-elementor' ),
 					],
 				],
-				'title_field' => '{{{ feature_text }}}',
+				'title_field' => '{{ feature_text }}',
 			]
 		);
 
@@ -880,7 +880,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 
 			<div class="trad-pricing-table-feature">
 				<?php foreach ( $settings['list'] as $item ) : ?>
-					<div> <?php echo esc_html( $item['feature_text'] ); ?></div>
+					<div> <?php echo esc_html( sanitize_text_field( $item['feature_text'] ) ); ?> </div>
 				<?php endforeach; ?>
 			</div>
 

@@ -194,13 +194,14 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
     $animated_texts = [];
 
     foreach ($animated_texts_raw as $text) {
-        $trimmed = trim($text);
-        if (!empty($trimmed) && strtolower($trimmed) !== 'not_remove_this_text') {
-            $animated_texts[] = esc_js($trimmed);
+        $clean = wp_strip_all_tags($text); // removes HTML like <img ...>
+        $clean = sanitize_text_field($clean); // removes scripts, JS events
+        if (!empty($clean) && strtolower($clean) !== 'not_remove_this_text') {
+            $animated_texts[] = $clean;
         }
     }
 
-    $data_strings = esc_attr(json_encode($animated_texts));
+    $data_strings = esc_attr(json_encode($animated_texts, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT));
     ?>
     <div class="trad-text-animation-widget">
         <div class="trad-iam"><?php echo esc_html($static_text); ?></div>

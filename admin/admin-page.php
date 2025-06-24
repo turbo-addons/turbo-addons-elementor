@@ -188,7 +188,7 @@ function turbo_addons_admin_page() {
                 <div class="trad-widgets-section">
                     
 
-                    <form method="post" action="">
+                    <form method="post" action="#">
                         <?php
                         wp_nonce_field('save_turbo_addons_widgets', 'turbo_addons_nonce');
                         // Check if the form was submitted
@@ -200,7 +200,7 @@ function turbo_addons_admin_page() {
                             }
             
                             // Apply your line after nonce verification
-                            $widgets = isset($_POST['widgets']) && is_array($_POST['widgets']) ? array_map('sanitize_text_field', wp_unslash($_POST['widgets'])) : [];
+                            $widgets = isset($_POST['widgets']) && is_array($_POST['widgets']) ? array_map('sanitize_key', wp_unslash($_POST['widgets'])) : [];
                         
                             update_option('turbo_addons_widgets', $widgets);
                             echo '<div class="trad-alert-updated-div updated">

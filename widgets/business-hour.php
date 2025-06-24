@@ -21,7 +21,7 @@ class TRAD_Business_Hour extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Turbo Business Hour', 'turbo-addons-elementor' );
+		return esc_html__( 'Business Hour', 'turbo-addons-elementor' );
 	}
 
 	public function get_categories() {
@@ -201,7 +201,7 @@ class TRAD_Business_Hour extends Widget_Base {
                         'bg_color' => '',
 					],
 				],
-				'title_field' => '{{{ day }}}',
+				'title_field' => '{{ day }}',
 			]
 		);
 
@@ -562,19 +562,21 @@ class TRAD_Business_Hour extends Widget_Base {
     
     protected function render() {
 		$settings = $this->get_settings_for_display(); ?>
-		<?php if ( $settings['title'] ) {
-			// echo '<' . $settings['html_tag'] . ' class="trad-business-hours-title">' . esc_html($settings['title']) . '</' . $settings['html_tag'] . '>';
-			echo '<' . esc_attr($settings['html_tag']) . ' class="trad-business-hours-title">' . esc_html($settings['title']) . '</' . esc_attr($settings['html_tag']) . '>';
-		} ?>
+		<?php 
+			if ( $settings['title'] ) {
+				$title = sanitize_text_field( $settings['title'] );
+				echo '<' . esc_attr($settings['html_tag']) . ' class="trad-business-hours-title">' . esc_html($title) . '</' . esc_attr($settings['html_tag']) . '>';
+			} 
+		?>
 		<?php if ( $settings['list'] ) { ?>
         <div class="trad-business-hours">
             <?php foreach ( $settings['list'] as $item ) { ?> 
             <div class="trad-business-hour elementor-repeater-item-<?php echo esc_html($item['_id']); ?>">
                 <div class="trad-business-day">
-                    <?php echo esc_html($item['day']); ?>
+                    <?php echo esc_html( sanitize_text_field( $item['day'] ) ); ?>
                 </div>
                 <div class="trad-business-time">
-                     <?php echo esc_html($item['time']); ?>
+                     <?php echo esc_html( sanitize_text_field( $item['time'] ) ); ?>
                 </div>
             </div>
             <?php } ?>
