@@ -462,6 +462,7 @@ function trad_enqueue_scripts_styles() {
     wp_enqueue_script( 'logo-carousel-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/logo-carousel.js',[], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     //Counter
+    wp_enqueue_style( 'trad-counter-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/counter.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/counter.css' ), 'all' );
     wp_enqueue_script( 'trad-counter-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/counter.js',['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     //News Ticker
