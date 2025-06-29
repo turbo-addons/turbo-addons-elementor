@@ -44,7 +44,8 @@ class TRAD_Business_Hour extends Widget_Base {
 		$this->add_control(
 			'title', [
 				'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::TEXT
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'default' => esc_html__( 'Business Hours', 'turbo-addons-elementor' ),
 			]
 		);
 
@@ -562,10 +563,13 @@ class TRAD_Business_Hour extends Widget_Base {
     
     protected function render() {
 		$settings = $this->get_settings_for_display(); ?>
+		
 		<?php 
+			$allowed_tags = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span'];
+			$html_tag = in_array( $settings['html_tag'], $allowed_tags ) ? $settings['html_tag'] : 'h3';
 			if ( $settings['title'] ) {
 				$title = sanitize_text_field( $settings['title'] );
-				echo '<' . esc_attr($settings['html_tag']) . ' class="trad-business-hours-title">' . esc_html($title) . '</' . esc_attr($settings['html_tag']) . '>';
+				echo '<' . $html_tag . ' class="trad-business-hours-title">' . esc_html($title) . '</' . $html_tag . '>';
 			} 
 		?>
 		<?php if ( $settings['list'] ) { ?>
