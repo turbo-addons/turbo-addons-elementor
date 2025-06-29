@@ -278,7 +278,7 @@ class Trad_Advance_Search extends Widget_Base {
             [
                 'label' => __( 'Icon Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#ffffff', 
+                'default' => '#555', 
                 'selectors' => [
                     '{{WRAPPER}} .trad-search-advance-icon i' => 'color: {{VALUE}};', /* For FontAwesome */
                     '{{WRAPPER}} .trad-search-advance-icon svg' => 'fill: {{VALUE}} !important;', /* For SVG icons */
