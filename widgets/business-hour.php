@@ -567,6 +567,7 @@ class TRAD_Business_Hour extends Widget_Base {
 		<?php 
 			$allowed_tags = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span'];
 			$html_tag = in_array( $settings['html_tag'], $allowed_tags ) ? $settings['html_tag'] : 'h3';
+			
 			if ( $settings['title'] ) {
 				$title = sanitize_text_field( $settings['title'] );
 				echo '<' . $html_tag . ' class="trad-business-hours-title">' . esc_html($title) . '</' . $html_tag . '>';
