@@ -69,7 +69,6 @@ function turbo_addons_admin_page() {
 
 
         <div class="turbo-addons-content" id="turbo-addons-content-details">
-1.7.
 
             <!-- ==tab1======================Dashboard Tab Content
              ============================================================================== -->
