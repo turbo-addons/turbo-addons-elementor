@@ -4,12 +4,13 @@ Tags: elementor addons, turbo addons, header footer builder, woocommerce widgets
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.7.7
+Stable tag: 1.7.8
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
 
 == Description ==
+
 <a href="https://turbo-addons.com/" target="_blank">Turbo Addons</a> for Elementor is your all-in-one toolkit to supercharge Elementor with powerful widgets, seamless <strong>WooCommerce</strong> support, a drag-and-drop <strong>Header and Footer Builder</strong>, and a growing library of pre-designed <strong>Elementor templates</strong>. Easily create fast, responsive, and professional WordPress websites—ideal for designers, developers, and business owners.
 
 ## TURBO ADDONS ELEMENTOR HAS 85+ ADVANCED FREE AND PRO ELEMENTOR WIDGETS WITH 100+ READY TEMPLATES, SECTIONS, ELEMENTS & BEST WOOCOMMERCE WIDGETS FOR ELEMENTOR.
@@ -253,6 +254,10 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ## Changelog
 
+### Version 1.7.8
+
+   1. Security: Patched a stored XSS vulnerability in the Business Hours widget by implementing strict HTML tag whitelisting.
+   
 ### Version 1.7.7
 
    1. Security: Patched all widgets to fix potential vulnerabilities and improve overall plugin safety.
