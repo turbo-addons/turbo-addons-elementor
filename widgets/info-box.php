@@ -816,7 +816,7 @@ class TRAD_Info_Box extends Widget_Base {
             <?php if ( ! empty( $settings['description'] ) ) : ?>
                 <div class="trad-infobox-description">
                     <?php echo wp_kses_post( $settings['description'] ); ?>
-            </div>
+                </div>
             <?php endif; ?>
     
            <?php if ( 'yes' === $settings['show_button'] && ! empty( $settings['button_text'] ) && ! empty( $settings['button_url']['url'] ) ) : ?>
