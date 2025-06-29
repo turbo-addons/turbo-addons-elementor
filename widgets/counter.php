@@ -269,19 +269,29 @@ class Trad_Counter extends Widget_Base {
             'tab'   => Controls_Manager::TAB_STYLE,
         ]);
 
-        $this->add_control('trad_counter_value_color', [
-            'label'     => esc_html__('Text Color', 'turbo-addons-elementor'),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-                '{{WRAPPER}} .trad-count-container' => 'color: {{VALUE}};',
-            ],
-        ]);
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'trad_counter_value_color',
+                'label'    => __('Text Background', 'turbo-addons-elementor'),
+                'types'    => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-count-number',
+                'fields_options' => [
+                    'background' => [
+                        'default' => 'classic',
+                    ],
+                    'color' => [
+                        'default' => '#000', 
+                    ],
+                ],
+            ]
+        );
 
         $this->add_group_control(
             Group_Control_Typography::get_type(),
             [
                 'name'     => 'trad_counter_value_typography',
-                'selector' => '{{WRAPPER}} .trad-count-container',
+                'selector' => '{{WRAPPER}} .trad-count-number',
             ]
         );
 
@@ -322,6 +332,39 @@ class Trad_Counter extends Widget_Base {
                 'condition' => [
                     'trad_counter_value_text_stroke_width[size]!' => '',
                 ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section('trad_counter_prefix_suffix_style', [
+            'label' => esc_html__('Prefix / Suffix', 'turbo-addons-elementor'),
+            'tab'   => Controls_Manager::TAB_STYLE,
+        ]);
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'trad_count_text_gradient',
+                'label'    => __('Text Background', 'turbo-addons-elementor'),
+                'types'    => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-count-prefix-suffix-text',
+                'fields_options' => [
+                    'background' => [
+                        'default' => 'classic',
+                    ],
+                    'color' => [
+                        'default' => '#000', 
+                    ],
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name'     => 'trad_counter_prefix_suffix_typography',
+                'selector' => '{{WRAPPER}} .trad-count-prefix-suffix-text',
             ]
         );
 
@@ -461,7 +504,7 @@ class Trad_Counter extends Widget_Base {
                 data-duration="<?php echo esc_attr($duration); ?>"
                 data-separator="<?php echo esc_attr($separator); ?>">
                 <span class="trad-count-container">
-                    <?php echo esc_html($prefix); ?><span class="trad-count-number">0</span><?php echo esc_html($suffix); ?>
+                    <span class="trad-count-prefix-suffix-text"><?php echo esc_html($prefix); ?></span><span class="trad-count-number">0</span><span class="trad-count-prefix-suffix-text"><?php echo esc_html($suffix); ?></span>
                 </span>
             </div>
             <?php if ( $type === 'text' && ! empty( $title ) ) : ?>
