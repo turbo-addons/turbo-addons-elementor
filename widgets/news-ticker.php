@@ -34,6 +34,14 @@ class Trad_News_Ticker extends Widget_Base {
         return ['news','news ticker','ticker','animation', 'site ticker', 'content ticker'];
     }
 
+    public function get_style_depends() {
+        return ['trad-ent-style', 'trad-ent-admin', 'trad-ent-style-main'];
+    }
+
+    public function get_script_depends() {
+        return [ 'trad-ticker-webfont', 'trad-ent-script', 'trad-ent-admin-js', 'trad-news-ticker-init' ];
+    }
+
     protected function get_upsale_data() {
 		return [
 			'condition' => ! Utils::has_pro(),

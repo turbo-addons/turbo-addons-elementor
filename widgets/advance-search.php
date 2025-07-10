@@ -30,6 +30,10 @@ class Trad_Advance_Search extends Widget_Base {
         return ['turbo-addons']; // Change to your desired category
     }
 
+    public function get_script_depends() {
+        return [ 'trad-advance-search-script' ];
+    }
+
     protected function register_controls() {
         // Add controls for customization (if needed).
         $this->start_controls_section(
@@ -291,22 +295,22 @@ class Trad_Advance_Search extends Widget_Base {
     }
 
         // The main render method for your widget
-        protected function render() {
-            $settings = $this->get_settings_for_display();
-            ?>
-            <div>
-                 <div class="trad-advance-search-widget">
-                     <input type="text" class="trad-advance-search-bar-box" id="trad-advance-search-bar" placeholder="<?php echo esc_attr( $settings['trad_advance_search_placeholder_text'] ); ?>" />
-                            <?php if (!empty($settings['trad_advance_search_icon']['value'])) : ?>
-                     <span class="trad-search-advance-icon elementor-icon">
-                             <?php \Elementor\Icons_Manager::render_icon($settings['trad_advance_search_icon'], ['aria-hidden' => 'true']); ?>
-                     </span>
-                        <?php endif; ?>
-                </div>
-            <div id="trad-advance-search-results" class="trad-advance-search-results-container"></div>
+    protected function render() {
+        $settings = $this->get_settings_for_display();
+        ?>
+        <div>
+            <div class="trad-advance-search-widget">
+                <input type="text" class="trad-advance-search-bar-box" id="trad-advance-search-bar" placeholder="<?php echo esc_attr( $settings['trad_advance_search_placeholder_text'] ); ?>" />
+                    <?php if (!empty($settings['trad_advance_search_icon']['value'])) : ?>
+                    <span class="trad-search-advance-icon elementor-icon">
+                        <?php \Elementor\Icons_Manager::render_icon($settings['trad_advance_search_icon'], ['aria-hidden' => 'true']); ?>
+                    </span>
+                    <?php endif; ?>
             </div>
-            <?php
-        } 
+            <div id="trad-advance-search-results" class="trad-advance-search-results-container"></div>
+        </div>
+        <?php
+    } 
 }
 
 // Register the widget with Elementor.

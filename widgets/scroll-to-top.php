@@ -35,6 +35,10 @@ class TRAD_Scroll_To_Top extends Widget_Base {
         return [ 'back to top', 'scroll', 'scroll to top', 'back', 'top', 'scroll button' ];
     }
 
+    public function get_style_depends() {
+        return ['trad-scroll-to-top-style'];
+    }
+
     protected function register_controls() {
         $this->start_controls_section(
             'section_general',

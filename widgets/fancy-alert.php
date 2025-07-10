@@ -29,6 +29,14 @@ class TRAD_Fancy_Alert extends Widget_Base {
         return ['turbo-addons'];
     }
 
+    public function get_style_depends() {
+        return ['trad-fancy-alert-style'];
+    }
+
+    public function get_script_depends() {
+        return [ 'trad-fancy-alert-script' ];
+    }
+
     protected function _register_controls() {
         $this->start_controls_section(
             'content_section',

@@ -35,6 +35,14 @@ class Trad_Navigation_Menu extends Widget_Base {
         return ['turbo-addons']; 
     }
 
+	public function get_style_depends() {
+        return ['trad-navigation-menu-style'];
+    }
+
+    public function get_script_depends() {
+        return [ 'trad-navigation-menu-script' ];
+    }
+
     protected function get_upsale_data() {
 		return [
 			'condition' => ! Utils::has_pro(),

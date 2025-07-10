@@ -24,13 +24,17 @@ class TRAD_Business_Hour extends Widget_Base {
 		return esc_html__( 'Business Hour', 'turbo-addons-elementor' );
 	}
 
+	public function get_icon() {
+		return 'eicon-clock-o trad-icon';
+	}
+
 	public function get_categories() {
 		return [ 'turbo-addons' ];
 	}
-    
-    public function get_icon() {
-		return 'eicon-clock-o trad-icon';
-	}
+
+	public function get_style_depends() {
+        return ['trad-business-hour-style'];
+    }
 
 	protected function register_controls() {
 		$this->start_controls_section(

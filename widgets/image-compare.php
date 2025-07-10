@@ -31,6 +31,14 @@ class Trad_Image_Compare extends Widget_Base {
         return ['turbo-addons']; // Change to your desired category
     }
 
+    public function get_style_depends() {
+        return [ 'trad-image-compare-style', 'twentytwenty' ];
+    }
+
+    public function get_script_depends() {
+        return [ 'trad-image-compare-script', 'twentytwenty', 'event-move' ];
+    }
+
     protected function register_controls() {
 
         // ----------------------------------------  image compare content ------------------------------
@@ -226,14 +234,6 @@ class Trad_Image_Compare extends Widget_Base {
             esc_url( $modifiedImg ),
             esc_attr( $modifiedImgAltText )
         );
-    }
-    
-
-    public function get_script_depends() {
-        return [ 'trad-image-compare-script', 'twentytwenty', 'event-move' ];
-    }
-    public function get_style_depends() {
-        return [ 'trad-image-compare-style', 'twentytwenty' ];
     }
     
 }

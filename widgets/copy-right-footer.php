@@ -26,6 +26,10 @@ class TRAD_Copy_Right extends Widget_Base {
         return ['turbo-addons'];
     }
 
+    public function get_style_depends() {
+        return ['trad-copy-right-style'];
+    }
+
     protected function register_controls() {
 
         // Content Section

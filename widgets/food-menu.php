@@ -30,6 +30,10 @@ class Trad_Food_Menu extends Widget_Base {
         return ['turbo-addons']; // Change to your desired category
     }
 
+    public function get_style_depends() {
+        return ['trad-food-menu-style'];
+    }
+
     protected function register_controls() {
         // ---------------------------------------- content ------------------------------
         $this->start_controls_section(

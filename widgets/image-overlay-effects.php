@@ -27,6 +27,10 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
         return ['turbo-addons']; // Change to your desired category
     }
 
+    public function get_style_depends() {
+        return ['trad-image-overlay-effects-style'];
+    }
+
     protected function _register_controls() {
         $this->start_controls_section(
             'content_section',

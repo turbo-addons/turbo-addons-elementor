@@ -18,7 +18,7 @@ class Trad_Tooltip extends Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__('Turbo Tooltip', 'turbo-addons-elementor');
+        return esc_html__('Tooltip', 'turbo-addons-elementor');
     }
 
     public function get_icon() {
@@ -27,6 +27,10 @@ class Trad_Tooltip extends Widget_Base {
 
     public function get_categories() {
         return ['turbo-addons']; // Change to your desired category
+    }
+
+    public function get_style_depends() {
+        return ['trad-tooltip-style'];
     }
 
     protected function get_upsale_data() {
@@ -384,8 +388,6 @@ class Trad_Tooltip extends Widget_Base {
 
         $this->end_controls_section();
     }
-    
-    
 
     protected function render() {
         $settings = $this->get_settings_for_display();

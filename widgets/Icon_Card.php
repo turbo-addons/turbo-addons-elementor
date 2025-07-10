@@ -28,11 +28,15 @@ class TRAD_Icon_Card extends Widget_Base {
         return ['turbo-addons'];
     }
 
+    public function get_style_depends() {
+        return ['trad-icon-card-style'];
+    }
+
     protected function register_controls() {
         // ===============================================Add control
         //=====================================================================================
       
-   // --------------------------------------------------Icon Card Content Section---------------------------
+        // --------------------------------------------------Icon Card Content Section---------------------------
         $this->start_controls_section('Icon', [
             'label' => esc_html__('Icon', 'turbo-addons-elementor'),
         ]);
@@ -279,7 +283,7 @@ class TRAD_Icon_Card extends Widget_Base {
         $this->end_controls_tabs();
         $this->end_controls_section();
     
-    //--------------------------------------------------Icon Style-------------------------
+        //--------------------------------------------------Icon Style-------------------------
        
         $this->start_controls_section(
             'icon_style', [
@@ -422,7 +426,7 @@ class TRAD_Icon_Card extends Widget_Base {
         ]);
 
         $this->end_controls_section();
- //--------------------------------------------------Image Style
+        //--------------------------------------------------Image Style
         $this->start_controls_section(
             'image_style', [
             'label' => esc_html__('Image', 'turbo-addons-elementor'),
@@ -669,67 +673,67 @@ class TRAD_Icon_Card extends Widget_Base {
             'default' => '#ffffff',
             'selectors' => ['{{WRAPPER}} .trad-icon-card .trad-icon-card-button' => 'color: {{VALUE}};'],
         ]);
-    //button background color
-    $this->add_group_control(
-        Group_Control_Background::get_type(),
-        [
-            'name' => 'button_background',
-            'label' => esc_html__('Background', 'turbo-addons-elementor'),
-            'types' => ['classic', 'gradient'],
-            'selector' => '{{WRAPPER}} .trad-icon-card-button',
-        ]
-    );
-    //button border
-        $this->add_group_control(Group_Control_Border::get_type(), [
-            'name' => 'button_border',
-            'label' => esc_html__('Border', 'turbo-addons-elementor'),
-            'selector' => '{{WRAPPER}} .trad-icon-card .trad-icon-card-button',
-        ]);
-    //button box shadow
-        $this->add_group_control(Group_Control_Box_Shadow::get_type(), [
-            'name' => 'button_box_shadow',
-            'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
-            'selector' => '{{WRAPPER}} .trad-icon-card .trad-icon-card-button',
-        ]);
-    //button padding
-        $this->add_responsive_control(
-            'button_padding',
+        //button background color
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
             [
-                'label' => esc_html__('Padding', 'turbo-addons-elementor'),
+                'name' => 'button_background',
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-icon-card-button',
+            ]
+        );
+        //button border
+            $this->add_group_control(Group_Control_Border::get_type(), [
+                'name' => 'button_border',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-icon-card .trad-icon-card-button',
+            ]);
+        //button box shadow
+            $this->add_group_control(Group_Control_Box_Shadow::get_type(), [
+                'name' => 'button_box_shadow',
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-icon-card .trad-icon-card-button',
+            ]);
+        //button padding
+            $this->add_responsive_control(
+                'button_padding',
+                [
+                    'label' => esc_html__('Padding', 'turbo-addons-elementor'),
+                    'type' => Controls_Manager::DIMENSIONS,
+                    'default' => [
+                        'top' => '8',
+                        'right' => '20',
+                        'bottom' => '8',
+                        'left' => '20',
+                        'unit' => 'px',
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-icon-card .trad-icon-card-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+        //button margine
+        $this->add_responsive_control(
+            'button_margin',
+            [
+                'label' => esc_html__('Margin', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
                 'default' => [
-                    'top' => '8',
-                    'right' => '20',
-                    'bottom' => '8',
-                    'left' => '20',
+                    'top' => '10',
+                    'right' => '0',
+                    'bottom' => '0',
+                    'left' => '0',
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-icon-card .trad-icon-card-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-icon-card-button-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
-    //button margine
-    $this->add_responsive_control(
-        'button_margin',
-        [
-            'label' => esc_html__('Margin', 'turbo-addons-elementor'),
-            'type' => Controls_Manager::DIMENSIONS,
-            'size_units' => ['px', '%', 'em'],
-            'default' => [
-                'top' => '10',
-                'right' => '0',
-                'bottom' => '0',
-                'left' => '0',
-                'unit' => 'px',
-            ],
-            'selectors' => [
-                '{{WRAPPER}} .trad-icon-card-button-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ],
-        ]
-    );
 
-    // button border radious
+        // button border radious
         $this->add_control('button_border_radius', [
             'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
             'type' => Controls_Manager::SLIDER,

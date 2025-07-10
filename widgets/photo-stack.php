@@ -29,6 +29,10 @@ class Trad_Photo_Stack extends Widget_Base {
         return ['turbo-addons']; // Change to your desired category
     }
 
+    public function get_style_depends() {
+        return ['trad-photo-stack-style'];
+    }
+
     protected function register_controls() {
 
         $this->start_controls_section(

@@ -31,6 +31,14 @@ class Turbo_Carousel_Widget extends Widget_Base {
         return ['turbo-addons'];
     }
 
+    public function get_style_depends() {
+        return [ 'trad-owl-carousel-style', 'owl-carousel-theme' ];
+    }
+    
+    public function get_script_depends() {
+        return [ 'trad-owl-carousel-script' ];
+    }
+
     protected function _register_controls() {
         $this->start_controls_section(
             'carousel_responsive_settings',

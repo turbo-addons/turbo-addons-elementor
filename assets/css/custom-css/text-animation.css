@@ -1,0 +1,37 @@
+/* -------------------------Animation text//
+============================================================ */
+.trad-text-animation-widget * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Text Animation Widget Styles */
+.trad-text-animation-widget {
+    display: flex;
+    align-items: center;
+}
+
+/* Static Text Styles */
+.trad-text-animation-widget 
+.trad-iam {
+    padding-right: 10px;
+}
+
+.typed-cursor{
+    display: none!important;
+}
+
+/* Cursor animation */
+.trad-text-animation-widget 
+.trad-text::after {
+    content: '';
+    border-right: 2px solid;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}

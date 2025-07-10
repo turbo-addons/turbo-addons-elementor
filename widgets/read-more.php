@@ -25,6 +25,14 @@ class TRAD_Read_More extends Widget_Base {
         return ['turbo-addons'];
     }
 
+    public function get_style_depends() {
+        return ['trad-read-more-style'];
+    }
+
+    public function get_script_depends() {
+        return [ 'trad-read-more-script' ];
+    }
+
     protected function register_controls() {
 
         // image Section

@@ -26,6 +26,15 @@ class TRAD_Coupon_Code extends Widget_Base {
     public function get_categories() {
         return [ 'turbo-addons' ];
     }
+
+    public function get_style_depends() {
+        return ['trad-coupon-code-style'];
+    }
+
+    public function get_script_depends() {
+        return [ 'trad-coupon-code-script' ];
+    }
+
     protected function register_controls() {
 
 		$repeater = new \Elementor\Repeater();
@@ -813,9 +822,6 @@ class TRAD_Coupon_Code extends Widget_Base {
         } elseif ( 'style-3' === $selected_template_for_testimonial ) {
             include plugin_dir_path( __FILE__ ) . '../templates/coupon/coupon-3.php';
         }
-    }
-    public function get_script_depends() {
-        return [ 'trad-coupon-code-script' ];
     }
 
 }

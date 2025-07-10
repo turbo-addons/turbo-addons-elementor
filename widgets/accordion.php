@@ -17,7 +17,7 @@ class TR_Accordion_Widget extends Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__( 'Turbo Accordion', 'turbo-addons-elementor' );
+        return esc_html__( 'Accordion', 'turbo-addons-elementor' );
     }
 
     public function get_icon() {
@@ -26,6 +26,14 @@ class TR_Accordion_Widget extends Widget_Base {
 
     public function get_categories() {
         return [ 'turbo-addons' ];
+    }
+
+    public function get_style_depends() {
+        return ['trad-accordion-style'];
+    }
+
+    public function get_script_depends() {
+        return [ 'trad-accordion-script' ];
     }
 
     protected function _register_controls() {
@@ -397,50 +405,50 @@ class TR_Accordion_Widget extends Widget_Base {
     
         // JavaScript for accordion toggle
         ?>
-    <script>
-  
-        jQuery(document).ready(function ($) {
-        // Function to initialize accordion behavior
-            function initAccordion() {
-                $('.trad-accordion-title').off('click').on('click', function (event) {
-                    event.preventDefault(); // Prevent default behavior
+        <script>
+    
+            jQuery(document).ready(function ($) {
+            // Function to initialize accordion behavior
+                function initAccordion() {
+                    $('.trad-accordion-title').off('click').on('click', function (event) {
+                        event.preventDefault(); // Prevent default behavior
 
-                    // Get the parent accordion
-                    var accordion = $(this).closest('.trad-accordion');
-                    var content = accordion.next('.trad-accordion-content');
-                    var isOpen = accordion.hasClass('is-open');
+                        // Get the parent accordion
+                        var accordion = $(this).closest('.trad-accordion');
+                        var content = accordion.next('.trad-accordion-content');
+                        var isOpen = accordion.hasClass('is-open');
 
-                    // Toggle current accordion content
-                    content.slideToggle();
-                    accordion.toggleClass('is-open');
+                        // Toggle current accordion content
+                        content.slideToggle();
+                        accordion.toggleClass('is-open');
 
-                    // Handle icons
-                    if (isOpen) {
-                        accordion.find('.trad-icon-up').hide();
-                        accordion.find('.trad-icon-down').show();
-                    } else {
-                        accordion.find('.trad-icon-up').show();
-                        accordion.find('.trad-icon-down').hide();
-                    }
+                        // Handle icons
+                        if (isOpen) {
+                            accordion.find('.trad-icon-up').hide();
+                            accordion.find('.trad-icon-down').show();
+                        } else {
+                            accordion.find('.trad-icon-up').show();
+                            accordion.find('.trad-icon-down').hide();
+                        }
 
-                    // Close other accordions and reset icons
-                    $('.trad-accordion').not(accordion).removeClass('is-open').next('.trad-accordion-content').slideUp();
-                    $('.trad-accordion').not(accordion).find('.trad-icon-up').hide();
-                    $('.trad-accordion').not(accordion).find('.trad-icon-down').show();
-                });
-            }
+                        // Close other accordions and reset icons
+                        $('.trad-accordion').not(accordion).removeClass('is-open').next('.trad-accordion-content').slideUp();
+                        $('.trad-accordion').not(accordion).find('.trad-icon-up').hide();
+                        $('.trad-accordion').not(accordion).find('.trad-icon-down').show();
+                    });
+                }
 
-            // Initialize accordion on document ready
-            initAccordion();
-
-            // Reinitialize accordion when Elementor is editing
-            $(window).on('elementor:init', function () {
+                // Initialize accordion on document ready
                 initAccordion();
-            });
-        });
 
-    </script>
-        <?php
+                // Reinitialize accordion when Elementor is editing
+                $(window).on('elementor:init', function () {
+                    initAccordion();
+                });
+            });
+
+        </script>
+            <?php
     }    
 }
 

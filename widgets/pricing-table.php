@@ -48,19 +48,6 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 	}
 
 	/**
-	 * Get script dependencies.
-	 *
-	 * @since 1.0.0
-	 * @access public
-	 * @return array Widget scripts.
-	 */
-	public function get_script_depends() {
-		return [
-			'turbo-script'
-		];
-	}
-
-	/**
 	 * Get widget categories.
 	 *
 	 * @since 1.0.0
@@ -70,6 +57,10 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 	public function get_categories() {
 		return [ 'turbo-addons' ];
 	}
+
+	public function get_style_depends() {
+        return ['trad-pricing-table-style'];
+    }
 
 	/**
 	 * Register widget controls.

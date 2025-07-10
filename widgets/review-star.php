@@ -26,7 +26,7 @@ class TRAD_Review_Star extends Widget_Base {
     }
 
     public function get_style_depends() {
-        return ['custom-widget-css'];
+        return ['trad-review-star-style'];
     }
 
     protected function _register_controls() {

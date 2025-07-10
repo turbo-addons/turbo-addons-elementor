@@ -30,6 +30,10 @@ class TRAD_Vision_Card extends Widget_Base {
         return ['turbo-addons'];
     }
 
+    public function get_style_depends() {
+        return ['trad-vision-card-style'];
+    }
+
     protected function _register_controls() {
         // Image Section
         $this->start_controls_section(

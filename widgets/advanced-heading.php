@@ -38,6 +38,10 @@ class TRAD_Heading_Widget extends Widget_Base {
 		return [ 'turbo-addons' ];
 	}
 
+	public function get_style_depends() {
+        return ['trad-advanced-heading-style'];
+    }
+
 	/**
 	 * Register widget controls.
 	 */

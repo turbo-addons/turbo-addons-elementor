@@ -28,6 +28,10 @@ class TRAD_Dual_Header extends Widget_Base {
         return [ 'turbo-addons' ];
     }
 
+    public function get_style_depends() {
+        return ['trad-dual-header-style'];
+    }
+
     protected function _register_controls() {
         $this->start_controls_section(
                 'content_section',

@@ -30,6 +30,10 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         return ['call to action','action','action button','button'];
     }
 
+    public function get_style_depends() {
+        return ['trad-call-to-action-style'];
+    }
+
     protected function _register_controls() {
         $this->start_controls_section(
             'content_section',

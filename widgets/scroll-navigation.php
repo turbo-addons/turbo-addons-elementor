@@ -32,6 +32,10 @@ class Trad_Scroll_Navigation extends Widget_Base {
         return [ 'scroll', 'scroll navigation', 'sidebar', 'sidebar navigation', 'navigation' ];
     }
 
+    public function get_style_depends() {
+        return ['trad-scroll-navigation-style'];
+    }
+
     protected function get_upsale_data() {
 		return [
 			'condition' => ! Utils::has_pro(),

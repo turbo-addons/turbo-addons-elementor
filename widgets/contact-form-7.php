@@ -33,6 +33,10 @@ class Trad_Contact_Form_7 extends Widget_Base {
         return [ 'turbo', 'contact', 'form', 'contact form', '7', 'cf7' ];
     }
 
+    public function get_style_depends() {
+        return ['trad-contact-form-7-style'];
+    }
+
     protected function get_upsale_data() {
 		return [
 			'condition' => ! Utils::has_pro(),

@@ -41,8 +41,12 @@ class Trad_Cookie_Consent extends Widget_Base {
 		];
 	}
 
+    public function get_style_depends() {
+        return ['trad-cookie-consent-style'];
+    }
+
     public function get_script_depends() {
-        return [ 'trad-cookie-consent-script' ];
+        return [ 'trad-cookieconsent-js', 'trad-cookie-consent-script' ];
     }
 
     protected function register_controls() {

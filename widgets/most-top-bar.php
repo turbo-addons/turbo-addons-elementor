@@ -27,6 +27,10 @@ class TRAD_Top_Bar extends Widget_Base {
         return [ 'turbo-addons' ];
     }
 
+    public function get_style_depends() {
+        return ['trad-most-top-bar-style'];
+    }
+
     protected function _register_controls() {
 
         // Content Section
