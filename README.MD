@@ -8,16 +8,28 @@ Stable tag: 1.7.8
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
+Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping you create professional, interactive websites easily and quickly.
 
 == Description ==
 
-<a href="https://turbo-addons.com/" target="_blank">Turbo Addons</a> for Elementor is your all-in-one toolkit to supercharge Elementor with powerful widgets, seamless <strong>WooCommerce</strong> support, a drag-and-drop <strong>Header and Footer Builder</strong>, and a growing library of pre-designed <strong>Elementor templates</strong>. Easily create fast, responsive, and professional WordPress websites—ideal for designers, developers, and business owners.
+<a href="https://turbo-addons.com/" target="_blank">Turbo Addons</a> is your all-in-one toolkit for Elementor — featuring powerful widgets, WooCommerce support, a drag-and-drop Header & Footer Builder, and 100+ ready templates. Build fast, responsive, and professional WordPress websites with ease.
+
 
 ## TURBO ADDONS ELEMENTOR HAS 85+ ADVANCED FREE AND PRO ELEMENTOR WIDGETS WITH 100+ READY TEMPLATES, SECTIONS, ELEMENTS & BEST WOOCOMMERCE WIDGETS FOR ELEMENTOR.
 
 ## Why Choose Turbo Addons for Elementor?
 
-Turbo Addons is your go-to solution if you are looking for extra widgets to enhance your Elementor-powered website. Our widgets are fast, lightweight, and fully customizable, helping you create stunning web pages without touching a line of code. Best of all, they work perfectly with both the free and Pro versions of Elementor.
+Turbo Addons is your all-in-one Elementor toolkit to build stunning, fast, and fully responsive WordPress websites — without coding.
+
+✔️ 85+ powerful free and pro widgets  
+✔️ WooCommerce-ready: product grids, categories, cart buttons, product all details  
+✔️ Drag-and-drop Header & Footer Builder  
+✔️ 100+ ready-made templates and blocks  
+✔️ Full design control with Elementor’s interface  
+✔️ Lightweight and performance-optimized  
+✔️ Compatible with both free and Pro Elementor
+
+Whether you're a designer, developer, or business owner — Turbo Addons gives you everything you need to build better websites, all in one place.
 
 ## 100+ Ready-to-Use Elementor Templates, Sections & Blocks for Effortless Website Design
 

@@ -574,8 +574,10 @@ class TRAD_Business_Hour extends Widget_Base {
 			
 			if ( $settings['title'] ) {
 				$title = sanitize_text_field( $settings['title'] );
-				echo '<' . $html_tag . ' class="trad-business-hours-title">' . esc_html($title) . '</' . $html_tag . '>';
-			} 
+				$tag   = tag_escape( $html_tag );
+			
+				echo '<' . esc_html( $tag ) . ' class="trad-business-hours-title">' . esc_html( $title ) . '</' . esc_html( $tag ) . '>';
+			}
 		?>
 		<?php if ( $settings['list'] ) { ?>
         <div class="trad-business-hours">
