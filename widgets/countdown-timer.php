@@ -32,12 +32,12 @@ class TRAD_Countdown_Timer extends Widget_Base {
         return [ 'turbo-addons' ];
     }
 
-    public function get_script_depends() {
-        return ['countdown-timer-js'];
+    public function get_style_depends() {
+        return ['trad-countdown-timer-style'];
     }
 
-    public function get_style_depends() {
-        return ['countdown-timer-css'];
+    public function get_script_depends() {
+        return [ 'trad-countdown-timer-script' ];
     }
 
     protected function _register_controls() {

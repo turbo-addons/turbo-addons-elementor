@@ -26,6 +26,14 @@ class TRAD_flipbook_img extends Widget_Base {
         return ['turbo-addons'];
     }
 
+    public function get_style_depends() {
+        return ['trad-flip-book-img-style'];
+    }
+
+    public function get_script_depends() {
+        return [ 'trad-flip-book-img-script' ];
+    }
+
     protected function _register_controls() {
 
         // ==================Content Section=================================

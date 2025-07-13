@@ -51,14 +51,3 @@
 .trad-advance-search-hidden {
     display: none;
 }
-
-.trad-search-advance-icon i,
-.trad-search-advance-icon svg{
-    position: absolute;
-    color: #999;
-    font-size: 30px;
-    height: 100%;
-    width: 100%;
-    margin-right: 5px;
-    margin-left: 5px;
-}

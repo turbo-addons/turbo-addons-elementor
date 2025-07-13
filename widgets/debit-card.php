@@ -27,6 +27,10 @@ class Trad_Debit_Card extends Widget_Base {
     public function get_categories() {
         return ['turbo-addons']; // Change to your desired category
     } 
+
+    public function get_style_depends() {
+        return ['trad-debit-card-style'];
+    }
     
     protected function _register_controls() {
         $this->start_controls_section(
@@ -959,8 +963,6 @@ class Trad_Debit_Card extends Widget_Base {
         $this->end_controls_section();
     }
     
-    
-
     protected function render() {
         $settings = $this->get_settings_for_display();
         $default_image = esc_url(TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/tard-default-image.png'); 

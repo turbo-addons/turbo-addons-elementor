@@ -28,6 +28,10 @@ class TRAD_Fancy_Card extends Widget_Base {
     public function get_categories() {
         return [ 'turbo-addons' ]; 
     }
+    
+    public function get_style_depends() {
+        return ['trad-fancy-card-style'];
+    }
 
     protected function _register_controls() {
 

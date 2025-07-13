@@ -31,6 +31,14 @@ class Trad_Counter extends Widget_Base {
         return ['turbo-addons']; // Change to your desired category
     }
 
+    public function get_style_depends() {
+        return ['trad-counter-style'];
+    }
+
+    public function get_script_depends() {
+        return [ 'trad-counter-script' ];
+    }
+
     protected function get_upsale_data() {
 		return [
 			'condition' => ! Utils::has_pro(),

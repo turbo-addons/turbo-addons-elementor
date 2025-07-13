@@ -26,12 +26,12 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
         return [ 'turbo-addons' ];
     }
 
-    public function get_script_depends() {
-        return [ 'typed-js', 'turbo-addons-elementor' ];
+    public function get_style_depends() {
+        return ['trad-animated-text-effect-style'];
     }
 
-    public function get_style_depends() {
-        return [ 'text-animation-style' ];
+    public function get_script_depends() {
+        return [ 'typed-js', 'trad-animated-text-effect-script' ];
     }
 
     protected function _register_controls() {

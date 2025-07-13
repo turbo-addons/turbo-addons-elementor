@@ -30,6 +30,10 @@ class TRAD_Info_Box extends Widget_Base {
         return [ 'turbo-addons' ]; 
     }
 
+    public function get_style_depends() {
+        return ['trad-info-box-style'];
+    }
+
     protected function _register_controls() {
 
         // Icon Section
@@ -141,17 +145,17 @@ class TRAD_Info_Box extends Widget_Base {
         );
 
         $this->add_control(
-        'show_button',
-        [
-            'label' => esc_html__('Show Button', 'turbo-addons-elementor'),
-            'type' => Controls_Manager::SWITCHER,
-            'label_on' => esc_html__('Yes', 'turbo-addons-elementor'),
-            'label_off' => esc_html__('No', 'turbo-addons-elementor'),
-            'return_value' => 'yes',
-            'default' => 'yes',
-            // 'condition' => [ 'show_button' => 'yes' ]
-        ]
-    );
+            'show_button',
+            [
+                'label' => esc_html__('Show Button', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__('Yes', 'turbo-addons-elementor'),
+                'label_off' => esc_html__('No', 'turbo-addons-elementor'),
+                'return_value' => 'yes',
+                'default' => 'yes',
+                // 'condition' => [ 'show_button' => 'yes' ]
+            ]
+        );
 
         $this->end_controls_section();
 

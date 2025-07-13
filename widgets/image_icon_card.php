@@ -41,6 +41,10 @@ class TRAD_image_Icon_Card extends Widget_Base {
 		return ['turbo-addons'];
 	}
 
+    public function get_style_depends() {
+        return ['trad-image-icon-card-style'];
+    }
+
 	protected function register_controls() {
 
         // ----------------------------------------  Image Icon Card content ------------------------------

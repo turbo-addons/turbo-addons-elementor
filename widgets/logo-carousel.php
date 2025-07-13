@@ -46,12 +46,13 @@ class Trad_Logo_Carousel extends Widget_Base {
 	}
 
     public function get_style_depends() {
-        return [ 'trad-owl-carousel-style' ];
+        return [ 'trad-logo-carousel-style', 'trad-owl-carousel-style' ];
     }
     
     public function get_script_depends() {
-        return [ 'trad-owl-carousel-script' ];
+        return [ 'trad-logo-carousel-script', 'trad-owl-carousel-script' ];
     }
+    
     protected function register_controls() {
         $this->start_controls_section(
             'section_logo_carousel',

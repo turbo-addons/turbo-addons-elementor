@@ -26,7 +26,7 @@ class TRAD_Shape_Divider extends Widget_Base {
     }
 
     public function get_style_depends() {
-        return ['custom-widget-css'];
+        return ['trad-section-divider-style'];
     }
 
     protected function _register_controls() {

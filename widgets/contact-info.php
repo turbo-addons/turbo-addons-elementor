@@ -43,6 +43,10 @@ class TRAD_ContactInfo extends Widget_Base {
         return [ 'Contact', 'turbo', 'info' ];
     }
 
+    public function get_style_depends() {
+        return [ 'trad-section-contact-info-style' ];
+    }
+
     protected function register_controls() {
 
        

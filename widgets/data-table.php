@@ -31,6 +31,10 @@ class Trad_Data_Table extends Widget_Base {
         return ['turbo-addons']; // Change to your desired category
     }
 
+    public function get_style_depends() {
+        return ['trad-data-table-style'];
+    }
+
     protected function register_controls() {
 
         $repeater = new \Elementor\Repeater();

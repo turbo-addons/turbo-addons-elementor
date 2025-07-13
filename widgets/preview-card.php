@@ -59,10 +59,9 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 	 * @access public
 	 * @return array Widget scripts.
 	 */
-	public function get_script_depends() {
-		return [
-			'turbo-script'
-		];
+
+	public function get_style_depends() {
+		return [ 'trad-preview-card-style' ];
 	}
 
 	/**

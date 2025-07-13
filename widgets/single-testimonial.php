@@ -26,6 +26,10 @@ class Trad_Single_Testimonial extends Widget_Base {
     public function get_categories() {
         return ['turbo-addons']; // Change to your desired category
     }
+
+    public function get_style_depends() {
+        return ['trad-single-testimonial-style'];
+    }
     
     protected function register_controls() {
         // ----------------------------------------  Testimonial Grid Content ------------------------------
