@@ -257,6 +257,7 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 ### Version 1.7.8
 
    1. Security: Patched a stored XSS vulnerability in the Business Hours widget by implementing strict HTML tag whitelisting.
+   2. Optimized CSS and JS 
    
 ### Version 1.7.7
 
