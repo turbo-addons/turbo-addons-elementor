@@ -478,14 +478,16 @@ function trad_enqueue_scripts_styles() {
 
     //Advanced Heading
     wp_register_style('trad-advanced-heading-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/advanced-heading.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/advanced-heading.css' ), 'all' );
+    
+    //popular post
+    wp_register_style('trad-popular-post-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/popular-post.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/popular-post.css' ), 'all' );
 
 }
 
-
   //----------------------------------------------------------- placeholder image functions--------------------------///
- 
   function trad_get_placeholder_image() {
     $placeHolderImg = TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/tard-default-image.png';
     // return '<img decoding="async" src="' . esc_url($placeHolderImg) . '" alt="Placeholder Image">';
     return $placeHolderImg;
 }
+

@@ -1,0 +1,28 @@
+.trad-popular-posts-wrapper{
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #efefef;
+}
+.trad-popular-posts{
+    flex-direction: column;
+    display: flex;
+}
+.trad-popular-post-item{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+.trad-popular-posts-wrapper .trad-popular-post-thumb{
+    width: 45px;
+    border-radius: 5px;
+}
+.trad-popular-post-title a{
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 500;
+    color: #333333;
+}
+.trad-popular-post-date{
+    font-size: 14px;
+}
