@@ -52,6 +52,7 @@ final class TRAD_Turbo_Addons {
         $this->call_main_file();
         // Include the helper file
         include_once plugin_dir_path(__FILE__) . 'helper/helper.php';
+        include_once plugin_dir_path(__FILE__) . 'widgets/helper/helper.php';
         require_once plugin_dir_path(__FILE__) . 'helper/classes/helperClass.php';
         include_once plugin_dir_path(__FILE__) . 'helper/admin-info.php';
         add_action( 'wp_enqueue_scripts', 'trad_enqueue_scripts_styles' );

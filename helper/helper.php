@@ -491,3 +491,4 @@ function trad_enqueue_scripts_styles() {
     return $placeHolderImg;
 }
 
+
