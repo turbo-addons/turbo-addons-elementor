@@ -1,0 +1,22 @@
+/* Disable sliding effect on play/pause button */
+.trad-audio-container .mejs__button > button {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+}
+.trad-audio-container .mejs__button > button {
+    background: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.trad-audio-container .mejs__time-handle-content {
+    display: none !important;
+}
+
+
+
+
+

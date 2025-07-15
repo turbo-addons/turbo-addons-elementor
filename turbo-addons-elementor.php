@@ -195,6 +195,7 @@ final class TRAD_Turbo_Addons {
         
         add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
         add_action( 'elementor/widgets/widgets_registered', [ $this, 'trad_init_widgets' ] );
+        add_action( 'elementor/frontend/after_register_scripts', [ $this, 'register_audio_player_assets' ] );
 
         if (is_admin()) {
             include_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -215,6 +216,28 @@ final class TRAD_Turbo_Addons {
 
 		add_action('elementor/preview/enqueue_styles', [$this, 'trad_editor_preview_widget_styles']);
     }
+
+    public function register_audio_player_assets() {
+
+        wp_register_style('trad-audio-player-fix', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/audio-player-style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/audio-player-style.css' ), 'all' );
+        wp_register_style('trad-audio-player-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/audio/css/mediaelementplayer.min.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/vendor/audio/css/mediaelementplayer.min.css' ), 'all' );
+
+        wp_register_script(
+            'trad-audio-player-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/audio/js/mediaelement.min.js',
+            ['jquery'],
+            '4.2.16',
+            true
+        );
+
+        wp_register_script(
+            'trad-audio-player-init',
+            TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/audio-init.js',
+            ['jquery', 'trad-audio-player-script'],
+            TRAD_TURBO_ADDONS_PLUGIN_VERSION,
+            true
+        );
+    }
+
     
     /**
      * Check if Turbo Addons Elementor Pro is active
