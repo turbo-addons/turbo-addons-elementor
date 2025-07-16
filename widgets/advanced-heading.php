@@ -89,6 +89,7 @@ class TRAD_Heading_Widget extends Widget_Base {
 				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'Sub Heading', 'turbo-addons-elementor' ),
 				'placeholder' => esc_html__( 'Enter subheading', 'turbo-addons-elementor' ),
+				'dynamic'     => [ 'active' => true ], 
 				'condition'   => [
 					'show_subheading' => 'yes',
 				],
@@ -115,6 +116,7 @@ class TRAD_Heading_Widget extends Widget_Base {
 				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'Title of Heading', 'turbo-addons-elementor' ),
 				'placeholder' => esc_html__( 'Enter title', 'turbo-addons-elementor' ),
+				'dynamic'     => [ 'active' => true ], 
 				'condition'   => [
 					'TRAD_show_title' => 'yes',
 				],
@@ -138,8 +140,9 @@ class TRAD_Heading_Widget extends Widget_Base {
 			'heading_description',
 			[
 				'label'       => esc_html__( 'Description', 'turbo-addons-elementor' ),
-				'type'        => Controls_Manager::TEXTAREA,
+				'type'        => Controls_Manager::WYSIWYG, // ✅ this is the editor
 				'default'     => esc_html__( 'Description relative to heading...', 'turbo-addons-elementor' ),
+				'dynamic'     => [ 'active' => true ], 
 				'placeholder' => esc_html__( 'Enter description', 'turbo-addons-elementor' ),
 				'condition'   => [
 					'show_description' => 'yes',
@@ -298,7 +301,7 @@ class TRAD_Heading_Widget extends Widget_Base {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em' ],
 				'default' => [
-					'top' => -10,
+					'top' => 0,
 					'right' => 0,
 					'bottom' => 5,
 					'left' => 0,
@@ -324,6 +327,20 @@ class TRAD_Heading_Widget extends Widget_Base {
 				],
 			]
 		);	
+		// margin//
+		$this->add_responsive_control(
+			// btn margin//
+			'heading_margine',
+			[
+				'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-heading-description' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
 		
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
@@ -339,7 +356,7 @@ class TRAD_Heading_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'turbo-addons-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .trad-heading-widget p' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-heading-widget' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -498,7 +515,15 @@ class TRAD_Heading_Widget extends Widget_Base {
 			<?php endif; ?>
 	
 			<?php if ( 'yes' === $settings['show_description'] ) : ?>
-				<p><?php echo esc_html( $settings['heading_description'] ); ?></p>
+				<div class="trad-heading-description">
+					<?php
+					if ( empty( trim( $settings['heading_description'] ) ) ) {
+						echo esc_html__( 'This is a sample heading description.', 'turbo-addons-elementor' );
+					} else {
+						echo wp_kses_post( $settings['heading_description'] );
+					}
+					?>
+				</div>
 			<?php endif; ?>
 		</div>
 		<?php
