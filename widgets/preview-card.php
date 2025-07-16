@@ -4,6 +4,7 @@ use Elementor\Controls_Manager;
 use Elementor\Utils;
 use Elementor\Group_Control_Typography;
 use Elementor\Plugin;
+use Elementor\Icons_Manager;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -150,6 +151,8 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+
 	}
 
 	protected function trad_register_content_controls() {
@@ -188,8 +191,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			'item_description',
 			[
 				'label'       => esc_html__( 'Description', 'turbo-addons-elementor' ),
-				'type'        => Controls_Manager::TEXTAREA,
-				'default'     => esc_html__( 'Default description', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::WYSIWYG,
 				'placeholder' => esc_html__( 'Type your description here', 'turbo-addons-elementor' ),
 			]
 		);
@@ -223,7 +225,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label'       => esc_html__( 'Top Badge Text', 'turbo-addons-elementor' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__( 'On Sale!', 'turbo-addons-elementor' ),
+				'default'     => esc_html__( 'Feature', 'turbo-addons-elementor' ),
 				'placeholder' => esc_html__( 'Type your text here', 'turbo-addons-elementor' ),
 				'condition'   => [
 					'show_top_badge' => 'yes',
@@ -248,7 +250,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label'       => esc_html__( 'Bottom Badge Text', 'turbo-addons-elementor' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__( '$19.99', 'turbo-addons-elementor' ),
+				'default'     => esc_html__( 'Coming', 'turbo-addons-elementor' ),
 				'placeholder' => esc_html__( 'Type your text here', 'turbo-addons-elementor' ),
 				'condition'   => [
 					'show_bottom_badge' => 'yes',
@@ -304,10 +306,34 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label'       => esc_html__( 'Text', 'turbo-addons-elementor' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__( 'Buy Now', 'turbo-addons-elementor' ),
+				'default'     => esc_html__( 'Know More', 'turbo-addons-elementor' ),
 				'placeholder' => esc_html__( 'Type your text here', 'turbo-addons-elementor' ),
 				'condition'   => [
 					'show_preview_card_button' => 'yes',
+				],
+			]
+		);
+		$this->add_control(
+			'button_icon',
+			[
+				'label' => esc_html__( 'Button Icon', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::ICONS,
+				'label_block' => true,
+			]
+		);
+		
+		$this->add_control(
+			'button_icon_position',
+			[
+				'label'   => esc_html__( 'Icon Position', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'left',
+				'options' => [
+					'left'  => esc_html__( 'Left', 'turbo-addons-elementor' ),
+					'right' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+				],
+				'condition' => [
+					'button_icon[value]!' => '',
 				],
 			]
 		);
@@ -326,6 +352,32 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 					'tab' => Controls_Manager::TAB_STYLE,
 				]
 		);
+		// content alignment//
+		$this->add_responsive_control(
+			'preview_card_content_alignment',
+			[
+				'label'     => esc_html__('Content Alignment', 'turbo-addons-elementor'),
+				'type'      => \Elementor\Controls_Manager::CHOOSE,
+				'options'   => [
+					'left'    => [
+						'title' => esc_html__('Left', 'turbo-addons-elementor'),
+						'icon'  => 'eicon-text-align-left',
+					],
+					'center'  => [
+						'title' => esc_html__('Center', 'turbo-addons-elementor'),
+						'icon'  => 'eicon-text-align-center',
+					],
+					'flex-end'   => [
+						'title' => esc_html__('Right', 'turbo-addons-elementor'),
+						'icon'  => 'eicon-text-align-right',
+					],
+				],
+				'default'   => 'left',
+				'selectors' => [
+					'{{WRAPPER}} .trad-preview-card-content' => 'align-items: {{VALUE}};',
+				],
+			]
+		);
 
 		$this->start_controls_tabs(
 			'card_wraper_style_tabs'
@@ -341,7 +393,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
 				'type' =>  Controls_Manager::COLOR,
-				'default' => '#FFF9F9',
+				'default' => '#efefef',
 				'selectors' => [
 					'{{WRAPPER}} .trad-preview-card' => 'background-color: {{VALUE}};',
 				],
@@ -367,13 +419,14 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Border Style', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
+					'none'   => esc_html__( 'None', 'turbo-addons-elementor' ),
 					'solid'  => esc_html__( 'Solid', 'turbo-addons-elementor' ),
 					'dashed' => esc_html__( 'Dashed', 'turbo-addons-elementor' ),
 					'dotted' => esc_html__( 'Dotted', 'turbo-addons-elementor' ),
 					'double' => esc_html__( 'Double', 'turbo-addons-elementor' ),
-					'none'   => esc_html__( 'None', 'turbo-addons-elementor' ),
+					
 				],
-				'default' => 'solid',
+				'default' => 'none',
 				'selectors' => [
 					'{{WRAPPER}} .trad-preview-card' => 'border-style: {{VALUE}};',
 				],
@@ -387,13 +440,6 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Border Width', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em'],
-				'default'    => [
-					'top'    => '1',
-					'right'  => '1',
-					'bottom' => '1',
-					'left'   => '1',
-					'unit'   => 'px',
-				],
 				'selectors'  => [
 					'{{WRAPPER}} .trad-preview-card' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
@@ -419,10 +465,10 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				'type'    => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
 				'default'    => [
-					'top'    => '1',
-					'right'  => '1',
-					'bottom' => '1',
-					'left'   => '1',
+					'top'    => '8',
+					'right'  => '8',
+					'bottom' => '8',
+					'left'   => '8',
 					'unit'   => 'px',
 				],
 				'selectors'  => [
@@ -430,8 +476,6 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				],
 			]
 		);
-		
-
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -445,7 +489,6 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
             [
                 'label' => __('Background Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#f0f0f0',
                 'selectors' => [
                     '{{WRAPPER}} .trad-preview-card:hover' => 'background-color: {{VALUE}};',
                 ],
@@ -467,82 +510,115 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
             ]
         );
 
-		// Button Border Style Control
+		// box  Border Style Control
 		$this->add_responsive_control(
 			'trad_preview_card_container_style_hover',
 			[
 				'label'   => esc_html__( 'Border Style', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
+					'none'   => esc_html__( 'None', 'turbo-addons-elementor' ),
 					'solid'  => esc_html__( 'Solid', 'turbo-addons-elementor' ),
 					'dashed' => esc_html__( 'Dashed', 'turbo-addons-elementor' ),
 					'dotted' => esc_html__( 'Dotted', 'turbo-addons-elementor' ),
 					'double' => esc_html__( 'Double', 'turbo-addons-elementor' ),
-					'none'   => esc_html__( 'None', 'turbo-addons-elementor' ),
 				],
-				'default' => 'solid',
+				'default' => 'none',
 				'selectors' => [
 					'{{WRAPPER}} .trad-preview-card:hover' => 'border-style: {{VALUE}};',
 				],
 			]
 		);
-
-		// Button Border Width Control
+		// Box Border Width Control
 		$this->add_responsive_control(
 			'trad_preview_card_container_width_hover',
 			[
 				'label'   => esc_html__( 'Border Width', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em'],
-				'default'    => [
-					'top'    => '1',
-					'right'  => '1',
-					'bottom' => '1',
-					'left'   => '1',
-					'unit'   => 'px',
-				],
 				'selectors'  => [
 					'{{WRAPPER}} .trad-preview-card:hover' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
-
 		$this->add_responsive_control(
 			'trad_preview_card_container_border_color_hover',
 			[
 				'label' => esc_html__('Border Color', 'turbo-addons-elementor'),
 				'type'  => Controls_Manager::COLOR,
-				'default' => '#001166',
 				'selectors' => [
 					'{{WRAPPER}} .trad-preview-card:hover' => 'border-color: {{VALUE}}',
 				],
 			]
 		);
-
 		$this->add_responsive_control(
 			'trad_preview_card_container_border_radius_hover',
 			[
 				'label'   => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
-				'default'    => [
-					'top'    => '1',
-					'right'  => '1',
-					'bottom' => '1',
-					'left'   => '1',
-					'unit'   => 'px',
-				],
 				'selectors'  => [
 					'{{WRAPPER}} .trad-preview-card:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
-
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
 		$this->end_controls_section();
-	}
 
+		//--------------------------image style----------------------------
+		$this->start_controls_section(
+			'preview_card_image_section',
+				[
+					'label' => esc_html__( 'Image', 'turbo-addons-elementor' ), // Escaped output
+					'tab' => Controls_Manager::TAB_STYLE,
+				]
+		);
+		$this->add_responsive_control(
+			'image_width',
+			[
+				'label'      => esc_html__( 'Width', 'turbo-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+				'range'      => [
+					'px' => [ 'min' => 0, 'max' => 1000 ],
+					'%'  => [ 'min' => 0, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-preview-card-image img' => 'width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+		
+		$this->add_responsive_control(
+			'image_height',
+			[
+				'label'      => esc_html__( 'Height', 'turbo-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+				'range'      => [
+					'px' => [ 'min' => 0, 'max' => 1000 ],
+					'%'  => [ 'min' => 0, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-preview-card-image img' => 'height: {{SIZE}}{{UNIT}}; object-fit: cover;',
+				],
+			]
+		);
+		
+		$this->add_responsive_control(
+			'image_border_radius',
+			[
+				'label'      => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-preview-card-image img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		$this->end_controls_section();
+	}
 
 	// ---------------------------card content Style Controls------------------------------
 	protected function trad_register_card_content_style_section() {
@@ -555,42 +631,28 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				]
 			);
 
-			// content alignment//
-			$this->add_responsive_control(
-				'preview_card_content_alignment',
-				[
-					'label'     => esc_html__('Content Alignment', 'turbo-addons-elementor'),
-					'type'      => \Elementor\Controls_Manager::CHOOSE,
-					'options'   => [
-						'left'    => [
-							'title' => esc_html__('Left', 'turbo-addons-elementor'),
-							'icon'  => 'eicon-text-align-left',
-						],
-						'center'  => [
-							'title' => esc_html__('Center', 'turbo-addons-elementor'),
-							'icon'  => 'eicon-text-align-center',
-						],
-						'flex-end'   => [
-							'title' => esc_html__('Right', 'turbo-addons-elementor'),
-							'icon'  => 'eicon-text-align-right',
-						],
-					],
-					'default'   => 'left',
-					'selectors' => [
-						'{{WRAPPER}} .trad-preview-card-content' => 'align-items: {{VALUE}};',
-					],
-				]
-			);
-
 			$this->add_responsive_control(
 				'preview_card_content_padding_controls',
 				[
 					'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
 					'type' => Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px', '%', 'em' ],
+					'default'    => [
+					'top'    => '20',
+					'right'  => '20',
+					'bottom' => '20',
+					'left'   => '20',
+					'unit'   => 'px',
+				],
 					'selectors' => [
 						'{{WRAPPER}} .trad-preview-card-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 					],
+				]
+			);
+			$this->add_control(
+				'hr_under_padding',
+				[
+					'type' => \Elementor\Controls_Manager::DIVIDER,
 				]
 			);
 		// ---------------------- start tabs//
@@ -621,38 +683,19 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label' => __('Title Color', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#000000',
+				'default' => '#333333',
 				'selectors' => [
 					'{{WRAPPER}} .trad-preview-card-title' => 'color: {{VALUE}};',
 				],
 			]
 		);
-		
-		$this->add_responsive_control(
-			'preview_card_title_alignment',
+		$this->add_control(
+			'hr_under_text_color_normal',
 			[
-				'label' => __('Title Alignment', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => __('Left', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-left',
-					],
-					'center' => [
-						'title' => __('Center', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-center',
-					],
-					'right' => [
-						'title' => __('Right', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-right',
-					],
-				],
-				'default' => 'left',
-				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card-title ' => 'text-align: {{VALUE}};',
-				],
+				'type' => \Elementor\Controls_Manager::DIVIDER,
 			]
 		);
+		
 		
 		// -------------------------description style//
 		$this->add_group_control(
@@ -669,40 +712,14 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label' => __('Description Color', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#000000',
+				'default' => '#333333',
 				'selectors' => [
 					'{{WRAPPER}} .trad-preview-card-excerpt' => 'color: {{VALUE}};',
 				],
 			]
 		);
 		
-		$this->add_responsive_control(
-			'preview_card_description_alignment',
-			[
-				'label' => __('Description Alignment', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => __('Left', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-left',
-					],
-					'center' => [
-						'title' => __('Center', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-center',
-					],
-					'right' => [
-						'title' => __('Right', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-right',
-					],
-				],
-				'default' => 'left',
-				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card-excerpt p' => 'text-align: {{VALUE}};',
-				],
-			]
-		);
 		$this->end_controls_tab();//---------------end content normal tab
-
 
 		// ----------------------------------------style tab hover
 		$this->start_controls_tab(
@@ -711,7 +728,6 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
 			]
 		);
-	
 		
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
@@ -727,36 +743,15 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label' => __('Title Color', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#000000',
 				'selectors' => [
 					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-title ' => 'color: {{VALUE}};',
 				],
 			]
 		);
-		
-		$this->add_responsive_control(
-			'preview_card_title_alignment_hover',
+		$this->add_control(
+			'hr_under_text_color_hover',
 			[
-				'label' => __('Title Alignment', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => __('Left', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-left',
-					],
-					'center' => [
-						'title' => __('Center', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-center',
-					],
-					'right' => [
-						'title' => __('Right', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-right',
-					],
-				],
-				'default' => 'left',
-				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-title ' => 'text-align: {{VALUE}};',
-				],
+				'type' => \Elementor\Controls_Manager::DIVIDER,
 			]
 		);
 		
@@ -775,52 +770,22 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label' => __('Description Color', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#000000',
 				'selectors' => [
 					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-excerpt' => 'color: {{VALUE}};',
 				],
 			]
 		);
-		
-		$this->add_responsive_control(
-			'preview_card_description_alignment_hover',
-			[
-				'label' => __('Description Alignment', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => __('Left', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-left',
-					],
-					'center' => [
-						'title' => __('Center', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-center',
-					],
-					'right' => [
-						'title' => __('Right', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-right',
-					],
-				],
-				'default' => 'left',
-				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-excerpt p' => 'text-align: {{VALUE}};',
-				],
-			]
-		);
-
 		$this->end_controls_tab(); //------------------------------ end content hover tab
-
 		$this->end_controls_tabs(); //-------------------------- end content tabs
-
-		$this->end_controls_section();
+		$this->end_controls_section(); //-------------------------end controls sections
 	}
 		// -------------------divider style------------------------------------//
-		protected function trad_register_preview_card_divider_style_section() {
+	protected function trad_register_preview_card_divider_style_section() {
 			// Style Controls
 			$this->start_controls_section(
 			'preview_card_divider_style_section',
 				[
-					'label' => esc_html__( 'Divider / Title Under Line', 'turbo-addons-elementor' ), // Escaped output
+					'label' => esc_html__( 'Title Under Line', 'turbo-addons-elementor' ), // Escaped output
 					'tab' => Controls_Manager::TAB_STYLE,
 					'condition' => [
 					'show_divider' => 'yes',
@@ -833,7 +798,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
             [
                 'label' => __('Divider Background Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#f0f0f0',
+                'default' => '#001166',
                 'selectors' => [
                     '{{WRAPPER}} .trad-preview-card-divider' => 'background-color: {{VALUE}};',
                 ],
@@ -860,7 +825,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'size' => 53,
+                    'size' => 25,
                     'unit' => '%',
                 ],
                 'selectors' => [
@@ -885,7 +850,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'size' => 2,
+                    'size' => 1,
                     'unit' => 'px',
                 ],
                 'selectors' => [
@@ -900,13 +865,17 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
         $this->add_responsive_control(
             'divider_position_left',
             [
-                'label' => __('Divider Left', 'turbo-addons-elementor'),
+                'label' => __('offset X', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px'],
+                'size_units' => ['px', '%'],
                 'range' => [
                     'px' => [
                         'min' => -500,
                         'max' => 500,
+                    ],
+                    '%' => [
+                        'min' => -100,
+                        'max' => 100,
                     ],
                 ],
                 'selectors' => [
@@ -921,17 +890,21 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
         $this->add_responsive_control(
             'divider_position_top',
             [
-                'label' => __('Divider Top', 'turbo-addons-elementor'),
+                'label' => __('offset Y', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px'],
+                'size_units' => ['px', '%'],
                 'range' => [
                     'px' => [
                         'min' => -500,
                         'max' => 500,
                     ],
+                    '%' => [
+                        'min' => -100,
+                        'max' => 100,
+                    ],
                 ],
 				'default' => [
-                    'size' => 7,
+                    'size' => -10,
                     'unit' => 'px',
                 ],
                 'selectors' => [
@@ -943,24 +916,79 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
             ]
         );		
 
-
 		$this->end_controls_section();
 	}
 
-// --------------------------------------------------------------button Style Controls--------------------------
+// ----------------------button Style Controls--------------------------
 	protected function trad_register_button_style_controls() {
 		
 		$this->start_controls_section(
 			'button_style_section',
 				[
-					'label' => esc_html__( 'Button Style', 'turbo-addons-elementor' ), 
+					'label' => esc_html__( 'Button', 'turbo-addons-elementor' ), 
 					'tab' => Controls_Manager::TAB_STYLE,
 					'condition'   => [
 					'show_preview_card_button' => 'yes',
 				],
 				]
 		);
+		$this->add_responsive_control(
+			// btn margin//
+			'preview_card_btn_margine',
+			[
+				'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-preview-button-readmore' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		//button padding
+		$this->add_responsive_control(
+			// btn padding//
+			'preview_card_btn_padding',
+			[
+				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [
+					'top'    => '6',
+					'right'  => '10',
+					'bottom' => '6',
+					'left'   => '10',
+					'unit'   => 'px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-preview-button-readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
 
+		//icon size 
+		$this->add_responsive_control(
+			'preview_button_icon_size',
+			[
+				'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::SLIDER,
+				'size_units' => [ 'px'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'size' => 16,
+                    'unit' => 'px',
+                ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-preview-button-readmore svg' => 'width: {{SIZE}}{{UNIT}};',
+				],
+
+			]
+		);
+		//button width
 		$this->add_responsive_control(
 			'preview_button_width',
 			[
@@ -970,7 +998,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
                 'range' => [
                     'px' => [
                         'min' => 0,
-                        'max' => 300,
+                        'max' => 500,
                     ],
                     '%' => [
                         'min' => 0,
@@ -978,38 +1006,26 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'size' => 120,
+                    'size' => 150,
                     'unit' => 'px',
                 ],
 				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card-readmore' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-preview-button-readmore' => 'width: {{SIZE}}{{UNIT}};',
 				],
-
 			]
 		);
-
-
 		$this->start_controls_tabs(
 			'style_tabs'
 		);
 
-		// ----------------------------Normal control tab start................
+		// -------Normal control tab start
 		$this->start_controls_tab(
 			'style_preview_card_button_style_normal_tab',
 			[
 				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
 			]
 		);
-		// button typography//
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name' => 'preview_card_button_typography',
-				'label' => __('Button Typography', 'turbo-addons-elementor'),
-				'selector' => '{{WRAPPER}} .trad-preview-button-readmore',
-			]
-		);
-
+		//button background
 		$this->add_responsive_control(
 			'button_background_color',
 			[
@@ -1017,32 +1033,25 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				'type' =>  Controls_Manager::COLOR,
 				'default' => '#001166',
 				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card-readmore' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .trad-preview-button-readmore' => 'background-color: {{VALUE}};',
 				],
 
 			]
-		);
-		$this->add_responsive_control(
-			// btn padding//
-			'preview_card_btn_padding',
+		);	
+		// button typography//
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
 			[
-				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em' ],
-				'default'    => [
-					'top'    => '10',
-					'right'  => '10',
-					'bottom' => '10',
-					'left'   => '10',
-					'unit'   => 'px',
-				],
+				'name'  => 'preview_card_button_typography',
+				'label' => __('Button Typography', 'turbo-addons-elementor'),
 				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card-readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-preview-button-readmore' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-preview-button-readmore .elementor-icon svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-preview-button-readmore .elementor-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
-
-
+		//button text color
 		$this->add_responsive_control(
 			// text color//
 			'trad_button_text_color',
@@ -1051,61 +1060,20 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				'type' =>  Controls_Manager::COLOR,
 				'default' => '#fff',
 				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card-readmore a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-preview-button-readmore' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-preview-button-readmore svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .trad-preview-button-readmore i' => 'color: {{VALUE}};',
 				],
 
 			]
 		);
-		// border color//
-		$this->add_responsive_control(
-			'trad_button_border_color',
+		//button border
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
 			[
-				'label' => esc_html__('Border Color', 'turbo-addons-elementor'),
-				'type'  => Controls_Manager::COLOR,
-				'default' => '#001166',
-				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card-readmore' => 'border-color: {{VALUE}}',
-				],
-			]
-		);
-
-		// Button Border Style Control
-		$this->add_responsive_control(
-			'button_border_style',
-			[
-				'label'   => esc_html__( 'Border Style', 'turbo-addons-elementor' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
-					'solid'  => esc_html__( 'Solid', 'turbo-addons-elementor' ),
-					'dashed' => esc_html__( 'Dashed', 'turbo-addons-elementor' ),
-					'dotted' => esc_html__( 'Dotted', 'turbo-addons-elementor' ),
-					'double' => esc_html__( 'Double', 'turbo-addons-elementor' ),
-					'none'   => esc_html__( 'None', 'turbo-addons-elementor' ),
-				],
-				'default' => 'solid',
-				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card-readmore' => 'border-style: {{VALUE}};',
-				],
-			]
-		);
-
-		// Button Border Width Control
-		$this->add_responsive_control(
-			'button_border_width',
-			[
-				'label'   => esc_html__( 'Border Width', 'turbo-addons-elementor' ),
-				'type'    => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px', 'em'],
-				'default'    => [
-					'top'    => '1',
-					'right'  => '1',
-					'bottom' => '1',
-					'left'   => '1',
-					'unit'   => 'px',
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .trad-preview-card-readmore' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
+				'name'     => 'preview_button_border',
+				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-preview-button-readmore',
 			]
 		);
 
@@ -1115,7 +1083,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px', 'em'],
+				'size_units' => ['px', '%','em'],
 				'default'    => [
 					'top'    => '5',
 					'right'  => '5',
@@ -1124,15 +1092,14 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 					'unit'   => 'px',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .trad-preview-card-readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-preview-button-readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
-		
-		$this->end_controls_tab(); // ends normal control tabs................
+		$this->end_controls_tab(); // ends normal tabs
 
 
-		// ---------------------------start control tabs hover................
+		// -------- hover control tabs start
 		$this->start_controls_tab(
 			'preview_card_button_style_hover_tab',
 			[
@@ -1145,102 +1112,42 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'name' => 'preview_card_button_typography_hover',
 				'label' => __('Button Typography', 'turbo-addons-elementor'),
-				'selector' => '{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-readmore a',
+				'selector' => '{{WRAPPER}} .trad-preview-card:hover .trad-preview-button-readmore',
 			]
 		);
-
+		// button backgrund 
 		$this->add_responsive_control(
 			'button_background_color_hover',
 			[
 				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
 				'type' =>  Controls_Manager::COLOR,
-				'default' => '#dddddd',
 				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-readmore' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-button-readmore' => 'background-color: {{VALUE}};',
 				],
 
 			]
 		);
+		// text color//
 		$this->add_responsive_control(
-			// btn padding//
-			'preview_card_btn_padding_hover',
-			[
-				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em' ],
-				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
-
-		$this->add_responsive_control(
-			// text color//
+			
 			'trad_button_text_color_hover',
 			[
 				'label' => esc_html__('Text Color', 'turbo-addons-elementor'),
 				'type' =>  Controls_Manager::COLOR,
-				'default' => '#222222',
 				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-readmore a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-button-readmore' => 'color: {{VALUE}};',
 				],
-
 			]
 		);
 		// border color//
-		$this->add_responsive_control(
-			'trad_button_border_color_hover',
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
 			[
-				'label' => esc_html__('Border Color', 'turbo-addons-elementor'),
-				'type'  => Controls_Manager::COLOR,
-				'default' => '#001166',
-				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-readmore' => 'border-color: {{VALUE}}',
-				],
+				'name'     => 'preview_button_border',
+				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-preview-card:hover .trad-preview-button-readmore',
 			]
 		);
-
-		// Button Border Style Control
-		$this->add_responsive_control(
-			'button_border_style_hover',
-			[
-				'label'   => esc_html__( 'Border Style', 'turbo-addons-elementor' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
-					'solid'  => esc_html__( 'Solid', 'turbo-addons-elementor' ),
-					'dashed' => esc_html__( 'Dashed', 'turbo-addons-elementor' ),
-					'dotted' => esc_html__( 'Dotted', 'turbo-addons-elementor' ),
-					'double' => esc_html__( 'Double', 'turbo-addons-elementor' ),
-					'none'   => esc_html__( 'None', 'turbo-addons-elementor' ),
-				],
-				'default' => 'solid',
-				'selectors' => [
-					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-readmore' => 'border-style: {{VALUE}};',
-				],
-			]
-		);
-
-		// Button Border Width Control
-		$this->add_responsive_control(
-			'button_border_width_hover',
-			[
-				'label'   => esc_html__( 'Border Width', 'turbo-addons-elementor' ),
-				'type'    => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px', 'em'],
-				'default'    => [
-					'top'    => '1',
-					'right'  => '1',
-					'bottom' => '1',
-					'left'   => '1',
-					'unit'   => 'px',
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-readmore' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
 		// Button Border Radius Control
 		$this->add_responsive_control(
 			'trad_button_border_radius_hover',
@@ -1248,29 +1155,17 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em'],
-				'default'    => [
-					'top'    => '5',
-					'right'  => '5',
-					'bottom' => '5',
-					'left'   => '5',
-					'unit'   => 'px',
-				],
 				'selectors'  => [
-					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-card-readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-preview-card:hover .trad-preview-button-readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
-
 		$this->end_controls_tab(); // ends hover control tabs................
-
 		$this->end_controls_tabs(); //end tabs wraper normal/hover---------------
 		$this->end_controls_section();
+
 	}
-
-
-
-
-
+	// ------------------badge top---------------------
 	protected function trad_register_badge_top_controls() {
 		// Style Controls
 		$this->start_controls_section(
@@ -1289,7 +1184,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label' => esc_html__('Badge Background Color', 'turbo-addons-elementor'),
 				'type' =>  Controls_Manager::COLOR,
-				'default' => '#001166',
+				'default' => '#efefef',
 				'selectors' => [
 					'{{WRAPPER}} .trad-top-price-badge ' => 'background-color: {{VALUE}};',
 				],
@@ -1302,7 +1197,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label' => esc_html__('Badge Text Color', 'turbo-addons-elementor'),
 				'type' =>  Controls_Manager::COLOR,
-				'default' => '#fff',
+				'default' => '#333',
 				'selectors' => [
 					'{{WRAPPER}} .trad-top-price-badge' => 'color: {{VALUE}};',
 				],
@@ -1332,7 +1227,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				],
 				'default'    => [
 					'unit' => 'px',
-					'size' => 16,
+					'size' => 14,
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .trad-top-price-badge' => 'font-size: {{SIZE}}{{UNIT}};',
@@ -1378,7 +1273,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				],
 				'default' => [
 					'unit' => 'px',
-					'size' => 6, 
+					'size' => 20, 
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .trad-top-price-badge' => 'top: {{SIZE}}{{UNIT}};',
@@ -1404,7 +1299,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				],
 				'default' => [
 					'unit' => 'px',
-					'size' => 14, 
+					'size' => 20, 
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .trad-top-price-badge' => 'right: {{SIZE}}{{UNIT}};',
@@ -1414,7 +1309,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 
 		$this->end_controls_section();
 	}
-
+	// -------------------badge bottom-------------------
 	protected function trad_register_badge_bottom_controls() {
 		// Style Controls
 		$this->start_controls_section(
@@ -1433,7 +1328,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label' => esc_html__('Badge Background Color', 'turbo-addons-elementor'),
 				'type' =>  Controls_Manager::COLOR,
-				'default' => '#001166',
+				'default' => '#ffffff',
 				'selectors' => [
 					'{{WRAPPER}} .trad-bottom-price-badge ' => 'background-color: {{VALUE}};',
 				],
@@ -1446,7 +1341,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 			[
 				'label' => esc_html__('Badge Text Color', 'turbo-addons-elementor'),
 				'type' =>  Controls_Manager::COLOR,
-				'default' => '#fff',
+				'default' => '#333333',
 				'selectors' => [
 					'{{WRAPPER}} .trad-bottom-price-badge' => 'color: {{VALUE}};',
 				],
@@ -1476,7 +1371,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				],
 				'default'    => [
 					'unit' => 'px',
-					'size' => 16,
+					'size' => 14,
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .trad-bottom-price-badge' => 'font-size: {{SIZE}}{{UNIT}};',
@@ -1522,7 +1417,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				],
 				'default' => [
 					'unit' => 'px',
-					'size' => 19, 
+					'size' => 20, 
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .trad-bottom-price-badge' => 'bottom: {{SIZE}}{{UNIT}};',
@@ -1548,7 +1443,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				],
 				'default' => [
 					'unit' => 'px',
-					'size' => 14, 
+					'size' => 20, 
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .trad-bottom-price-badge' => 'right: {{SIZE}}{{UNIT}};',
@@ -1559,11 +1454,8 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 		$this->end_controls_section();
 	}
 
-
-
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-
 		// Handle target and nofollow attributes for image link
 		$image_target = ! empty( $settings['image_link']['is_external'] ) ? ' target="_blank"' : '';
 		$image_nofollow = ! empty( $settings['image_link']['nofollow'] ) ? ' rel="nofollow"' : '';
@@ -1597,16 +1489,36 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 					<div class="trad-preview-card-divider"></div>
 				<?php endif; ?>
 
-				<p  class="trad-preview-card-excerpt"
-					<?php echo esc_attr( $this->get_render_attribute_string( 'item_description' ) ); ?>>
-    				<?php echo wp_kses_post( $settings['item_description'] ); ?>
-				</p>
-
-				<div class="trad-preview-card-readmore">
-					<?php if ( 'yes' === $settings['show_preview_card_button'] ) : ?>
-						<a href="<?php echo esc_url( $settings['button_link']['url'] ); ?>" <?php echo esc_attr( $button_target ); ?> <?php echo esc_attr( $button_nofollow ); ?> class="trad-preview-button-readmore"><?php echo esc_html( $settings['button_text'] ); ?></a>
-					<?php endif; ?>
+				<div class="trad-preview-card-excerpt"
+					<?php echo $this->get_render_attribute_string( 'item_description' ); ?>>
+					<?php
+					$desc = trim( $settings['item_description'] );
+					if ( empty( $desc ) ) {
+						echo '<p>' . esc_html__( 'This is a default preview card description.', 'turbo-addons-elementor' ) . '</p>';
+					} else {
+						echo wp_kses_post( $desc );
+					}
+					?>
 				</div>
+
+			 <?php if ( 'yes' === $settings['show_preview_card_button'] ) : ?>
+				<a href="<?php echo esc_url( $settings['button_link']['url'] ); ?>"
+					<?php echo $button_target; ?>
+					<?php echo $button_nofollow; ?>
+					class="trad-preview-button-readmore">
+
+					<?php if ( ! empty( $settings['button_icon']['value'] ) && 'left' === $settings['button_icon_position'] ) : ?>
+						<?php Icons_Manager::render_icon( $settings['button_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+					<?php endif; ?>
+
+					<span class="trad-button-text"><?php echo esc_html( $settings['button_text'] ); ?></span>
+
+					<?php if ( ! empty( $settings['button_icon']['value'] ) && 'right' === $settings['button_icon_position'] ) : ?>
+						<?php Icons_Manager::render_icon( $settings['button_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+					<?php endif; ?>
+
+				</a>
+			<?php endif; ?>
 				
 				<div>
 					<?php if ( 'yes' === $settings['show_bottom_badge'] ) : ?>
