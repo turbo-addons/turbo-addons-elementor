@@ -236,7 +236,7 @@ class Trad_Audio_Player extends Widget_Base {
             'label' => __('Unmute Icon', 'turbo-addons-elementor'),
             'type' => Controls_Manager::ICONS,
             'default' => [
-                'value' => 'fas fa-volume-mute',
+                'value' => 'fas fa-volume-up',
                 'library' => 'fa-solid',
             ]
         ]);
@@ -245,7 +245,7 @@ class Trad_Audio_Player extends Widget_Base {
             'label' => __('Mute Icon', 'turbo-addons-elementor'),
             'type' => Controls_Manager::ICONS,
             'default' => [
-                'value' => 'fas fa-volume-up',
+                'value' => 'fas fa-volume-mute',
                 'library' => 'fa-solid',
             ]
         ]);
@@ -538,7 +538,6 @@ class Trad_Audio_Player extends Widget_Base {
                     '{{WRAPPER}} .trad-audio-container .mejs__time-rail' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
                 ]
             ]);
-            
         $this->end_controls_tab();
 
         //  Style tab For Hover
