@@ -233,7 +233,7 @@ class Trad_Audio_Player extends Widget_Base {
         ]);
 
         $this->add_control('icon_mute', [
-            'label' => __('Mute Icon', 'turbo-addons-elementor'),
+            'label' => __('Unmute Icon', 'turbo-addons-elementor'),
             'type' => Controls_Manager::ICONS,
             'default' => [
                 'value' => 'fas fa-volume-mute',
@@ -242,7 +242,7 @@ class Trad_Audio_Player extends Widget_Base {
         ]);
 
         $this->add_control('icon_unmute', [
-            'label' => __('Unmute Icon', 'turbo-addons-elementor'),
+            'label' => __('Mute Icon', 'turbo-addons-elementor'),
             'type' => Controls_Manager::ICONS,
             'default' => [
                 'value' => 'fas fa-volume-up',
@@ -339,7 +339,7 @@ class Trad_Audio_Player extends Widget_Base {
         $this->start_controls_section(
             'trad_section_audio_progress_style',
             [
-                'label' => esc_html__( 'Progress', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Progress Background', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -359,12 +359,47 @@ class Trad_Audio_Player extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad-audio-container  .mejs__time-total',
             ]
         );
-        $this->add_control(
-            'trad_section_audio_progress_style_total_time_before',
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+        'trad_section_audio_progress_style_current_time',
             [
-                'label'     => esc_html__('Handler', 'turbo-addons-elementor-pro'),
-                'type'      => Controls_Manager::HEADING,
-                'separator' => 'before',
+                'label' => esc_html__( 'Current Time', 'turbo-addons-elementor-pro' ),
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'trad_box_audio_player_progress_current_background',
+                'types'    => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad-audio-container  .mejs__time-current, .mejs__time-handle-content',
+            ]
+        );
+        $this->end_controls_tab();
+        $this->start_controls_tab(
+        'trad_section_audio_progress_style_load_time',
+            [
+                'label' => esc_html__( 'Load Time', 'turbo-addons-elementor-pro' ),
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'trad_box_audio_player_progress_load_background',
+                'types'    => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad-audio-container  .mejs__time-loaded',
+            ]
+        );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'trad_section_audio_progress_handler_style',
+            [
+                'label' => esc_html__( 'Progress Handler', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
         $this->add_group_control(
@@ -441,15 +476,78 @@ class Trad_Audio_Player extends Widget_Base {
                 ],
             ]
         );
-        $this->add_control(
-            'trad_section_audio_progress_style_total_time_hover_before',
+        $this->end_controls_section();
+        $this->start_controls_section(
+            'trad_section_audio_progress_bar_style',
             [
-                'label'     => esc_html__('Hover', 'turbo-addons-elementor-pro'),
-                'type'      => Controls_Manager::HEADING,
-                'separator' => 'before',
+                'label' => esc_html__( 'Progress Bar', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
+        $this->start_controls_tabs( 'trad_section_audio_progress_bar_style_tab' );
+        //  Controls tab For Normal
+        $this->start_controls_tab(
+        'trad_section_audio_progress_bar_style_tab_normal',
+            [
+                'label' => esc_html__( 'Progress', 'turbo-addons-elementor-pro' ),
+            ]
+        );
+        $this->add_control(
+                'trad_section_audio_progress_style_total_time_border_radius_progress',
+                [
+                    'label'      => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                    'type'       => Controls_Manager::DIMENSIONS,
+                    'size_units' => [ 'px', '%' ],
+                    'selectors'  => [
+                        '{{WRAPPER}} .trad-audio-container .mejs__time-total' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
 
+            $this->add_responsive_control(
+                'trad_section_audio_progress_style_total_time_border_radius_progress_height',
+                [
+                    'label'      => esc_html__( 'Height', 'turbo-addons-elementor' ),
+                    'type'       => Controls_Manager::SLIDER,
+                    'size_units' => [ 'px', '%', 'vh', 'em' ],
+                    'range'      => [
+                        'px' => [ 'min' => 1,  'max' => 1000 ],
+                        '%'  => [ 'min' => 1,   'max' => 100 ],
+                        'vh' => [ 'min' => 1,  'max' => 100 ],
+                    ],
+                    'selectors'  => [
+                        '{{WRAPPER}} .trad-audio-container .mejs__time-total' => 'height: {{SIZE}}{{UNIT}};',
+                    ],
+                ]
+            );
+
+            $this->add_responsive_control('trad_section_audio_progress_style_total_time_border_radius_progress_margin', [
+                'label' => __( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-audio-container .mejs__time-total' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                ]
+            ]);
+
+            $this->add_responsive_control('trad_section_audio_progress_style_total_time_border_radius_progress_padding', [
+                'label' => __( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-audio-container .mejs__time-rail' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                ]
+            ]);
+            
+        $this->end_controls_tab();
+
+        //  Style tab For Hover
+        $this->start_controls_tab(
+        'trad_section_audio_progress_bar_style_tab_hover',
+            [
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor-pro' ),
+            ]
+        );
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
@@ -458,28 +556,36 @@ class Trad_Audio_Player extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad-audio-container .mejs__time-hovered',
             ]
         );
-        $this->add_control(
-            'trad_section_audio_progress_style_total_time_before_settings',
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'trad_section_audio_volume_style',
             [
-                'label'     => esc_html__('Progress', 'turbo-addons-elementor-pro'),
-                'type'      => Controls_Manager::HEADING,
-                'separator' => 'before',
+                'label' => esc_html__( 'Volume', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
-        $this->add_control(
-            'trad_section_audio_progress_style_total_time_border_radius_progress',
+        $this->start_controls_tabs( 'trad_section_audio_volume_style_tab' );
+
+        $this->start_controls_tab(
+        'trad_section_audio_volume_style_normal',
             [
-                'label'      => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
-                'type'       => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%' ],
-                'selectors'  => [
-                    '{{WRAPPER}} .trad-audio-container .mejs__time-total' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                'label' => esc_html__( 'Total', 'turbo-addons-elementor-pro' ),
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'trad_box_audio_player_total_volume_background',
+                'types'    => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad-audio-container .mejs__horizontal-volume-total',
             ]
         );
 
         $this->add_responsive_control(
-            'trad_section_audio_progress_style_total_time_border_radius_progress_height',
+            'trad_box_audio_player_total_volume_height',
             [
                 'label'      => esc_html__( 'Height', 'turbo-addons-elementor' ),
                 'type'       => Controls_Manager::SLIDER,
@@ -490,60 +596,58 @@ class Trad_Audio_Player extends Widget_Base {
                     'vh' => [ 'min' => 1,  'max' => 100 ],
                 ],
                 'selectors'  => [
-                    '{{WRAPPER}} .trad-audio-container .mejs__time-total' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-audio-container .mejs__horizontal-volume-total' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
 
-        $this->add_responsive_control('trad_section_audio_progress_style_total_time_border_radius_progress_margin', [
-            'label' => __( 'Margin', 'turbo-addons-elementor' ),
-            'type' => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', '%' ],
-            'selectors' => [
-                '{{WRAPPER}} .trad-audio-container .mejs__time-total' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-            ]
-        ]);
-
-        $this->add_responsive_control('trad_section_audio_progress_style_total_time_border_radius_progress_padding', [
-            'label' => __( 'Padding', 'turbo-addons-elementor' ),
-            'type' => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', '%' ],
-            'selectors' => [
-                '{{WRAPPER}} .trad-audio-container .mejs__time-rail' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-            ]
-        ]);
-
-        $this->end_controls_tab();
-
-        $this->start_controls_tab(
-        'trad_section_audio_progress_style_current_time',
+        $this->add_responsive_control(
+            'trad_box_audio_player_total_volume_width',
             [
-                'label' => esc_html__( 'Current Time', 'turbo-addons-elementor-pro' ),
+                'label'      => esc_html__( 'Width', 'turbo-addons-elementor' ),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'vh', 'em' ],
+                'range'      => [
+                    'px' => [ 'min' => 1,  'max' => 1000 ],
+                    '%'  => [ 'min' => 1,   'max' => 100 ],
+                    'vh' => [ 'min' => 1,  'max' => 100 ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .trad-audio-container .mejs__horizontal-volume-total' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_box_audio_player_total_volume_top',
+            [
+                'label'      => esc_html__( 'Top', 'turbo-addons-elementor' ),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', '%' ],
+                'range'      => [
+                    'px' => [ 'min' => -50, 'max' => 50 ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .trad-audio-container .mejs__horizontal-volume-total' => 'top: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->end_controls_tab();
+        $this->start_controls_tab(
+        'trad_section_audio_volume_style_current',
+            [
+                'label' => esc_html__( 'Current', 'turbo-addons-elementor-pro' ),
             ]
         );
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
-                'name'     => 'trad_box_audio_player_progress_current_background',
+                'name'     => 'trad_box_audio_player_current_volume_background',
                 'types'    => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-audio-container  .mejs__time-current, .mejs__time-handle-content',
+                'selector' => '{{WRAPPER}} .trad-audio-container .mejs__horizontal-volume-current',
             ]
         );
-        $this->end_controls_tab();
-        $this->start_controls_tab(
-        'trad_section_audio_progress_style_load_time',
-            [
-                'label' => esc_html__( 'Load Time', 'turbo-addons-elementor-pro' ),
-            ]
-        );
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
-            [
-                'name'     => 'trad_box_audio_player_progress_load_background',
-                'types'    => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-audio-container  .mejs__time-loaded',
-            ]
-        );
+
         $this->end_controls_tab();
         $this->end_controls_tabs();
         $this->end_controls_section();
