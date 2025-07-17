@@ -481,14 +481,9 @@ function trad_enqueue_scripts_styles() {
     wp_register_style('trad-advanced-heading-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/advanced-heading.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/advanced-heading.css' ), 'all' );
 
     //Audio Player
-    wp_register_style('trad-audio-player-fix', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/audio-player-style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/audio-player-style.css' ), 'all' );
-            wp_register_script(
-            'trad-audio-player-init',
-            TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/audio-init.js',
-            ['jquery', 'trad-audio-player-script'],
-            TRAD_TURBO_ADDONS_PLUGIN_VERSION,
-            true
-        );
+    wp_register_style('trad-audio-player-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/audio-player.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/audio-player.css' ), 'all' );
+    wp_register_script( 'trad-audio-player-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/audio-player.js', ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+
 }
 
 

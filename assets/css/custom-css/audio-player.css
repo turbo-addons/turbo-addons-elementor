@@ -1,0 +1,125 @@
+.trad-audio-player.mejs-container {
+  background: transparent !important;
+}
+.trad-audio-player-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.trad-audio-thumb {
+  display: flex;
+  align-items: center;
+}
+.trad-audio-player-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap:30px;
+}
+.trad-audio-player .mejs-time-total span:not(.mejs-time-float) {
+  height: 100%;
+}
+.trad-audio-player .mejs-time-total span.mejs-time-handle {
+  display: none;
+}
+.trad-audio-player .mejs-time-rail {
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.mejs-button.mejs-playpause-button,
+.trad-audio-player .mejs-volume-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trad-audio-title {
+  font-size: 20px;
+  margin: 20px 0px 10px 0px;
+  font-weight: bold;
+}
+.trad-audio-content {
+  text-align: center;
+}
+.trad-audio-description {
+  color: #dfdfdf;
+  font-size: 18px;
+}
+.trad-pro-player .mejs-controls .mejs-button button {
+  background: 0 0;
+  position: relative;
+  margin: 0;
+  width: auto;
+  height: auto;
+  color: #fff;
+  overflow: unset;
+  font-size: 13px;
+}
+.trad-pro-player .mejs-container .fa,
+.trad-pro-player .mejs-container .far,
+.trad-pro-player .mejs-container .fas {
+  font-family: 'Font Awesome 5 Free';
+}
+.trad-pro-player .mejs-container .fab {
+  font-family: 'Font Awesome 5 Brands';
+}
+.trad-pro-player .mejs-controls .mejs-button i {
+  display: none;
+}
+.trad-pro-player .mejs-controls .mejs-button.mejs-play i.trad-audio-play {
+  display: block;
+}
+.trad-pro-player .mejs-controls .mejs-button.mejs-pause i.trad-audio-pause {
+  display: block;
+}
+.trad-pro-player
+  .mejs-controls
+  .mejs-button.mejs-replay
+  i.trad-audio-replay {
+  display: block;
+}
+.trad-pro-player .mejs-controls .mejs-button.mejs-mute i.trad-audio-unmute {
+  display: block;
+}
+.trad-pro-player .mejs-controls .mejs-button.mejs-unmute i.trad-audio-mute {
+  display: block;
+}
+
+.trad-audio-player-wrapper .mejs-button>button {
+  background: transparent;
+}
+
+/* 🎯 Play state */
+.trad-audio-player-wrapper .mejs-playpause-button button[aria-label="Play"] i.trad-audio-play {
+  display: inline-block !important;
+  font-size: 20px;
+  color: azure;
+}
+
+/* 🎯 Pause state */
+.trad-audio-player-wrapper .mejs-playpause-button button[aria-label="Pause"] i.trad-audio-pause {
+  display: inline-block!important;
+    font-size: 20px;
+  color: azure;
+}
+
+/* 🎯 Replay state (optional support) */
+.trad-audio-player-wrapper .mejs-playpause-button button[aria-label="Replay"] i.trad-audio-replay {
+  display: inline-block!important;
+    font-size: 20px;
+  color: azure;
+}
+
+/* 🔊 Show unmute icon when about to mute */
+.trad-audio-player-wrapper .mejs-volume-button button[aria-label="Mute"] i.trad-audio-unmute {
+  display: inline-block!important;
+    font-size: 20px;
+  color: azure;
+}
+
+/* 🔇 Show mute icon when about to unmute */
+.trad-audio-player-wrapper .mejs-volume-button button[aria-label="Unmute"] i.trad-audio-mute {
+  display: inline-block!important;
+    font-size: 20px;
+  color: azure;
+}
