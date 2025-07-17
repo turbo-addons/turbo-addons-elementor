@@ -189,6 +189,18 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 		$repeater = new Repeater();
 
 		$repeater->add_control(
+			'feature_icon',
+			[
+				'label'   => __( 'Icon', 'turbo-addons-elementor' ),
+				'type'    => \Elementor\Controls_Manager::ICONS,
+				'default' => [
+					'value'   => 'fas fa-check-circle',
+					'library' => 'fa-solid',
+				],
+			]
+		);
+
+		$repeater->add_control(
 			'feature_text',
 			[
 				'label' => __( 'Feature Text', 'turbo-addons-elementor' ),
@@ -197,6 +209,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				'label_block' => true,
 			]
 		);
+		
 
 		$this->add_control(
 			'list',
@@ -266,8 +279,9 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 	// -------------------------------------style functions----------------------------------
 	//---------------------------------------------------------------------------------------
 
+	// Style Controls
 	protected function trad_register_pricing_table_style_controls() {
-		// Style Controls
+		
 		$this->start_controls_section(
 			'pricing_table_style_section',
 				[
@@ -460,6 +474,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
                 ],
             ]
         );
+		// border radious
 		$this->add_responsive_control('pricing_table_label_border_radious_controls', [
             'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
             'type' => Controls_Manager::SLIDER,
@@ -471,6 +486,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
             'default' => ['unit' => 'px', 'size' => 10],
             'selectors' => ['{{WRAPPER}} .trad-pr-table-popular>span' => 'border-radius: {{SIZE}}{{UNIT}};'],
         ]);
+		// label text color
 		$this->add_responsive_control(
 			'pricing_table_label_color',
 			[
@@ -516,7 +532,9 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				],
 				'default' => 'center',
 				'selectors' => [
-					'{{WRAPPER}} .trad-header-title, .trad-trad-header-subtitle ' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} 
+					.trad-pricing-table-header .trad-header-title, 
+					.trad-pricing-table-header .trad-trad-header-subtitle ' => 'text-align: {{VALUE}};',
 				],
 			]
 		);
@@ -526,7 +544,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 			[
 				'name' => 'pricing_table_title_typography',
 				'label' => __('Title Typography', 'turbo-addons-elementor'),
-				'selector' => '{{WRAPPER}} .trad-header-title',
+				'selector' => '{{WRAPPER}} .trad-pricing-table-header .trad-header-title',
 			]
 		);
 		
@@ -541,7 +559,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				],
 			]
 		);
-		
+		//sub title 
 		$this->add_control(
 			'trad_more_options',
 			[
@@ -556,7 +574,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 			[
 				'name' => 'pricing_table_sub_title_typography',
 				'label' => __('Typography', 'turbo-addons-elementor'),
-				'selector' => '{{WRAPPER}} .trad-trad-header-subtitle',
+				'selector' => '{{WRAPPER}} .trad-pricing-table-header .trad-trad-header-subtitle',
 			]
 		);
 		
@@ -604,6 +622,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
                 ],
             ]
         );
+
 		$this->add_responsive_control('pricing_table_price_border_radious_controls', [
             'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
             'type' => Controls_Manager::SLIDER,
@@ -679,7 +698,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 		);
 		$this->end_controls_section();
 
-		// table features///
+		// table features list ///
 		$this->start_controls_section(
 			'pricing_table_features_section',
 				[
@@ -687,14 +706,14 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 					'tab' => Controls_Manager::TAB_STYLE,
 				]
 		);
-		//-------------features alignment-----------------------------
+		// alignment
 		$this->add_responsive_control(
 			'pricing_features_alignment',
 			[
 				'label' => __('Alignment', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::CHOOSE,
 				'options' => [
-					'left' => [
+					'start' => [
 						'title' => __('Left', 'turbo-addons-elementor'),
 						'icon' => 'eicon-text-align-left',
 					],
@@ -702,18 +721,68 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 						'title' => __('Center', 'turbo-addons-elementor'),
 						'icon' => 'eicon-text-align-center',
 					],
-					'right' => [
+					'end' => [
 						'title' => __('Right', 'turbo-addons-elementor'),
 						'icon' => 'eicon-text-align-right',
 					],
 				],
-				'default' => 'center',
+				'default' => 'start',
 				'selectors' => [
-					'{{WRAPPER}} .trad-pricing-table-feature' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .trad-pricing-feature-item' => 'justify-content: {{VALUE}};',
 				],
 			]
 		);
-
+		// padding//
+		$this->add_responsive_control(
+			'pricing_table_features_padding',
+			[
+				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-table .trad-pricing-table-feature' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'default' => [
+					'size' => 15,
+					'unit' => 'px',
+				],
+			]
+		);
+		// list gap//
+		$this->add_responsive_control(
+			'feature_item_gap',
+			[
+				'label' => __( 'Item Gap', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem' ],
+				'range' => [
+					'px' => [
+						'min' => 8,
+						'max' => 100,
+					],
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+					'em' => [
+						'min' => 0.5,
+						'max' => 10,
+					],
+					'rem' => [
+						'min' => 0.5,
+						'max' => 10,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-table .trad-pricing-table-feature' => 'gap: {{SIZE}}{{UNIT}};',
+				],
+				'default' => [
+					'gap' => 15,
+					'unit' => 'px',
+				],
+				
+			]
+		);
 
 		//----------------typography------------------
 		$this->add_group_control(
@@ -724,7 +793,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				'selector' => '{{WRAPPER}} .trad-pricing-table-feature>div',
 			]
 		);
-		
+		// text color//
 		$this->add_responsive_control(
 			'pricing_features_color',
 			[
@@ -737,55 +806,117 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 			]
 		);
 
-		//-------------features padding----------//
-		$this->add_responsive_control(
-            'pricing_table_features_padding',
-            [
-                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-pricing-table-feature' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
+	    // border
+		$this->add_group_control(Group_Control_Border::get_type(), [
+            'name' => 'item_border_normal',
+            'label' => esc_html__('Border', 'turbo-addons-elementor'),
+            'selector' => '{{WRAPPER}} .trad-pricing-feature-item',
+        ]);
 
-		//----------------divider---------------------
-		$this->add_group_control(
-			Group_Control_Border::get_type(),
+		//icon section
+		$this->add_control(
+			'trad_pricing_list_icon',
 			[
-				'name' => 'features_divider',
-				'label' => esc_html__('Divider', 'turbo-addons-elementor'),
-				'selector' => '{{WRAPPER}} .trad-pricing-table-feature > div',
-				'fields_options' => [
-					'width' => [
-						'default' => [
-							'top' => '0',
-							'right' => '0',
-							'bottom' => '1px', // Only bottom border
-							'left' => '0',
-							'unit' => 'px',
-						],
+				'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+		// icon size
+		$this->add_responsive_control(
+			'feature_icon_size',
+			[
+				'label' => __( 'Icon Size', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem' ],
+				'range' => [
+					'px' => [
+						'min' => 8,
+						'max' => 100,
 					],
-					'color' => [
-						'default' => '#000', // Default border color (change as needed)
+					'%' => [
+						'min' => 0,
+						'max' => 100,
 					],
-					'style' => [
-						'default' => 'solid', // Default border style
+					'em' => [
+						'min' => 0.5,
+						'max' => 10,
 					],
+					'rem' => [
+						'min' => 0.5,
+						'max' => 10,
+					],
+				],
+				'default' => [
+					'size' => 20,
+					'unit' => 'px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-feature-feature-icon svg,
+					 {{WRAPPER}} .trad-pricing-feature-feature-icon i' => 'width: {{SIZE}}{{UNIT}}; height: auto;',
+				],
+			]
+		);
+		// icon color//
+		$this->add_control(
+			'feature_icon_color',
+			[
+				'label'     => __( 'Color', 'turbo-addons-elementor' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'default'   => '#2E3195',
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-feature-feature-icon' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-pricing-feature-feature-icon svg, {{WRAPPER}} .trad-pricing-feature-feature-icon i' => 'fill: {{VALUE}}; color: {{VALUE}};',
 				],
 			]
 		);
 		$this->end_controls_section();
+	
 
-		// ---------------button style---------------/
 
+	// ---------------button style---------------/
 		$this->start_controls_section(
 			'pricing_table_button',
 				[
 					'label' => esc_html__( 'Button', 'turbo-addons-elementor' ),
 					'tab' => Controls_Manager::TAB_STYLE,
 				]
+		);
+		// typography//
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name' => 'pricing_table_btn_typography',
+				'label' => __('Title Typography', 'turbo-addons-elementor'),
+				'selector' => '{{WRAPPER}} .trad-pricing-table-action a',
+			]
+		);
+
+		// button alignment
+		$this->add_responsive_control(
+			'pricing_features_btn_alignment',
+			[
+				'label' => __('Alignment', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::CHOOSE,
+				'options' => [
+					'start' => [
+						'title' => __('Left', 'turbo-addons-elementor'),
+						'icon' => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => __('Center', 'turbo-addons-elementor'),
+						'icon' => 'eicon-text-align-center',
+					],
+					'end' => [
+						'title' => __('Right', 'turbo-addons-elementor'),
+						'icon' => 'eicon-text-align-right',
+					],
+				],
+				'default' => 'center',
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-table .trad-pricing-table-action' => 'justify-content: {{VALUE}};',
+				],
+			]
 		);
 
 		$this->add_responsive_control(
@@ -799,6 +930,18 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
                 ],
             ]
         );
+		// btn border radious//
+		$this->add_responsive_control('pricing_table_btn_border_radious_controls', [
+            'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+            'type' => Controls_Manager::SLIDER,
+            'size_units' => ['px', '%'],
+            'range' => [
+                'px' => ['min' => 0, 'max' => 50],
+                '%' => ['min' => 0, 'max' => 50],
+            ],
+            'default' => ['unit' => 'px', 'size' => 8],
+            'selectors' => ['{{WRAPPER}} .trad-pricing-table-action a' => 'border-radius: {{SIZE}}{{UNIT}};'],
+        ]);
 
 		$this->start_controls_tabs(
 			'pricing_btn_wraper_style_tabs'
@@ -821,6 +964,25 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				],
 			]
 		);
+		//text color//
+		$this->add_responsive_control(
+			'pricing_table_botton_color',
+			[
+				'label' => __('Color', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::COLOR,
+				'default' => '#fff',
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-table-action a' => 'color: {{VALUE}};',
+				],
+			]
+		);
+		//border
+		$this->add_group_control(Group_Control_Border::get_type(), [
+            'name' => 'container_btn_border_normal',
+            'label' => esc_html__('Border', 'turbo-addons-elementor'),
+            'selector' => '{{WRAPPER}} .trad-pricing-table-action a',
+        ]);
+
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -840,8 +1002,25 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				],
 			]
 		);
+		//text color//
+		$this->add_responsive_control(
+			'pricing_table_botton_color_hover',
+			[
+				'label' => __('Color', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::COLOR,
+				'default' => '#fff',
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-table-action a:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+		// border
+		$this->add_group_control(Group_Control_Border::get_type(), [
+            'name' => 'container_btn_border_normal_hover',
+            'label' => esc_html__('Border', 'turbo-addons-elementor'),
+            'selector' => '{{WRAPPER}} .trad-pricing-table-action a:hover',
+        ]);
 		$this->end_controls_tab();
-
 		$this->end_controls_tabs();
 		$this->end_controls_section();
 	}
@@ -869,9 +1048,20 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				<div class="trad-price-duration">/ <?php echo esc_html( $settings['pricing_duration'] ); ?></div>
 			</div>
 
+			<!-- Feature list/// -->
 			<div class="trad-pricing-table-feature">
 				<?php foreach ( $settings['list'] as $item ) : ?>
-					<div> <?php echo esc_html( sanitize_text_field( $item['feature_text'] ) ); ?> </div>
+					<?php if ( empty( $item['feature_text'] ) ) continue; ?>
+					<div class="trad-pricing-feature-item">
+						<?php if ( isset( $item['feature_icon'] ) && ! empty( $item['feature_icon']['value'] ) ) : ?>
+							<i class="trad-pricing-feature-feature-icon elementor-icon">
+								<?php Icons_Manager::render_icon( $item['feature_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+							</i>
+						<?php endif; ?>
+						<span class="feature-text">
+							<?php echo esc_html( sanitize_text_field( $item['feature_text'] ) ); ?>
+						</span>
+					</div>
 				<?php endforeach; ?>
 			</div>
 
