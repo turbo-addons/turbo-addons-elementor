@@ -104,192 +104,44 @@ class Trad_Audio_Player extends Widget_Base {
             ]
         );
 
-            $this->add_control(
-                'trad_audio_player_feature_title',
-                [
-                    'label' => __( 'Title Track', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::TEXT,
-                    'label_block'=> true,
-                    'placeholder' => __( 'Enter Title Track', 'turbo-addons-elementor' ),
-                ]
-            );
-
-            $this->add_control(
-                'trad_audio_player_feature_description',
-                [
-                    'label' => __( 'Description', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::TEXTAREA,
-                    'placeholder' => __( 'Audio Description', 'turbo-addons-elementor' ),
-                ]
-            );
-            
-			$this->add_control(
-				'audio_player_image_positionp',
-				[
-					'label' => esc_html__('Image Position On', 'turbo-addons-elementor') . ' <i class="eicon-pro-icon"></i>',
-					'type' => Controls_Manager::CHOOSE,
-					'default' => 'column',
-					'options' => [
-						'column' => [
-                            'title' => __('Top', 'turbo-addons-elementor'),
-                            'icon' => 'eicon-v-align-top',
-                        ],
-                        'row' => [
-                            'title' => __('Left', 'turbo-addons-elementor'),
-                            'icon' => 'eicon-h-align-left',
-                        ],
-
-                        'row-reverse' => [
-                            'title' => __('Right', 'turbo-addons-elementor'),
-                            'icon' => 'eicon-h-align-right',
-                        ],
-						'column-reverse' => [
-                            'title' => __('Right', 'turbo-addons-elementor'),
-                            'icon' => 'eicon-v-align-bottom',
-                        ],
-                    ],
-					'toggle' => false,
-					'selectors' => [
-                        '{{WRAPPER}} .trad-audio-player-info' => 'flex-direction: column;',
-                    ],
-
-					'conditions' => [
-                        'relation' => 'or',
-                        'terms' => [
-                            [
-                            'terms' => [
-                                    ['name' => 'trad_audio_player_feature_image[url]', 'operator' => '!==', 'value' => ''],
-									['name' => 'trad_audio_player_feature_title', 'operator' => '!==', 'value' => ''],
-                                ]
-                            ],
-                            [
-                            'terms' => [
-								['name' => 'trad_audio_player_feature_image[url]', 'operator' => '!==', 'value' => ''],
-								['name' => 'trad_audio_player_feature_description', 'operator' => '!==', 'value' => '']
-                                ]
-                            ],
-                        ]  
-					]  
-				]
-			);
-			$this->add_responsive_control(
-				'audio_player_image_position_gap',
-				[
-					'label' => esc_html__('Inner Space', 'turbo-addons-elementor'),
-					'type' => Controls_Manager::SLIDER,
-					'size_units' => ['px', 'em', 'rem'],
-					'range' => [
-						'px' => [
-							'min' => 1,
-							'max' => 100,
-						],
-					],
-					'default' => [
-						'size' => '20',
-						'unit' => 'px',
-					],
-					'selectors'  => [
-						'{{WRAPPER}} .trad-audio-player-info'	=> 'gap: {{SIZE}}{{UNIT}}'
-					],
-					'conditions' => [
-                        'relation' => 'or',
-                        'terms' => [
-                            [
-                            'terms' => [
-                                    ['name' => 'trad_audio_player_feature_image[url]', 'operator' => '!==', 'value' => ''],
-									['name' => 'trad_audio_player_feature_title', 'operator' => '!==', 'value' => ''],
-                                ]
-                            ],
-                            [
-                            'terms' => [
-								['name' => 'trad_audio_player_feature_image[url]', 'operator' => '!==', 'value' => ''],
-								['name' => 'trad_audio_player_feature_description', 'operator' => '!==', 'value' => '']
-                                ]
-                            ],
-                        ]  
-					]  
-				]
-			);
-
-
-			$this->add_control(
-				'audio_player_positionp',
-				[
-					'label' => esc_html__('Player Position On', 'turbo-addons-elementor') . ' <i class="eicon-pro-icon"></i>',
-					'type' => Controls_Manager::CHOOSE,
-					'default' => 'column',
-					'options' => [
-						'column-reverse' => [
-                            'title' => __('Top', 'turbo-addons-elementor'),
-                            'icon' => 'eicon-v-align-top',
-                        ],
-                        'row-reverse' => [
-                            'title' => __('Left', 'turbo-addons-elementor'),
-                            'icon' => 'eicon-h-align-left',
-                        ],
-
-                        'row' => [
-                            'title' => __('Right', 'turbo-addons-elementor'),
-                            'icon' => 'eicon-h-align-right',
-                        ],
-						'column' => [
-                            'title' => __('Bottom', 'turbo-addons-elementor'),
-                            'icon' => 'eicon-v-align-bottom',
-                        ],
-                    ],
-					'toggle' => false,
-					'selectors' => [
-                        '{{WRAPPER}} .trad-audio-player-wrapper' => 'flex-direction: column;',
-                    ],
-					'conditions' => [
-                        'relation' => 'or',
-                        'terms' => [
-                            ['name' => 'trad_audio_player_feature_image[url]', 'operator' => '!=', 'value' => ''],
-                            ['name' => 'trad_audio_player_feature_title', 'operator' => '!==', 'value' => ''],
-                            ['name' => 'trad_audio_player_feature_description', 'operator' => '!==', 'value' => ''],
-                        ]
-                    ],
-				]
-			);
-			$this->add_responsive_control(
-				'audio_player_gap',
-				[
-					'label' => esc_html__('Inner Space', 'turbo-addons-elementor'),
-					'type' => Controls_Manager::SLIDER,
-					'size_units' => ['px', 'em', 'rem'],
-					'range' => [
-						'px' => [
-							'min' => 1,
-							'max' => 100,
-						],
-					],
-					'default' => [
-						'size' => '30',
-						'unit' => 'px',
-					],
-					'selectors'  => [
-						'{{WRAPPER}} .trad-audio-player-wrapper'	=> 'gap: {{SIZE}}{{UNIT}}'
-					],
-					'conditions' => [
-                        'relation' => 'or',
-                        'terms' => [
-                            ['name' => 'trad_audio_player_feature_image[url]', 'operator' => '!=', 'value' => ''],
-                            ['name' => 'trad_audio_player_feature_title', 'operator' => '!==', 'value' => ''],
-                            ['name' => 'trad_audio_player_feature_description', 'operator' => '!==', 'value' => ''],
-                        ]
-                    ],
-				]
-			);
-        $this->end_controls_section();
-        // additional settings
-        $this->start_controls_section(
-            'audio_additional_settings',
+        $this->add_control(
+            'trad_audio_player_feature_title',
             [
-                'label' => __( 'Settings', 'turbo-addons-elementor' ),
+                'label' => __( 'Title Track', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXT,
+                'label_block'=> true,
+                'placeholder' => __( 'Enter Title Track', 'turbo-addons-elementor' ),
             ]
         );
+
+        $this->add_control(
+            'trad_audio_player_feature_description',
+            [
+                'label' => __( 'Description', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXTAREA,
+                'placeholder' => __( 'Audio Description', 'turbo-addons-elementor' ),
+            ]
+        );
+            
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'trad_audio_additional_settings',
+            [
+                'label' => __( 'Audio Settings', 'turbo-addons-elementor' ),
+            ]
+        );
+		$this->start_controls_tabs( 'trad_audio_additional_settings_style_tab' );
+
+		$this->start_controls_tab(
+		'trad_audio_additional_settings_style_tab_for_player',
+			[
+				'label' => esc_html__( 'Playback Controls', 'turbo-addons-elementor-pro' ),
+			]
+		);
+
 		$this->add_control(
-			'audio_player_autoplay',
+			'trad_audio_player_autoplay',
 			[
 				'label' => esc_html__('Autoplay', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SWITCHER,
@@ -301,7 +153,7 @@ class Trad_Audio_Player extends Widget_Base {
 		);
 
 		$this->add_control(
-			'audio_player_loop',
+			'trad_audio_player_loop',
 			[
 				'label' => esc_html__('Loop', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SWITCHER,
@@ -313,7 +165,7 @@ class Trad_Audio_Player extends Widget_Base {
 		);
 
 		$this->add_control(
-			'audio_player_muted',
+			'trad_audio_player_muted',
 			[
 				'label' => esc_html__('Muted', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SWITCHER,
@@ -323,9 +175,17 @@ class Trad_Audio_Player extends Widget_Base {
 				'return_value' => 'yes',
 			]
 		);
-		// controll options
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+		'trad_audio_additional_settings_style_tab_for_progress',
+			[
+				'label' => esc_html__( 'Visible Controls', 'turbo-addons-elementor-pro' ),
+			]
+		);
+
 		$this->add_control(
-			'audio_player_playpause',
+			'trad_audio_player_playpause',
 			[
 				'label' => esc_html__('Play/Pause', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SWITCHER,
@@ -335,16 +195,10 @@ class Trad_Audio_Player extends Widget_Base {
 				'return_value' => 'yes',
 			]
 		);
+
+
 		$this->add_control(
-			'audio_player_display_optin_heading',
-			[
-				'label' => __( 'Display Options', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-		$this->add_control(
-			'audio_player_progress',
+			'trad_audio_player_progress',
 			[
 				'label' => esc_html__('Progress Bar', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SWITCHER,
@@ -356,7 +210,7 @@ class Trad_Audio_Player extends Widget_Base {
 		);
 
 		$this->add_control(
-			'audio_player_current',
+			'trad_audio_player_current',
 			[
 				'label' => esc_html__('Current Time', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SWITCHER,
@@ -368,7 +222,7 @@ class Trad_Audio_Player extends Widget_Base {
 		);
 
 		$this->add_control(
-			'audio_player_duration',
+			'trad_audio_player_duration',
 			[
 				'label' => esc_html__('Total Duration', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SWITCHER,
@@ -380,7 +234,7 @@ class Trad_Audio_Player extends Widget_Base {
 		);
 
 		$this->add_control(
-			'audio_player_volume',
+			'trad_audio_player_volume',
 			[
 				'label' => esc_html__('Volume Bar', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SWITCHER,
@@ -391,24 +245,25 @@ class Trad_Audio_Player extends Widget_Base {
 		);
 
 		$this->add_control(
-			'audio_player_hide_volume_touch_devices',
+			'trad_audio_player_volume_hide_in_touch_device',
 			[
-				'label' => esc_html__('Hide Volume On Touch Devices', 'turbo-addons-elementor'),
+				'label' => esc_html__('Hide Volume', 'turbo-addons-elementor'),
+				'description' => esc_html('This hide control only works on mobile devices.', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 				'label_on' => esc_html__('Yes', 'turbo-addons-elementor'),
 				'label_off' => esc_html__('No', 'turbo-addons-elementor'),
 				'return_value' => 'yes',
 				'condition' => [
-					'audio_player_volume' => ['yes']
+					'trad_audio_player_volume' => ['yes']
 				],
 			]
 		);
 
 		$this->add_control(
-			'audio_player_volume_slider_layout',
+			'trad_audio_player_volume_layout',
 			[
-				'label' => esc_html__('Volume Slider Layout', 'turbo-addons-elementor'),
+				'label' => esc_html__('Volume Layout', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SELECT,
 				'default' => 'horizontal',
 				'options' => [
@@ -416,16 +271,16 @@ class Trad_Audio_Player extends Widget_Base {
 					'vertical' => esc_html__('Vertical', 'turbo-addons-elementor') . ' <i class="eicon-pro-icon"></i>',
 				],
 				'condition' => [
-					'audio_player_volume' => ['yes']
+					'trad_audio_player_volume' => ['yes']
 				],
 			]
 		);
 
 		$this->add_control(
-			'audio_player_start_volume',
+			'trad_audio_player_start_volume',
 			[
 				'label' => esc_html__('Start Volume', 'turbo-addons-elementor'),
-				'description' => esc_html__('Initial volume when the player starts.', 'turbo-addons-elementor'),
+				'description' => esc_html('Minimum .1 to Maximum 1', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SLIDER,
 				'size_units' => ['px'],
 				'range'      => [
@@ -443,24 +298,26 @@ class Trad_Audio_Player extends Widget_Base {
 		);
 
 		$this->add_control(
-			'audio_restrict_time',
+			'trad_audio_player_start_time',
 			[
-				'label' => esc_html__('Start Time (seconds)', 'turbo-addons-elementor'),
-				'description' => esc_html__('Specify the starting time for the audio playback.', 'turbo-addons-elementor'),
+				'label' => esc_html__('Start Time', 'turbo-addons-elementor'),
+				'description' => esc_html__('Set the time (in seconds) from where the audio should start playing.', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::NUMBER,
 			]
 		);
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
 		$this->end_controls_section();
 
 		$this->start_controls_section(
-			'playericon_settings',
+			'trad_audio_player_icon_settings',
 			[
 				'label' => __( 'Icons', 'turbo-addons-elementor' ),
 			]
 		);
 
 		$this->add_control(
-			'audio_player_play_iconp',
+			'trad_audio_player_play_icon',
 			[
 				'label' => esc_html__('Play Icon', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::ICONS,
@@ -468,14 +325,14 @@ class Trad_Audio_Player extends Widget_Base {
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
                 'default' => [
-                    'value' => 'icon icon-play', // ✅ your icon font class
-                    'library' => 'fa-solid',     // or 'custom', 'eicon', etc., based on your icon set
+                    'value' => 'icon icon-play', 
+                    'library' => 'fa-solid',  
                 ],
 			]
 		);
 
 		$this->add_control(
-			'audio_player_pause_iconp',
+			'trad_audio_player_pause_icon',
 			[
 				'label' => esc_html__('Pause Icon', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::ICONS,
@@ -483,14 +340,14 @@ class Trad_Audio_Player extends Widget_Base {
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
                 'default' => [
-                    'value' => 'icon icon-pause', // ✅ Set your default pause icon class
-                    'library' => 'custom',        // ✅ Use 'custom' if not using Elementor/FA icon set
+                    'value' => 'icon icon-pause', 
+                    'library' => 'custom',  
                 ],
 			]
 		);
 
 		$this->add_control(
-			'audio_player_replay_iconp',
+			'trad_audio_player_replay_icon',
 			[
 				'label' => esc_html__('Replay Icon', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::ICONS,
@@ -498,14 +355,14 @@ class Trad_Audio_Player extends Widget_Base {
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
                 'default' => [
-                    'value' => 'icon icon-reply', // ✅ Replace with your actual replay icon class
-                    'library' => 'custom',        // ✅ Set based on your icon system
+                    'value' => 'icon icon-reply', 
+                    'library' => 'custom',    
                 ],
 			]
 		);
 
 		$this->add_control(
-			'audio_player_volume_unmute_iconp',
+			'trad_audio_player_unmute_icon',
 			[
 				'label' => esc_html__('Unmute Icon', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::ICONS,
@@ -513,14 +370,14 @@ class Trad_Audio_Player extends Widget_Base {
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
                 'default' => [
-                    'value' => 'icon icon-volume-high', // ✅ Your default unmute icon class
-                    'library' => 'custom',              // ✅ Use 'custom' if you're not using FA/Elementor
+                    'value' => 'icon icon-volume-high', 
+                    'library' => 'custom', 
                 ],
 			]
 		);
 
 		$this->add_control(
-			'audio_player_volume_mute_iconp',
+			'trad_audio_player_mute_icon',
 			[
 				'label' => esc_html__('Mute Icon', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::ICONS,
@@ -528,110 +385,115 @@ class Trad_Audio_Player extends Widget_Base {
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
                 'default' => [
-                    'value' => 'icon icon-volume', // ✅ Your default mute icon class
-                    'library' => 'custom',         // ✅ 'custom' for non-Elementor libraries
+                    'value' => 'icon icon-volume', 
+                    'library' => 'custom',  
                 ],
 			]
 		);
 
         $this->end_controls_section();
 
-        // Style tab section
+        //Style Section
         $this->start_controls_section(
-            'audio_player_style_section',
+            'trad_audio_player_style_section',
             [
-                'label' => __( 'Audio Box', 'turbo-addons-elementor' ),
+                'label' => __( 'Box', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
-            $this->add_responsive_control(
-                'audio_player_section_align',
-                [
-                    'label' => __( 'Alignment', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::CHOOSE,
-                    'options' => [
-                        'start' => [
-                            'title' => __( 'Left', 'turbo-addons-elementor' ),
-                            'icon' => 'eicon-text-align-left',
-                        ],
-                        'center' => [
-                            'title' => __( 'Center', 'turbo-addons-elementor' ),
-                            'icon' => 'eicon-text-align-center',
-                        ],
-                        'end' => [
-                            'title' => __( 'Right', 'turbo-addons-elementor' ),
-                            'icon' => 'eicon-text-align-right',
-                        ],
-                    ],
-					'default' => 'center',
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-audio-player-wrapper,{{WRAPPER}} .trad-audio-player-info' => 'align-items: {{VALUE}};',
-                    ],
-                ]
-            );
-            $this->add_responsive_control(
-                'audio_player_section_margin',
-                [
-                    'label' => __( 'Margin', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::DIMENSIONS,
-                    'size_units' => [ 'px', '%', 'em' ],
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-audio-player-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    ],
-                ]
-            );
+		$this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'trad_audio_player_box_background',
+                'label' => __( 'Background', 'turbo-addons-elementor' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad-audio-player-wrapper',
+            ]
+        );
 
-            $this->add_responsive_control(
-                'audio_player_section_padding',
-                [
-                    'label' => __( 'Padding', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::DIMENSIONS,
-                    'size_units' => [ 'px', '%', 'em' ],
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-audio-player-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+        $this->add_responsive_control(
+            'trad_audio_player_alignment_style',
+            [
+                'label' => __( 'Alignment', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'start' => [
+                        'title' => __( 'Left', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-left',
                     ],
-                ]
-            );
-            $this->add_group_control(
-                Group_Control_Background::get_type(),
-                [
-                    'name' => 'audio_player_section_background',
-                    'label' => __( 'Background', 'turbo-addons-elementor' ),
-                    'types' => [ 'classic', 'gradient' ],
-                    'selector' => '{{WRAPPER}} .trad-audio-player-wrapper',
-                    'separator' =>'after',
-                ]
-            );
+                    'center' => [
+                        'title' => __( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'end' => [
+                        'title' => __( 'Right', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+				'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-audio-player-wrapper,{{WRAPPER}} .trad-audio-player-info' => 'align-items: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_audio_player_section_margin',
+            [
+                'label' => __( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-audio-player-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_audio_player_section_padding',
+            [
+                'label' => __( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-audio-player-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
     
-            $this->add_group_control(
-                Group_Control_Border::get_type(),
-                [
-                    'name' => 'audio_player_section_border',
-                    'label' => esc_html__('Border', 'turbo-addons-elementor'),
-                    'selector' => '{{WRAPPER}} .trad-audio-player-wrapper',
-                ]
-            );
-            $this->add_responsive_control(
-                'audio_player_section_border_radius',
-                [
-                    'label' => __( 'Border Radius', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::DIMENSIONS,
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-audio-player-wrapper' => 'border-radius: {{TOP}}px {{RIGHT}}px {{BOTTOM}}px {{LEFT}}px;',
-                    ],
-                ]
-            );
-			$this->add_group_control(
-                Group_Control_Box_Shadow::get_type(),
-                [
-                    'name' => 'audio_player_section_box_shadow',
-                    'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
-                    'selector' => '{{WRAPPER}} .trad-audio-player-wrapper',
-                ]
-            );
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'trad_audio_player_section_border',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-audio-player-wrapper',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_audio_player_section_border_radius',
+            [
+                'label' => __( 'Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-audio-player-wrapper' => 'border-radius: {{TOP}}px {{RIGHT}}px {{BOTTOM}}px {{LEFT}}px;',
+                ],
+            ]
+        );
+
+		$this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'trad_audio_player_section_box_shadow',
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-audio-player-wrapper',
+            ]
+        );
+
         $this->end_controls_section();
-        // Style tab section
+
         $this->start_controls_section(
             'audio_player_box_section',
             [
@@ -1024,7 +886,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'label' => esc_html__('Play/Pause Button', 'turbo-addons-elementor'),
 				'tab' => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'audio_player_playpause' => ['yes']
+					'trad_audio_player_playpause' => ['yes']
 				],
 			]
 		);
@@ -1178,7 +1040,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'label' => esc_html__('Progress Bar', 'turbo-addons-elementor'),
 				'tab' => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'audio_player_progress' => ['yes']
+					'trad_audio_player_progress' => ['yes']
 				],
 			]
 		);
@@ -1308,12 +1170,12 @@ class Trad_Audio_Player extends Widget_Base {
 					'relation' => 'or',
 					'terms' => [
 						[
-							'name' => 'audio_player_current',
+							'name' => 'trad_audio_player_current',
 							'operator' => '==',
 							'value' => 'yes'
 						],
 						[
-							'name' => 'audio_player_duration',
+							'name' => 'trad_audio_player_duration',
 							'operator' => '==',
 							'value' => 'yes'
 						]
@@ -1337,7 +1199,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'label' => esc_html__('Current Time', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::HEADING,
 				'condition' => [
-					'audio_player_current' => ['yes']
+					'trad_audio_player_current' => ['yes']
 				],
 				'separator' => 'before',
 			]
@@ -1352,7 +1214,7 @@ class Trad_Audio_Player extends Widget_Base {
 					'{{WRAPPER}} .trad-audio-player .mejs-time.mejs-currenttime-container' => 'color: {{VALUE}}',
 				],
 				'condition' => [
-					'audio_player_current' => ['yes']
+					'trad_audio_player_current' => ['yes']
 				],
 			]
 		);
@@ -1367,7 +1229,7 @@ class Trad_Audio_Player extends Widget_Base {
 					'{{WRAPPER}} .trad-audio-player .mejs-time .mejs-currenttime' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'condition' => [
-					'audio_player_current' => ['yes']
+					'trad_audio_player_current' => ['yes']
 				],
 			]
 		);
@@ -1379,7 +1241,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'type' => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-					'audio_player_duration' => ['yes']
+					'trad_audio_player_duration' => ['yes']
 				],
 			]
 		);
@@ -1393,7 +1255,7 @@ class Trad_Audio_Player extends Widget_Base {
 					'{{WRAPPER}} .trad-audio-player .mejs-time.mejs-duration-container' => 'color: {{VALUE}}',
 				],
 				'condition' => [
-					'audio_player_duration' => ['yes']
+					'trad_audio_player_duration' => ['yes']
 				],
 			]
 		);
@@ -1408,7 +1270,7 @@ class Trad_Audio_Player extends Widget_Base {
 					'{{WRAPPER}} .trad-audio-player .mejs-time .mejs-duration' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'condition' => [
-					'audio_player_duration' => ['yes']
+					'trad_audio_player_duration' => ['yes']
 				],
 			]
 		);
@@ -1422,7 +1284,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'label' => esc_html__('Volume', 'turbo-addons-elementor'),
 				'tab' => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'audio_player_volume' => ['yes']
+					'trad_audio_player_volume' => ['yes']
 				],
 			]
 		);
@@ -1604,7 +1466,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'type' => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-					'audio_player_volume_slider_layout' => ['vertical']
+					'trad_audio_player_volume_layout' => ['vertical']
 				],
 			]
 		);
@@ -1615,7 +1477,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::COLOR,
 				'condition' => [
-					'audio_player_volume_slider_layout' => ['vertical']
+					'trad_audio_player_volume_layout' => ['vertical']
 				],
 				'selectors' => [
 					'{{WRAPPER}} .trad-audio-player .mejs-volume-slider' => 'background: {{VALUE}}',
@@ -1649,7 +1511,7 @@ class Trad_Audio_Player extends Widget_Base {
 					'{{WRAPPER}} .trad-audio-player :is(.mejs-horizontal-volume-total, .mejs-volume-total)'	=> 'width: {{SIZE}}{{UNIT}};'
 				],
 				'condition' => [
-					'audio_player_volume_slider_layout' => ['horizontal']
+					'trad_audio_player_volume_layout' => ['horizontal']
 				],
 			]
 		);
@@ -1670,7 +1532,7 @@ class Trad_Audio_Player extends Widget_Base {
 					'{{WRAPPER}} .trad-audio-player .mejs-horizontal-volume-total'	=> 'height: {{SIZE}}{{UNIT}};'
 				],
 				'condition' => [
-					'audio_player_volume_slider_layout' => ['horizontal']
+					'trad_audio_player_volume_layout' => ['horizontal']
 				],
 			]
 		);
@@ -1693,7 +1555,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'label' => esc_html__('Border', 'turbo-addons-elementor'),
 				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-horizontal-volume-total',
 				'condition' => [
-					'audio_player_volume_slider_layout' => ['horizontal']
+					'trad_audio_player_volume_layout' => ['horizontal']
 				],
 			]
 		);
@@ -1709,7 +1571,7 @@ class Trad_Audio_Player extends Widget_Base {
 					{{WRAPPER}} .trad-audio-player .mejs-horizontal-volume-total .mejs-horizontal-volume-current' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'condition' => [
-					'audio_player_volume_slider_layout' => ['horizontal']
+					'trad_audio_player_volume_layout' => ['horizontal']
 				],
 			]
 		);
@@ -1723,7 +1585,7 @@ class Trad_Audio_Player extends Widget_Base {
 					'{{WRAPPER}} .trad-audio-player .mejs-horizontal-volume-total' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'condition' => [
-					'audio_player_volume_slider_layout' => ['horizontal'],
+					'trad_audio_player_volume_layout' => ['horizontal'],
 				],
 			]
 		);
@@ -1756,7 +1618,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'type' => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-					'audio_player_volume_slider_layout' => ['vertical']
+					'trad_audio_player_volume_layout' => ['vertical']
 				],
 			]
 		);
@@ -1770,7 +1632,7 @@ class Trad_Audio_Player extends Widget_Base {
 					'{{WRAPPER}} .trad-audio-player .mejs-volume-handle' => 'background: {{VALUE}}',
 				],
 				'condition' => [
-					'audio_player_volume_slider_layout' => ['vertical']
+					'trad_audio_player_volume_layout' => ['vertical']
 				],
 			]
 		);
@@ -1792,29 +1654,29 @@ class Trad_Audio_Player extends Widget_Base {
 
         // Collect audio player features
         $features = [];
-        ($settings['audio_player_playpause'] === 'yes') && $features[] = 'playpause';
-        ($settings['audio_player_current'] === 'yes') && $features[] = 'current';
-        ($settings['audio_player_progress'] === 'yes') && $features[] = 'progress';
-        ($settings['audio_player_duration'] === 'yes') && $features[] = 'duration';
-        ($settings['audio_player_volume'] === 'yes') && $features[] = 'volume';
+        ($settings['trad_audio_player_playpause'] === 'yes') && $features[] = 'playpause';
+        ($settings['trad_audio_player_current'] === 'yes') && $features[] = 'current';
+        ($settings['trad_audio_player_progress'] === 'yes') && $features[] = 'progress';
+        ($settings['trad_audio_player_duration'] === 'yes') && $features[] = 'duration';
+        ($settings['trad_audio_player_volume'] === 'yes') && $features[] = 'volume';
 
         // Get player icons
         $icons = [
-            'play'   => !empty($settings['audio_player_play_iconp']['value']) ? $settings['audio_player_play_iconp']['value'] : '',
-            'pause'  => !empty($settings['audio_player_pause_iconp']['value']) ? $settings['audio_player_pause_iconp']['value'] : '',
-            'replay' => !empty($settings['audio_player_replay_iconp']['value']) ? $settings['audio_player_replay_iconp']['value'] : '',
-            'unmute' => !empty($settings['audio_player_volume_unmute_iconp']['value']) ? $settings['audio_player_volume_unmute_iconp']['value'] : '',
-            'mute'   => !empty($settings['audio_player_volume_mute_iconp']['value']) ? $settings['audio_player_volume_mute_iconp']['value'] : '',
+            'play'   => !empty($settings['trad_audio_player_play_icon']['value']) ? $settings['trad_audio_player_play_icon']['value'] : '',
+            'pause'  => !empty($settings['trad_audio_player_pause_icon']['value']) ? $settings['trad_audio_player_pause_icon']['value'] : '',
+            'replay' => !empty($settings['trad_audio_player_replay_icon']['value']) ? $settings['trad_audio_player_replay_icon']['value'] : '',
+            'unmute' => !empty($settings['trad_audio_player_unmute_icon']['value']) ? $settings['trad_audio_player_unmute_icon']['value'] : '',
+            'mute'   => !empty($settings['trad_audio_player_mute_icon']['value']) ? $settings['trad_audio_player_mute_icon']['value'] : '',
         ];
         $player_icons_json = esc_attr(wp_json_encode($icons));
 
         // Data settings attributes for wrapper div
         $data_settings = [
             'features' => !empty($features) ? $features : ['playpause'],
-            'hideVolumeOnTouchDevices' => ($settings['audio_player_hide_volume_touch_devices'] === 'yes') ? 'true' : 'false',
+            'hideVolumeOnTouchDevices' => ($settings['trad_audio_player_volume_hide_in_touch_device'] === 'yes') ? 'true' : 'false',
             'audioVolume' => 'horizontal',
-            'startVolume' => (!empty($settings['audio_player_start_volume']['size'])) ? floatval($settings['audio_player_start_volume']['size']) : 0.8,
-            'restrictTime' => (!empty($settings['audio_restrict_time'])) ? floatval($settings['audio_restrict_time']) : 0,
+            'startVolume' => (!empty($settings['trad_audio_player_start_volume']['size'])) ? floatval($settings['trad_audio_player_start_volume']['size']) : 0.8,
+            'restrictTime' => (!empty($settings['trad_audio_player_start_time'])) ? floatval($settings['trad_audio_player_start_time']) : 0,
         ];
         $data_attr = esc_attr( wp_json_encode( $data_settings ) );
 
@@ -1827,13 +1689,13 @@ class Trad_Audio_Player extends Widget_Base {
             'poster' => '',
             'hidden' => '',
         ];
-        if ( 'yes' === $settings['audio_player_autoplay'] ) {
+        if ( 'yes' === $settings['trad_audio_player_autoplay'] ) {
             $audio_attrs['autoplay'] = '';
         }
-        if ( 'yes' === $settings['audio_player_loop'] ) {
+        if ( 'yes' === $settings['trad_audio_player_loop'] ) {
             $audio_attrs['loop'] = '';
         }
-        if ( 'yes' === $settings['audio_player_muted'] ) {
+        if ( 'yes' === $settings['trad_audio_player_muted'] ) {
             $audio_attrs['muted'] = '';
         }
 
