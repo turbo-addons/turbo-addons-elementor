@@ -43,6 +43,18 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
+
+        $this->add_control(
+            'show_static_text',
+            [
+                'label' => esc_html__( 'Show Static Text', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'label_on' => esc_html__( 'Show', 'turbo-addons-elementor' ),
+                'label_off' => esc_html__( 'Hide', 'turbo-addons-elementor' ),
+                'return_value' => 'yes',
+                'default' => 'yes',
+            ]
+        );
     
         $this->add_control(
             'static_text',
@@ -51,6 +63,9 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
                 'type' => Controls_Manager::TEXT,
                 'default' => esc_html__( "We have", 'turbo-addons-elementor' ), // Escaped output
                 'placeholder' => esc_html__( 'Enter your static text', 'turbo-addons-elementor' ), // Escaped output
+                'condition' => [
+                    'show_static_text' => 'yes',
+                ],
             ]
         );
     
@@ -123,6 +138,9 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             [
                 'label' => esc_html__( 'Static Text', 'turbo-addons-elementor' ), // Escaped output
                 'type' => Controls_Manager::HEADING,
+                'condition' => [
+                    'show_static_text' => 'yes',
+                ],
             ]
         );
     
@@ -135,6 +153,9 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .trad-text-animation-widget .trad-iam' => 'color: {{VALUE}};',
                 ],
+                'condition' => [
+                    'show_static_text' => 'yes',
+                ],
             ]
         );
     
@@ -143,6 +164,9 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             [
                 'name' => 'static_text_typography',
                 'selector' => '{{WRAPPER}} .trad-text-animation-widget .trad-iam',
+                'condition' => [
+                    'show_static_text' => 'yes',
+                ],
             ]
         );
     
@@ -161,7 +185,7 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
             [
                 'label' => esc_html__( 'Color', 'turbo-addons-elementor' ), // Escaped output
                 'type' => Controls_Manager::COLOR,
-                'default' => '#ff1e00',
+                'default' => '#0066dd',
                 'selectors' => [
                     '{{WRAPPER}} .trad-text-animation-widget .trad-text' => 'color: {{VALUE}};',
                 ],
@@ -204,7 +228,9 @@ class TRAD_Text_Animation_Widget extends Widget_Base {
     $data_strings = esc_attr(json_encode($animated_texts, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT));
     ?>
     <div class="trad-text-animation-widget">
-        <div class="trad-iam"><?php echo esc_html($static_text); ?></div>
+        <?php if ( 'yes' === $settings['show_static_text'] && ! empty( $settings['static_text'] ) ) : ?>
+                <div class="trad-iam"><?php echo esc_html( $settings['static_text'] ); ?></div>
+            <?php endif; ?>
         <div class="trad-text"
             data-strings="<?php echo esc_attr($data_strings); ?>"
             data-type-speed="<?php echo esc_attr($type_speed); ?>"
