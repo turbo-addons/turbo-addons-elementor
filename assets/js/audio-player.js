@@ -42,7 +42,7 @@
                 let playPauseButton = container_elem.find(".mejs-playpause-button button"),
                 volumeButtion = container_elem.find(".mejs-volume-button button");
                 playPauseButton.html(`
-                    <i aria-hidden="true" class="trad-audio-play ${icons.play}"></i>
+                    <i aria-hidden="true" class=" elementor-icon trad-audio-play ${icons.play}"></i>
                     <i aria-hidden="true" class="trad-audio-pause ${icons.pause}"></i>
                     <i aria-hidden="true" class="trad-audio-replay ${icons.replay}"></i>
                 `),
