@@ -80,16 +80,7 @@ class TRAD_ContactInfo extends Widget_Base {
         );
         
         $repeater = new Repeater();
-        // $repeater->add_control(
-        //     'contact_label', [
-        //         'label' => esc_html__( 'Label', 'turbo-addons-elementor' ),
-        //         'type' => Controls_Manager::TEXT,
-        //         'dynamic' => [
-        //             'active' => true,
-        //         ],
-        //         'label_block' => true,
-        //     ]
-        // );
+      
         $repeater->add_control(
             'contact_icon',
             [

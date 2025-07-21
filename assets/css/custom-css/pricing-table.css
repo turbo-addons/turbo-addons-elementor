@@ -4,8 +4,6 @@
     transition: all .3s;
     border: 1px solid #69686859;
 }
-
-
 .trad-pr-table-popular span{
     background-color: royalblue;
     color: #fff;
@@ -34,7 +32,7 @@
 .trad-pricing-table 
 .trad-pricing-table-price {
     background-color: #f9f9f9;
-    padding: 30px;
+    padding: 5px 30px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -57,25 +55,25 @@
 .trad-pricing-table 
 .trad-pricing-table-feature {
     padding: 20px;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
-.trad-pricing-table 
-.trad-pricing-table-feature div {
-    padding: 10px 20px;
-    font-size: 16px;
-    font-weight: 500;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.692);
+
+
+.trad-pricing-feature-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
-.trad-pricing-table 
-.trad-pricing-table-feature div:last-child {
-    border: 0;
-}
+
+
 .trad-pricing-table 
 .trad-pricing-table-action {
     text-align: center;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: start;
 }
 .trad-pricing-table 
 .trad-pricing-table-action a {
@@ -89,4 +87,3 @@
     text-decoration: none;
     border-radius: 4px;
 }
-

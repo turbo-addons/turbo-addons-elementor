@@ -16,6 +16,12 @@
 .trad-text-animation-widget 
 .trad-iam {
     padding-right: 10px;
+    font-size: 36px;
+    font-weight: 600;
+}
+.trad-text-animation-widget .trad-text{
+    font-size: 36px;
+    font-weight: 600;
 }
 
 .typed-cursor{

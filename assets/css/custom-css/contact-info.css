@@ -1,6 +1,6 @@
 .trad-dm-contact-info__title {
     font: 300 33px/40px 'Open Sans', sans-serif;
-    color: #727479;
+    color: #333;
     margin: 0 0 20px;
   }
   
@@ -14,9 +14,8 @@
   
   .trad-dm-contact-info {
     padding: 30px 30px 30px 30px;
-    color: #8391ab;
+    color: #efefef;
     width: 100%;
-    background-color: #14163D;
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
     border-radius: 5px;
