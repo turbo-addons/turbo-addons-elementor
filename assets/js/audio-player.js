@@ -14,7 +14,6 @@
                  hideVolumeOnTouchDevices: true,
                  startVolume: parseFloat( settings['startVolume'] ),
                  audioVolume: settings['audioVolume'],
-                 //loop: false,
                  autoRewind: true,
                  enableAutosize: true,
                  stretching: 'auto',
@@ -55,7 +54,7 @@
        }
  
     }
-    // Run this code under Elementor.
+
     $(window).on('elementor/frontend/init', function () {
         elementorFrontend.hooks.addAction( 'frontend/element_ready/trad-audio-player.default', tradAudioPlayer);
     });      

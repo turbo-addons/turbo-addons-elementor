@@ -45,7 +45,7 @@
   color: #dfdfdf;
   font-size: 18px;
 }
-.trad-pro-player .mejs-controls .mejs-button button {
+/* .trad-pro-player .mejs-controls .mejs-button button {
   background: 0 0;
   position: relative;
   margin: 0;
@@ -83,7 +83,7 @@
 }
 .trad-pro-player .mejs-controls .mejs-button.mejs-unmute i.trad-audio-mute {
   display: block;
-}
+} */
 
 .trad-audio-player-wrapper .mejs-button>button {
   background: transparent;
