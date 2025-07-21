@@ -62,6 +62,7 @@ class Helper {
                 'logo-carousel',
                 'counter',
                 'news-ticker',
+                'audio-player',
             ];
         }
 
@@ -115,6 +116,7 @@ class Helper {
             'logo-carousel'            => 'Logo Carousel',
             'counter'                  => 'Counter',
             'news-ticker'              => 'News Ticker',
+            'audio-player'             => 'Audio Player',
         ];
 
         $widget_categories = [
@@ -169,6 +171,7 @@ class Helper {
                 'flipbook-img',
                 'counter',
                 'news-ticker',
+                'audio-player',
             ],
             'SOCIAL' => [
                 'most-top-bar',

@@ -216,7 +216,7 @@ final class TRAD_Turbo_Addons {
 
 		add_action('elementor/preview/enqueue_styles', [$this, 'trad_editor_preview_widget_styles']);
     }
-    
+
     /**
      * Check if Turbo Addons Elementor Pro is active
      * @return bool
