@@ -1301,124 +1301,11 @@ class Trad_Audio_Player extends Widget_Base {
 		$this->end_controls_tabs();
 		$this->end_controls_section();
 
-		$this->start_controls_section(
-			'trad_audio_player_time_style_section',
-			[
-				'label' => esc_html__('Time', 'turbo-addons-elementor'),
-				'tab' => Controls_Manager::TAB_STYLE,
-				'conditions' => [
-					'relation' => 'or',
-					'terms' => [
-						[
-							'name' => 'trad_audio_player_current',
-							'operator' => '==',
-							'value' => 'yes'
-						],
-						[
-							'name' => 'trad_audio_player_duration',
-							'operator' => '==',
-							'value' => 'yes'
-						]
-					]
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name' => 'trad_audio_player_time_typography',
-				'label' => __( 'Typography', 'turbo-addons-elementor' ),
-				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-time span',
-			]
-		);
-
-		$this->start_controls_tabs( 'trad_audio_player_time_style_section_tab' );
-
-		$this->start_controls_tab(
-		'trad_audio_player_time_style_section_current_time_tab',
-			[
-				'label' => esc_html__( 'Current Time', 'turbo-addons-elementor' ),
-			]
-		);
-
-		$this->add_control(
-			'trad_audio_player_current_time_color',
-			[
-				'label' => esc_html__('Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .trad-audio-player .mejs-time.mejs-currenttime-container' => 'color: {{VALUE}}',
-				],
-				'condition' => [
-					'trad_audio_player_current' => ['yes']
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'trad_audio_player_current_time_margin',
-			[
-				'label' => esc_html__('Margin', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px'],
-				'selectors' => [
-					'{{WRAPPER}} .trad-audio-player .mejs-time .mejs-currenttime' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-				'condition' => [
-					'trad_audio_player_current' => ['yes']
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-		'trad_audio_player_time_style_section_duration_time_tab',
-			[
-				'label' => esc_html__( 'Duration Time', 'turbo-addons-elementor' ),
-			]
-		);
-
-		$this->add_control(
-			'trad_audio_player_duration_time_color',
-			[
-				'label' => esc_html__('Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .trad-audio-player .mejs-time.mejs-duration-container' => 'color: {{VALUE}}',
-				],
-				'condition' => [
-					'trad_audio_player_duration' => ['yes']
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'trad_audio_player_durationtime_margin',
-			[
-				'label' => esc_html__('Margin', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px'],
-				'selectors' => [
-					'{{WRAPPER}} .trad-audio-player .mejs-time .mejs-duration' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-				'condition' => [
-					'trad_audio_player_duration' => ['yes']
-				],
-			]
-		);
-		$this->end_controls_tab();
-		$this->end_controls_tabs();
-		$this->end_controls_section();
-
-
-
-
+	// -------------------------------------------volume sections
 		$this->start_controls_section(
 			'trad_audio_player_volume_style_section',
 			[
-				'label' => esc_html__('Volume', 'turbo-addons-elementor'),
+				'label' => esc_html__('Volume Button', 'turbo-addons-elementor'),
 				'tab' => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'trad_audio_player_volume' => ['yes']
@@ -1427,9 +1314,21 @@ class Trad_Audio_Player extends Widget_Base {
 		);
 
 		$this->add_responsive_control(
+			'trad_audio_player_volume_button_margin',
+			[
+				'label' => esc_html__('Margin', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px'],
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player .mejs-volume-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		// volume button size------------------
+		$this->add_responsive_control(
 			'trad_audio_player_volume_size',
 			[
-				'label' => esc_html__('Size', 'turbo-addons-elementor'),
+				'label' => esc_html__('Button Size', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SLIDER,
 				'size_units' => ['px', 'em', 'rem'],
 				'range' => [
@@ -1444,29 +1343,19 @@ class Trad_Audio_Player extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'trad_audio_player_volume_button_background_color',
+		// Volume Button background-----------------
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
 			[
-				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .trad-audio-player .mejs-volume-button' => 'background: {{VALUE}}',
-				],
+				'name'     => 'trad_audio_player_volume_button_background_color',
+				'label'    => esc_html__('Background', 'turbo-addons-elementor'),
+				'types'    => ['classic', 'gradient'],
+				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-volume-button',
 			]
 		);
 
 
-		$this->add_responsive_control(
-			'trad_audio_player_volume_button_margin',
-			[
-				'label' => esc_html__('Margin', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px'],
-				'selectors' => [
-					'{{WRAPPER}} .trad-audio-player .mejs-volume-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
+		
 
 		$this->add_control(
 			'trad_audio_player_volume_slider_heading',
@@ -1648,7 +1537,119 @@ class Trad_Audio_Player extends Widget_Base {
 				],
 			]
 		);
+		$this->end_controls_section();
 
+		// ----------------------------time typography-------------------------//
+		$this->start_controls_section(
+			'trad_audio_player_time_style_section',
+			[
+				'label' => esc_html__('Time', 'turbo-addons-elementor'),
+				'tab' => Controls_Manager::TAB_STYLE,
+				'conditions' => [
+					'relation' => 'or',
+					'terms' => [
+						[
+							'name' => 'trad_audio_player_current',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'trad_audio_player_duration',
+							'operator' => '==',
+							'value' => 'yes'
+						]
+					]
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name' => 'trad_audio_player_time_typography',
+				'label' => __( 'Typography', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-time span',
+			]
+		);
+		$this->start_controls_tabs( 'trad_audio_player_time_style_section_tab' );
+
+		
+
+		$this->start_controls_tab(
+		'trad_audio_player_time_style_section_current_time_tab',
+			[
+				'label' => esc_html__( 'Current Time', 'turbo-addons-elementor' ),
+			]
+		);
+
+		$this->add_control(
+			'trad_audio_player_current_time_color',
+			[
+				'label' => esc_html__('Color', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player .mejs-time.mejs-currenttime-container' => 'color: {{VALUE}}',
+				],
+				'condition' => [
+					'trad_audio_player_current' => ['yes']
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_audio_player_current_time_margin',
+			[
+				'label' => esc_html__('Margin', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px'],
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player .mejs-time .mejs-currenttime' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'trad_audio_player_current' => ['yes']
+				],
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+		'trad_audio_player_time_style_section_duration_time_tab',
+			[
+				'label' => esc_html__( 'Duration Time', 'turbo-addons-elementor' ),
+			]
+		);
+
+		$this->add_control(
+			'trad_audio_player_duration_time_color',
+			[
+				'label' => esc_html__('Color', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player .mejs-time.mejs-duration-container' => 'color: {{VALUE}}',
+				],
+				'condition' => [
+					'trad_audio_player_duration' => ['yes']
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_audio_player_durationtime_margin',
+			[
+				'label' => esc_html__('Margin', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px'],
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player .mejs-time .mejs-duration' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'trad_audio_player_duration' => ['yes']
+				],
+			]
+		);
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
 		$this->end_controls_section();
  
 

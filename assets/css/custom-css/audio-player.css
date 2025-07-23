@@ -133,7 +133,18 @@ font-weight: 900 !important;
   transition: all .3s !important;
 }
 
+
+/* play/pause button/// */
 .trad-audio-player-wrapper .mejs-playpause-button>button{
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.trad-audio-player-wrapper .mejs-volume-button>button{
   padding: 0 !important;
   margin: 0 !important;
   width: auto !important;
