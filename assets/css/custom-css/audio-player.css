@@ -1,5 +1,11 @@
+.trad-audio-player-wrapper .far, .fas, .fab {
+  font-family: 'Font Awesome 5 Free' !important;
+}
+
 .trad-audio-player.mejs-container {
   background: transparent !important;
+  font-family: "Font Awesome 6 Free" !important;
+font-weight: 900 !important;
 }
 .trad-audio-player-wrapper {
   display: flex;
@@ -83,8 +89,12 @@
 /* 🎯 Replay state (optional support) */
 .trad-audio-player-wrapper .mejs-playpause-button button[aria-label="Replay"] i.trad-audio-replay {
   display: inline-block!important;
-    font-size: 20px;
+  font-size: 20px;
   color: azure;
+  transition: all .3s !important;
+}
+.trad-audio-player-wrapper .mejs-playpause-button button i{
+  transition: all .3s !important;
 }
 
 /* 🔊 Show unmute icon when about to mute */
@@ -98,11 +108,10 @@
 .trad-audio-player-wrapper .mejs-volume-button button[aria-label="Unmute"] i.trad-audio-mute {
   /* display: inline-block!important; */
     font-size: 20px;
-  color: azure;
+    color: azure;
 }
 
 .mejs-inner .mejs-controls{
-  background-color: red !important;
   display: flex !important;
   justify-content: space-between !important;
   /* overflow: hidden; */
@@ -114,4 +123,21 @@
 }
 .mejs-horizontal-volume-total{
   width: 95% !important;
+}
+
+.fa-volume-high::before, .fa-volume-up::before{
+   width: 10px !important;
+}
+
+.trad-audio-player .mejs-playpause-button{
+  transition: all .3s !important;
+}
+
+.trad-audio-player-wrapper .mejs-playpause-button>button{
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  box-shadow: none !important;
+  outline: none !important;
 }

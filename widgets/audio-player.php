@@ -31,7 +31,7 @@ class Trad_Audio_Player extends Widget_Base {
     }
 
     public function get_style_depends(){
-        return ['wp-mediaelement', 'trad-audio-player-style', 'trad-font-awesome'];
+        return ['wp-mediaelement', 'trad-audio-player-style'];
     }
     public function get_script_depends() {
         return ['wp-mediaelement','trad-audio-player-script'];
@@ -332,8 +332,8 @@ class Trad_Audio_Player extends Widget_Base {
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
                	'default' => [
-					'value' => 'fas fa-play', 
-					'library' => 'fa-solid',
+					'value' => 'far fa-play-circle', 
+					'library' => 'custom',
 				],
 			]
 		);
@@ -514,7 +514,6 @@ class Trad_Audio_Player extends Widget_Base {
 			]
 		);
 
-    
         $this->add_group_control(
             Group_Control_Border::get_type(),
             [
@@ -1070,10 +1069,22 @@ class Trad_Audio_Player extends Widget_Base {
 		$this->start_controls_section(
 			'trad_audio_player_play_pause_style_section',
 			[
-				'label' => esc_html__('Play / Pause', 'turbo-addons-elementor'),
+				'label' => esc_html__('Play/Pause Button', 'turbo-addons-elementor'),
 				'tab' => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'trad_audio_player_playpause' => ['yes']
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'trad_audio_player_play_pause_margin',
+			[
+				'label' => esc_html__('Margin', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px'],
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1089,10 +1100,20 @@ class Trad_Audio_Player extends Widget_Base {
 			]
 		);
 
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'trad_audio_player_play_pause_background',
+				'label'    => esc_html__('Background', 'turbo-addons-elementor'),
+				'types'    => ['classic', 'gradient'],
+				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-playpause-button',
+			]
+		);
+
 		$this->add_responsive_control(
 			'trad_audio_player_play_pause_size',
 			[
-				'label' => esc_html__('Size', 'turbo-addons-elementor'),
+				'label' => esc_html__('Button Size', 'turbo-addons-elementor'),
 				'type' => Controls_Manager::SLIDER,
 				'size_units' => ['px', 'em', 'rem'],
 				'range' => [
@@ -1106,17 +1127,8 @@ class Trad_Audio_Player extends Widget_Base {
 				],
 			]
 		);
-
 		
-		$this->add_control(
-			'trad_audio_player_play_pause_play_heading',
-			[
-				'label' => esc_html__('Play Icon', 'turbo-addons-elementor'),
-				'type'  => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
+		// ---------- icon size play || pause|| replay----------------------------------
 		$this->add_responsive_control(
 			'trad_audio_player_play_pause_play_icon_size',
 			[
@@ -1128,9 +1140,14 @@ class Trad_Audio_Player extends Widget_Base {
 				],
 				'selectors' => [
 					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Play"] i.trad-audio-play' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Pause"] i.trad-audio-pause' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Replay"] i.trad-audio-replay' => 'font-size: {{SIZE}}{{UNIT}};',
+
 				],
 			]
 		);
+
+		// -------- icon color for play, pause and replay----------------------------------
 
 		$this->add_control(
 			'trad_audio_player_play_pause_play_icon_color',
@@ -1139,101 +1156,8 @@ class Trad_Audio_Player extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Play"] i.trad-audio-play' => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'trad_audio_player_play_pause_pause_heading',
-			[
-				'label' => esc_html__('Pause Icon', 'turbo-addons-elementor'),
-				'type'  => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_responsive_control(
-			'trad_audio_player_play_pause_pause_icon_size',
-			[
-				'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px', 'em', 'rem'],
-				'range' => [
-					'px' => ['min' => 8, 'max' => 100],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Pause"] i.trad-audio-pause' => 'font-size: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'trad_audio_player_play_pause_pause_icon_color',
-			[
-				'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
 					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Pause"] i.trad-audio-pause' => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'trad_audio_player_play_pause_replay_heading',
-			[
-				'label' => esc_html__('Replay Icon', 'turbo-addons-elementor'),
-				'type'  => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_responsive_control(
-			'trad_audio_player_play_pause_replay_icon_size',
-			[
-				'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px', 'em', 'rem'],
-				'range' => [
-					'px' => ['min' => 8, 'max' => 100],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Replay"] i.trad-audio-replay' => 'font-size: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-
-		$this->add_control(
-			'trad_audio_player_play_pause_replay_icon_color',
-			[
-				'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
 					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Replay"] i.trad-audio-replay' => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'trad_audio_player_play_pause_background_color',
-			[
-				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button' => 'background: {{VALUE}}',
-				],
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_responsive_control(
-			'trad_audio_player_play_pause_margin',
-			[
-				'label' => esc_html__('Margin', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px'],
-				'selectors' => [
-					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1270,6 +1194,7 @@ class Trad_Audio_Player extends Widget_Base {
 
 		$this->end_controls_tab();
 
+		// ---------------------------------hover tabs----play pause--------------------
 		$this->start_controls_tab(
 			'trad_audio_player_play_pause_style_hover',
 			[
@@ -1277,94 +1202,101 @@ class Trad_Audio_Player extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'trad_audio_player_play_pause_play_hover_heading',
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
 			[
-				'label' => esc_html__('Play Icon', 'turbo-addons-elementor'),
-				'type'  => Controls_Manager::HEADING,
-				'separator' => 'after',
-			]
-		);
-		$this->add_control(
-			'trad_audio_player_play_icon_hover_color',
-			[
-				'label' => esc_html__('Hover Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Play"]:hover i.trad-audio-play' => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'trad_audio_player_play_pause_pause_hover_heading',
-			[
-				'label' => esc_html__('Pause Icon', 'turbo-addons-elementor'),
-				'type'  => Controls_Manager::HEADING,
-				'separator' => 'after',
-			]
-		);
-		$this->add_control(
-			'trad_audio_player_pause_icon_hover_color',
-			[
-				'label' => esc_html__('Hover Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Pause"]:hover i.trad-audio-pause' => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'trad_audio_player_play_pause_replay_hover_heading',
-			[
-				'label' => esc_html__('Replay Icon', 'turbo-addons-elementor'),
-				'type'  => Controls_Manager::HEADING,
-				'separator' => 'after',
-			]
-		);
-		$this->add_control(
-			'trad_audio_player_replay_icon_hover_color',
-			[
-				'label' => esc_html__('Hover Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .mejs-playpause-button button[aria-label="Replay"]:hover i.trad-audio-replay' => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-
-		$this->add_control(
-			'trad_audio_player_play_pause_background_hover_color',
-			[
-				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover' => 'background: {{VALUE}}',
-				],
+				'name'     => 'trad_audio_player_play_pause_background_hover',
+				'label'    => esc_html__('Background', 'turbo-addons-elementor'),
+				'types'    => ['classic', 'gradient'],
+				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover',
 				'separator' => 'before',
 			]
 		);
 
-		$this->add_group_control(
-			Group_Control_Box_Shadow::get_type(),
+		$this->add_responsive_control(
+			'trad_audio_player_play_pause_size_hover',
 			[
-				'name' => 'trad_audio_player_play_pause_hover_box_shadow',
-				'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
-				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover',
+				'label' => esc_html__('Button Size', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px', 'em', 'rem'],
+				'range' => [
+					'px' => [
+						'min' => 1,
+						'max' => 500,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover.trad-audio-player .mejs-playpause-button'	=> 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};'
+				],
+			]
+		);
+		
+		// ---------- icon size for play, pause and replay----------------------------------
+		$this->add_responsive_control(
+			'trad_audio_player_play_pause_play_icon_size_hover',
+			[
+				'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px', 'em', 'rem'],
+				'range' => [
+					'px' => ['min' => 8, 'max' => 100],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover.mejs-playpause-button button[aria-label="Play"] i.trad-audio-play' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover.mejs-playpause-button button[aria-label="Pause"] i.trad-audio-pause' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover.mejs-playpause-button button[aria-label="Replay"] i.trad-audio-replay' => 'font-size: {{SIZE}}{{UNIT}};',
+
+				],
 			]
 		);
 
+		// -------- icon color for play, pause and replay----------------------------------
+
+		$this->add_control(
+			'trad_audio_player_play_pause_play_icon_color_hover',
+			[
+				'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover.mejs-playpause-button button[aria-label="Play"] i.trad-audio-play' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover.mejs-playpause-button button[aria-label="Pause"] i.trad-audio-pause' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover.mejs-playpause-button button[aria-label="Replay"] i.trad-audio-replay' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		// border ----------------hover done
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			[
-				'name' => 'trad_audio_player_play_pause_hover_border',
+				'name' => 'trad_audio_player_play_pause_border_hover',
 				'label' => esc_html__('Border', 'turbo-addons-elementor'),
 				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover',
 			]
 		);
 
+		// border radious ----------------hover done
+		$this->add_control(
+			'trad_audio_player_play_pause_border_radius_hover',
+			[
+				'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px'],
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		// box shadow ----------------hover done
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'trad_audio_player_play_pause_box_shadow_hover',
+				'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-playpause-button:hover',
+			]
+		);
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
 		$this->end_controls_section();
@@ -1476,10 +1408,12 @@ class Trad_Audio_Player extends Widget_Base {
 				],
 			]
 		);
-
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
 		$this->end_controls_section();
+
+
+
 
 		$this->start_controls_section(
 			'trad_audio_player_volume_style_section',
