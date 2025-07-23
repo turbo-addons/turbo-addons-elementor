@@ -31,7 +31,7 @@ class Trad_Audio_Player extends Widget_Base {
     }
 
     public function get_style_depends(){
-        return ['wp-mediaelement', 'trad-audio-player-style'];
+        return ['wp-mediaelement', 'trad-audio-player-style', 'trad-font-awesome'];
     }
     public function get_script_depends() {
         return ['wp-mediaelement','trad-audio-player-script'];
@@ -331,10 +331,10 @@ class Trad_Audio_Player extends Widget_Base {
 				'label_block' => false,
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
-                'default' => [
-                    'value' => 'icon icon-play', 
-                    'library' => 'fa-solid',  
-                ],
+               	'default' => [
+					'value' => 'fas fa-play', 
+					'library' => 'fa-solid',
+				],
 			]
 		);
 
@@ -347,7 +347,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
                 'default' => [
-                    'value' => 'icon icon-pause', 
+                    'value' => 'far fa-pause-circle', 
                     'library' => 'custom',  
                 ],
 			]
@@ -362,7 +362,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
                 'default' => [
-                    'value' => 'icon icon-reply', 
+                    'value' => 'fas fa-redo', 
                     'library' => 'custom',    
                 ],
 			]
@@ -377,7 +377,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
                 'default' => [
-                    'value' => 'icon icon-volume-high', 
+                    'value' => 'fas fa-volume-up', 
                     'library' => 'custom', 
                 ],
 			]
@@ -392,7 +392,7 @@ class Trad_Audio_Player extends Widget_Base {
 				'skin' => 'inline',
 				'exclude_inline_options' => ['svg'],
                 'default' => [
-                    'value' => 'icon icon-volume', 
+                    'value' => 'fas fa-volume-mute', 
                     'library' => 'custom',  
                 ],
 			]
