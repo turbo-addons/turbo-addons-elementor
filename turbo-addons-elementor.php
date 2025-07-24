@@ -9,6 +9,8 @@
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
  * Text Domain: turbo-addons-elementor
+ * Elementor tested up to: 3.30.2
+ * Elementor Pro tested up to: 3.30.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
