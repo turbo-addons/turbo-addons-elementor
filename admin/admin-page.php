@@ -41,7 +41,7 @@ function turbo_addons_admin_page() {
                 </div>
                 <div class="turbo-dashboard-banner-branding">
                    <img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/turbo-logo.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">
-                    <a href="https://turbo-addons.com/pricing/" target="blank">
+                    <a href="https://turbo-addons.com/elementor-addons-pricing/" target="blank">
                                 <button class="trad-dashboard-top-banner-button" >Explore</button> 
                     </a>
                 </div>
@@ -141,7 +141,6 @@ function turbo_addons_admin_page() {
 
                     </div>
                 </div>
-
                 <!-- ------------------tab1-----section  4// ---------------------------->
                 <div class="trad-dashboard-sec-four">
                     <div class="trad-dashboard-sec-four-card">
@@ -154,7 +153,6 @@ function turbo_addons_admin_page() {
                             <a href="https://turbo-addons.com/docs/" target="_blank" rel="noopener" >Documentation ⤴</a>
                         </div>
                     </div>
-
                     <div class="trad-dashboard-sec-four-card">
                         <h3 class="trad-dashboard-sub-heading">Explore 85+ Widgets</h3>
                         <p>
@@ -162,10 +160,9 @@ function turbo_addons_admin_page() {
                         </p>  
                         <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/widgets.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
                         <div class="trad-dashboard-center-btn">
-                            <a href="https://turbo-addons.com/widgets/" target="_blank" rel="noopener" >Explore⤴</a>
+                            <a href="https://turbo-addons.com/dynamic-widgets/" target="_blank" rel="noopener" >Explore⤴</a>
                         </div>
                     </div>
-
                     <div class="trad-dashboard-sec-four-card">
                         <h3 class="trad-dashboard-sub-heading">Get Support</h3>
                         <p>
@@ -178,7 +175,6 @@ function turbo_addons_admin_page() {
                     </div>
                 </div>
             </div>
-
             <!-- ======================tab-2===Elements Tab Content
              ================================================================================ -->
             <div id="elements-tab" class="trad-tab-content tab-content trad-dashboard-elements-tab <?php echo $current_tab === 'elements-tab' ? 'active' : ''; ?>" >
