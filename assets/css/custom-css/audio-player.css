@@ -101,7 +101,9 @@ font-weight: 900 !important;
 .trad-audio-player-wrapper .mejs-volume-button button[aria-label="Mute"] i.trad-audio-unmute {
   display: inline-block!important;
     font-size: 20px;
+    transition: all .3s !important;
   color: azure;
+
 }
 
 /* 🔇 Show mute icon when about to unmute */
@@ -109,6 +111,7 @@ font-weight: 900 !important;
   /* display: inline-block!important; */
     font-size: 20px;
     color: azure;
+    transition: all .3s !important;
 }
 
 .mejs-inner .mejs-controls{
@@ -132,6 +135,9 @@ font-weight: 900 !important;
 .trad-audio-player .mejs-playpause-button{
   transition: all .3s !important;
 }
+.trad-audio-player .mejs-volume-button{
+  transition: all .3s !important;
+}
 
 
 /* play/pause button/// */
@@ -152,3 +158,5 @@ font-weight: 900 !important;
   box-shadow: none !important;
   outline: none !important;
 }
+
+/* mejs-button mejs-volume-button mejs-mute */

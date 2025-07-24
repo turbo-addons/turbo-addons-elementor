@@ -1324,6 +1324,28 @@ class Trad_Audio_Player extends Widget_Base {
 				],
 			]
 		);
+
+		$this->start_controls_tabs(
+			'trad_audio_player_volume_style_section_tab'
+		);
+		$this->start_controls_tab(
+			'trad_audio_player_volume_style_section_normal',
+			[
+				'label' => esc_html__('Normal', 'turbo-addons-elementor'),
+			]
+		);
+
+		// Volume Button background-----------------
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'trad_audio_player_volume_button_background_color',
+				'label'    => esc_html__('Background', 'turbo-addons-elementor'),
+				'types'    => ['classic', 'gradient'],
+				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-volume-button',
+			]
+		);
+
 		// volume button size------------------
 		$this->add_responsive_control(
 			'trad_audio_player_volume_size',
@@ -1342,21 +1364,148 @@ class Trad_Audio_Player extends Widget_Base {
 				],
 			]
 		);
+		// volume icon size//
+		$this->add_responsive_control(
+			'trad_audio_player_volume_icon_size',
+			[
+				'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px', 'em', 'rem'],
+				'range' => [
+					'px' => ['min' => 8, 'max' => 100],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player-wrapper .mejs-volume-button button[aria-label="Mute"] i.trad-audio-unmute' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-audio-player-wrapper .mejs-volume-button button[aria-label="Unmute"] i.trad-audio-mute' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
 
+	// icon color---------------
+	$this->add_control(
+		'trad_audio_player_volume_icon_color',
+		[
+			'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
+			'type' => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .trad-audio-player-wrapper .mejs-volume-button button[aria-label="Mute"] i.trad-audio-unmute' => 'color: {{VALUE}};',
+				'{{WRAPPER}} .trad-audio-player-wrapper .mejs-volume-button button[aria-label="Unmute"] i.trad-audio-mute' => 'color: {{VALUE}};',
+				
+			],
+		]
+	);
+
+	// button border---------------------------
+	$this->add_group_control(
+		Group_Control_Border::get_type(),
+		[
+			'name' => 'trad_audio_player_volume_button_border',
+			'label' => esc_html__('Border', 'turbo-addons-elementor'),
+			'selector' => '{{WRAPPER}} .trad-audio-player .mejs-volume-button',
+		]
+	);
+	$this->add_control(
+		'trad_audio_player_volume_button_border-radious',
+		[
+			'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+			'type' => Controls_Manager::DIMENSIONS,
+			'size_units' => ['px'],
+			'selectors' => [
+				'{{WRAPPER}} .trad-audio-player .mejs-volume-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+			],
+		]
+	);
+		$this->end_controls_tab();
+		$this->start_controls_tab(
+			'trad_audio_player_volume_style_section_Hover',
+			[
+				'label' => esc_html__('Hover', 'turbo-addons-elementor'),
+			]
+		);
 		// Volume Button background-----------------
 		$this->add_group_control(
 			\Elementor\Group_Control_Background::get_type(),
 			[
-				'name'     => 'trad_audio_player_volume_button_background_color',
+				'name'     => 'trad_audio_player_volume_button_background_color_hover',
 				'label'    => esc_html__('Background', 'turbo-addons-elementor'),
 				'types'    => ['classic', 'gradient'],
-				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-volume-button',
+				'selector' => '{{WRAPPER}} .trad-audio-player .mejs-volume-button:hover',
 			]
 		);
 
+		// volume button size------------------
+		$this->add_responsive_control(
+			'trad_audio_player_volume_size_hover',
+			[
+				'label' => esc_html__('Button Size', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px', 'em', 'rem'],
+				'range' => [
+					'px' => [
+						'min' => 1,
+						'max' => 500,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-audio-player .mejs-volume-button:hover'	=> 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};'
+				],
+			]
+		);
+		// volume icon size//
+		$this->add_responsive_control(
+			'trad_audio_player_volume_icon_size_hover',
+			[
+				'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px', 'em', 'rem'],
+				'range' => [
+					'px' => ['min' => 8, 'max' => 100],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-audio-player .mejs-volume-button:hover.mejs-volume-button button[aria-label="Mute"] i.trad-audio-unmute' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-audio-player .mejs-volume-button:hover.mejs-volume-button button[aria-label="Unmute"] i.trad-audio-mute' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
 
-		
+		// icon color---------------
+		$this->add_control(
+		'trad_audio_player_volume_icon_color_hover',
+		[
+			'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
+			'type' => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .trad-audio-player .mejs-volume-button:hover.mejs-volume-button button[aria-label="Mute"] i.trad-audio-unmute' => 'color: {{VALUE}};',
+				'{{WRAPPER}} .trad-audio-player .mejs-volume-button:hover.mejs-volume-button button[aria-label="Unmute"] i.trad-audio-mute' => 'color: {{VALUE}};',
+			],
+		]
+		);
 
+		// button border---------------------------
+		$this->add_group_control(
+		Group_Control_Border::get_type(),
+		[
+			'name' => 'trad_audio_player_volume_button_border_hover',
+			'label' => esc_html__('Border', 'turbo-addons-elementor'),
+			'selector' => '{{WRAPPER}} .trad-audio-player .mejs-volume-button:hover',
+		]
+		);
+		$this->add_control(
+		'trad_audio_player_volume_button_border-radious_hover',
+		[
+			'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+			'type' => Controls_Manager::DIMENSIONS,
+			'size_units' => ['px'],
+			'selectors' => [
+				'{{WRAPPER}} .trad-audio-player .mejs-volume-button:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+			],
+		]
+		);
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+
+
+		// -----------------------------volume slider------------------------------//
 		$this->add_control(
 			'trad_audio_player_volume_slider_heading',
 			[
@@ -1651,8 +1800,6 @@ class Trad_Audio_Player extends Widget_Base {
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
 		$this->end_controls_section();
- 
-
     }
 
     protected function render() {
