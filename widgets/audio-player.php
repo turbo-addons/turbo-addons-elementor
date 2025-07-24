@@ -141,7 +141,7 @@ class Trad_Audio_Player extends Widget_Base {
 		$this->start_controls_tab(
 		'trad_audio_additional_settings_style_tab_for_player',
 			[
-				'label' => esc_html__( 'Playback Controls', 'turbo-addons-elementor-pro' ),
+				'label' => esc_html__( 'Playback Controls', 'turbo-addons-elementor' ),
 			]
 		);
 
@@ -185,7 +185,7 @@ class Trad_Audio_Player extends Widget_Base {
 		$this->start_controls_tab(
 		'trad_audio_additional_settings_style_tab_for_progress',
 			[
-				'label' => esc_html__( 'Visible Controls', 'turbo-addons-elementor-pro' ),
+				'label' => esc_html__( 'Visible Controls', 'turbo-addons-elementor' ),
 			]
 		);
 
@@ -559,7 +559,7 @@ class Trad_Audio_Player extends Widget_Base {
 		$this->start_controls_tab(
 		'trad_audio_player_player_style_section_tab_layout',
 			[
-				'label' => esc_html__( 'Layout & Spacing', 'turbo-addons-elementor-pro' ),
+				'label' => esc_html__( 'Layout & Spacing', 'turbo-addons-elementor' ),
 			]
 		);
 		$this->add_responsive_control(
@@ -627,7 +627,7 @@ class Trad_Audio_Player extends Widget_Base {
 			$this->start_controls_tab(
 			'trad_audio_player_player_style_section_tab_style',
 				[
-					'label' => esc_html__( ' Style & Appearance', 'turbo-addons-elementor-pro' ),
+					'label' => esc_html__( ' Style & Appearance', 'turbo-addons-elementor' ),
 				]
 			);
 
@@ -850,7 +850,6 @@ class Trad_Audio_Player extends Widget_Base {
                     'name' => 'trad_audio_player_feature_image_background',
                     'label' => __( 'Background', 'turbo-addons-elementor' ),
                     'types' => [ 'classic', 'gradient' ],
-					'exclude'=> ['image'],
                     'selector' => '{{WRAPPER}} .trad-audio-thumb',
                 ]
             );
@@ -968,7 +967,7 @@ class Trad_Audio_Player extends Widget_Base {
 		$this->start_controls_tab(
 		'trad_audio_player_track_background_style_tab_normal',
 			[
-				'label' => esc_html__( 'Normal', 'turbo-addons-elementor-pro' ),
+				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
 			]
 		);
 
@@ -996,7 +995,7 @@ class Trad_Audio_Player extends Widget_Base {
 		$this->start_controls_tab(
 		'trad_audio_player_track_background_style_tab_hover',
 			[
-				'label' => esc_html__( 'Hover', 'turbo-addons-elementor-pro' ),
+				'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
 			]
 		);
 
@@ -1864,13 +1863,14 @@ class Trad_Audio_Player extends Widget_Base {
             $audio_attr_str .= sprintf( ' %s="%s"', esc_attr( $key ), esc_attr( $val ) );
         }
         ?>
-        <div class="trad-audio-player-wrapper" data-audio-settings="<?php echo $data_attr; ?>" data-player-icons="<?php echo $player_icons_json; ?>" style="display:none">
+        <div class="trad-audio-player-wrapper" data-audio-settings="<?php echo esc_attr( $data_attr ); ?>" data-player-icons="<?php echo esc_attr( $player_icons_json ); ?>" style="display:none">
             <?php if ( ! empty( $settings['trad_audio_player_feature_title'] ) || ! empty( $settings['trad_audio_player_feature_description'] ) || ! empty( $settings['trad_audio_player_feature_image']['url'] ) ) : ?>
                 <div class="trad-audio-player-info">
                     <?php if ( ! empty( $settings['trad_audio_player_feature_image']['url'] ) ) : ?>
                         <div class="trad-audio-thumb">
                             <?php
-                            echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'trad_audio_player_feature_image_size', 'trad_audio_player_feature_image' );
+                            // echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'trad_audio_player_feature_image_size', 'trad_audio_player_feature_image' );
+							echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings,'trad_audio_player_feature_image_size','trad_audio_player_feature_image'));
                             ?>
                         </div>
                     <?php endif; ?>
@@ -1888,7 +1888,7 @@ class Trad_Audio_Player extends Widget_Base {
                 </div>
             <?php endif; ?>
 
-            <audio<?php echo $audio_attr_str; ?>>
+            <audio<?php echo wp_kses( $audio_attr_str, [ 'audio' => [] ] ); ?>>
                 <?php echo esc_html__( 'Your browser does not support the audio tag.', 'turbo-addons-elementor' ); ?>
             </audio>
         </div>

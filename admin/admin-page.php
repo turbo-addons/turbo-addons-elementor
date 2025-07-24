@@ -77,21 +77,21 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.7.8</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.7.9</h3>
                         <hr>
                         <div class="trad-updated-list">
                         <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                         <div class="trad-updated-list-typography">
-                            <h4>Vulnerabilities Fixed</h4>
-                            <p>Security: Patched all widgets to fix potential vulnerabilities and improve overall plugin safety.</p>
+                            <h4>Included Audio Player Widget</h4>
+                            <p>A customizable audio player widget for Elementor free. Supports play/pause/replay, volume control and more customizations options</p>
                         </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Security Enhancements & Bug Fixes</h4>
-                                <p>Resolved known issues and applied critical security patches to ensure safer and smoother performance.</p>
+                                <h4>Enhanced Widget Features</h4>
+                                <p>We’ve improved and expanded key widget features for better design and performance.</p>
                             </div>
                         </div>
                         <hr>

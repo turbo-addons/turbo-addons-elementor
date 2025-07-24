@@ -4,7 +4,7 @@ Tags: elementor addons, turbo addons, header footer builder, woocommerce widgets
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.7.8
+Stable tag: 1.7.9
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -139,6 +139,8 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/news-ticker/"><strong>News Ticker</strong></a> Grab attention with scrolling headlines or breaking news updates—this free Elementor widget is perfect for announcements and blog highlights.</li>
 
+   <li><a target="_blank" href="https://turbo-addons.com/elementor-audio-player/"><strong>Audio Player</strong></a>A customizable audio player widget for Elementor free. Supports play/pause/replay, volume control, start time, and full icon + style controls with more customizations options</li>
+
 </ul>
 
 <h4>39 Pro Features(more are coming): </h4>
@@ -265,6 +267,11 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.7.9
+
+   1. Include Audio Player widgets 
+   2. Update 10+ widgets features including pricing table, header, cards etc
 
 ### Version 1.7.8
 
