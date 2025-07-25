@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// Define the free version's constant
+// Define the free version's constant...
 if ( ! defined( 'TURBO_ADDONS_VERSION' ) ) {
     define( 'TURBO_ADDONS_VERSION', '1.7.8' ); // Update the version as necessary
 }
