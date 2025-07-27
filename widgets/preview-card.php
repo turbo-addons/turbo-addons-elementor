@@ -1490,7 +1490,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				<?php endif; ?>
 
 				<div class="trad-preview-card-excerpt"
-					<?php echo $this->get_render_attribute_string( 'item_description' ); ?>>
+					<?php echo esc_attr( $this->get_render_attribute_string( 'item_description' ) ); ?>
 					<?php
 					$desc = trim( $settings['item_description'] );
 					if ( empty( $desc ) ) {
@@ -1503,8 +1503,8 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 
 			 <?php if ( 'yes' === $settings['show_preview_card_button'] ) : ?>
 				<a href="<?php echo esc_url( $settings['button_link']['url'] ); ?>"
-					<?php echo $button_target; ?>
-					<?php echo $button_nofollow; ?>
+					<?php echo esc_attr( $button_target ); ?>
+					<?php echo esc_attr( $button_nofollow ); ?>
 					class="trad-preview-button-readmore">
 
 					<?php if ( ! empty( $settings['button_icon']['value'] ) && 'left' === $settings['button_icon_position'] ) : ?>

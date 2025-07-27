@@ -790,7 +790,7 @@ class TRAD_Popular_Posts extends Widget_Base {
 					if ( empty( $settings['hide_image'] ) ) {
 						echo '<a href="' . esc_url( get_permalink() ) . '">';
 							if ( $thumbnail ) {
-								echo $thumbnail;
+								echo wp_kses_post( $thumbnail );
 							} else {
 								echo '<img src="' . esc_url( plugins_url( '../assets/images/tard-default-image.png', __FILE__ ) ) . '" class="trad-popular-post-thumb" alt="No image" />';
 							}
