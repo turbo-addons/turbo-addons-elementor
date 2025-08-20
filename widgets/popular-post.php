@@ -776,7 +776,7 @@ class TRAD_Popular_Posts extends Widget_Base {
 			'posts_per_page'      => $post_count,
 			'post_status'         => 'publish',
 			'orderby'             => 'meta_value_num',
-			'meta_key'            => 'trad_post_views_count',
+			'meta_key'            => 'trad_post_views_count', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			'ignore_sticky_posts' => true,
 		];
 		$recent_posts = new WP_Query( $args );
