@@ -77,29 +77,29 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.7.9</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.0</h3>
                         <hr>
                         <div class="trad-updated-list">
                         <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                         <div class="trad-updated-list-typography">
-                            <h4>Included Audio Player Widget</h4>
-                            <p>A customizable audio player widget for Elementor free. Supports play/pause/replay, volume control and more customizations options</p>
+                            <h4>Performance improvements</h4>
+                            <p>We've optimized the performance of various widgets for faster loading times and smoother interactions.</p>
                         </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Enhanced Widget Features</h4>
-                                <p>We’ve improved and expanded key widget features for better design and performance.</p>
+                                <h4>Updated & added features to multiple widgets</h4>
+                                <p>We've introduced new customization options and improved existing features across various widgets.</p>
                             </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Added More New Templates</h4>
-                                <p>A fresh collection of modern and versatile templates to speed up your design workflow.</p>
+                                <h4>Made Audio Player mobile responsive</h4>
+                                <p>We've made the Audio Player widget fully responsive, ensuring a seamless experience on all devices.</p>
                             </div>
                         </div>
                     </div>
