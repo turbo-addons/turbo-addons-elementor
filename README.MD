@@ -17,7 +17,7 @@ Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping
 
 ## TURBO ADDONS ELEMENTOR HAS 85+ ADVANCED FREE AND PRO ELEMENTOR WIDGETS WITH 100+ READY TEMPLATES, SECTIONS, ELEMENTS & BEST WOOCOMMERCE WIDGETS FOR ELEMENTOR.
 
-== Why Choose Turbo Addons for Elementor? ==
+## Why Choose Turbo Addons for Elementor?
 
 Turbo Addons is your all-in-one Elementor toolkit to build stunning, fast, and fully responsive WordPress websites — without coding.
 
@@ -35,7 +35,7 @@ Whether you're a designer, developer, or business owner — Turbo Addons gives y
 
 https://youtu.be/AuFtapU3G2s?feature=shared
 
-## Key Features of Turbo Addons for Elementor
+== Key Features of Turbo Addons for Elementor ==
 
 Turbo Addons includes **85+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
@@ -143,7 +143,7 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
 </ul>
 
-<h4>39 Pro Features(more are coming): </h4>
+== 39 Pro Features(more are coming): ==
 <ul>
   <li><strong>Turbo Testimonial Slider Pro –</strong> Create powerful testimonial sliders with ready-made, fully customizable templates. Ideal for boosting trust and showcasing client feedback in your Elementor site.</li>
 
@@ -225,7 +225,7 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 </ul>
 
 
-## Installation Guide
+== Installation ==
 
 Follow these steps to install Turbo Addons for Elementor on your WordPress website:
 
@@ -241,7 +241,7 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 3. **Activate the Plugin:**
    - Once the installation is complete, click `Activate` to enable the plugin.
 
-## How to Use Turbo Addons for Elementor
+== How to Use Turbo Addons for Elementor ==
 
 1. **Add a Widget:**
    - Open any post or page in the Elementor editor.
@@ -255,7 +255,7 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 3. **Publish or Update:**
    - After making the desired changes, click `Publish` or `Update` to save.
 
-## Frequently Asked Questions (FAQ)
+== Frequently Asked Questions (FAQ) ==
 
 ### Q: Is Elementor Pro required to use Turbo Addons?
 **A:** No, you can use all the Turbo Addons widgets with the free version of Elementor. Some advanced features may work better with Elementor Pro.
@@ -266,13 +266,13 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 ### Q: Can I use Turbo Addons on multiple websites?
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
-## Changelog
+== Changelog ==
 
 ### Version 1.8.0
 
-  1. Made Audio Player mobile responsive
-  2. Updated & added features to multiple widgets
-  3. Performance improvements
+1. Made Audio Player mobile responsive
+2. Updated & added features to multiple widgets
+3. Performance improvements
 
 ### Version 1.7.9
 
