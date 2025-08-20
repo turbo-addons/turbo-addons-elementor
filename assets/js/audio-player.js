@@ -11,7 +11,7 @@
                  shimScriptAccess: "always",
                  alwaysShowControls: true,
                 features: settings['features'],
-                 hideVolumeOnTouchDevices: true,
+                 hideVolumeOnTouchDevices: settings['hideVolumeOnTouchDevices'] === 'true',
                  startVolume: parseFloat( settings['startVolume'] ),
                  audioVolume: settings['audioVolume'],
                  autoRewind: true,
@@ -35,6 +35,15 @@
                      if (mediaElement) {
                         mediaElement.load();
                     }
+
+                    // Initialize volume slider after player is ready
+                    setTimeout(function() {
+                        if (settings['audioVolume'] === 'vertical') {
+                            container_elem.find('.mejs-volume-button').addClass('vertical-volume');
+                        } else {
+                            container_elem.find('.mejs-volume-button').addClass('horizontal-volume');
+                        }
+                    }, 100);
                  }
              });
 
@@ -50,6 +59,22 @@
                     <i aria-hidden="true" class="trad-audio-unmute ${icons.unmute}"></i>
                     <i aria-hidden="true" class="trad-audio-mute ${icons.mute}"></i>
                 `);
+             }
+
+             // Apply volume layout classes
+             if (settings['audioVolume'] === 'vertical') {
+                 container_elem.find('.mejs-volume-button').addClass('vertical-volume');
+             } else {
+                 container_elem.find('.mejs-volume-button').addClass('horizontal-volume');
+             }
+
+             // Handle vertical volume slider functionality
+             if (settings['audioVolume'] === 'vertical') {
+                 container_elem.find('.mejs-volume-button').on('mouseenter', function() {
+                     $(this).find('.mejs-horizontal-volume-slider').show();
+                 }).on('mouseleave', function() {
+                     $(this).find('.mejs-horizontal-volume-slider').hide();
+                 });
              }
        }
  
