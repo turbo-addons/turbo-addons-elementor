@@ -202,7 +202,7 @@ final class TRAD_Turbo_Addons {
         if (is_admin()) {
             include_once ABSPATH . 'wp-admin/includes/plugin.php';
             if(did_action( 'elementor/loaded' )) {
-                // Ensure the plugin.php file is included to use is_plugin_active
+                // Ensure the plugin.php file is included to use is_plugin_active 
                 if ( ! $this->is_turbo_addons_elementor_pro_active() ) {
                     $this->custom_actions();
                     require_once plugin_dir_path(__FILE__) . 'admin/admin-page.php';
