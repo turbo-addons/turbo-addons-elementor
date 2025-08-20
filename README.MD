@@ -4,7 +4,7 @@ Tags: elementor addons, turbo addons, header footer builder, woocommerce widgets
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.7.9
+Stable tag: 1.8.0
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -17,7 +17,7 @@ Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping
 
 ## TURBO ADDONS ELEMENTOR HAS 85+ ADVANCED FREE AND PRO ELEMENTOR WIDGETS WITH 100+ READY TEMPLATES, SECTIONS, ELEMENTS & BEST WOOCOMMERCE WIDGETS FOR ELEMENTOR.
 
-## Why Choose Turbo Addons for Elementor?
+== Why Choose Turbo Addons for Elementor? ==
 
 Turbo Addons is your all-in-one Elementor toolkit to build stunning, fast, and fully responsive WordPress websites — without coding.
 
@@ -267,6 +267,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 ## Changelog
+
+### Version 1.8.0
+
+  1. Made Audio Player mobile responsive
+  2. Updated & added features to multiple widgets
+  3. Performance improvements
 
 ### Version 1.7.9
 
