@@ -363,59 +363,6 @@ class TRAD_image_Icon_Card extends Widget_Base {
         $this->end_controls_tabs(); // End controls tabs section
         $this->end_controls_section();
 
-        //------------------------------Card Footer Style ------------------------------
-        $this->start_controls_section(
-            'trad_image_card_content_style', [
-                'label' => esc_html__( 'Card Footer', 'turbo-addons-elementor' ),
-                'tab' => Controls_Manager::TAB_STYLE,
-            ]
-        );
-        //------card footer margin-
-        $this->add_responsive_control(
-            'content_area_margin',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-image_icon_card_footer' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        //------card footer padding-
-        $this->add_responsive_control(
-            'card_footer_padding',
-            [
-                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'default' => [
-                    'unit' => 'px',
-                    'top' => 20,
-                    'right' => 20,
-                    'bottom' => 20,
-                    'left' => 20,
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-image_icon_card_footer' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-        //------card footer shadow
-        $this->add_group_control(
-            \Elementor\Group_Control_Background::get_type(),
-            [
-                'name' => 'content_area_background',
-                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
-                'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-image_icon_card_footer',
-            ]
-        );
-        $this->end_controls_section(); // end Content section
-
         //-----------------Image icon Card Image Style ------------------------------
 
         $this->start_controls_section(
@@ -761,6 +708,59 @@ class TRAD_image_Icon_Card extends Widget_Base {
         $this->end_controls_tabs(); //  end controls section
         $this->end_controls_section();
 
+         //------------------------------Card Footer Style ------------------------------
+        $this->start_controls_section(
+            'trad_image_card_content_style', [
+                'label' => esc_html__( 'Card Footer', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+        //------card footer margin-
+        $this->add_responsive_control(
+            'content_area_margin',
+            [
+                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image_icon_card_footer' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        //------card footer padding-
+        $this->add_responsive_control(
+            'card_footer_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'default' => [
+                    'unit' => 'px',
+                    'top' => 20,
+                    'right' => 20,
+                    'bottom' => 20,
+                    'left' => 20,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image_icon_card_footer' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        //------card footer shadow
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'content_area_background',
+                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad-image_icon_card_footer',
+            ]
+        );
+        $this->end_controls_section(); // end Content section
+
         //------------------------------------------------- Typography ------------------------------------------
        $this->start_controls_section(
             'trad_image_card_short_text_style', [
@@ -769,33 +769,34 @@ class TRAD_image_Icon_Card extends Widget_Base {
             ]
         );
         //---------------Text alignment-----------
-        $this->add_responsive_control(
-            'icon_image_card_alignment',
-            [
-                'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'left',
-                'toggle' => true,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-image_icon_card_icon-title, .trad-image-icon-card-desc' => 'text-align: {{VALUE}};',
-                ],
-                'separator' => 'after',
-            ]
-        );
+       $this->add_responsive_control(
+    'icon_image_card_alignment',
+    [
+        'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
+        'type' => \Elementor\Controls_Manager::CHOOSE,
+        'options' => [
+            'left' => [
+                'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+                'icon' => 'eicon-text-align-left',
+            ],
+            'center' => [
+                'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                'icon' => 'eicon-text-align-center',
+            ],
+            'right' => [
+                'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+                'icon' => 'eicon-text-align-right',
+            ],
+        ],
+        'default' => 'left',
+        'toggle' => true,
+        'selectors' => [
+            '{{WRAPPER}} .trad-image_icon_card_icon-title, .trad-image-icon-card-desc' => 'text-align: {{VALUE}};',  // Title
+            '{{WRAPPER}} .trad-image-icon-card-desc' => 'text-align: {{VALUE}};',  
+        ],
+        'separator' => 'after',
+    ]
+);
         $this->add_control(
 			'trad_image_card_short_text_title',
 			[
@@ -904,9 +905,9 @@ class TRAD_image_Icon_Card extends Widget_Base {
                 'label' => esc_html__( 'Button', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [ 'show_read_more_button' => 'yes' ],
-                
             ]
         );
+        
          $this->add_responsive_control(
             'read_more_btn_align',
             [
