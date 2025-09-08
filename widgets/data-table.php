@@ -337,12 +337,12 @@ class Trad_Data_Table extends Widget_Base {
 
         $this->end_controls_section();
 
-        // ---------------------------------------- Data Table Wrapper Style ------------------------------
+        // ---------------------------------------- Data Table Table Style ------------------------------
 
         $this->start_controls_section(
             'trad_general_style',
             [
-                'label' => esc_html__( 'Wrapper Style', 'turbo-addons-elementor'),
+                'label' => esc_html__( 'Table Style', 'turbo-addons-elementor'),
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE
             ]
         );
@@ -367,6 +367,56 @@ class Trad_Data_Table extends Widget_Base {
                 ],
             ]
         );
+        // Common border color (sets a CSS variable)
+        $this->add_control(
+            'trad_table_border_color',
+            [
+                'label'   => esc_html__('Border Color', 'turbo-addons-elementor'),
+                'type'    => \Elementor\Controls_Manager::COLOR,
+                'default' => '#000000',
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container' => '--trad-table-bc: {{VALUE}};',
+                ],
+            ]
+        );
+
+        // Row border width (horizontal lines between rows)
+        $this->add_responsive_control(
+            'trad_table_row_border',
+            [
+                'label'      => esc_html__('Row Border Width', 'turbo-addons-elementor'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range'      => [ 'px' => [ 'min' => 0, 'max' => 10 ] ],
+                'selectors'  => [
+                    // add bottom border to every row except the last one
+                    '{{WRAPPER}} .trad_data_table_container table thead tr > th'
+            => 'border-bottom: {{SIZE}}{{UNIT}} solid var(--trad-table-bc);',
+
+        '{{WRAPPER}} .trad_data_table_container table tbody tr:not(:last-child) > th, ' .
+        '{{WRAPPER}} .trad_data_table_container table tbody tr:not(:last-child) > td'
+            => 'border-bottom: {{SIZE}}{{UNIT}} solid var(--trad-table-bc);',
+                ],
+            ]
+        );      
+
+        // Column border width (vertical lines between columns)
+        $this->add_responsive_control(
+            'trad_table_column_border',
+            [
+                'label'      => esc_html__('Column Border Width', 'turbo-addons-elementor'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range'      => [ 'px' => [ 'min' => 0, 'max' => 10 ] ],
+                'selectors'  => [
+                    // add right border to every cell except the last in the row
+                    '{{WRAPPER}} .trad_data_table_container table tr > th:not(:last-child), ' .
+                    '{{WRAPPER}} .trad_data_table_container table tr > td:not(:last-child)'
+                        => 'border-right: {{SIZE}}{{UNIT}} solid var(--trad-table-bc);',
+                ],
+            ]
+        );
+
         $this->add_group_control(
             \Elementor\Group_Control_Border::get_type(),
                 [
@@ -411,14 +461,7 @@ class Trad_Data_Table extends Widget_Base {
                 ],
             ]
         );
-        $this->add_group_control(
-            \Elementor\Group_Control_Box_Shadow::get_type(),
-            [
-                'name' => 'table_shadow',
-                'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad_data_table_container table',
-            ]
-        ); 
+
         $this->add_group_control(
             \Elementor\Group_Control_Background::get_type(),
             [
@@ -431,33 +474,39 @@ class Trad_Data_Table extends Widget_Base {
 
         $this->end_controls_section();
 
-        // ---------------------------------------- Data Table Heading Style ------------------------------
+        // ---------------------------------------- Data Table Header ------------------------------
 
         $this->start_controls_section(
             'trad_table_heading_style',
             [
-                'label' => esc_html__( 'Heading Style', 'turbo-addons-elementor'),
+                'label' => esc_html__( 'Table Header', 'turbo-addons-elementor'),
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE
             ]
         );
 
-        $this->add_responsive_control(
-            'trad_table_section_header_radius',
+       $this->add_responsive_control(
+            'trad_table_header_radius',
             [
-                'label' => esc_html__( 'Header Border Radius', 'turbo-addons-elementor'),
+                'label' => esc_html__('Header Border Radius', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
                 'range' => [
                     'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                    '%' => [
+                        'min' => 0,
                         'max' => 50,
                     ],
                 ],
-
-                'selectors' => [ 
-                    '{{WRAPPER}} .trad_data_table_container table thead tr th:first-child' => 'border-radius: {{SIZE}}px 0px 0px 0px;',
-                    '{{WRAPPER}} .trad_data_table_container table thead tr th:last-child' => 'border-radius: 0px {{SIZE}}px 0px 0px;',
+                'selectors' => [
+                    '{{WRAPPER}} .trad_data_table_container table thead tr th:first-child' => 'border-top-left-radius: {{SIZE}}{{UNIT}}; border-bottom-left-radius: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad_data_table_container table thead tr th:last-child'  => 'border-top-right-radius: {{SIZE}}{{UNIT}}; border-bottom-right-radius: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
+
         $this->add_responsive_control(
             'trad_data_table_each_header_padding',
             [
@@ -583,19 +632,19 @@ class Trad_Data_Table extends Widget_Base {
             [
                 'label' => esc_html__( 'Color', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#fff',
                 'selectors' => [
-                    '{{WRAPPER}} .trad_data_table_container table thead tr th:hover' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad_data_table_container table thead:hover th' => 'color: {{VALUE}};',
                 ],
             ]
         );
+
         $this->add_control(
             'trad_data_table_header_title_hover_cell_bg_color',
             [
                 'label' => esc_html__( 'Cell Background Color', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad_data_table_container table thead tr th:hover' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad_data_table_container table thead:hover' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -684,7 +733,7 @@ class Trad_Data_Table extends Widget_Base {
                 'default' => [
                     'top' => '0',
                     'right' => '0',
-                    'bottom' => '10',
+                    'bottom' => '0',
                     'left' => '0',
                     'unit' => 'px',
                 ],
@@ -844,14 +893,7 @@ class Trad_Data_Table extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad_data_table_content',
             ]
         );
-        $this->add_group_control(
-            \Elementor\Group_Control_Border::get_type(),
-                [
-                    'name' => 'trad_data_table_cell_border',
-                    'label' => esc_html__( 'Border', 'turbo-addons-elementor'),
-                    'selector' => '{{WRAPPER}} .trad_data_table_container table tbody td',
-                ]
-        );
+     
         $this->add_responsive_control(
             'trad_data_table_each_cell_padding',
             [
@@ -863,6 +905,7 @@ class Trad_Data_Table extends Widget_Base {
                  ],
             ]
         );
+
         $this->add_responsive_control(
             'trad_content_icon_position',
             [
@@ -1092,7 +1135,7 @@ class Trad_Data_Table extends Widget_Base {
                 'default' => [
                     'top' => '0',
                     'right' => '0',
-                    'bottom' => '10',
+                    'bottom' => '0',
                     'left' => '0',
                     'unit' => 'px',
                 ],
@@ -1389,7 +1432,7 @@ class Trad_Data_Table extends Widget_Base {
                                         }   
                                         // ✅ Sanitize heading text
                                         $heading_text = sanitize_text_field($item['trad_data_table_heading_text']);
-                                        echo esc_html($heading_text);
+                                        echo '<span>' . esc_html( $heading_text ) . '</span>';
                                     echo "</div></th>"; 
                                 }
                             }
@@ -1420,7 +1463,8 @@ class Trad_Data_Table extends Widget_Base {
                                         }   
                                         // ✅ Sanitize content title
                                         $content_title = sanitize_text_field($item['trad_content_title']);
-                                        echo esc_html($content_title);
+                                        echo '<span>' . esc_html($content_title) . '</span>';
+                    
                                     echo "</div></th>"; 
                                 }
                             } elseif ($item['trad_tbody_content_condition'] === 'btn') {
