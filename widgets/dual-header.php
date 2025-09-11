@@ -4,6 +4,7 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Typography;
 use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,7 +22,7 @@ class TRAD_Dual_Header extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-t-letter trad-icon';
+        return 'eicon-heading trad-icon';
     }
 
     public function get_categories() {
@@ -33,33 +34,55 @@ class TRAD_Dual_Header extends Widget_Base {
     }
 
     protected function _register_controls() {
+        // ----------------------------------header one------------------
         $this->start_controls_section(
-                'content_section',
+                'content_section_one',
                 [
-                    'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
+                    'label' => esc_html__( 'Primary Header', 'turbo-addons-elementor' ),
                     'tab' => Controls_Manager::TAB_CONTENT,
                 ]
         );
         $this->add_control(
                 'primary_text',
                 [
-                    'label' => esc_html__( 'Primary Text', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::TEXT,
-                    'default' => esc_html__( 'Change', 'turbo-addons-elementor' ),
+                    'label' => esc_html__( 'Primary Header', 'turbo-addons-elementor' ),
+                    'type' => Controls_Manager::TEXTAREA,
+                    'default' => esc_html__( 'Dual Header', 'turbo-addons-elementor' ),
                 ]
         );
-
+        $this->end_controls_section();
+      // ----------------------------------header two-----------------------
+        $this->start_controls_section(
+                'content_section_two',
+                [
+                    'label' => esc_html__( 'Secondary Header', 'turbo-addons-elementor' ),
+                    'tab' => Controls_Manager::TAB_CONTENT,
+                ]
+        );
+        $this->add_control(
+            'secondary_newline',
+            [
+                'label'        => esc_html__( 'Start From New Line', 'turbo-addons-elementor' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => esc_html__( 'Yes', 'turbo-addons-elementor' ),
+                'label_off'    => esc_html__( 'No', 'turbo-addons-elementor' ),
+                'return_value' => 'yes',
+                'default'      => 'no',
+            ]
+        );
         $this->add_control(
                 'secondary_text',
                 [
-                    'label' => esc_html__( 'Secondary Text', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::TEXT,
-                    'default' => esc_html__( 'Headers', 'turbo-addons-elementor' ),
+                    'label' => esc_html__( 'Secondary Header', 'turbo-addons-elementor' ),
+                    'type' => Controls_Manager::TEXTAREA,
+                    'default' => esc_html__( 'Magic', 'turbo-addons-elementor' ),
                 ]
         );
-
-
         $this->end_controls_section();
+
+        ///======================== start style section===============================
+        //=============================================================================
+
         $this->start_controls_section(
                 'box_style_section',
                 [
@@ -68,30 +91,52 @@ class TRAD_Dual_Header extends Widget_Base {
                 ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'trad_dual_header_alignment',
             [
                 'label' => esc_html__('Alignment', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::CHOOSE,
                 'options' => [
-                    'left' => [
+                    'flex-start' => [
                         'title' => esc_html__('Left', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-left',
+                        'icon'  => 'eicon-text-align-left',
                     ],
                     'center' => [
                         'title' => esc_html__('Center', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-center',
+                        'icon'  => 'eicon-text-align-center',
                     ],
-                    'right' => [
+                    'flex-end' => [
                         'title' => esc_html__('Right', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-right',
+                        'icon'  => 'eicon-text-align-right',
                     ],
                 ],
                 'default' => 'center',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text' => 'display: flex; justify-content: {{VALUE}};',
+                    // Row layout → justify-content
+                    '{{WRAPPER}} .trad-dual-header-text-container.is-row' => 'justify-content: {{VALUE}}; align-items:center;',
+                    // Column layout → align-items
+                    '{{WRAPPER}} .trad-dual-header-text-container.is-column' => 'align-items: {{VALUE}}; justify-content:flex-start;',
                 ],
             ]
+        );
+        // header gap
+        $this->add_responsive_control(
+            'trad_dual_header_gap',
+            [
+                'label' => esc_html__('Gap','turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'unit_size' => ['px','%'],
+                'range' =>[
+                    'px'=>['min'=>0, 'max'=>200],
+                    '%'=>['min'=>0, 'max'=>100],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 8,
+                ],
+                'selectors' => ['{{WRAPPER}} .trad-dual-header-text-container' => 'gap:{{size}}{{unit}};',],
+
+            ],
         );
 
         $this->add_group_control(
@@ -100,66 +145,7 @@ class TRAD_Dual_Header extends Widget_Base {
                 'name' => 'trad_dual_header_background',
                 'label' => esc_html__('Card Background', 'turbo-addons-elementor'),
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .trad-fancy-text',
-            ]
-        );
-
-        $this->add_responsive_control(
-            'trad_dual_header_padding',
-            [
-                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-				'default'    => [
-					'top'    => '0',
-					'right'  => '0',
-					'bottom' => '0',
-					'left'   => '0',
-					'unit'   => 'px',
-				],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'trad_dual_header_margin',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-				'default'    => [
-					'top'    => '0',
-					'right'  => '0',
-					'bottom' => '0',
-					'left'   => '0',
-					'unit'   => 'px',
-				],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-
-        $this->add_group_control(
-            Group_Control_Border::get_type(),
-            [
-                'name' => 'trad_dual_header_border',
-                'label' => esc_html__('Border', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-fancy-text',
-            ]
-        );
-
-        $this->add_responsive_control(
-            'trad_dual_header_border_radius',
-            [
-                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::DIMENSIONS,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                'selector' => '{{WRAPPER}} .trad-dual-header-text-container',
             ]
         );
 
@@ -168,11 +154,12 @@ class TRAD_Dual_Header extends Widget_Base {
             [
                 'name' => 'trad_dual_header_boxshadow',
                 'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-fancy-text',
+                'selector' => '{{WRAPPER}} .trad-dual-header-text-container',
             ]
         );
 
         $this->end_controls_section();
+     // ------------------------------------Primary Text Styling-----------------------------------------------
 
         $this->start_controls_section(
                 'primary_style_section',
@@ -182,76 +169,202 @@ class TRAD_Dual_Header extends Widget_Base {
                 ]
         );
 
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'primary_typography',
+                'label'    => esc_html__( 'Typography', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-dual-header-primary',
+            ]
+        );
+
+        $this->start_controls_tabs(
+            'primary_header_style_tabs'
+        );
+        //--------------------------------normal tab
+        $this->start_controls_tab(
+            'style_normal_tab',
+            [
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+            ]
+        );
+        // Text Color Type (Color | Gradient)
+        $this->add_control(
+            'primary_text_color_type',
+            [
+                'label'   => esc_html__( 'Text Color Type', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'color' => [
+                        'title' => esc_html__( 'Color', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-paint-brush',
+                    ],
+                    'gradient' => [
+                        'title' => esc_html__( 'Gradient', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-barcode',
+                    ],
+                ],
+                'default' => 'color',
+                'toggle'  => false,
+            ]
+        );
+        // Solid Color Controller (visible only if Color selected)
         $this->add_control(
             'primary_text_color',
             [
-                'label' => esc_html__( 'Primary Text Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
+                'label'     => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text .primary' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-primary' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'primary_text_color_type' => 'color',
+                ],
+            ]
+        );
+
+        // Gradient Controller (visible only if Gradient selected)
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name'     => 'primary_text_gradient',
+                'label'    => esc_html__( 'Text Gradient', 'turbo-addons-elementor' ),
+                'types'    => [ 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-primary',
+                'condition' => [
+                    'primary_text_color_type' => 'gradient',
                 ],
             ]
         );
 
         $this->add_control(
-            'primary_font_size',
+            'primary_text_stroke_width',
             [
-                'label' => esc_html__( 'Primary Font Size', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Text Stroke Width', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
-                        'min' => 10,
-                        'max' => 100,
+                        'min' => 0,
+                        'max' => 10,
+                        'step' => .5,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-primary' => '-webkit-text-stroke-width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        // Primary Text Stroke Color
+        $this->add_control(
+            'primary_text_stroke_color',
+            [
+                'label' => esc_html__( 'Text Stroke Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-primary' => '-webkit-text-stroke-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'primary_text_stroke_width[size]!' => '', // only show if stroke width is set
+                ],
+            ]
+        );
+
+        $this->end_controls_tab(); //-end normal tab-------------
+
+        //--------------------------------hover tab-------------
+        $this->start_controls_tab(
+            'style_hover_tab',
+            [
+                'label' => esc_html__('Hover', 'turbo-addons-elementor'),
+            ]
+        );
+
+        // Text Color Type (Color | Gradient)
+        $this->add_control(
+            'primary_text_color_type_hover',
+            [
+                'label'   => esc_html__( 'Text Color Type', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'color' => [
+                        'title' => esc_html__( 'Color', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-paint-brush',
+                    ],
+                    'gradient' => [
+                        'title' => esc_html__( 'Gradient', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-barcode',
+                    ],
+                ],
+                'default' => 'color',
+                'toggle'  => false,
+            ]
+        );
+        // Solid Color Controller (visible only if Color selected)
+        $this->add_control(
+            'primary_text_color_hover',
+            [
+                'label'     => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-primary:hover' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'primary_text_color_type_hover' => 'color',
+                ],
+            ]
+        );
+
+        // Gradient Controller (visible only if Gradient selected)
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name'     => 'primary_text_gradient_hover',
+                'label'    => esc_html__( 'Text Gradient', 'turbo-addons-elementor' ),
+                'types'    => [ 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-primary:hover',
+                'condition' => [
+                    'primary_text_color_type_hover' => 'gradient',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'primary_text_stroke_width_hover',
+            [
+                'label' => esc_html__( 'Text Stroke Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 50,
                         'step' => 1,
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text .primary' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-primary:hover' => '-webkit-text-stroke-width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        // Primary Text Stroke Color
+        $this->add_control(
+            'primary_text_stroke_color_hover',
+            [
+                'label' => esc_html__( 'Text Stroke Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-primary:hover' => '-webkit-text-stroke-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'primary_text_stroke_width_hover[size]!' => '', // only show if stroke width is set
                 ],
             ]
         );
 
-        $this->add_control(
-            'primary_font_style',
-            [
-                'label' => esc_html__( 'Primary Font Style', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SELECT,
-                'options' => [
-                    'normal' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
-                    'italic' => esc_html__( 'Italic', 'turbo-addons-elementor' ),
-                    'oblique' => esc_html__( 'Oblique', 'turbo-addons-elementor' ),
-                ],
-                'default' => 'normal',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text .primary' => 'font-style: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'primary_font_weight',
-            [
-                'label' => esc_html__( 'Primary Font Weight', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SELECT,
-                'options' => [
-                    '100' => esc_html__( '100', 'turbo-addons-elementor' ),
-                    '200' => esc_html__( '200', 'turbo-addons-elementor' ),
-                    '300' => esc_html__( '300', 'turbo-addons-elementor' ),
-                    '400' => esc_html__( '400', 'turbo-addons-elementor' ),
-                    '500' => esc_html__( '500', 'turbo-addons-elementor' ),
-                    '600' => esc_html__( '600', 'turbo-addons-elementor' ),
-                    '700' => esc_html__( '700', 'turbo-addons-elementor' ),
-                    '800' => esc_html__( '800', 'turbo-addons-elementor' ),
-                    '900' => esc_html__( '900', 'turbo-addons-elementor' ),
-                ],
-                'default' => '400',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text .primary' => 'font-weight: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->end_controls_tab(); //-----------------end hover tab-------------
+        $this->end_controls_tabs();
         $this->end_controls_section();
 
+     // ------------------------------------Secondary Text Styling-----------------------------------------------
         $this->start_controls_section(
                 'secondary_style_section',
                 [
@@ -259,121 +372,220 @@ class TRAD_Dual_Header extends Widget_Base {
                     'tab' => Controls_Manager::TAB_STYLE,
                 ]
         );
-       
-        // Secondary Text Styling
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'secondary_typography',
+                'label'    => esc_html__( 'Typography', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-dual-header-secondary',
+            ]
+        );
+        $this->start_controls_tabs(
+            'secondary_header_style_tabs'
+        );
+        //--------------------------------normal tab
+        $this->start_controls_tab(
+            'secondary_style_normal_tab',
+            [
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+            ]
+        );
+          // Text Color Type (Color | Gradient)
+        $this->add_control(
+            'secondary_text_color_type',
+            [
+                'label'   => esc_html__( 'Text Color Type', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'color' => [
+                        'title' => esc_html__( 'Color', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-paint-brush',
+                    ],
+                    'gradient' => [
+                        'title' => esc_html__( 'Gradient', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-barcode',
+                    ],
+                ],
+                'default' => 'color',
+                'toggle'  => false,
+            ]
+        );
+        // Solid Color Controller (visible only if Color selected)
         $this->add_control(
             'secondary_text_color',
             [
-                'label' => esc_html__( 'Secondary Text Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
+                'label'     => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text .secondary' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-secondary' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'secondary_text_color_type' => 'color',
                 ],
             ]
         );
 
-        $this->add_control(
-            'secondary_font_size',
+        // Gradient Controller (visible only if Gradient selected)
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
             [
-                'label' => esc_html__( 'Secondary Font Size', 'turbo-addons-elementor' ),
+                'name'     => 'secondary_text_gradient',
+                'label'    => esc_html__( 'Text Gradient', 'turbo-addons-elementor' ),
+                'types'    => [ 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-secondary',
+                'condition' => [
+                    'secondary_text_color_type' => 'gradient',
+                ],
+            ]
+        );
+         $this->add_control(
+            'secondary_text_stroke_width',
+            [
+                'label' => esc_html__( 'Text Stroke Width', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
-                        'min' => 10,
-                        'max' => 100,
-                        'step' => 1,
+                        'min' => 0,
+                        'max' => 10,
+                        'step' => .5,
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text .secondary' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-secondary' => '-webkit-text-stroke-width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
-
+        // Primary Text Stroke Color
         $this->add_control(
-            'secondary_font_style',
+            'secondary_text_stroke_color',
             [
-                'label' => esc_html__( 'Secondary Font Style', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SELECT,
-                'options' => [
-                    'normal' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
-                    'italic' => esc_html__( 'Italic', 'turbo-addons-elementor' ),
-                    'oblique' => esc_html__( 'Oblique', 'turbo-addons-elementor' ),
-                ],
-                'default' => 'normal',
+                'label' => esc_html__( 'Text Stroke Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text .secondary' => 'font-style: {{VALUE}};',
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-secondary' => '-webkit-text-stroke-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'secondary_text_stroke_width[size]!' => '', // only show if stroke width is set
                 ],
             ]
         );
+        $this->end_controls_tab();
 
-        $this->add_control(
-            'secondary_font_weight',
+        $this->start_controls_tab(
+            'secondary_style_hover_tab',
             [
-                'label' => esc_html__( 'Secondary Font Weight', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SELECT,
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+            ]
+        );
+           // Text Color Type (Color | Gradient)
+        $this->add_control(
+            'secondary_text_color_type_hover',
+            [
+                'label'   => esc_html__( 'Text Color Type', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
-                    '100' => esc_html__( '100', 'turbo-addons-elementor' ),
-                    '200' => esc_html__( '200', 'turbo-addons-elementor' ),
-                    '300' => esc_html__( '300', 'turbo-addons-elementor' ),
-                    '400' => esc_html__( '400', 'turbo-addons-elementor' ),
-                    '500' => esc_html__( '500', 'turbo-addons-elementor' ),
-                    '600' => esc_html__( '600', 'turbo-addons-elementor' ),
-                    '700' => esc_html__( '700', 'turbo-addons-elementor' ),
-                    '800' => esc_html__( '800', 'turbo-addons-elementor' ),
-                    '900' => esc_html__( '900', 'turbo-addons-elementor' ),
+                    'color' => [
+                        'title' => esc_html__( 'Color', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-paint-brush',
+                    ],
+                    'gradient' => [
+                        'title' => esc_html__( 'Gradient', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-barcode',
+                    ],
                 ],
-                'default' => '400',
+                'default' => 'color',
+                'toggle'  => false,
+            ]
+        );
+        // Solid Color Controller (visible only if Color selected)
+        $this->add_control(
+            'secondary_text_color_hover',
+            [
+                'label'     => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-fancy-text .secondary' => 'font-weight: {{VALUE}};',
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-secondary:hover' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'secondary_text_color_type_hover' => 'color',
                 ],
             ]
         );
 
-
-        $this->add_control(
-                'letter_spacing',
-                [
-                    'label' => esc_html__( 'Letter Spacing', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::SLIDER,
-                    'range' => [
-                        'px' => [
-                            'min' => -10,
-                            'max' => 50,
-                            'step' => 1,
-                        ],
-                    ],
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-fancy-text-content' => 'letter-spacing: {{SIZE}}{{UNIT}};',
-                    ],
-                ]
+        // Gradient Controller (visible only if Gradient selected)
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name'     => 'secondary_text_gradient_hover',
+                'label'    => esc_html__( 'Text Gradient', 'turbo-addons-elementor' ),
+                'types'    => [ 'gradient' ],
+                'selector' => '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-secondary:hover',
+                'condition' => [
+                    'secondary_text_color_type_hover' => 'gradient',
+                ],
+            ]
         );
-
+         $this->add_control(
+            'secondary_text_stroke_width_hover',
+            [
+                'label' => esc_html__( 'Text Stroke Width', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 10,
+                        'step' => .5,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-secondary:hover' => '-webkit-text-stroke-width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        // Primary Text Stroke Color
+        $this->add_control(
+            'secondary_text_stroke_color_hover',
+            [
+                'label' => esc_html__( 'Text Stroke Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-secondary:hover' => '-webkit-text-stroke-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'secondary_text_stroke_width_hover[size]!' => '', // only show if stroke width is set
+                ],
+            ]
+        );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
         $this->end_controls_section();
     }
 
     protected function render() {
+    $settings = $this->get_settings_for_display();
 
-        $settings = $this->get_settings_for_display();
-    
-        $letter_spacing_size = isset($settings['letter_spacing']['size']) ? floatval($settings['letter_spacing']['size']) : 0;
-        $letter_spacing_unit = isset($settings['letter_spacing']['unit']) ? sanitize_key($settings['letter_spacing']['unit']) : 'px';
-        $letter_spacing = ($letter_spacing_size > 0) ? $letter_spacing_size . $letter_spacing_unit : 'normal';
-    
-        $primary_text = isset($settings['primary_text']) ? sanitize_text_field($settings['primary_text']) : '';
-        $secondary_text = isset($settings['secondary_text']) ? sanitize_text_field($settings['secondary_text']) : '';
-    
-        ?>
-        <div class="trad-fancy-text">
-            <span class="primary" style="letter-spacing: <?php echo esc_attr($letter_spacing); ?>;">
-                <?php echo esc_html($primary_text); ?>
-            </span>
-            <span class="secondary" style="letter-spacing: <?php echo esc_attr($letter_spacing); ?>;">
-                <?php echo esc_html($secondary_text); ?>
-            </span>
-        </div>
-        <?php
-    }
+    $primary_text      = !empty($settings['primary_text']) ? sanitize_text_field($settings['primary_text']) : '';
+    $secondary_text    = !empty($settings['secondary_text']) ? sanitize_text_field($settings['secondary_text']) : '';
+    $secondary_newline = ( !empty($settings['secondary_newline']) && $settings['secondary_newline'] === 'yes' );
+    $layout_class      = $secondary_newline ? 'is-column' : 'is-row';
+
+    // Add gradient class if needed
+    $color_mode_class  = ( isset($settings['primary_text_color_type']) && $settings['primary_text_color_type'] === 'gradient' ) ? 'has-gradient' : '';
+    $secondary_color_mode_class = ( isset($settings['secondary_text_color_type']) && $settings['secondary_text_color_type'] === 'gradient' ) 
+    ? 'has-gradient-secondary' 
+    : '';
+?>
+
+    <div class="trad-dual-header-text-container <?php echo esc_attr( $layout_class . ' ' . $color_mode_class . ' ' . $secondary_color_mode_class ); ?>">
+        <span class="trad-dual-header-primary">
+            <?php echo esc_html( $primary_text ); ?>
+        </span>
+        <span class="trad-dual-header-secondary">
+            <?php echo esc_html( $secondary_text ); ?>
+        </span>
+    </div>
+    <?php
+}
     
 }
 
