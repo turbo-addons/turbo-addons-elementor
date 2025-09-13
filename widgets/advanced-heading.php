@@ -86,7 +86,7 @@ class TRAD_Heading_Widget extends Widget_Base {
 			'heading_subtitle',
 			[
 				'label'       => esc_html__( 'Sub-Heading', 'turbo-addons-elementor' ),
-				'type'        => Controls_Manager::TEXT,
+				'type'        => Controls_Manager::TEXTAREA,
 				'default'     => esc_html__( 'Sub Heading', 'turbo-addons-elementor' ),
 				'placeholder' => esc_html__( 'Enter subheading', 'turbo-addons-elementor' ),
 				'dynamic'     => [ 'active' => true ], 
@@ -113,7 +113,7 @@ class TRAD_Heading_Widget extends Widget_Base {
 			'heading_title',
 			[
 				'label'       => esc_html__( 'Title', 'turbo-addons-elementor' ),
-				'type'        => Controls_Manager::TEXT,
+				'type'        => Controls_Manager::TEXTAREA,
 				'default'     => esc_html__( 'Title of Heading', 'turbo-addons-elementor' ),
 				'placeholder' => esc_html__( 'Enter title', 'turbo-addons-elementor' ),
 				'dynamic'     => [ 'active' => true ], 
