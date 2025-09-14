@@ -76,9 +76,12 @@
 
 
 /* table content  */
-.trad_data_table_content{
+.trad_data_table_content {
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 20px;
+}
+.trad_data_table_container table {
+  overflow: hidden; /* to clip the corners */
 }

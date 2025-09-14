@@ -60,17 +60,6 @@ class TRAD_Dual_Header extends Widget_Base {
                 ]
         );
         $this->add_control(
-            'secondary_newline',
-            [
-                'label'        => esc_html__( 'Start From New Line', 'turbo-addons-elementor' ),
-                'type'         => Controls_Manager::SWITCHER,
-                'label_on'     => esc_html__( 'Yes', 'turbo-addons-elementor' ),
-                'label_off'    => esc_html__( 'No', 'turbo-addons-elementor' ),
-                'return_value' => 'yes',
-                'default'      => 'no',
-            ]
-        );
-        $this->add_control(
                 'secondary_text',
                 [
                     'label' => esc_html__( 'Secondary Header', 'turbo-addons-elementor' ),
@@ -92,13 +81,13 @@ class TRAD_Dual_Header extends Widget_Base {
         );
 
         $this->add_responsive_control(
-            'trad_dual_header_alignment',
+        'trad_dual_header_alignment',
             [
                 'label' => esc_html__('Alignment', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::CHOOSE,
+                'type'  => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'flex-start' => [
-                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
+                        'title' => esc_html__('Start', 'turbo-addons-elementor'),
                         'icon'  => 'eicon-text-align-left',
                     ],
                     'center' => [
@@ -106,19 +95,17 @@ class TRAD_Dual_Header extends Widget_Base {
                         'icon'  => 'eicon-text-align-center',
                     ],
                     'flex-end' => [
-                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
+                        'title' => esc_html__('End', 'turbo-addons-elementor'),
                         'icon'  => 'eicon-text-align-right',
                     ],
                 ],
                 'default' => 'center',
                 'selectors' => [
-                    // Row layout → justify-content
-                    '{{WRAPPER}} .trad-dual-header-text-container.is-row' => 'justify-content: {{VALUE}}; align-items:center;',
-                    // Column layout → align-items
-                    '{{WRAPPER}} .trad-dual-header-text-container.is-column' => 'align-items: {{VALUE}}; justify-content:flex-start;',
+                    '{{WRAPPER}} .trad-dual-header-text-container' => 'align-items: {{VALUE}};',
                 ],
             ]
         );
+
         // header gap
         $this->add_responsive_control(
             'trad_dual_header_gap',
@@ -372,6 +359,33 @@ class TRAD_Dual_Header extends Widget_Base {
                     'tab' => Controls_Manager::TAB_STYLE,
                 ]
         );
+
+        $this->add_responsive_control(
+            'secondary_newline',
+            [
+                'label'   => esc_html__( 'Start From New Line', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'row' => [
+                        'title' => esc_html__( 'Inline', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-h-align-left',
+                    ],
+                    'column' => [
+                        'title' => esc_html__( 'New Line', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-v-align-top',
+                    ],
+                ],
+                'default' => 'row',
+                'selectors_dictionary' => [
+                    'row'    => 'flex-direction: row;',
+                    'column' => 'flex-direction: column;',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-dual-header-text-container' => '{{VALUE}}',
+                ],
+            ]
+        );
+
         $this->add_group_control(
             \Elementor\Group_Control_Typography::get_type(),
             [
