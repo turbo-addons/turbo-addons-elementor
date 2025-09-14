@@ -73,3 +73,10 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
+
+@media(max-width:767px){
+  .elementor-element-123 .trad-dual-header-text-container { flex-direction: column; }
+}
+.trad-dual-header-text-container {
+    display: flex;
+}
