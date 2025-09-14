@@ -37,7 +37,7 @@ class Trad_Data_Table extends Widget_Base {
 
     protected function register_controls() {
 
-        $repeater = new \Elementor\Repeater();
+          $repeater = new \Elementor\Repeater();
         // ---------------------------------------- Data Table Heading ------------------------------
 
         $this->start_controls_section(
@@ -116,6 +116,36 @@ class Trad_Data_Table extends Widget_Base {
                 ],
             ]
         );
+        $repeater->add_control(
+            'trad_data_table_heading_bg_color',
+            [
+                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type'  => \Elementor\Controls_Manager::COLOR,
+                'default' => '',
+            ]
+        );
+        $repeater->add_control(
+            'trad_data_table_heading_text_color',
+            [
+                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type'  => \Elementor\Controls_Manager::COLOR,
+                'default' => '',
+            ]
+        );
+
+        $repeater->add_control(
+            'trad_data_table_heading_icon_color',
+            [
+                'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
+                'type'  => \Elementor\Controls_Manager::COLOR,
+                'default' => '',
+                'condition' => [
+                    'show_icon' => 'yes',
+                    'trad_heading_trad_icon_type' => 'icon',
+                ],
+            ]
+        );
+
         $this->add_control(
             'trad_dt_heading_content_repetable',
             [
@@ -288,6 +318,38 @@ class Trad_Data_Table extends Widget_Base {
                 ],
             ]
         );
+
+        $trad_repeater->add_control(
+            'trad_data_table_body_bg_color',
+            [
+                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+                'type'  => \Elementor\Controls_Manager::COLOR,
+                'default' => '',
+            ]
+        );
+        $trad_repeater->add_control(
+            'trad_data_table_body_text_color',
+            [
+                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type'  => \Elementor\Controls_Manager::COLOR,
+                'default' => '',
+            ]
+        );
+
+        $trad_repeater->add_control(
+            'trad_data_table_body_icon_color',
+            [
+                'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
+                'type'  => \Elementor\Controls_Manager::COLOR,
+                'default' => '',
+                'condition' => [
+                    'trad_show_icon' => 'yes',
+                    'trad_icon_type' => 'icon',
+                ],
+            ]
+        );
+
+
         $this->add_control(
             'trad_tbody_list',
             [
@@ -418,7 +480,7 @@ class Trad_Data_Table extends Widget_Base {
                 'devices' => [ 'desktop', 'tablet', 'mobile' ],
                 'size_units' => [ 'px', '%', 'em' ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad_data_table_container table ' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                    '{{WRAPPER}} .trad_data_table_container table' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;'
                 ],
             ]
         );
@@ -601,7 +663,6 @@ class Trad_Data_Table extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}}  .trad_data_table_heading_content' => 'justify-content: {{VALUE}}',
                 ]
-                
             ]
         );
         $this->start_controls_tabs('data_table_header_title_clrbg');
@@ -619,7 +680,7 @@ class Trad_Data_Table extends Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#fff',
                 'selectors' => [
-                    '{{WRAPPER}} .trad_data_table_container table thead tr th' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad_data_table_container table thead tr' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -630,7 +691,7 @@ class Trad_Data_Table extends Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#2e3192',
                 'selectors' => [
-                    '{{WRAPPER}} .trad_data_table_container table thead' => 'background-color: {{VALUE}};'
+                    '{{WRAPPER}} .trad_data_table_container table thead th' => 'background-color: {{VALUE}};'
                 ],
             ]
         );
@@ -648,7 +709,7 @@ class Trad_Data_Table extends Widget_Base {
                 'label' => esc_html__( 'Color', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad_data_table_container table thead:hover th' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad_data_table_container table thead th:hover' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -659,7 +720,7 @@ class Trad_Data_Table extends Widget_Base {
                 'label' => esc_html__( 'Cell Background Color', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad_data_table_container table thead:hover' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad_data_table_container table thead th:hover' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -678,7 +739,7 @@ class Trad_Data_Table extends Widget_Base {
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
-        $this->start_controls_tabs( 'tab_infobox_icon' );
+        $this->start_controls_tabs( 'table_infobox_icon' );
         //  Controls tab For Normal
         $this->start_controls_tab(
             'trad_data_table_header_normal',
@@ -1476,79 +1537,152 @@ class Trad_Data_Table extends Widget_Base {
                 <thead>
                     <tr>
                         <?php
-                        if (!empty($settings['trad_dt_heading_content_repetable'])) {
-                            foreach ($settings['trad_dt_heading_content_repetable'] as $item) {
-                                $altText     = \Elementor\Control_Media::get_image_alt( $item['trad_dt_heading_image'] );
-                                if( !empty( $item['trad_data_table_heading_text'] || $item['trad_data_table_heading_icon']  ) || $item['trad_dt_heading_image'] )  {
-                                    echo "<th><div class='trad_data_table_heading_content'>";
+                        if ( ! empty( $settings['trad_dt_heading_content_repetable'] ) ) {
+                            foreach ( $settings['trad_dt_heading_content_repetable'] as $item ) {
+                                $altText = \Elementor\Control_Media::get_image_alt( $item['trad_dt_heading_image'] );
+
+                                // Background color
+                                $bg_style = '';
+                                if ( ! empty( $item['trad_data_table_heading_bg_color'] ) ) {
+                                    $bg_style = ' style="background-color:' . esc_attr( $item['trad_data_table_heading_bg_color'] ) . ';"';
+                                }
+
+                                // Text color
+                                $text_style = '';
+                                if ( ! empty( $item['trad_data_table_heading_text_color'] ) ) {
+                                    $text_style = ' style="color:' . esc_attr( $item['trad_data_table_heading_text_color'] ) . ';"';
+                                }
+
+                                // Icon color
+                                $icon_style = '';
+                                if ( ! empty( $item['trad_data_table_heading_icon_color'] ) ) {
+                                    $icon_style = ' style="color:' . esc_attr( $item['trad_data_table_heading_icon_color'] ) . ';"';
+                                }
+
+                                if ( ! empty( $item['trad_data_table_heading_text'] || $item['trad_data_table_heading_icon'] ) || $item['trad_dt_heading_image'] ) {
+                                    echo '<th' . $bg_style . '>';
+                                        echo "<div class='trad_data_table_heading_content'>";
+
                                         if ( 'yes' === $item['show_icon'] ) {
-                                            if( $item['trad_heading_trad_icon_type'] != 'img' ) {
-                                                echo "<div class='elementor-icon trad_heading_icon_mp'>";
-                                                \Elementor\Icons_Manager::render_icon($item['trad_data_table_heading_icon'], ['aria-hidden' => 'true']);
-                                                echo "</div>";
+                                            if ( $item['trad_heading_trad_icon_type'] !== 'img' ) {
+                                                // Icon with color support (works for <i> and <svg>)
+                                                $icon_style = '';
+                                                if ( ! empty( $item['trad_data_table_heading_icon_color'] ) ) {
+                                                    $icon_style = 'color:' . esc_attr( $item['trad_data_table_heading_icon_color'] ) . '; fill:' . esc_attr( $item['trad_data_table_heading_icon_color'] ) . ';';
+                                                }
+
+                                                echo '<div class="elementor-icon trad_heading_icon_mp">';
+                                                \Elementor\Icons_Manager::render_icon(
+                                                    $item['trad_data_table_heading_icon'],
+                                                    [
+                                                        'aria-hidden' => 'true',
+                                                        'style'       => $icon_style, // ✅ apply color directly to <i> or <svg>
+                                                    ]
+                                                );
+                                                echo '</div>';
+                                            } else {
+                                                // Image
+                                                echo '<img src="' . esc_url( $item['trad_dt_heading_image']['url'] ) . '" class="trad_data_table_heading_image" alt="' . esc_attr( $altText ) . '">';
                                             }
-                                            else {
-                                                echo '<img src="'.esc_url( $item['trad_dt_heading_image']['url'] ).'" class="trad_data_table_heading_image" alt="'.esc_attr( $altText ).'">';
-                                            }
-                                        }   
-                                        // ✅ Sanitize heading text
-                                        $heading_text = sanitize_text_field($item['trad_data_table_heading_text']);
-                                        echo '<span>' . esc_html( $heading_text ) . '</span>';
-                                    echo "</div></th>"; 
+                                        }
+
+                                        // ✅ Heading text with individual color
+                                        $heading_text = sanitize_text_field( $item['trad_data_table_heading_text'] );
+                                        echo '<span' . $text_style . '>' . esc_html( $heading_text ) . '</span>';
+
+                                        echo "</div>";
+                                    echo "</th>";
                                 }
                             }
                         }
                         ?>
                     </tr>
                 </thead>
-                <tbody>
+               <tbody>
                     <?php
-                    if (!empty($settings['trad_tbody_list'])) {
+                    if ( ! empty( $settings['trad_tbody_list'] ) ) {
                         echo "<tr>";
-                        foreach ($settings['trad_tbody_list'] as $item) {
-                            
-                            if ($item['trad_tbody_content_condition'] === 'contents') {
-                                // Render content cells
-                                $altText     = \Elementor\Control_Media::get_image_alt( $item['trad_tbody_image'] );
-                                if( !empty( $item['trad_content_title'] || $item['trad_tbody_icon']  ) || $item['trad_tbody_image'] ) {
-                                    echo "<td><div class='trad_data_table_content'>";
-                                        if ( 'yes' === $item['trad_show_icon'] ) {
-                                            if( $item['trad_icon_type'] != 'img' ) {
-                                                echo "<div class='elementor-icon'>";
-                                                \Elementor\Icons_Manager::render_icon($item['trad_tbody_icon'], ['aria-hidden' => 'true']);
-                                                echo "</div>";
-                                            }
-                                            else {
-                                                echo '<img src="'.esc_url( $item['trad_tbody_image']['url'] ).'" class="trad-table-image" alt="'.esc_attr( $altText ).'">';
-                                            }
-                                        }   
-                                        // ✅ Sanitize content title
-                                        $content_title = sanitize_text_field($item['trad_content_title']);
-                                        echo '<span>' . esc_html($content_title) . '</span>';
+                        foreach ( $settings['trad_tbody_list'] as $item ) {
 
-                                    echo "</div></td>"; 
+                            // ✅ Background color
+                            $bg_style = '';
+                            if ( ! empty( $item['trad_data_table_body_bg_color'] ) ) {
+                                $bg_style = 'background-color:' . esc_attr( $item['trad_data_table_body_bg_color'] ) . ';';
+                            }
+
+                            // ✅ Text color
+                            $text_style = '';
+                            if ( ! empty( $item['trad_data_table_body_text_color'] ) ) {
+                                $text_style = 'color:' . esc_attr( $item['trad_data_table_body_text_color'] ) . ';';
+                            }
+
+                            // ✅ Icon color
+                            $icon_style = '';
+                            if ( ! empty( $item['trad_data_table_body_icon_color'] ) ) {
+                                $icon_style = 'color:' . esc_attr( $item['trad_data_table_body_icon_color'] ) . ';';
+                            }
+
+                            // Combine background into <td> style
+                            $td_style = $bg_style ? ' style="' . esc_attr( $bg_style ) . '"' : '';
+
+                            if ( $item['trad_tbody_content_condition'] === 'contents' ) {
+                                // Render content cells
+                                $altText = \Elementor\Control_Media::get_image_alt( $item['trad_tbody_image'] );
+
+                                if ( ! empty( $item['trad_content_title'] || $item['trad_tbody_icon'] ) || $item['trad_tbody_image'] ) {
+                                    echo '<td' . $td_style . '><div class="trad_data_table_content">';
+
+                                    if ( 'yes' === $item['trad_show_icon'] ) {
+                                        if ( $item['trad_icon_type'] !== 'img' ) {
+                                            // Icon with color support (works for <i> and <svg>)
+                                            $icon_style = '';
+                                            if ( ! empty( $item['trad_data_table_body_icon_color'] ) ) {
+                                                $icon_style = 'color:' . esc_attr( $item['trad_data_table_body_icon_color'] ) . '; fill:' . esc_attr( $item['trad_data_table_body_icon_color'] ) . ';';
+                                            }
+
+                                            echo '<div class="elementor-icon">';
+                                            \Elementor\Icons_Manager::render_icon(
+                                                $item['trad_tbody_icon'],
+                                                [
+                                                    'aria-hidden' => 'true',
+                                                    'style'       => $icon_style, // ✅ apply directly to <i> or <svg>
+                                                ]
+                                            );
+                                            echo '</div>';
+                                        } else {
+                                            // Image
+                                            echo '<img src="' . esc_url( $item['trad_tbody_image']['url'] ) . '" class="trad-table-image" alt="' . esc_attr( $altText ) . '">';
+                                        }
+                                    }
+
+                                    // ✅ Content text with individual color
+                                    $content_title = sanitize_text_field( $item['trad_content_title'] );
+                                    echo '<span' . ( $text_style ? ' style="' . esc_attr( $text_style ) . '"' : '' ) . '>' . esc_html( $content_title ) . '</span>';
+
+                                    echo "</div></td>";
                                 }
-                            } elseif ($item['trad_tbody_content_condition'] === 'btn') {
+                            } elseif ( $item['trad_tbody_content_condition'] === 'btn' ) {
                                 // Render button cells
-                                if( !empty( $item['trad_btn_title'] && $item['trad_btn_links']) ) {
-                                    $link_target = $item['trad_btn_links']['is_external'] ? ' target="_blank"' : ''; // Check if "open in new tab" is selected
-                                    $link_nofollow = $item['trad_btn_links']['nofollow'] ? ' rel="nofollow"' : ''; // Check if "nofollow" is selected
-                                    
-                                    //echo "<td><div class='trad_data_table_content'><a href='" . esc_url( $item['trad_btn_links']['url'] ) . "' class='btn trad_data_table_custom_btn'{$link_target}{$link_nofollow}>" . esc_html( $item['trad_btn_title'] ) . "</a></div></td>";
+                                if ( ! empty( $item['trad_btn_title'] && $item['trad_btn_links'] ) ) {
+                                    $link_target   = $item['trad_btn_links']['is_external'] ? ' target="_blank"' : '';
+                                    $link_nofollow = $item['trad_btn_links']['nofollow'] ? ' rel="nofollow"' : '';
+
                                     // ✅ Sanitize button title
-                                    $btn_title = sanitize_text_field($item['trad_btn_title']);
+                                    $btn_title = sanitize_text_field( $item['trad_btn_title'] );
+
                                     echo sprintf(
-                                        "<td><div class='trad_data_table_content'><a href='%s' class='btn trad_data_table_custom_btn'%s%s>%s</a></div></td>",
+                                        '<td%s><div class="trad_data_table_content"><a href="%s" class="btn trad_data_table_custom_btn"%s%s>%s</a></div></td>',
+                                        $td_style,
                                         esc_url( $item['trad_btn_links']['url'] ),
-                                        !empty( $link_target ) ? ' ' . esc_attr( $link_target ) : '',
-                                        !empty( $link_nofollow ) ? ' ' . esc_attr( $link_nofollow ) : '',
-                                        esc_html($btn_title)
+                                        ! empty( $link_target ) ? ' ' . esc_attr( $link_target ) : '',
+                                        ! empty( $link_nofollow ) ? ' ' . esc_attr( $link_nofollow ) : '',
+                                        esc_html( $btn_title )
                                     );
-                                    
                                 }
                             }
-                            // Close row if condition is 'row'
-                            if ($item['trad_tbody_condition'] === 'row') {
+
+                            // ✅ Row break
+                            if ( $item['trad_tbody_condition'] === 'row' ) {
                                 echo "</tr><tr>";
                             }
                         }
