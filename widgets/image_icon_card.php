@@ -1172,7 +1172,8 @@ class TRAD_image_Icon_Card extends Widget_Base {
                 if ( ! empty( $settings['trad_image_icon_card_description'] ) ) {
                     // Parse WYSIWYG safely and allow Elementor’s filters/shortcodes
                     echo '<div class="trad-image-icon-card-desc">';
-                    echo $this->parse_text_editor( $settings['trad_image_icon_card_description'] );
+                    // echo $this->parse_text_editor( $settings['trad_image_icon_card_description'] );
+                    echo wp_kses_post( $this->parse_text_editor( $settings['trad_image_icon_card_description'] ) );
                     echo '</div>';
                 }
 
@@ -1188,7 +1189,25 @@ class TRAD_image_Icon_Card extends Widget_Base {
                     $rel_attr = ! empty( $rel ) ? ' rel="' . esc_attr( implode( ' ', $rel ) ) . '"' : '';
 
                     echo '<div class="trad-image-card-readmore-wrap">';
-                    echo '<a class="trad-image-card-readmore-btn" href="' . esc_url( $url ) . '"' . $tgt . $rel_attr . '>';
+
+
+                    // echo '<a class="trad-image-card-readmore-btn" href="' . esc_url( $url ) . '"' . $tgt . $rel_attr . '>';
+                    $target = ! empty( $link['is_external'] ) ? '_blank' : '_self';
+                        $rel    = [];
+                        if ( ! empty( $link['nofollow'] ) ) {
+                            $rel[] = 'nofollow';
+                        }
+                        if ( ! empty( $link['is_external'] ) ) {
+                            $rel[] = 'noopener';
+                        }
+
+                        echo '<a class="trad-image-card-readmore-btn" href="' . esc_url( $url ) . '" target="' . esc_attr( $target ) . '"';
+
+                        if ( ! empty( $rel ) ) {
+                            echo ' rel="' . esc_attr( implode( ' ', $rel ) ) . '"';
+                        }
+
+                        echo '>';
 
                         // icon before
                         if ( 'before' === $settings['read_more_icon_position'] && ! empty( $settings['read_more_icon']['value'] ) ) {
