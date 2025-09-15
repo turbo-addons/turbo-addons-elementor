@@ -1542,16 +1542,17 @@ class Trad_Data_Table extends Widget_Base {
                                 $altText = \Elementor\Control_Media::get_image_alt( $item['trad_dt_heading_image'] );
 
                                 // Background color
-                                $bg_style = '';
+                              $bg_style = '';
                                 if ( ! empty( $item['trad_data_table_heading_bg_color'] ) ) {
-                                    $bg_style = ' style="background-color:' . esc_attr( $item['trad_data_table_heading_bg_color'] ) . ';"';
+                                    $bg_style = 'background-color:' . $item['trad_data_table_heading_bg_color'] . ';';
                                 }
 
+
                                 // Text color
-                                $text_style = '';
-                                if ( ! empty( $item['trad_data_table_heading_text_color'] ) ) {
-                                    $text_style = ' style="color:' . esc_attr( $item['trad_data_table_heading_text_color'] ) . ';"';
-                                }
+                               $text_style = '';
+                                    if ( ! empty( $item['trad_data_table_heading_text_color'] ) ) {
+                                        $text_style = 'color:' . $item['trad_data_table_heading_text_color'] . ';';
+                                    }
 
                                 // Icon color
                                 $icon_style = '';
@@ -1560,7 +1561,7 @@ class Trad_Data_Table extends Widget_Base {
                                 }
 
                                 if ( ! empty( $item['trad_data_table_heading_text'] || $item['trad_data_table_heading_icon'] ) || $item['trad_dt_heading_image'] ) {
-                                    echo '<th' . $bg_style . '>';
+                                        echo '<th' . ( $bg_style ? ' style="' . esc_attr( $bg_style ) . '"' : '' ) . '>';
                                         echo "<div class='trad_data_table_heading_content'>";
 
                                         if ( 'yes' === $item['show_icon'] ) {
@@ -1588,8 +1589,7 @@ class Trad_Data_Table extends Widget_Base {
 
                                         // ✅ Heading text with individual color
                                         $heading_text = sanitize_text_field( $item['trad_data_table_heading_text'] );
-                                        echo '<span' . $text_style . '>' . esc_html( $heading_text ) . '</span>';
-
+                                        echo '<span' . ( $text_style ? ' style="' . esc_attr( $text_style ) . '"' : '' ) . '>' . esc_html( $heading_text ) . '</span>';
                                         echo "</div>";
                                     echo "</th>";
                                 }
@@ -1622,15 +1622,18 @@ class Trad_Data_Table extends Widget_Base {
                                 $icon_style = 'color:' . esc_attr( $item['trad_data_table_body_icon_color'] ) . ';';
                             }
 
-                            // Combine background into <td> style
-                            $td_style = $bg_style ? ' style="' . esc_attr( $bg_style ) . '"' : '';
+                            $td_style = '';
+                                if ( ! empty( $item['trad_data_table_body_bg_color'] ) ) {
+                                    $td_style = 'background-color:' . $item['trad_data_table_body_bg_color'] . ';';
+                                }
+
 
                             if ( $item['trad_tbody_content_condition'] === 'contents' ) {
                                 // Render content cells
                                 $altText = \Elementor\Control_Media::get_image_alt( $item['trad_tbody_image'] );
 
                                 if ( ! empty( $item['trad_content_title'] || $item['trad_tbody_icon'] ) || $item['trad_tbody_image'] ) {
-                                    echo '<td' . $td_style . '><div class="trad_data_table_content">';
+                                    echo '<td' . ( $td_style ? ' style="' . esc_attr( $td_style ) . '"' : '' ) . '><div class="trad_data_table_content">';
 
                                     if ( 'yes' === $item['trad_show_icon'] ) {
                                         if ( $item['trad_icon_type'] !== 'img' ) {
@@ -1672,7 +1675,7 @@ class Trad_Data_Table extends Widget_Base {
 
                                     echo sprintf(
                                         '<td%s><div class="trad_data_table_content"><a href="%s" class="btn trad_data_table_custom_btn"%s%s>%s</a></div></td>',
-                                        $td_style,
+                                        $td_style ? ' style="' . esc_attr( $td_style ) . '"' : '', // ✅ escape at output
                                         esc_url( $item['trad_btn_links']['url'] ),
                                         ! empty( $link_target ) ? ' ' . esc_attr( $link_target ) : '',
                                         ! empty( $link_nofollow ) ? ' ' . esc_attr( $link_nofollow ) : '',

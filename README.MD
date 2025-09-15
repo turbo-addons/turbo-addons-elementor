@@ -4,7 +4,7 @@ Tags: elementor addons, turbo addons, header footer builder, woocommerce widgets
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -267,6 +267,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 == Changelog ==
+
+### Version 1.8.1
+
+1. Updated: Data Table widget with new background, text, and icon color options for header and body.
+2. Added: More flexibility controls across other widgets for improved customization.
+3. Improved: Overall plugin flexibility and security with better PHPCS compliance and code sanitization.
 
 ### Version 1.8.0
 
