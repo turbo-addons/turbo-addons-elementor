@@ -2,15 +2,15 @@
 /**
  * Plugin Name: Turbo Addons Elementor
  * Plugin URI: https://turbo-addons.com/
- * Description: Turbo-Addons is towards limitless Elementor Addons with 85+ Elementor Free & Pro Widgets Coming for easy Customization.
+ * Description: Turbo-Addons is towards limitless Elementor Addons with 85+ Elementor Free & Pro Widgets, including WooCommerce widgets, for easy customization.
  * Version: 1.8.1
  * Author: Turbo Addons
- * Author URI: https://turbo-addons.com/
+ * Author URI: https://wp-turbo.com/
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
  * Text Domain: turbo-addons-elementor
- * Elementor tested up to: 3.30.2
- * Elementor Pro tested up to: 3.30.0
+ * Elementor tested up to: 3.31.5
+ * Elementor Pro tested up to: 3.31.3
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
