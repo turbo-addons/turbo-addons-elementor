@@ -48,6 +48,9 @@ class TRAD_Fancy_Card extends Widget_Base {
             [
                 'label' => esc_html__( 'Image', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::MEDIA,
+                'dynamic' => [
+                    'active' => true,
+                ],
                 'default' => [
                     'url' => trad_get_placeholder_image(),
                 ],
@@ -58,7 +61,10 @@ class TRAD_Fancy_Card extends Widget_Base {
             'title',
             [
                 'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
+                'type' => \Elementor\Controls_Manager::TEXTAREA,
+                'dynamic' => [
+                    'active' => true,
+                ],
                 'default' => esc_html__( 'Card Title', 'turbo-addons-elementor' ),
                 'placeholder' => esc_html__( 'Add Title', 'turbo-addons-elementor' ),
             ]

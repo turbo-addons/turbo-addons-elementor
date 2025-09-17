@@ -291,7 +291,6 @@ function get_widget_lists() {
         'advance-search'              => 'advance-search.php',                // Advance Search
         'scroll-to-top'               => 'scroll-to-top.php',                 // Scroll To Top
         'scroll-navigation'           => 'scroll-navigation.php',             // Scroll Navigation
-        'vision-card'                 => 'vision-card.php',                   // vision card
         'flipbook-img'                => 'flipbook-img.php',                  // flip box
         'cookie-consent'              => 'cookie-consent.php',                // cookie consent
         'navigation-menu'             => 'navigation-menu.php',               // Navigation Menu
@@ -421,9 +420,6 @@ function trad_enqueue_scripts_styles() {
 
     //Scroll Navigation
     wp_register_style( 'trad-scroll-navigation-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/scroll-navigation.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/scroll-navigation.css' ), 'all' );
-
-    // vision card
-    wp_register_style( 'trad-vision-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/vision-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/vision-card.css' ), 'all' );
     
     //flip book
     wp_register_style( 'trad-flip-book-img-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/flipbook-img.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/flipbook-img.css' ), 'all' );
