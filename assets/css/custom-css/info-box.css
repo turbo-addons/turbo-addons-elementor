@@ -1,27 +1,28 @@
 .trad-info-box {
-    padding: 20px;
+    padding: 15px;
     border-radius: 10px;
-    text-align: center;
     transition: all .3s ease-in-out;
     border: 1px solid #cacaca;
+    background-color: #f3f3f3;
 }
-
-.trad-infobox-heading {
-    font-size: 24px;
-    margin: 10px 0;
+.trad-infobox-image img{
+    width: 100%;
+}
+.trad-infobox-heading{
+    margin: 0;
 }
 
 .trad-infobox-description {
     font-size: 16px;
-    margin-bottom: 20px;
+    /* margin-bottom: 20px; */
 }
 
 .trad-infobox-button {
-    padding: 10px 20px;
-    color: #fff;
     text-decoration: none;
     border-radius: 5px;
-    background-color: rgb(13, 49, 228);
+    border: 1px solid #8f8c8c;
+    font-size: 16px;
+    
 }
 .info-box-icon-box{
     display: inline-flex;
@@ -34,4 +35,47 @@
     background-color: transparent;
     border: 0 #fff;
     transition: all .3s ease-in-out;
+}
+
+/* box alignment// */
+.trad-info-box{
+    display: flex;
+}
+.trad-info-box[style*="flex-direction: column"] .trad-infobox-icon-wrapper,
+.trad-info-box[style*="flex-direction: column-reverse"] .trad-infobox-icon-wrapper {
+    display: block !important;
+}
+
+.trad-info-box[style*="flex-direction: row"] .trad-infobox-icon-wrapper,
+.trad-info-box[style*="flex-direction: row-reverse"] .trad-infobox-icon-wrapper {
+    display: flex !important;
+    flex-direction: column;
+}
+
+
+
+/* Content column so items stack and never overlap */
+.trad-infobox-content{
+    display:flex;
+    flex-direction:column;
+    gap: .6rem;          /* space between heading/desc/button; tweak as you like */
+    min-width:0;         /* prevents flex overflow issues */
+}
+
+/* Button behaves nicely with padding and centers within wrapper text-align */
+.trad-infobox-button-wrapper{ 
+    display:block; 
+}
+
+.trad-infobox-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+    box-sizing:border-box;  /* padding increases size without weird overflow */
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    position:static;   
+    padding: 10px;     /* ensure no accidental absolute positioning */
 }
