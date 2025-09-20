@@ -46,9 +46,12 @@ class TRAD_Icon_Button extends Widget_Base {
             'button_text',
             [
                 'label' => esc_html__( 'Button Text', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::TEXT,
-                'default' => esc_html__( 'Connect Wallet', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::TEXTAREA,
+                'default' => esc_html__( 'Click Me', 'turbo-addons-elementor' ),
                 'sanitize_callback' => 'sanitize_text_field',
+                'dynamic' => [
+                    'active' => true,
+                ],
             ]
         );
 
@@ -57,9 +60,9 @@ class TRAD_Icon_Button extends Widget_Base {
             'button_icon',
             [
                 'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::ICONS,
+                'type'  => \Elementor\Controls_Manager::ICONS,
                 'default' => [
-                    'value' => 'fas fa-info-circle',
+                    'value'   => 'fas fa-arrow-right', // ✅ Full class name for Font Awesome 5 Solid
                     'library' => 'fa-solid',
                 ],
             ]
@@ -94,6 +97,30 @@ class TRAD_Icon_Button extends Widget_Base {
             ]
             );
 
+        // button width
+        $this->add_responsive_control(
+            'icon_button_width',
+            [
+                'label' => esc_html__('Button Width', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-custom-button' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
         // Button Alignment
         $this->add_responsive_control(
             'alignment',
@@ -121,16 +148,6 @@ class TRAD_Icon_Button extends Widget_Base {
             ]
         );
 
-        // Button Text Style
-        $this->add_group_control(
-            Group_Control_Typography::get_type(),
-            [
-                'name' => 'typography',
-                'label' => esc_html__( 'Typography', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-custom-button',
-            ]
-        );
-
         $this->start_controls_tabs(
 			'trad_button_style_tabs'
 		);
@@ -141,42 +158,15 @@ class TRAD_Icon_Button extends Widget_Base {
 				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
 			]
 		);
-         // Button Text Color
-         $this->add_responsive_control(
-            'button_text_color',
-            [
-                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#e9f2ef',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-custom-button' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
 
-        // Button Background Color
-        $this->add_responsive_control(
-            'trad_button_background_color',
+        // Button Background
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
             [
-                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#063970',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-custom-button' => 'background-color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Margin
-        $this->add_responsive_control(
-            'margin',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-custom-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                'name'     => 'trad_button_background',
+                'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types'    => [ 'classic', 'gradient', 'video' ], 
+                'selector' => '{{WRAPPER}} .trad-custom-button',
             ]
         );
 
@@ -220,7 +210,7 @@ class TRAD_Icon_Button extends Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 50,
+                    'size' => 6,
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-custom-button' => 'border-radius: {{SIZE}}{{UNIT}};',
@@ -246,42 +236,14 @@ class TRAD_Icon_Button extends Widget_Base {
 			]
 		);
 
-         // Button Text Color
-         $this->add_responsive_control(
-            'button_text_color_hover',
+         // Button Background
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
             [
-                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#efefef',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-custom-button:hover' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Button Background Color
-        $this->add_responsive_control(
-            'trad_button_background_color_hover',
-            [
-                'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#21130d',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-custom-button:hover' => 'background-color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Margin
-        $this->add_responsive_control(
-            'margin_hover',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-custom-button:hover' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                'name'     => 'trad_button_background_hover',
+                'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types'    => [ 'classic', 'gradient', 'video' ], 
+                'selector' => '{{WRAPPER}} .trad-custom-button:hover',
             ]
         );
 
@@ -323,10 +285,6 @@ class TRAD_Icon_Button extends Widget_Base {
                         'max' => 100,
                     ],
                 ],
-                'default' => [
-                    'unit' => 'px',
-                    'size' => 5,
-                ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-custom-button:hover' => 'border-radius: {{SIZE}}{{UNIT}};',
                 ],
@@ -343,12 +301,74 @@ class TRAD_Icon_Button extends Widget_Base {
         );
         
         $this->end_controls_tab(); //end hover control tab
-
         $this->end_controls_tabs();
         $this->end_controls_section();
 // ==============================end button style====================================
 
+// ============================== Typography Style Section ================================
+//===================================================================================== 
+  $this->start_controls_section(
+            'button_typography_style_section',
+            [
+                'label' => esc_html__( 'Typography', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+           // Button Text Style
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'typography',
+                'label' => esc_html__( 'Typography', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-custom-button',
+            ]
+        );
 
+        $this->start_controls_tabs(
+			'trad_button_text_style_tabs'
+		);
+        //------------------start normal tab------------
+        $this->start_controls_tab(
+			'style_button_text_normal',
+			[
+				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+			]
+		);
+         $this->add_responsive_control(
+            'button_text_color',
+            [
+                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-custom-button' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+
+
+        //-----------------start hover tab--------------
+        $this->start_controls_tab(
+			'style_button_text_hover',
+			[
+				'label' => esc_html__('Hover', 'turbo-addons-elementor'),
+			]
+		);
+         $this->add_responsive_control(
+            'button_text_color_hover',
+            [
+                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-custom-button:hover' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
        
 // ============================== Icon Style Section ================================
 //=====================================================================================
@@ -361,16 +381,23 @@ class TRAD_Icon_Button extends Widget_Base {
             ]
         );
          // Icon Position
-         $this->add_responsive_control(
+        $this->add_responsive_control(
             'icon_position',
             [
                 'label' => esc_html__( 'Icon Position', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SELECT,
-                'default' => 'left',
+                'type'  => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
-                    'left' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-                    'right' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-h-align-left',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-h-align-right',
+                    ],
                 ],
+                'default' => 'left',
+                'toggle'  => false,
             ]
         );
 
@@ -387,7 +414,7 @@ class TRAD_Icon_Button extends Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'size' => 16,
+                    'size' => 18,
                     'unit' => 'px',
                 ],
                 'selectors' => [
@@ -397,54 +424,7 @@ class TRAD_Icon_Button extends Widget_Base {
             ]
         );
 
-        // Icon Spacing
-        $this->add_responsive_control(
-            'icon_spacing',
-            [
-                'label' => esc_html__( 'Icon Spacing', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 50,
-                    ],
-                ],
-                'default' => [
-                    'size' => 10,
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-custom-button i' => 'margin-right: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .trad-custom-button svg' => 'margin-right: {{SIZE}}{{UNIT}};',
-                ],
-                'condition' => [
-                    'icon_position' => 'left',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'icon_spacing_right',
-            [
-                'label' => esc_html__( 'Icon Spacing', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 50,
-                    ],
-                ],
-                'default' => [
-                    'size' => 10,
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-custom-button i' => 'margin-left: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .trad-custom-button svg' => 'margin-left: {{SIZE}}{{UNIT}};',
-                ],
-                'condition' => [
-                    'icon_position' => 'right',
-                ],
-            ]
-        );
+      
         
         // icon top to bottom spacing///
         $this->add_responsive_control(
@@ -489,10 +469,57 @@ class TRAD_Icon_Button extends Widget_Base {
             [
                 'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#e9f2ef',
                 'selectors' => [
                     '{{WRAPPER}} .trad-custom-button i' => 'color: {{VALUE}};',
                     '{{WRAPPER}} .trad-custom-button svg' => 'fill: {{VALUE}};',
+                ],
+            ]
+        );
+          // Icon Spacing
+        $this->add_responsive_control(
+            'icon_spacing',
+            [
+                'label' => esc_html__( 'Icon Spacing', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 50,
+                    ],
+                ],
+                'default' => [
+                    'size' => 10,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-custom-button i' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-custom-button svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'icon_position' => 'left',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'icon_spacing_right',
+            [
+                'label' => esc_html__( 'Icon Spacing', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'size' => 10,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-custom-button i' => 'margin-left: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-custom-button svg' => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'icon_position' => 'right',
                 ],
             ]
         );
@@ -512,10 +539,51 @@ class TRAD_Icon_Button extends Widget_Base {
             [
                 'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#ffffff',
                 'selectors' => [
                     '{{WRAPPER}} .trad-custom-button:hover.trad-custom-button i' => 'color: {{VALUE}};',
                     '{{WRAPPER}} .trad-custom-button:hover.trad-custom-button svg' => 'fill: {{VALUE}};',
+                ],
+            ]
+        );
+          // Icon Spacing
+        $this->add_responsive_control(
+            'icon_spacing_hover',
+            [
+                'label' => esc_html__( 'Icon Spacing', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 50,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-custom-button:hover i' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-custom-button:hover svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'icon_position' => 'left',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'icon_spacing_right_hover',
+            [
+                'label' => esc_html__( 'Icon Spacing', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-custom-button:hover i' => 'margin-left: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-custom-button:hover svg' => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'icon_position' => 'right',
                 ],
             ]
         );
