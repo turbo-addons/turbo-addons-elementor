@@ -3,7 +3,7 @@
     border-radius: 10px;
     transition: all .3s ease-in-out;
     border: 1px solid #cacaca;
-    background-color: #f3f3f3;
+    background-color: #f2f2f2;
 }
 .trad-infobox-image img{
     width: 100%;
@@ -14,16 +14,36 @@
 
 .trad-infobox-description {
     font-size: 16px;
-    /* margin-bottom: 20px; */
+}
+.trad-infobox-description p{
+    margin: 0;
+}
+/* //button styles */
+
+/* Button behaves nicely with padding and centers within wrapper text-align */
+.trad-infobox-button-wrapper{ 
+    display:block; 
 }
 
-.trad-infobox-button {
-    text-decoration: none;
-    border-radius: 5px;
-    border: 1px solid #8f8c8c;
+.trad-infobox-button{
+    display:inline-flex !important;             /* inline so wrapper text-align moves it */
+    align-items:center !important;
+    justify-content:center !important;          /* centers icon+text inside the button */
+    gap:10px;
+    line-height:1;
+    box-sizing:border-box;
+    max-width:100%;
+    width:auto;
+    border: 1px solid #cacaca;
+    border-radius: 8px;
+    padding: 10px 20px;
     font-size: 16px;
-    
 }
+.trad-infobox-button i, .trad-infobox-button svg{
+    font-size: 16px;
+    width: 16px;
+}
+
 .info-box-icon-box{
     display: inline-flex;
     align-items: center;
@@ -46,6 +66,7 @@
     display: block !important;
 }
 
+
 .trad-info-box[style*="flex-direction: row"] .trad-infobox-icon-wrapper,
 .trad-info-box[style*="flex-direction: row-reverse"] .trad-infobox-icon-wrapper {
     display: flex !important;
@@ -62,20 +83,3 @@
     min-width:0;         /* prevents flex overflow issues */
 }
 
-/* Button behaves nicely with padding and centers within wrapper text-align */
-.trad-infobox-button-wrapper{ 
-    display:block; 
-}
-
-.trad-infobox-button{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    line-height:1;
-    box-sizing:border-box;  /* padding increases size without weird overflow */
-    max-width:100%;
-    white-space:normal;
-    overflow-wrap:anywhere;
-    position:static;   
-    padding: 10px;     /* ensure no accidental absolute positioning */
-}
