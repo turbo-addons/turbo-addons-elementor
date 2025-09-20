@@ -43,8 +43,6 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> An interactive Elementor widget that lets you showcase content with images, headlines, descriptions, and buttons—perfect for portfolios, features, or product highlights.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> A stylish Elementor widget designed to create elegant card layouts with flexible structures, hover transitions, and eye-catching visuals.</li>
-
    <li><a target="_blank" href="https://turbo-addons.com/info-box/"><strong>Info Box –</strong></a> Highlight important information using this Elementor widget by combining icons, headings, and descriptive text in a clean, modern layout.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/icon-button/"><strong>Icon Button –</strong></a> Add powerful call-to-action buttons to your Elementor pages with built-in icon support, customizable styles, and dynamic behavior.</li>

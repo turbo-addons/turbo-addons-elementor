@@ -264,7 +264,6 @@ function get_widget_lists() {
         'review-star'                 => 'review-star.php',                   // Review star Widget
         'most-top-bar'                => 'most-top-bar.php',                  // Most top bar Widget
         'team-slider'                 => 'team-slider.php',                   // Team slider Widget
-        'fancy-card'                  => 'fancy-card.php',                    // Fancy card Widget
         'fancy-alert'                 => 'fancy-alert.php',                   // Fancy alert Widget
         'dual-header'                 => 'dual-header.php',                   // Dual header Widget 
         'info-box'                    => 'info-box.php',                      // Info box Widget
@@ -330,9 +329,6 @@ function trad_enqueue_scripts_styles() {
     //Team slider
     wp_register_style( 'trad-team-slider-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/team-slider.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/team-slider.css' ), 'all' );
     wp_register_script( 'trad-team-slider-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/team-slider.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
-
-    //Fancy card
-    wp_register_style( 'trad-fancy-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/fancy-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/fancy-card.css' ), 'all' );
 
     //Fancy Alert
     wp_register_style( 'trad-fancy-alert-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/fancy-alert.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/fancy-alert.css' ), 'all' );
