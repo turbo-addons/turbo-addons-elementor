@@ -264,7 +264,6 @@ function get_widget_lists() {
         'review-star'                 => 'review-star.php',                   // Review star Widget
         'most-top-bar'                => 'most-top-bar.php',                  // Most top bar Widget
         'team-slider'                 => 'team-slider.php',                   // Team slider Widget
-        'fancy-card'                  => 'fancy-card.php',                    // Fancy card Widget
         'fancy-alert'                 => 'fancy-alert.php',                   // Fancy alert Widget
         'dual-header'                 => 'dual-header.php',                   // Dual header Widget 
         'info-box'                    => 'info-box.php',                      // Info box Widget
@@ -281,7 +280,6 @@ function get_widget_lists() {
         'data-table'                  => 'data-table.php',                    // Data Table Widget
         'photo-stack'                 => 'photo-stack.php',                   // Photo Stack Widget
         'debit-card'                  => 'debit-card.php',                    // Debit Card Widget
-        'icon_card'                   => 'Icon_Card.php',                     // icon card Widget
         'image_icon_card'             => 'image_icon_card.php',               // icon card widget
         'copy-right-footer'           => 'copy-right-footer.php',             // Copy Right Footer Widget
         'read-more'                   => 'read-more.php',                     // Read More Widget
@@ -291,7 +289,6 @@ function get_widget_lists() {
         'advance-search'              => 'advance-search.php',                // Advance Search
         'scroll-to-top'               => 'scroll-to-top.php',                 // Scroll To Top
         'scroll-navigation'           => 'scroll-navigation.php',             // Scroll Navigation
-        'vision-card'                 => 'vision-card.php',                   // vision card
         'flipbook-img'                => 'flipbook-img.php',                  // flip box
         'cookie-consent'              => 'cookie-consent.php',                // cookie consent
         'navigation-menu'             => 'navigation-menu.php',               // Navigation Menu
@@ -332,9 +329,6 @@ function trad_enqueue_scripts_styles() {
     //Team slider
     wp_register_style( 'trad-team-slider-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/team-slider.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/team-slider.css' ), 'all' );
     wp_register_script( 'trad-team-slider-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/team-slider.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
-
-    //Fancy card
-    wp_register_style( 'trad-fancy-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/fancy-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/fancy-card.css' ), 'all' );
 
     //Fancy Alert
     wp_register_style( 'trad-fancy-alert-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/fancy-alert.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/fancy-alert.css' ), 'all' );
@@ -389,8 +383,6 @@ function trad_enqueue_scripts_styles() {
     //Bank Card
     wp_register_style( 'trad-debit-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/debit-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/debit-card.css' ), 'all' );
     
-    //Icon card
-    wp_register_style( 'trad-icon-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/Icon_Card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/Icon_Card.css' ), 'all' );
     
     //Image icon card
     wp_register_style( 'trad-image-icon-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image_icon_card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image_icon_card.css' ), 'all' );
@@ -421,9 +413,6 @@ function trad_enqueue_scripts_styles() {
 
     //Scroll Navigation
     wp_register_style( 'trad-scroll-navigation-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/scroll-navigation.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/scroll-navigation.css' ), 'all' );
-
-    // vision card
-    wp_register_style( 'trad-vision-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/vision-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/vision-card.css' ), 'all' );
     
     //flip book
     wp_register_style( 'trad-flip-book-img-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/flipbook-img.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/flipbook-img.css' ), 'all' );

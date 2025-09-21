@@ -43,8 +43,6 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> An interactive Elementor widget that lets you showcase content with images, headlines, descriptions, and buttons—perfect for portfolios, features, or product highlights.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/fancy-card/"><strong>Fancy Card –</strong></a> A stylish Elementor widget designed to create elegant card layouts with flexible structures, hover transitions, and eye-catching visuals.</li>
-
    <li><a target="_blank" href="https://turbo-addons.com/info-box/"><strong>Info Box –</strong></a> Highlight important information using this Elementor widget by combining icons, headings, and descriptive text in a clean, modern layout.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/icon-button/"><strong>Icon Button –</strong></a> Add powerful call-to-action buttons to your Elementor pages with built-in icon support, customizable styles, and dynamic behavior.</li>
@@ -97,8 +95,6 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/data-table/"><strong>Data Table –</strong></a> Create responsive, sortable data tables in Elementor with ease. A great way to present organized info without any technical skills.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/icon-card/"><strong>Icon Card –</strong></a> A powerful free Elementor widget that combines icons, headings, and buttons to highlight key features or services visually.</li>
-
    <li><a target="_blank" href="https://turbo-addons.com/photo-stack/"><strong>Photo Stack –</strong></a> Showcase images with layered stacking and hover animations—an easy-to-use Elementor widget perfect for creative galleries.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/image-icon-card/"><strong>Image Icon Card –</strong></a> A versatile free Elementor widget that lets you combine images and icons into a stylish card layout—complete with title, text, and call-to-action button support.</li>
@@ -124,8 +120,6 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
    <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu</strong></a> Build responsive and fully customizable navigation menus using this advanced Elementor widget—great for headers, sidebars, and mobile layouts.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu</strong></a> Gain complete control over your site's menu design with this Elementor widget—style submenus, align items, and create mobile-ready menus with ease.</li>
-
-   <li><a target="_blank" href="https://turbo-addons.com/vision-card/"><strong>Vision Card</strong></a> Showcase your mission, vision, or goals with beautifully styled cards in Elementor—complete with headings, images, and detailed descriptions.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/flip-book/"><strong>Flip Book</strong></a> Turn PDFs, brochures, or portfolios into interactive flipbooks with smooth animations—perfect for storytelling and product presentations in Elementor.</li>
 
