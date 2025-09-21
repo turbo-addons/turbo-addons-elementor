@@ -60,6 +60,7 @@ class Helper {
                 'counter',
                 'news-ticker',
                 'audio-player',
+                'advanced-accordion',
             ];
         }
 
@@ -111,6 +112,7 @@ class Helper {
             'counter'                  => 'Counter',
             'news-ticker'              => 'News Ticker',
             'audio-player'             => 'Audio Player',
+            'advanced-accordion'      => 'Advanced Accordion',
         ];
 
         $widget_categories = [
@@ -133,6 +135,7 @@ class Helper {
                 'contact-info',
                 'navigation-menu',
                 'logo-carousel',
+                'advanced-accordion',
             ],
             
             'DYNAMIC CONTENT' => [

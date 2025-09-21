@@ -1,0 +1,72 @@
+ .trad-advance-accordion {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.trad-advance-accordion-item {
+  background: #d8d8d8;
+  color : #242323;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.trad-advance-accordion-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 16px;
+  cursor: pointer;
+  background: #126697;
+  color: #fff;
+}
+
+.trad-advanceaccordion-content {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 16px;
+  /* transition: max-height 0.3s ease; */
+  transition: all 0.3s ease;
+   font-size: 18px;
+}
+.trad-advance-accordion-item.trad-open .trad-advanceaccordion-content {
+  padding-top: 18px;
+  padding-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.trad-advance-accordion-icon {
+  font-size: 18px;
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+}
+
+.trad-advance-accordion-icon .trad-icon-open {
+  display: none;
+}
+.trad-advance-accordion-item.trad-open .trad-advance-accordion-icon .trad-icon-closed {
+  display: none;
+}
+.trad-advance-accordion-item.trad-open .trad-advance-accordion-icon .trad-icon-open {
+  display: inline-flex;
+}
+.trad-advance-accordion-icon i,
+.trad-advance-accordion-icon svg {
+  width: 1em;
+  height: 1em;
+  font-size: 18px;   /* adjust as needed */
+  fill: currentColor;
+  color: inherit;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.trad-advance-accordion-icon {
+  margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+}
