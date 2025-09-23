@@ -14,27 +14,32 @@
 
     $(document).on('click', '.trad-advance-accordion-title', function(){
         var $item = $(this).closest('.trad-advance-accordion-item');
-
+        var $title = $(this); // Reference to the clicked title
+        
+        // Toggle active class for the title
+        $title.toggleClass('trad-advance-accordion-title-active'); // Add or remove active class
+        
         if ($item.hasClass('trad-open')) {
             setAccordionHeight($item, false);
         } else {
-            // close others
+            // Close others
             $item.siblings('.trad-advance-accordion-item').each(function(){
                 setAccordionHeight($(this), false);
+                $(this).find('.trad-advance-accordion-title').removeClass('trad-advance-accordion-title-active'); // Remove active class from other titles
             });
-            // open this
+            // Open this
             setAccordionHeight($item, true);
         }
     });
 
-    // ✅ Initialize default open smoothly
+    // ✅ Initialize default open smoothly (for dynamic items)
     $(window).on('load', function(){
         $('.trad-advance-accordion-item.trad-open').each(function(){
             setAccordionHeight($(this), true);
         });
     });
 
-    // ✅ Recalc height on resize
+    // ✅ Recalc height on resize (for dynamic content)
     $(window).on('resize', function(){
         $('.trad-advance-accordion-item.trad-open .trad-advanceaccordion-content').each(function(){
             $(this).css('max-height', $(this).prop('scrollHeight') + "px");

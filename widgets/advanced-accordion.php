@@ -1,7 +1,11 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
 use Elementor\Repeater;
+use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
@@ -47,6 +51,7 @@ class Advanced_Accordion extends Widget_Base {
             [
                 'label'   => esc_html__( 'Title', 'turbo-addons-elementor' ),
                 'type'    => Controls_Manager::TEXT,
+                'tab'   => Controls_Manager::TAB_CONTENT,
                 'default' => esc_html__( 'Accordion Title', 'turbo-addons-elementor' ),
             ]
         );
@@ -140,6 +145,71 @@ class Advanced_Accordion extends Widget_Base {
             ]
         );
 
+        //item positions
+       $this->add_control(
+            'accordion_items_separator',
+            [
+                'type' => \Elementor\Controls_Manager::DIVIDER,
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_accordion_title_alignment',
+            [
+                'label'   => esc_html__( 'Title Alignment', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__( 'Start', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-align-start-h',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-align-center-h',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__( 'End', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-align-end-h',
+                    ],
+                    'space-between' => [
+                        'title' => esc_html__( 'Space Between', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-justify-space-between-h',
+                    ],
+                    'space-evenly' => [
+                        'title' => esc_html__( 'Space Evenly', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-justify-space-evenly-h',
+                    ],
+                ],
+                'default'   => 'space-between',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion-title' => 'justify-content: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'trad_accordion_icon_position',
+            [
+                'label'   => esc_html__( 'Icon Position', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'row-reverse' => [
+                        'title' => esc_html__( 'Start', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-order-start',
+                    ],
+
+                    'row' => [
+                        'title' => esc_html__( 'End', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-order-end',
+                    ],
+                   
+                ],
+                'default'   => 'row',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion-title' => 'flex-direction: {{VALUE}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         
@@ -169,14 +239,266 @@ class Advanced_Accordion extends Widget_Base {
                 'label'   => esc_html__( 'Open Icon', 'turbo-addons-elementor' ),
                 'type'    => Controls_Manager::ICONS,
                 'default' => [
-                    'value'   => 'eicon-minus',
+                    'value'   => 'eicon-editor-close',
                     'library' => 'elementor',
                 ],
             ]
         );
 
         $this->end_controls_section();
+
+        // ==========================accordion style tab==========================
+        // =======================================================================
+
+        $this->start_controls_section(
+        'trad_accordion_style_tab_box',
+        [
+            'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
+            'tab'   => Controls_Manager::TAB_STYLE,
+        ]
+        );
+
+        $this->add_responsive_control(
+            'trad_advanced_accordion_width',
+            [
+                'label'=>esc_html__('Width'),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', '%' ],
+                'range' => [
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                    'px' => [
+                        'min' => 50,
+                        'max' => 1920,
+                    ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 100,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion' => ' width: {{SIZE}}{{UNIT}}',
+                ],
+
+            ]
+
+        );
+        $this->add_responsive_control(
+            'trad_advanced_accordion_padding',
+            [
+                'label'=>esc_html__('Padding'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+
+            ]
+        );
+
+         $this->end_controls_section();
+
+        // ------------------------------------accordion items------------------------------------
+       $this->start_controls_section(
+        'trad_accordion_style_items',
+        [
+            'label' => esc_html__( 'Item', 'turbo-addons-elementor' ),
+            'tab'   => Controls_Manager::TAB_STYLE,
+        ]
+        );
+
+         //item gap
+        $this->add_responsive_control(
+            'trad_accordion_items_gap',
+            [
+                'label' => esc_html__('Items Gap', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', '%' ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 12,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        //item padding
+        $this->add_responsive_control(
+            'trad_accordion_item_padding',
+            [
+                'label' => esc_html__('Padding', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        // item border radious
+        $this->add_responsive_control(
+            'trad-advance-accordion-item',
+            [
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        //item positions
+       $this->add_control(
+            'accordion_tabs_separator',
+            [
+                'type' => Controls_Manager::DIVIDER,
+            ]
+        );
+        // normal----hover-----active tabs
+        $this->start_controls_tabs(
+            'trad_accordion_item_tabs'
+        );
+        // ---------------------------------------------------------------------------normal tab
+        $this->start_controls_tab(
+            'trad_accordion_item_normal_tab',
+            [
+                'label' => esc_html__('Normal', 'turbo-addons-elementor'),
+            ]
+        );
+        // Normal background control
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'accordion_title_background_normal',
+                'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types'    => [ 'classic', 'gradient', 'video' ],
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-title',
+            ]
+        );
+         //border group controls
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'trad_advance_accordion_border_normal',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-item',
+            ]
+        );
+        //box shadow group controls
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'trad_advance_accordion_box_shadow',
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-item',
+            ]
+        );
+
+        $this->end_controls_tab();
+        // ----------------------------------------------------------------------------hover tab
+        $this->start_controls_tab(
+            'trad_accordion_item_hover_tab',
+            [
+                'label' => esc_html__('Hover', 'turbo-addons-elementor'),
+            ]
+        );
+        // Hover background control
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'accordion_title_background_hover',
+                'label'    => esc_html__( 'Normal Background', 'turbo-addons-elementor' ),
+                'types'    => [ 'classic', 'gradient', 'video' ],
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-title:hover',
+            ]
+         );
+           //border group controls
+         $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'trad_advance_accordion_border_hover',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-item:hover',
+            ]
+         );
+         //box shadow group controls
+         $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'trad_advance_accordion_box_shadow_hover',
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-item:hover',
+            ]
+         );
+        $this->end_controls_tab();
+        //----------------------------------------------------------------------------- active tab
+        $this->start_controls_tab(
+            'trad_accordion_item_active_tab',
+            [
+                'label' => esc_html__('Active', 'turbo-addons-elementor'),
+            ]
+        );
+        // Active background control
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'accordion_title_background_active',
+                'label'    => esc_html__( 'Normal Background', 'turbo-addons-elementor' ),
+                'types'    => [ 'classic', 'gradient', 'video' ],
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-title-active',
+            ]
+         );
+          //border group controls
+         $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'trad_advance_accordion_border_active',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-item.trad-open',
+            ]
+         );
+         //box shadow group controls
+         $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'trad_advance_accordion_box_shadow_active',
+                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-item.trad-open',
+            ]
+         );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
+
+        //--------------------content style--------------------
+        $this->start_controls_section(
+        'trad_accordion_content_style',
+        [
+            'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
+            'tab'   => Controls_Manager::TAB_STYLE,
+        ]
+        );
+        //content padding
+        $this->add_responsive_control(
+            'trad_accordion_content_padding',
+            [
+                'label' => esc_html__('Padding', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion-item.trad-open .trad-advanceaccordion-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->end_controls_section();
     }
+
+
+
 
     protected function render() {
         $settings = $this->get_settings_for_display();
@@ -186,51 +508,51 @@ class Advanced_Accordion extends Widget_Base {
         ?>
         <div class="trad-advance-accordion">
            <?php foreach ( $settings['trad_accordion_items'] as $item ) :
-    $is_open    = ( 'yes' === $item['trad_accordion_open'] );
-    $open_class = $is_open ? ' trad-open' : '';
-?>
-    <div class="trad-advance-accordion-item<?php echo esc_attr( $open_class ); ?>">
-        <div class="trad-advance-accordion-title">
-            <span class="trad-advance-accordion-label"><?php echo esc_html( $item['trad_accordion_title'] ); ?></span>
+                $is_open    = ( 'yes' === $item['trad_accordion_open'] );
+                $open_class = $is_open ? ' trad-open' : '';
+            ?>
+            <div class="trad-advance-accordion-item<?php echo esc_attr( $open_class ); ?>">
+                <div class="trad-advance-accordion-title">
+                    <span class="trad-advance-accordion-label"><?php echo esc_html( $item['trad_accordion_title'] ); ?></span>
+                    
+                    <span class="trad-advance-accordion-icon">
+                        <?php if ( ! empty( $settings['trad_accordion_icon_closed']['value'] ) ) : ?>
+                            <span class="trad-advanced-accordion-icon-closed">
+                                <?php \Elementor\Icons_Manager::render_icon( $settings['trad_accordion_icon_closed'], [ 'aria-hidden' => 'true' ] ); ?>
+                            </span>
+                        <?php endif; ?>
+                        <?php if ( ! empty( $settings['trad_accordion_icon_open']['value'] ) ) : ?>
+                            <span class="trad-advanced-accordion-icon-open">
+                                <?php \Elementor\Icons_Manager::render_icon( $settings['trad_accordion_icon_open'], [ 'aria-hidden' => 'true' ] ); ?>
+                            </span>
+                        <?php endif; ?>
+                    </span>
+                </div>
+
+                <?php
+                // decide content based on type
+                ob_start();
+                if ( 'text' === $item['trad_accordion_content_type'] ) {
+                    echo wp_kses_post( $item['trad_accordion_text'] );
+                    } elseif ( 'shortcode' === $item['trad_accordion_content_type'] ) {
+                    echo do_shortcode( $item['trad_accordion_shortcode'] );
+                } elseif ( 'template' === $item['trad_accordion_content_type'] && ! empty( $item['trad_accordion_template'] ) ) {
+                    echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $item['trad_accordion_template'] );
+                    }
+                $content_html = ob_get_clean();
+
+                // calculate inline style for open
+                $inline_style = '';
+                if ( $is_open ) {
+                    $inline_style = 'style="max-height:9999px;"'; // ensures visible in editor/initial load
+                }
+                ?>
             
-            <span class="trad-advance-accordion-icon">
-                <?php if ( ! empty( $settings['trad_accordion_icon_closed']['value'] ) ) : ?>
-                    <span class="trad-icon-closed">
-                        <?php \Elementor\Icons_Manager::render_icon( $settings['trad_accordion_icon_closed'], [ 'aria-hidden' => 'true' ] ); ?>
-                    </span>
-                <?php endif; ?>
-                <?php if ( ! empty( $settings['trad_accordion_icon_open']['value'] ) ) : ?>
-                    <span class="trad-icon-open">
-                        <?php \Elementor\Icons_Manager::render_icon( $settings['trad_accordion_icon_open'], [ 'aria-hidden' => 'true' ] ); ?>
-                    </span>
-                <?php endif; ?>
-            </span>
-        </div>
-
-        <?php
-        // decide content based on type
-        ob_start();
-        if ( 'text' === $item['trad_accordion_content_type'] ) {
-            echo wp_kses_post( $item['trad_accordion_text'] );
-        } elseif ( 'shortcode' === $item['trad_accordion_content_type'] ) {
-            echo do_shortcode( $item['trad_accordion_shortcode'] );
-        } elseif ( 'template' === $item['trad_accordion_content_type'] && ! empty( $item['trad_accordion_template'] ) ) {
-            echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $item['trad_accordion_template'] );
-        }
-        $content_html = ob_get_clean();
-
-        // calculate inline style for open
-        $inline_style = '';
-        if ( $is_open ) {
-            $inline_style = 'style="max-height:9999px;"'; // ensures visible in editor/initial load
-        }
-        ?>
-        
-        <div class="trad-advanceaccordion-content" <?php echo $inline_style; ?>>
-            <?php echo $content_html; ?>
-        </div>
-    </div>
-<?php endforeach; ?>
+                <div class="trad-advanceaccordion-content" <?php echo $inline_style; ?>>
+                    <?php echo $content_html; ?>
+                </div>
+            </div>
+            <?php endforeach; ?>
 
         </div>
         <?php
@@ -238,8 +560,8 @@ class Advanced_Accordion extends Widget_Base {
 }
 
 // Register the widget with Elementor.
-// Plugin::instance()->widgets_manager->register_widget_type( new Advanced_Accordion() );
+Plugin::instance()->widgets_manager->register_widget_type( new Advanced_Accordion() );
 
-add_action( 'elementor/widgets/register', function( $widgets_manager ) {
-    $widgets_manager->register( new Advanced_Accordion() );
-} );
+// add_action( 'elementor/widgets/register', function( $widgets_manager ) {
+//     $widgets_manager->register( new Advanced_Accordion() );
+// } );

@@ -1,12 +1,13 @@
  .trad-advance-accordion {
   width: 100%;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .trad-advance-accordion-item {
-  background: #d8d8d8;
+  background: #dcdddd;
   color : #242323;
-  margin-bottom: 12px;
   border-radius: 8px;
   overflow: hidden;
   height: 100%;
@@ -14,29 +15,27 @@
 }
 
 .trad-advance-accordion-title {
+  background: #126697;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 18px;
   font-weight: bold;
-  padding: 16px;
   cursor: pointer;
-  background: #126697;
   color: #fff;
+  padding: 12px;
 }
 
 .trad-advanceaccordion-content {
   max-height: 0;
   overflow: hidden;
   padding: 0 16px;
-  /* transition: max-height 0.3s ease; */
   transition: all 0.3s ease;
-   font-size: 18px;
+  font-size: 18px;
 }
 .trad-advance-accordion-item.trad-open .trad-advanceaccordion-content {
-  padding-top: 18px;
-  padding-bottom: 16px;
   transition: all 0.3s ease;
+   padding: 0 16px;
 }
 
 .trad-advance-accordion-icon {
@@ -45,14 +44,17 @@
   transition: transform 0.3s ease;
 }
 
-.trad-advance-accordion-icon .trad-icon-open {
+.trad-advance-accordion-icon .trad-advanced-accordion-icon-open {
+  transition: transform 0.3s ease;
   display: none;
 }
-.trad-advance-accordion-item.trad-open .trad-advance-accordion-icon .trad-icon-closed {
+.trad-advance-accordion-item.trad-open .trad-advance-accordion-icon .trad-advanced-accordion-icon-closed {
   display: none;
+  transition: display .3s ease;
 }
-.trad-advance-accordion-item.trad-open .trad-advance-accordion-icon .trad-icon-open {
-  display: inline-flex;
+.trad-advance-accordion-item.trad-open .trad-advance-accordion-icon .trad-advanced-accordion-icon-open {
+  display: block;
+  transition: display .3s ease;
 }
 .trad-advance-accordion-icon i,
 .trad-advance-accordion-icon svg {
@@ -65,8 +67,17 @@
   vertical-align: middle;
 }
 
-.trad-advance-accordion-icon {
-  margin-left: 8px;
-  display: inline-flex;
-  align-items: center;
+.trad-advance-accordion-title {
+    background: var(--accordion-title-background-normal, #126697); /* Default background */
+    transition: background 0.3s ease; /* Smooth transition for background */
+}
+
+/* Hover background */
+.trad-advance-accordion-title:hover {
+    background: var(--accordion-title-background-hover, #0a4e6f); /* Hover background */
+}
+
+/* Active background when title is clicked */
+.trad-advance-accordion-title.trad-advance-accordion-title-active {
+    background: var(--accordion-title-background-active, #09465a); /* Active background */
 }
