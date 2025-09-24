@@ -4,6 +4,7 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 use Elementor\Plugin;
 
@@ -201,11 +202,34 @@ class Advanced_Accordion extends Widget_Base {
                         'title' => esc_html__( 'End', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-order-end',
                     ],
-                   
                 ],
                 'default'   => 'row',
                 'selectors' => [
                     '{{WRAPPER}} .trad-advance-accordion-title' => 'flex-direction: {{VALUE}};',
+                ],
+            ]
+        );
+
+
+        $this->add_responsive_control(
+            'trad_accordion_transition_duration',
+            [
+                'label' => esc_html__('Animation Speed', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 's' ],
+                'range' => [
+                    's' => [
+                        'min' => 0.1,
+                        'max' => 5,
+                        'step' => 0.1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 0.3,
+                    'unit' => 's',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advanceaccordion-content' => 'transition-duration: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -284,18 +308,6 @@ class Advanced_Accordion extends Widget_Base {
 
             ]
 
-        );
-        $this->add_responsive_control(
-            'trad_advanced_accordion_padding',
-            [
-                'label'=>esc_html__('Padding'),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', 'em', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-advance-accordion' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-
-            ]
         );
 
          $this->end_controls_section();
@@ -458,7 +470,7 @@ class Advanced_Accordion extends Widget_Base {
             [
                 'name' => 'trad_advance_accordion_border_active',
                 'label' => esc_html__('Border', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-advance-accordion-item.trad-open',
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-item.trad-advance-accordion-open',
             ]
          );
          //box shadow group controls
@@ -467,7 +479,7 @@ class Advanced_Accordion extends Widget_Base {
             [
                 'name' => 'trad_advance_accordion_box_shadow_active',
                 'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-advance-accordion-item.trad-open',
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-item.trad-advance-accordion-open',
             ]
          );
         $this->end_controls_tab();
@@ -482,23 +494,283 @@ class Advanced_Accordion extends Widget_Base {
             'tab'   => Controls_Manager::TAB_STYLE,
         ]
         );
-        //content padding
-        $this->add_responsive_control(
+        //-----------------content padding----------------------
+       $this->add_responsive_control(
             'trad_accordion_content_padding',
             [
-                'label' => esc_html__('Padding', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::DIMENSIONS,
+                'label' => esc_html__('Content & Item Padding', 'turbo-addons-elementor'),
+                'type'  => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
+                'default' => [
+                    'top'    => 0,
+                    'right'  => 15,
+                    'bottom' => 0,
+                    'left'   => 15,
+                    'unit'   => 'px',
+                ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-advance-accordion-item.trad-open .trad-advanceaccordion-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    // Apply top, right, left (skip bottom here)
+                    '{{WRAPPER}} .trad-advance-accordion-item.trad-advance-accordion-open .trad-advanceaccordion-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} 0 {{LEFT}}{{UNIT}};',
+
+                    // Apply bottom separately to the container
+                    '{{WRAPPER}} .trad-advance-accordion-open' => 'padding-bottom: {{BOTTOM}}{{UNIT}};',
                 ],
             ]
         );
+         $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'accordion_content_background_color',
+                'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types'    => [ 'classic', 'gradient', 'video' ],
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-item',
+            ]
+         );
         $this->end_controls_section();
+
+        //-------------------------- Typography-------------------------------------//
+        $this->start_controls_section(
+            'trad_advance_accordion_typography',
+                [
+                    'label' => esc_html__( 'Typography', 'turbo-addons-elementor' ),
+                    'tab'   => Controls_Manager::TAB_STYLE,
+                ]
+                );
+        // normal----hover-----active tabs
+        $this->start_controls_tabs(
+            'trad_accordion_typography_tabs'
+        );
+        // ---------------------------------------------------------------------------normal tab
+        $this->start_controls_tab(
+            'trad_accordion_typography_normal_tab',
+            [
+                'label' => esc_html__('Normal', 'turbo-addons-elementor'),
+            ]
+        );
+          // -----------------------------------------title part-
+        $this->add_control(
+			'trad_advance_accordion_title_label',
+			[
+				'label' => esc_html__( 'Accordion Title', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'after',
+			]
+		);
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'title_typography',
+                'label' => esc_html__( 'Title Typography', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-advance-accordion-title',
+            ]
+        );
+        // Title Text Color
+        $this->add_control(
+            'title_color',
+            [
+                'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#fff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion-title' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        // -------------------------------content part
+        $this->add_control(
+			'trad_advance_accordion_content_label',
+			[
+				'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'after',
+			]
+		);
+
+         $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'advance_accordion_content_typography',
+                'label' => esc_html__( 'Typography', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-advanceaccordion-content p',
+            ]
+        );
+        // Title Text Color
+        $this->add_control(
+            'advance_accordion_content_color',
+            [
+                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                // 'default' => '#fff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advanceaccordion-content p' => 'color: {{VALUE}}',
+                    ],
+            ]
+        );
+       
+        $this->end_controls_tab();
+        // ----------------------------------------------------------------------------hover tab
+        $this->start_controls_tab(
+            'trad_accordion_typography_hover_tab',
+            [
+                'label' => esc_html__('Hover', 'turbo-addons-elementor'),
+            ]
+        );
+         $this->add_control(
+			'trad_advance_accordion_title_label_hover',
+			[
+				'label' => esc_html__( 'Accordion Title', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'after',
+			]
+		);
+
+        // Title Text Color
+        $this->add_control(
+            'accordion_title_color_hover',
+            [
+                'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                // 'default' => '#222',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion-title:hover' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+       
+        $this->end_controls_tab();
+        //----------------------------------------------------------------------------- active tab
+        $this->start_controls_tab(
+            'trad_accordion_typography_active_tab',
+            [
+                'label' => esc_html__('Active', 'turbo-addons-elementor'),
+            ]
+        );
+         $this->add_control(
+			'trad_advance_accordion_title_label_active',
+			[
+				'label' => esc_html__( 'Accordion Title', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'after',
+			]
+		);
+        // Title Text Color
+        $this->add_control(
+            'accordion_title_color_active',
+            [
+                'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion-title-active' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
+
+        //-------------------------- Icon-------------------------------------//
+        $this->start_controls_section(
+            'trad_advance_accordion_Icon',
+                [
+                    'label' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+                    'tab'   => Controls_Manager::TAB_STYLE,
+                ]
+                );
+        $this->add_responsive_control(
+            'trad_accordion_icon_size',
+            [
+                'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 300,
+                    ],
+                ],
+
+                'default' => [
+                        'size' => 18,
+                        'unit' => 'px',
+                    ],
+                
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion-icon i' => 'font-size: {{SIZE}}{{UNIT}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad-advance-accordion-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};', // SVG icons
+                ],
+            ]
+        );
+
+        $this->start_controls_tabs(
+            'trad_accordion_icon_tabs'
+        );
+        // ---------------------------------------------------------------------------normal tab
+        $this->start_controls_tab(
+            'trad_accordion_icon_normal_tab',
+            [
+                'label' => esc_html__('Normal', 'turbo-addons-elementor'),
+            ]
+        );
+         $this->add_responsive_control(
+            'advance_accordion_icon_color',
+            [
+                'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-advance-accordion-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
+                    '{{WRAPPER}} .trad-advance-accordion-icon svg' => 'fill: {{VALUE}};', // SVG icons
+                ],
+            ]
+        );
+       
+        $this->end_controls_tab();
+        // ----------------------------------------------------------------------------hover tab
+        $this->start_controls_tab(
+            'trad_accordion_iocn_hover_tab',
+            [
+                'label' => esc_html__('Hover', 'turbo-addons-elementor'),
+            ]
+              );
+        $this->add_responsive_control(
+                'advance_accordion_icon_color_hover',
+                [
+                    'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
+                    'type' => Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-advance-accordion-title:hover .trad-advance-accordion-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
+                        '{{WRAPPER}} .trad-advance-accordion-title:hover .trad-advance-accordion-icon svg' => 'fill: {{VALUE}};', // SVG icons
+                    ],
+                ]
+            );
+
+        $this->end_controls_tab();
+        //----------------------------------------------------------------------------- active tab
+        $this->start_controls_tab(
+            'trad_accordion_icon_active_tab',
+            [
+                'label' => esc_html__('Active', 'turbo-addons-elementor'),
+            ]
+        );
+
+         $this->add_responsive_control(
+                'advance_accordion_icon_color_active',
+                [
+                    'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
+                    'type' => Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-advance-accordion-title-active .trad-advance-accordion-icon i' => 'color: {{VALUE}};', // Font Awesome or other font-based icons
+                        '{{WRAPPER}} .trad-advance-accordion-title-active .trad-advance-accordion-icon svg' => 'fill: {{VALUE}};', // SVG icons
+                    ],
+                ]
+            );
+
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
+
     }
-
-
-
 
     protected function render() {
         $settings = $this->get_settings_for_display();
@@ -509,7 +781,7 @@ class Advanced_Accordion extends Widget_Base {
         <div class="trad-advance-accordion">
            <?php foreach ( $settings['trad_accordion_items'] as $item ) :
                 $is_open    = ( 'yes' === $item['trad_accordion_open'] );
-                $open_class = $is_open ? ' trad-open' : '';
+                $open_class = $is_open ? ' trad-advance-accordion-open' : '';
             ?>
             <div class="trad-advance-accordion-item<?php echo esc_attr( $open_class ); ?>">
                 <div class="trad-advance-accordion-title">
@@ -530,25 +802,19 @@ class Advanced_Accordion extends Widget_Base {
                 </div>
 
                 <?php
-                // decide content based on type
                 ob_start();
                 if ( 'text' === $item['trad_accordion_content_type'] ) {
                     echo wp_kses_post( $item['trad_accordion_text'] );
-                    } elseif ( 'shortcode' === $item['trad_accordion_content_type'] ) {
+                } elseif ( 'shortcode' === $item['trad_accordion_content_type'] ) {
                     echo do_shortcode( $item['trad_accordion_shortcode'] );
                 } elseif ( 'template' === $item['trad_accordion_content_type'] && ! empty( $item['trad_accordion_template'] ) ) {
                     echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $item['trad_accordion_template'] );
-                    }
+                }
                 $content_html = ob_get_clean();
 
-                // calculate inline style for open
-                $inline_style = '';
-                if ( $is_open ) {
-                    $inline_style = 'style="max-height:9999px;"'; // ensures visible in editor/initial load
-                }
+                $open_class = $is_open ? ' trad-advance-accordion-open' : '';
                 ?>
-            
-                <div class="trad-advanceaccordion-content" <?php echo $inline_style; ?>>
+                <div class="trad-advanceaccordion-content<?php echo esc_attr( $open_class ); ?>">
                     <?php echo $content_html; ?>
                 </div>
             </div>
