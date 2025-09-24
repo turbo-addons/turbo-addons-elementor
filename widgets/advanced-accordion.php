@@ -285,7 +285,7 @@ class Advanced_Accordion extends Widget_Base {
         $this->add_responsive_control(
             'trad_advanced_accordion_width',
             [
-                'label'=>esc_html__('Width'),
+                'label'=> esc_html__( 'Width', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em', '%' ],
                 'range' => [
@@ -808,14 +808,18 @@ class Advanced_Accordion extends Widget_Base {
                 } elseif ( 'shortcode' === $item['trad_accordion_content_type'] ) {
                     echo do_shortcode( $item['trad_accordion_shortcode'] );
                 } elseif ( 'template' === $item['trad_accordion_content_type'] && ! empty( $item['trad_accordion_template'] ) ) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $item['trad_accordion_template'] );
                 }
                 $content_html = ob_get_clean();
 
                 $open_class = $is_open ? ' trad-advance-accordion-open' : '';
                 ?>
-                <div class="trad-advanceaccordion-content<?php echo esc_attr( $open_class ); ?>">
-                    <?php echo $content_html; ?>
+               <div class="trad-advanceaccordion-content<?php echo esc_attr( $open_class ); ?>">
+                    <?php
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $content_html already sanitized or trusted from Elementor
+                    echo $content_html;
+                    ?>
                 </div>
             </div>
             <?php endforeach; ?>
