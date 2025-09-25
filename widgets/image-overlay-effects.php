@@ -2,6 +2,7 @@
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Background;
 use Elementor\Plugin;
 use Elementor\Utils;
 use Elementor\Repeater;
@@ -53,17 +54,6 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'trad_overlay_image_upload',
-            [
-                'label' => esc_html__( 'Image', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::MEDIA,
-                'default' => [
-                    'url' => trad_get_placeholder_image(),
-                ],
-            ]
-        );
-
         // Title Controller
         $this->add_control(
             'trad_overlay_image_title',
@@ -71,6 +61,17 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 'label' => esc_html__('Title', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::TEXT,
                 'default' => esc_html__('Overlay Title', 'turbo-addons-elementor'),
+                'placeholder' => esc_html__('Enter title here', 'turbo-addons-elementor'),
+            ]
+        );
+
+        // Text Area
+        $this->add_control(
+            'trad_overlay_image_text_area',
+            [
+                'label' => esc_html__('Text', 'turbo-addons-elementor'),
+                'type'  => Controls_Manager::TEXTAREA,
+                'default' => esc_html__('Transform hovers into stunning visual moments - Turbo Addons Elementor.', 'turbo-addons-elementor'),
                 'placeholder' => esc_html__('Enter title here', 'turbo-addons-elementor'),
             ]
         );
@@ -83,9 +84,9 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 'type' => Controls_Manager::TEXT,
                 'default' => esc_html__('Learn More', 'turbo-addons-elementor'),
                 'placeholder' => esc_html__('Enter button text', 'turbo-addons-elementor'),
-                'condition' => [
-                    'template_select' => 'template-2',
-                ],
+                // 'condition' => [
+                //     'template_select' => 'template-2',
+                // ],
             ]
         );
 
@@ -98,9 +99,9 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 'default' => [
                     'url' => '#',
                 ],
-                'condition' => [
-                    'template_select' => 'template-2',
-                ],
+                // 'condition' => [
+                //     'template_select' => 'template-2',
+                // ],
             ]
         );
 
@@ -188,28 +189,166 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
     
         $this->end_controls_section();
 
+
+
+        $this->start_controls_section(
+            'content_section_settings_overly',
+            [
+                'label' => esc_html__('Settings', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+        
+        // Show/Hide Title
+        $this->add_control(
+            'show_overlay_title',
+            [
+                'label'        => esc_html__('Show Title', 'turbo-addons-elementor'),
+                'type'         => \Elementor\Controls_Manager::SWITCHER,
+                'label_on'     => esc_html__('Show', 'turbo-addons-elementor'),
+                'label_off'    => esc_html__('Hide', 'turbo-addons-elementor'),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
+
+        // Show/Hide Text
+        $this->add_control(
+            'show_overlay_text',
+            [
+                'label'        => esc_html__('Show Text', 'turbo-addons-elementor'),
+                'type'         => \Elementor\Controls_Manager::SWITCHER,
+                'label_on'     => esc_html__('Show', 'turbo-addons-elementor'),
+                'label_off'    => esc_html__('Hide', 'turbo-addons-elementor'),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
+
+        // Show/Hide Social Icons
+        $this->add_control(
+            'show_overlay_icons',
+            [
+                'label'        => esc_html__('Show Social Icons', 'turbo-addons-elementor'),
+                'type'         => \Elementor\Controls_Manager::SWITCHER,
+                'label_on'     => esc_html__('Show', 'turbo-addons-elementor'),
+                'label_off'    => esc_html__('Hide', 'turbo-addons-elementor'),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
+
+        // Show/Hide Button
+        $this->add_control(
+            'show_overlay_button',
+            [
+                'label'        => esc_html__('Show Button', 'turbo-addons-elementor'),
+                'type'         => \Elementor\Controls_Manager::SWITCHER,
+                'label_on'     => esc_html__('Show', 'turbo-addons-elementor'),
+                'label_off'    => esc_html__('Hide', 'turbo-addons-elementor'),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
+
+        $this->end_controls_section();
+
+    // ----------------------------------------style sections--------------------------------------
+    // ============================================================================================///
         $this->start_controls_section(
             'style_section',
             [
-                'label' => esc_html__('Image & Button Overlay', 'turbo-addons-elementor'),
+                'label' => esc_html__('Box', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
-                    'template_select' => ['template-1', 'template-2'],
+                    'template_select' => ['template-1'],
+                ],
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'trad_overlay_image_template_one_background_color',
+                'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
+                'types'    => [ 'classic', 'gradient', 'video' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-template-one-container' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'template_select' => 'template-1',
                 ],
             ]
         );
 
         $this->add_control(
-            'trad_overlay_image_template_one_background_color',
+			'overly_effect_hr1',
+			[
+				'type' => \Elementor\Controls_Manager::DIVIDER,
+			]
+		);
+
+        $this->add_responsive_control(
+            'trad_overlay_text_vertical_align',
             [
-                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#0707268C',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-image-overlay-template-one-overlay' => 'background-color: {{VALUE}};',
+                'label'   => esc_html__('Vertical Alignment', 'turbo-addons-elementor'),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__('Top', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-v-align-top',
+                    ],
+                    'center' => [
+                        'title' => esc_html__('Middle', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-v-align-middle',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__('Bottom', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-v-align-bottom',
+                    ],
                 ],
-                'condition' => [
-                    'template_select' => 'template-1',
+                'default' => 'flex-end',
+                'prefix_class' => 'vertical-align-',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-template-one-text' => 'justify-content: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+			'overly_effect_hr2',
+			[
+				'type' => \Elementor\Controls_Manager::DIVIDER,
+			]
+		);
+        $this->add_responsive_control(
+            'trad_overlay_text_horizontal_align',
+            [
+                'label'   => esc_html__('Horizontal Alignment', 'turbo-addons-elementor'),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-h-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__('Center', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-h-align-center',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-h-align-right',
+                    ],
+                ],
+                'default' => 'flex-start',
+                'selectors_dictionary' => [
+                    'flex-start' => 'left',
+                    'center'     => 'center',
+                    'flex-end'   => 'end',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-template-one-text' => 'align-items: {{VALUE}};',
+                    '{{WRAPPER}} .trad-image-overlay-template-one-social-icons' => 'justify-content: {{VALUE}};',
+                     '{{WRAPPER}} .trad-image-overlay-text-area'                => 'text-align: {{VALUE}};',
                 ],
             ]
         );
@@ -282,6 +421,80 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 ],
             ]
         );
+
+        $this->end_controls_section();
+
+        //---------- Animation style section
+        $this->start_controls_section(
+            'trad_image_overlay_animation_section',
+            [
+                'label' => esc_html__('Animation', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'template_select' => ['template-1', 'template-2'],
+                ],
+            ]
+        );
+        // Animation Effect Style chose
+            $this->add_control(
+                'trad_overlay_animation_effect',
+                [
+                    'label'   => esc_html__('Animation Effect', 'turbo-addons-elementor'),
+                    'type'    => \Elementor\Controls_Manager::SELECT,
+                    'default' => 'expand-vertical',
+                    'options' => [
+                        'from-left'        => esc_html__('From Left', 'turbo-addons-elementor'),
+                        'from-right'       => esc_html__('From Right', 'turbo-addons-elementor'),
+                        'from-top'         => esc_html__('From Top', 'turbo-addons-elementor'),
+                        'from-bottom'      => esc_html__('From Bottom', 'turbo-addons-elementor'),
+                        'expand-vertical'  => esc_html__('Expand Vertical', 'turbo-addons-elementor'),
+                        'expand-horizontal'=> esc_html__('Expand Horizontal', 'turbo-addons-elementor'),
+                        'expand-circular'  => esc_html__('Expand Circular', 'turbo-addons-elementor'),
+                    ],
+                    'condition' => [
+                        'template_select' => ['template-1', 'template-2'],
+                    ],
+                ]
+            );
+        //Animation Background Color
+        $this->add_control(
+            'trad_overlay_background_color',
+            [
+                'label' => esc_html__('Overlay Background Color', 'turbo-addons-elementor'),
+                'type'  => \Elementor\Controls_Manager::COLOR,
+                'default' => 'rgba(224, 185, 11, 0.36)',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-template-one-container::before' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        // Animation Speed
+        $this->add_responsive_control(
+        'trad_overlay_animation_speed',
+        [
+            'label' => esc_html__('Animation Speed', 'turbo-addons-elementor'),
+            'type'  => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['s'], // seconds
+            'range' => [
+                's' => [
+                    'min' => 0.1,
+                    'max' => 5,
+                    'step' => 0.1,
+                ],
+            ],
+            'default' => [
+                'size' => 0.3,
+                'unit' => 's',
+            ],
+            'selectors' => [
+                '{{WRAPPER}} .trad-image-overlay-template-one-container::before' => 'transition-duration: {{SIZE}}{{UNIT}};',
+            ],
+            'condition' => [
+                'template_select' => ['template-1', 'template-2'],
+            ],
+        ]
+    );
 
         $this->end_controls_section();
         
