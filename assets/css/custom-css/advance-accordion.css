@@ -1,0 +1,82 @@
+ .trad-advance-accordion {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trad-advance-accordion-item {
+  background: #dcdddd;
+  color : #242323;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.trad-advance-accordion-title {
+  background: #126697;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+  padding: 12px;
+}
+
+.trad-advanceaccordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  font-size: 18px;
+}
+.trad-advance-accordion-item.trad-advance-accordion-open .trad-advanceaccordion-content {
+  transition: all 0.3s ease;
+  padding: 0 16px;
+}
+
+.trad-advance-accordion-icon {
+  font-size: 18px;
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+}
+
+.trad-advance-accordion-icon .trad-advanced-accordion-icon-open {
+  transition: transform 0.3s ease;
+  display: none;
+}
+.trad-advance-accordion-item.trad-advance-accordion-open .trad-advance-accordion-icon .trad-advanced-accordion-icon-closed {
+  display: none;
+  transition: display .3s ease;
+}
+.trad-advance-accordion-item.trad-advance-accordion-open .trad-advance-accordion-icon .trad-advanced-accordion-icon-open {
+  display: block;
+  transition: display .3s ease;
+}
+.trad-advance-accordion-icon i,
+.trad-advance-accordion-icon svg {
+  width: 1em;
+  height: 1em;
+  font-size: 18px;   /* adjust as needed */
+  fill: currentColor;
+  color: inherit;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.trad-advance-accordion-title {
+    background: var(--accordion-title-background-normal, #126697); /* Default background */
+    transition: background 0.3s ease; /* Smooth transition for background */
+}
+
+/* Hover background */
+.trad-advance-accordion-title:hover {
+    background: var(--accordion-title-background-hover, #0a4e6f); /* Hover background */
+}
+
+/* Active background when title is clicked */
+.trad-advance-accordion-title.trad-advance-accordion-title-active {
+    background: var(--accordion-title-background-active, #09465a); /* Active background */
+}

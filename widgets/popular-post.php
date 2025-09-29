@@ -301,7 +301,7 @@ class TRAD_Popular_Posts extends Widget_Base {
 
 
 		$this->add_control(
-			'hr_under_background',
+			'hr_under_background_flex_direction',
 			[
 				'type' => \Elementor\Controls_Manager::DIVIDER,
 			]
@@ -338,7 +338,7 @@ class TRAD_Popular_Posts extends Widget_Base {
 			]
 		);
 		$this->add_control(
-			'hr_under_background',
+			'hr_under_background_post_alignment',
 			[
 				'type' => \Elementor\Controls_Manager::DIVIDER,
 			]
@@ -697,9 +697,9 @@ class TRAD_Popular_Posts extends Widget_Base {
 		);
 		//title text color
 		$this->add_control(
-			'post_title_color',
+			'popular_post_date_color',
 			[
-				'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
+				'label' => esc_html__( 'Date Color', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .trad-popular-post-date' => 'color: {{VALUE}};',
