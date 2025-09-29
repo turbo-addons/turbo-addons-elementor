@@ -271,7 +271,7 @@ function get_widget_lists() {
         'carousel'                    => 'carousel.php',                      // Carousel Widget 
         'call-to-action'              => 'call-to-action.php',                // Call to action Widget
         'accordion'                   => 'accordion.php',                     // Accordion Widget
-        'tooltip'                     => 'tooltip.php',                       // Tooltip Widget
+        // 'tooltip'                     => 'tooltip.php',                        Tooltip Widget
         'floating-effect'             => 'floating-effect.php',               // Image floating Widget 
         'image-overlay-effects'       => 'image-overlay-effects.php',         // Image overlay effects widget
         'food-menu'                   => 'food-menu.php',                     // Food Menu widget
@@ -357,7 +357,7 @@ function trad_enqueue_scripts_styles() {
     // wp_register_script( 'trad-accordion-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/accordion.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
     //Tooltip
-    wp_register_style( 'trad-tooltip-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/tooltip.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/tooltip.css' ), 'all' );
+    // wp_enqueue_style( 'trad-tooltip-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/tooltip.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/tooltip.css' ), 'all' );
 
     //Floating Effects
     wp_register_style( 'trad-floating-effect-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/trad-floating-effect.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/trad-floating-effect.css' ), 'all' );
@@ -482,11 +482,44 @@ function trad_enqueue_scripts_styles() {
     wp_register_script( 'trad-advanced-accordion-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/advance-accordion.js',['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
     wp_register_style('trad-advanced-accordion-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/advance-accordion.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/advance-accordion.css' ), 'all' );
 }
-  //----------------------------------------------------------- placeholder image functions--------------------------///
-  function trad_get_placeholder_image() {
+
+//----------------------------------------------------------- placeholder image functions--------------------------///
+function trad_get_placeholder_image() {
     $placeHolderImg = TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/tard-default-image.png';
     // return '<img decoding="async" src="' . esc_url($placeHolderImg) . '" alt="Placeholder Image">';
     return $placeHolderImg;
 }
+
+//----------------------------------------------------------- Extensions Loader --------------------------///
+function trad_extension_register() {
+    $extensions = [
+        'class-tooltip-extension.php',
+        // Future extensions just add here:
+        // 'class-modal-extension.php',
+        // 'class-sticky-extension.php',
+        // 'class-copy-to-clipboard-extension.php',
+    ];
+
+    foreach ( $extensions as $file ) {
+        $path = TRAD_TURBO_ADDONS_PLUGIN_PATH . 'helper/extensions/' . $file;
+
+        if ( file_exists( $path ) ) {
+            require_once $path;
+
+            // Build class name dynamically
+            $class_name = '\\TurboAddons\\Extensions\\' . str_replace(
+                ' ',
+                '',
+                ucwords(str_replace('-', ' ', str_replace('.php', '', str_replace('class-', '', $file))))
+            );
+
+            if ( class_exists( $class_name ) ) {
+                new $class_name();
+            }
+        }
+    }
+}
+add_action( 'elementor/init', 'trad_extension_register' );  
+//----------------------------------------------------------- End Extensions Loader --------------------------///
 
 
