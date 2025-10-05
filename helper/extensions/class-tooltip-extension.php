@@ -12,19 +12,25 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class TooltipExtension {
    
     public function __construct() {
-        add_action( 'elementor/element/common/_section_style/after_section_end', [ $this, 'add_tooltip_controls' ], 10, 2 );
-        add_filter( 'elementor/widget/render_content', [ $this, 'render_tooltip' ], 10, 2 );
-        // ✅ Register for frontend
+
+        // ✅ Register all assets
         add_action( 'wp_enqueue_scripts', [ $this, 'register_assets' ] );
 
-        // Elementor Editor (panel + preview iframe)
-        add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'enqueue_editor_assets' ] );
+        // ✅ Load CSS/JS in Elementor editor left sidebar (panel)
         add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'enqueue_editor_assets' ] );
 
-        // 🔑 This ensures preview iframe also loads it
-        add_action( 'elementor/frontend/after_register_styles', [ $this, 'enqueue_editor_assets' ] );
-        add_action( 'elementor/frontend/after_register_scripts', [ $this, 'enqueue_editor_assets' ] );
+        // 🔹 CHANGE HERE: use this instead of "elementor/preview/enqueue_scripts"
+        // This hook runs inside the Elementor preview iframe (canvas)
+        add_action( 'elementor/frontend/after_enqueue_scripts', [ $this, 'enqueue_preview_assets' ] );
+
+        // ✅ Add tooltip controls to all widgets
+        add_action( 'elementor/element/common/_section_style/after_section_end', [ $this, 'add_tooltip_controls' ], 10, 2 );
+
+        // ✅ Render tooltip span at end of widget output (high priority)
+        add_filter( 'elementor/widget/render_content', [ $this, 'render_tooltip' ], 999, 2 );
     }
+
+
 
     public function add_tooltip_controls( $element, $args ) {
         $element->start_controls_section(
@@ -154,11 +160,12 @@ class TooltipExtension {
         $element->start_controls_tab(
             'trad_tooltip_section_tab_box',
             [
-                'label' => esc_html__( 'Box', 'turbo-addons-elementor-pro' ),
+                'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
             ]
         );
+
         $element->add_responsive_control(
-            'trad_tooltip_width',
+            'trad_tooltip_top_width',
             [
                 'label' => __( 'Width', 'turbo-addons-elementor' ),
                 'type'  => Controls_Manager::SLIDER,
@@ -180,6 +187,203 @@ class TooltipExtension {
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-tooltip' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'trad_tooltip_position' => 'top',
+                    'trad_enable_tooltip'   => 'yes',
+                ],
+            ]
+        );
+
+        $element->add_responsive_control(
+            'trad_tooltip_bottom_width',
+            [
+                'label' => __( 'Width', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 50,
+                        'max' => 600,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [   
+                    'unit' => '%',
+                    'size' => 100,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'trad_tooltip_position' => 'bottom',
+                    'trad_enable_tooltip'   => 'yes',
+                ],
+            ]
+        );
+
+        $element->add_responsive_control(
+            'trad_tooltip_left_width',
+            [
+                'label' => __( 'Width', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 50,
+                        'max' => 600,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [   
+                    'unit' => '%',
+                    'size' => 17,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'trad_tooltip_position' => 'left',
+                    'trad_enable_tooltip'   => 'yes',
+                ],
+            ]
+        );
+
+        $element->add_responsive_control(
+            'trad_tooltip_right_width',
+            [
+                'label' => __( 'Width', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 50,
+                        'max' => 600,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [   
+                    'unit' => '%',
+                    'size' => 17,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'trad_tooltip_position' => 'right',
+                    'trad_enable_tooltip'   => 'yes',
+                ],
+            ]
+        );
+
+        // Tooltip Offset for Right Positioned Tooltips
+        $element->add_responsive_control(
+            'trad_tooltip_offset_right',
+            [
+                'label' => __( 'Position', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -2000, 'max' => 2000 ],
+                    '%'  => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 36,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip[data-position="right"]' => 'left: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'trad_tooltip_position' => 'right',
+                    'trad_enable_tooltip'   => 'yes',
+                ],
+            ]
+        );
+
+        // Tooltip Offset for Left Positioned Tooltips
+        $element->add_responsive_control(
+            'trad_tooltip_offset_left',
+            [
+                'label' => __( 'Position', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -2000, 'max' => 2000 ],
+                    '%'  => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 100,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip[data-position="left"]' => 'right: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'trad_tooltip_position' => 'left',
+                    'trad_enable_tooltip'   => 'yes',
+                ],
+            ]
+        );
+
+        // 🟢 Tooltip Offset for Top Positioned Tooltips
+        $element->add_responsive_control(
+            'trad_tooltip_offset_top',
+            [
+                'label' => __( 'Position', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -2000, 'max' => 2000 ],
+                    '%'  => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 50,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip[data-position="top"]' => 'left: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'trad_tooltip_position' => 'top',
+                    'trad_enable_tooltip'   => 'yes',
+                ],
+            ]
+        );
+
+        // 🟢 Tooltip Offset for Bottom Positioned Tooltips
+        $element->add_responsive_control(
+            'trad_tooltip_offset_bottom',
+            [
+                'label' => __( 'Position', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -2000, 'max' => 2000 ],
+                    '%'  => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 50,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip[data-position="bottom"]' => 'left: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'trad_tooltip_position' => 'bottom',
+                    'trad_enable_tooltip'   => 'yes',
                 ],
             ]
         );
@@ -248,7 +452,7 @@ class TooltipExtension {
         $element->start_controls_tab(
             'trad_tooltip_section_tab_arrow',
             [
-                'label' => esc_html__( 'Arrow', 'turbo-addons-elementor-pro' ),
+                'label' => esc_html__( 'Arrow', 'turbo-addons-elementor' ),
             ]
         );
         // Arrow Color (Top)
@@ -346,7 +550,7 @@ class TooltipExtension {
         );
 
         $element->add_responsive_control(
-            'trad_tooltip_arrow_offset_x',
+            'trad_tooltip_arrow_offset_top_bottom_x',
             [
                 'label' => __( 'Arrow Offset X', 'turbo-addons-elementor' ),
                 'type'  => Controls_Manager::SLIDER,
@@ -358,12 +562,15 @@ class TooltipExtension {
                 'selectors' => [
                     '{{WRAPPER}} .trad-tooltip::after' => '--tooltip-x: {{SIZE}}{{UNIT}};',
                 ],
-                'condition' => [ 'trad_enable_tooltip' => 'yes' ],
+                'condition' => [
+                    'trad_enable_tooltip'   => 'yes',
+                    'trad_tooltip_position' => [ 'top', 'bottom' ],
+                ],
             ]
         );
 
         $element->add_responsive_control(
-            'trad_tooltip_arrow_offset_y',
+            'trad_tooltip_arrow_offset_top_bottom_y',
             [
                 'label' => __( 'Arrow Offset Y', 'turbo-addons-elementor' ),
                 'type'  => Controls_Manager::SLIDER,
@@ -375,15 +582,115 @@ class TooltipExtension {
                 'selectors' => [
                     '{{WRAPPER}} .trad-tooltip::after' => '--tooltip-y: {{SIZE}}{{UNIT}};',
                 ],
-                'condition' => [ 'trad_enable_tooltip' => 'yes' ],
+                'condition' => [
+                    'trad_enable_tooltip'   => 'yes',
+                    'trad_tooltip_position' => [ 'top', 'bottom' ],
+                ],
             ]
         );
+
+        $element->add_responsive_control(
+            'trad_tooltip_arrow_offset_left_x',
+            [
+                'label' => __( 'Arrow Offset X', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -100, 'max' => 100 ],
+                    '%'  => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip::after' => '--tooltip-x: {{SIZE}}{{UNIT}};',
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 50,
+                ],
+                'condition' => [
+                    'trad_enable_tooltip'   => 'yes',
+                    'trad_tooltip_position' => [ 'left']
+                ],
+            ]
+        );
+
+        $element->add_responsive_control(
+            'trad_tooltip_arrow_offset_left_y',
+            [
+                'label' => __( 'Arrow Offset Y', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -100, 'max' => 100 ],
+                    '%'  => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip::after' => '--tooltip-y: {{SIZE}}{{UNIT}};',
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => -45,
+                ],
+                'condition' => [
+                    'trad_enable_tooltip'   => 'yes',
+                    'trad_tooltip_position' => [ 'left'],
+                ],
+            ]
+        );
+
+        $element->add_responsive_control(
+            'trad_tooltip_arrow_offset_right_x',
+            [
+                'label' => __( 'Arrow Offset X', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -100, 'max' => 100 ],
+                    '%'  => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip::after' => '--tooltip-x: {{SIZE}}{{UNIT}};',
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => -60,
+                ],
+                'condition' => [
+                    'trad_enable_tooltip'   => 'yes',
+                    'trad_tooltip_position' => [ 'right']
+                ],
+            ]
+        );
+
+        $element->add_responsive_control(
+            'trad_tooltip_arrow_offset_right_y',
+            [
+                'label' => __( 'Arrow Offset Y', 'turbo-addons-elementor' ),
+                'type'  => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -100, 'max' => 100 ],
+                    '%'  => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-tooltip::after' => '--tooltip-y: {{SIZE}}{{UNIT}};',
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => -45,
+                ],
+                'condition' => [
+                    'trad_enable_tooltip'   => 'yes',
+                    'trad_tooltip_position' => [ 'right'],
+                ],
+            ]
+        );
+
         $element->end_controls_tab();
 
         $element->start_controls_tab(
             'trad_tooltip_section_tab_content',
             [
-                'label' => esc_html__( 'Content', 'turbo-addons-elementor-pro' ),
+                'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
             ]
         );
 
@@ -411,28 +718,53 @@ class TooltipExtension {
     }
 
     public function register_assets() {
-        $plugin_url = TRAD_TURBO_ADDONS_PLUGIN_URL;   // helper er ek level up (plugin root)
-            // CSS file
+        $plugin_url = TRAD_TURBO_ADDONS_PLUGIN_URL;
+
+        // ✅ CSS
         wp_register_style(
             'trad-tooltip-style',
             $plugin_url . 'assets/css/custom-css/tooltip.css',
             [],
-            '1.0.0'
+            '1.0.2'
         );
-        // JS file
+
+        // ✅ Frontend (live) JS
         wp_register_script(
             'trad-tooltip-script',
             $plugin_url . 'assets/js/tooltip.js',
-            [ 'jquery' ],
-            '1.0.0',
+            [ 'jquery', 'elementor-frontend' ], // 🔹 ensure Elementor dependency
+            '1.0.2',
+            true
+        );
+
+        // ✅ Editor helper JS (new)
+        wp_register_script(
+            'trad-tooltip-editor',
+            $plugin_url . 'assets/js/tooltip-editor.js',
+            [ 'jquery', 'elementor-frontend' ],
+            '1.0.2',
             true
         );
     }
 
+
     public function enqueue_editor_assets() {
         // ✅ Always load in editor (otherwise preview e dekhabe na)
         wp_enqueue_style( 'trad-tooltip-style' );
+
+        wp_enqueue_script(
+        'trad-tooltip-control-listener',
+        TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/tooltip-control-listener.js',
+        [ 'jquery', 'elementor-editor' ],
+        '1.0.0',
+        true
+    );
+    }
+
+    public function enqueue_preview_assets() {
+        wp_enqueue_style( 'trad-tooltip-style' );
         wp_enqueue_script( 'trad-tooltip-script' );
+        wp_enqueue_script( 'trad-tooltip-editor' ); // ✅ editor helper
     }
 
     public function render_tooltip( $content, $widget ) {
@@ -444,7 +776,7 @@ class TooltipExtension {
             $tooltip_text     = ! empty( $settings['trad_tooltip_text'] ) ? esc_html( $settings['trad_tooltip_text'] ) : '';
             $tooltip_position = ! empty( $settings['trad_tooltip_position'] ) ? esc_attr( $settings['trad_tooltip_position'] ) : 'top';
             $tooltip_trigger  = ! empty( $settings['trad_tooltip_trigger'] ) ? esc_attr( $settings['trad_tooltip_trigger'] ) : 'hover';
-            // Tooltip added without wrapping content
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- All variables are safely escaped above.
             $content .= '<span class="trad-tooltip" data-position="' . $tooltip_position . '" data-trigger="' . $tooltip_trigger . '">' . $tooltip_text . '</span>';
         }
 
