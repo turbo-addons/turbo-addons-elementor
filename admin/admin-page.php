@@ -63,6 +63,7 @@ function turbo_addons_admin_page() {
             <ul class="trad-turbo-dashboard-menu-list">
                 <li class="trad-tab-link tab-link active" data-tab="general-tab"><a href="#"><?php esc_html_e('Dashboard', 'turbo-addons-elementor'); ?></a></li>
                 <li class="trad-tab-link tab-link" data-tab="elements-tab"><a href="#"><?php esc_html_e('Elements', 'turbo-addons-elementor'); ?></a></li>
+                <li class="trad-tab-link tab-link" data-tab="extension-tab"><a href="#"><?php esc_html_e('Extension', 'turbo-addons-elementor'); ?></a></li>
                 <li class="trad-tab-link tab-link" data-tab="premium-tab"><a href="#"><?php esc_html_e('Go Premium', 'turbo-addons-elementor'); ?></a></li>
             </ul>
         </div> 
@@ -198,7 +199,7 @@ function turbo_addons_admin_page() {
                         
                             update_option('turbo_addons_widgets', $widgets);
                             echo '<div class="trad-alert-updated-div updated">
-                                <p>' . esc_html__('Settings saved.', 'turbo-addons-elementor') . '</p>
+                                <p>' . esc_html__('Widgets saved successfully.', 'turbo-addons-elementor') . '</p>
                                 <button class="trad-alert-dismiss-button" type="button">×</button>
                             </div>';
 
@@ -271,20 +272,124 @@ function turbo_addons_admin_page() {
                     </form>
                 </div>
             </div>
+            
+            <!-- ======================tab-3===Extension Tab Content
+            ================================================================================ -->
+
+            <div id="extension-tab" class="trad-tab-content tab-content trad-dashboard-extension-tab <?php echo $current_tab === 'extension-tab' ? 'active' : ''; ?>">
+                <div class="trad-widgets-section">
+
+                    <form method="post" action="#">
+                        <?php
+                        // ✅ Nonce for security
+                        wp_nonce_field('save_turbo_addons_extensions_action', 'turbo_addons_extensions_nonce');
+
+                        // ✅ Handle form submission
+                        if (isset($_POST['save_extensions'])) {
+
+                            // Verify nonce
+                            if (
+                                !isset($_POST['turbo_addons_extensions_nonce']) ||
+                                !wp_verify_nonce(
+                                    sanitize_text_field(wp_unslash($_POST['turbo_addons_extensions_nonce'])),
+                                    'save_turbo_addons_extensions_action'
+                                )
+                            ) {
+                                wp_die(esc_html__('Nonce verification failed. Please try again.', 'turbo-addons-elementor'));
+                            }
+
+                            // Sanitize and save selected extensions
+                            $extensions = isset($_POST['extensions']) && is_array($_POST['extensions'])
+                                ? array_map('sanitize_key', wp_unslash($_POST['extensions']))
+                                : [];
+
+                            // ✅ Save (can be empty array)
+                            update_option('turbo_addons_extensions', $extensions);
+
+                            // ✅ Keep current tab active after reload
+                            $current_tab = 'extension-tab';
+
+                            echo '<div class="trad-alert-updated-div updated">
+                                    <p>' . esc_html__('Extensions saved successfully.', 'turbo-addons-elementor') . '</p>
+                                    <button class="trad-alert-dismiss-button" type="button">×</button>
+                                </div>';
+                        }
+
+                        // ✅ Get extension data
+                        $extension_data   = Turbo_Addons\Helper::get_the_extension_lists();
+                        $extensions       = $extension_data['extensions'];
+                        $all_extensions   = $extension_data['all_extensions'];
+
+                        // ✅ Same wrapper CSS structure as elements tab
+                        echo '<div class="trad-widget-tabs-container">'; // same parent container
+
+                        echo '<div class="trad-dashboard-elements-tab-wraper">'; // reuse same flex wrapper
+                        echo '<ul class="trad-widget-tabs-list">';
+                        echo '<li class="trad-widget-filter-tab-item active">' . esc_html__('Available Extensions', 'turbo-addons-elementor') . '</li>';
+                        echo '</ul>';
+
+                        // Select All
+                        echo '<div class="trad-dashboard-select-widget-btn">';
+                        echo '<label>';
+                        echo '<input type="checkbox" id="select-all-extensions" />';
+                        echo '<span>' . esc_html__('Select All', 'turbo-addons-elementor') . '</span>';
+                        echo '</label>';
+                        echo '</div>';
+                        echo '</div>'; // close .trad-dashboard-elements-tab-wraper
+
+                        // ✅ Content layout identical to widget tab
+                        echo '<div class="trad-widget-tabs-content">';
+                        echo '<div class="trad-widget-tab-content active" id="trad-extension-tab">';
+                        echo '<div class="trad-widget-list">';
+
+                        foreach ($all_extensions as $extension_key => $extension_label) {
+                            $is_active = in_array($extension_key, $extensions, true);
+                            ?>
+                            <div class="trad-widget-card">
+                                <label class="trad-elements-tab-icon-text">
+                                    <input type="checkbox" class="extension-checkbox trad-dashboard-toggle-switch"
+                                        name="extensions[]"
+                                        value="<?php echo esc_attr($extension_key); ?>"
+                                        <?php checked($is_active); ?> />
+                                    <span class="trad-dashboard-toggle-slider"></span>
+                                    <span class="trad-dashboard-widget-label"><?php echo esc_html($extension_label); ?></span>
+                                </label>
+                            </div>
+                            <?php
+                        }
+
+                        echo '</div>';  // .trad-widget-list
+                        echo '</div>';  // .trad-widget-tab-content
+                        echo '</div>';  // .trad-widget-tabs-content
+                        echo '</div>';  // .trad-widget-tabs-container
+                        ?>
+
+                        <!-- ✅ Hidden input to keep current tab after save -->
+                        <input type="hidden" id="current_tab_extension" name="current_tab" value="extension-tab">
+
+                        <div class="trad-tab-filter-save-btn">
+                            <input type="submit" name="save_extensions"
+                                class="button trad-dashboard-elements-btn-submit"
+                                value="<?php esc_attr_e('Save Changes', 'turbo-addons-elementor'); ?>" />
+                        </div>
+                    </form>
+                </div>
+            </div>
 
 
 
-            <!-- ======tab-3/// ========================================Premium tabs=========================
+            
+            <!-- ======tab-4/// ========================================Premium tabs=========================
              ====================================================================================================-->
 
 
 
             <div id="premium-tab" class="trad-tab-content tab-content trad-dashboard-premium-tab <?php echo $current_tab === 'premium-tab' ? 'active' : ''; ?>"
-            style=
-                "background-position:center-center;
-                 background-size:cover;
-                 background-repeat:none;
-            ">
+                style=
+                    "background-position:center-center;
+                    background-size:cover;
+                    background-repeat:none;
+                ">
                 <div class="trad-header-section">
                     <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/DashboardBanner.webp'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                     

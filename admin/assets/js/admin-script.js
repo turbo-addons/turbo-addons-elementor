@@ -18,7 +18,6 @@ jQuery(document).ready(function($) {
 
     // On page load, set the active tab from the hidden input value (if exists)
     var savedTab = $('#current_tab').val();
-    console.log(savedTab);
     if (savedTab) {
         // Remove active class from all tabs and content
         $('.trad-tab-link').removeClass('active');
@@ -162,6 +161,41 @@ document.addEventListener('DOMContentLoaded', function () {
         checkbox.addEventListener('change', updateSelectAllCheckbox);
     });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+    const selectAllExtensions = document.getElementById('select-all-extensions');
+    const extensionCheckboxes = document.querySelectorAll('.extension-checkbox');
+
+    // ✅ If extension tab exists
+    if (selectAllExtensions && extensionCheckboxes.length > 0) {
+
+        // Update "Select All" when individual checkbox changes
+        function updateSelectAllExtension() {
+            selectAllExtensions.checked = Array.from(extensionCheckboxes).every(chk => chk.checked);
+        }
+
+        // Toggle all extensions
+        function toggleAllExtensions(state) {
+            extensionCheckboxes.forEach(chk => { chk.checked = state; });
+        }
+
+        // ✅ Initial state (page load)
+        updateSelectAllExtension();
+
+        // ✅ "Select All" checkbox behavior
+        selectAllExtensions.addEventListener('change', function () {
+            toggleAllExtensions(selectAllExtensions.checked);
+        });
+
+        // ✅ Individual checkbox behavior
+        extensionCheckboxes.forEach(chk => {
+            chk.addEventListener('change', updateSelectAllExtension);
+        });
+    }
+});
+
+/*****************************************************************************************/
+
 
 
 

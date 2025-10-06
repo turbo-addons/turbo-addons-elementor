@@ -492,27 +492,35 @@ function trad_get_placeholder_image() {
 
 //----------------------------------------------------------- Extensions Loader --------------------------///
 function trad_extension_register() {
-    $extensions = [
-        'class-tooltip-extension.php',
+    $active_extensions = get_option( 'turbo_addons_extensions', [] );
+    $available_extensions = [
+        'tooltip' => 'class-tooltip-extension.php',
         // Future extensions just add here:
-        // 'class-modal-extension.php',
-        // 'class-sticky-extension.php',
-        // 'class-copy-to-clipboard-extension.php',
+        // 'modal'   => 'class-modal-extension.php',
+        // 'sticky'  => 'class-sticky-extension.php',
+        // 'copy'    => 'class-copy-to-clipboard-extension.php',
     ];
 
-    foreach ( $extensions as $file ) {
+    foreach ( $available_extensions as $key => $file ) {
+
+        // Skip if this extension is not enabled
+        if ( ! in_array( $key, $active_extensions, true ) ) {
+            continue;
+        }
+
         $path = TRAD_TURBO_ADDONS_PLUGIN_PATH . 'helper/extensions/' . $file;
 
         if ( file_exists( $path ) ) {
             require_once $path;
 
-            // Build class name dynamically
+            // Build PSR-4 style class name (e.g. TooltipExtension)
             $class_name = '\\TurboAddons\\Extensions\\' . str_replace(
                 ' ',
                 '',
-                ucwords(str_replace('-', ' ', str_replace('.php', '', str_replace('class-', '', $file))))
+                ucwords( str_replace( '-', ' ', str_replace( '.php', '', str_replace( 'class-', '', $file ) ) ) )
             );
 
+            // ✅ Step 4: Instantiate the extension class
             if ( class_exists( $class_name ) ) {
                 new $class_name();
             }
