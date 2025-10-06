@@ -270,7 +270,7 @@ function get_widget_lists() {
         'business-hour'               => 'business-hour.php',                 // Business hour Widget
         'carousel'                    => 'carousel.php',                      // Carousel Widget 
         'call-to-action'              => 'call-to-action.php',                // Call to action Widget
-        'accordion'                   => 'accordion.php',                     // Accordion Widget
+        // 'accordion'                   => 'accordion.php',                     // Accordion Widget
         'tooltip'                     => 'tooltip.php',                       // Tooltip Widget
         'floating-effect'             => 'floating-effect.php',               // Image floating Widget 
         'image-overlay-effects'       => 'image-overlay-effects.php',         // Image overlay effects widget
@@ -353,7 +353,7 @@ function trad_enqueue_scripts_styles() {
     wp_register_style( 'trad-call-to-action-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/call-to-action.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/call-to-action.css' ), 'all' );
 
     //Accordion
-    wp_register_style( 'trad-accordion-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/accordion.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/accordion.css' ), 'all' );
+    // wp_register_style( 'trad-accordion-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/accordion.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/accordion.css' ), 'all' );
     // wp_register_script( 'trad-accordion-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/accordion.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
     //Tooltip
