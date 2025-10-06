@@ -1,67 +1,93 @@
-(function($){
-    "use strict";
+(function($){ 
+  "use strict";
 
-    function setAccordionHeight($item, open) {
-        var $content = $item.find('.trad-advanceaccordion-content');
-        if (open) {
-            // Measure full content height
-            var fullHeight = $content[0].scrollHeight;
+  function setAccordionHeight($item, open) {
+      var $content = $item.find('.trad-advanceaccordion-content');
+      if (!$content.length) return;
+      var contentEl = $content[0];
 
-            // Start from current height
-            $content.css('max-height', $content[0].offsetHeight + "px");
+      if (open) {
+          // Clear previous inline height to measure full content
+          contentEl.style.maxHeight = 'none';
+          var fullHeight = contentEl.scrollHeight + "px";
 
-            // Force reflow (flush styles)
-            $content[0].offsetHeight; 
+          // Reset and force reflow before animation
+          contentEl.style.maxHeight = '0px';
+          contentEl.offsetHeight;
 
-            // Animate to full height
-            $content.css('max-height', fullHeight + "px");
+          // Animate to full height
+          contentEl.style.maxHeight = fullHeight;
 
-            $item.addClass('trad-advance-accordion-open');
-        } else {
-            // Collapse to zero
-            $content.css('max-height', $content[0].scrollHeight + "px");
+          // Add open classes
+          $item.addClass('trad-advance-accordion-open');
+          $content.addClass('advanced-accordion-dynamic-open');
 
-            // Force reflow
-            $content[0].offsetHeight;
+      } else {
+          // Collapse smoothly
+          var currentHeight = contentEl.scrollHeight + "px";
+          contentEl.style.maxHeight = currentHeight;
+          contentEl.offsetHeight;
+          contentEl.style.maxHeight = '0px';
 
-            // Animate to 0
-            $content.css('max-height', 0);
+          // 🔥 Remove after animation delay
+          setTimeout(function(){
+              $item.removeClass('trad-advance-accordion-open');
+              $content.removeClass('advanced-accordion-dynamic-open');
+          }, 350);
+      }
+  }
 
-            $item.removeClass('trad-advance-accordion-open');
-        }
-    }
+  // Click event toggle
+  $(document).on('click', '.trad-advance-accordion-title', function(){
+      var $item = $(this).closest('.trad-advance-accordion-item');
+      var $title = $(this);
 
-    // Click event
-    $(document).on('click', '.trad-advance-accordion-title', function(){
-        var $item = $(this).closest('.trad-advance-accordion-item');
-        var $title = $(this); 
+      // If already open → close it
+      if ($item.hasClass('trad-advance-accordion-open')) {
+          setAccordionHeight($item, false);
+          $title.removeClass('trad-advance-accordion-title-active');
+      } else {
+          // Close others
+          $item.siblings('.trad-advance-accordion-item.trad-advance-accordion-open').each(function(){
+              setAccordionHeight($(this), false);
+              $(this).find('.trad-advance-accordion-title').removeClass('trad-advance-accordion-title-active');
+          });
 
-        $title.toggleClass('trad-advance-accordion-title-active');
+          // Open clicked
+          setAccordionHeight($item, true);
+          $title.addClass('trad-advance-accordion-title-active');
+      }
+  });
 
-        if ($item.hasClass('trad-advance-accordion-open')) {
-            setAccordionHeight($item, false);
-        } else {
-            $item.siblings('.trad-advance-accordion-item').each(function(){
-                setAccordionHeight($(this), false);
-                $(this).find('.trad-advance-accordion-title').removeClass('trad-advance-accordion-title-active');
-            });
-            setAccordionHeight($item, true);
-        }
-    });
+  // ✅ Utility to open default active items
+  function openDefaultAccordionItems($scope) {
+      $scope.find('.trad-advance-accordion-item.trad-advance-accordion-open').each(function(){
+          var $content = $(this).find('.trad-advanceaccordion-content')[0];
+          if ($content) {
+              $content.style.maxHeight = $content.scrollHeight + "px";
+          }
+          $(this).find('.trad-advance-accordion-title').addClass('trad-advance-accordion-title-active');
+          $(this).find('.trad-advanceaccordion-content').addClass('advanced-accordion-dynamic-open');
+      });
+  }
 
-    // Initialize default open smoothly
-    $(window).on('load', function(){
-        $('.trad-advance-accordion-item.trad-advance-accordion-open').each(function(){
-            setAccordionHeight($(this), true);
-        });
-    });
+  // ✅ Run on frontend load (normal site)
+  $(window).on('load', function(){
+      openDefaultAccordionItems($(document));
+  });
 
-    // Recalc height on resize
-    $(window).on('resize', function(){
-        $('.trad-advance-accordion-item.trad-advance-accordion-open .trad-advanceaccordion-content').each(function(){
-            var $content = $(this);
-            $content.css('max-height', $content[0].scrollHeight + "px");
-        });
-    });
+  // ✅ Run on Elementor Editor when widget is ready
+  $(window).on('elementor/frontend/init', function(){
+      elementorFrontend.hooks.addAction('frontend/element_ready/advanced-accordion.default', function($scope){
+          openDefaultAccordionItems($scope);
+      });
+  });
+
+  // ✅ Maintain height on resize
+  $(window).on('resize', function(){
+      $('.trad-advance-accordion-item.trad-advance-accordion-open .trad-advanceaccordion-content').each(function(){
+          this.style.maxHeight = this.scrollHeight + "px";
+      });
+  });
 
 })(jQuery);
