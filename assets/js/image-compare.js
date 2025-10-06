@@ -21,3 +21,4 @@
         elementorFrontend.hooks.addAction('frontend/element_ready/trad-image-compare.default', imageCompare);
     });
 })(jQuery);
+
