@@ -18,28 +18,21 @@
     transition: all 0.5s ease-in-out;
     padding: 20px;
 }
-/* 300,210,110 */
+
 /* -------------------------------------------------------------card title// */
 .trad-image-overlay-template-one-text-title{
     position: relative;
-    transform: translateY(110px); 
-    opacity: 0;                   
+    align-items: center;
+    opacity: 0;
     transition: all 0.5s ease-in-out;
     font-size: 24px;
     font-weight: 600;
+    justify-content: center !important;
+    margin: 25px 0 10px 0 !important;
+    overflow: hidden;
 }
 
-/* .vertical-align-flex-start .trad-image-overlay-template-one-text-title {
-    transform: translateY(290px);
-}
-
-.vertical-align-center .trad-image-overlay-template-one-text-title {
-    transform: translateY(180px);
-}
-
-.vertical-align-flex-end .trad-image-overlay-template-one-text-title {
-    transform: translateY(75px);
-} */
+/* Show on hover */
 .trad-image-overlay-template-one-text:hover 
 .trad-image-overlay-template-one-text-title {
     transform: translateY(0) !important;  /* go back to original spot */
@@ -56,6 +49,7 @@
 
 .trad-image-overlay-template-one-text:hover .trad-image-overlay-text-area {
     opacity: 1;
+    transform: translateY(0) !important;
 }
 
 /* //icons---------------------------------------------------------------icons */
@@ -65,17 +59,9 @@
 }
 .trad-image-overlay-template-one-text:hover .trad-image-overlay-template-one-social-icons {
     opacity: 1;
+    transform: translateY(0) !important;
 }
 
-.trad-image-overlay-template-one-text
-.trad-image-overlay-template-one-text-title {
-   position: relative;
-   display: flex;
-   align-items: center;
-   justify-content: center !important;
-   margin: 25px 0 10px 0 !important;
-   overflow: hidden;
-}
 
 /* -------------------------------------------------------------button// */
 .trad-image-overlay-template-two-text-link{
@@ -88,7 +74,7 @@
 }
 .trad-image-overlay-template-one-text:hover .trad-image-overlay-template-two-text-link {
     opacity: 1;
-    
+    transform: translateY(0) !important;
 }
 
 
@@ -129,7 +115,6 @@
 }
 .trad-image-overlay-template-one-container.from-right:hover::before {
     left: 0; 
-    
 }
 
 /* From Top */
@@ -274,12 +259,6 @@
     gap: 20px;
 }
 
-
-/* Show on hover */
-.trad-image-overlay-template-one-text:hover 
-.trad-image-overlay-template-one-text-title {
-    opacity: 1;
-}
 
 /* Always show if switch = ON */
 .dynamic_class_default_title {

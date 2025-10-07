@@ -126,37 +126,16 @@ class Trad_Image_Compare extends Widget_Base {
         );
         $this->end_controls_section(); // End  content
 
-        //------------------------------ Wrapper Style -------------------
+        
+
+        //------------------------------ Style Section -------------------
         $this->start_controls_section(
             'turbo-addons-elementor_wrapper_style', [
-                'label' => esc_html__( 'Image Compare Style', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
-        $this->add_responsive_control(
-            'wrapper_margin',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-image-compare' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'wrapper_padding',
-            [
-                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-image-compare' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
+       
         $this->add_group_control(
             \Elementor\Group_Control_Border::get_type(),
             [
@@ -177,15 +156,142 @@ class Trad_Image_Compare extends Widget_Base {
                 ],
             ]
         );
-        $this->add_group_control(
-            \Elementor\Group_Control_Background::get_type(),
-            [
-                'name' => 'wrapper_bg',
-                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
-                'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-image-compare',
+        $this->end_controls_section();
+
+        // ------------handle -------------------
+        $this->start_controls_section(
+            'turbo-addons-elementor_handle_style', [
+                'label' => esc_html__( 'Handle', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
+       //handle background color
+       $this->add_control(  
+           'handle_background_color',
+           [
+               'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+               'type' => Controls_Manager::COLOR,
+               'default' => '#434343ff',
+               'selectors' => [
+                   '{{WRAPPER}} .twentytwenty-handle' => 'background-color: {{VALUE}};',
+               ],
+           ]
+       );
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'handle_border',
+                'label' => esc_html__( 'Border', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .twentytwenty-handle',
+            ]
+        );
+        $this->add_responsive_control(
+            'handle_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'devices' => [ 'desktop', 'tablet', 'mobile' ],
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .twentytwenty-handle' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        //icon color 
+        $this->add_control(
+            'trad_handle_icon_color',
+            [
+                'label' => esc_html__( 'Handle Icon Color', 'turbo-addons' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#c9c9c9ff',
+                'selectors' => [
+                    '{{WRAPPER}} .twentytwenty-right-arrow' => 'border-left-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .twentytwenty-left-arrow'  => 'border-right-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .twentytwenty-down-arrow'  => 'border-top-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .twentytwenty-up-arrow'  => 'border-bottom-color: {{VALUE}} !important;',
+                ],
+            ]
+        );
+        //line color
+        $this->add_control(
+            'trad_handle_line_color',
+            [
+                'label' => esc_html__( 'Handle Line Color', 'turbo-addons' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#f9f9f9ff',
+                'selectors' => [
+                    '{{WRAPPER}} .twentytwenty-horizontal .twentytwenty-handle:before' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .twentytwenty-horizontal .twentytwenty-handle:after'  => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .twentytwenty-vertical .twentytwenty-handle:before'  => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .twentytwenty-vertical .twentytwenty-handle:after'  => 'background-color: {{VALUE}} !important;',
+                ],
+            ]
+        );
+        $this->end_controls_section();
+
+
+        // ------------ Label control -------------------
+        $this->start_controls_section(
+            'turbo-addons-elementor_label_style', [
+                'label' => esc_html__( 'Label', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+        // typography//
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'trad_label_typography',
+                'label'    => esc_html__( 'Label Typography', 'turbo-addons' ),
+                'selector' => '
+                     {{WRAPPER}} .twentytwenty-horizontal .twentytwenty-after-label:before, 
+                     {{WRAPPER}} .twentytwenty-horizontal .twentytwenty-before-label:before, 
+                     {{WRAPPER}} .twentytwenty-vertical .twentytwenty-after-label:before, 
+                     {{WRAPPER}} .twentytwenty-vertical .twentytwenty-before-label:before',
+            ]
+        );
+        // label width//
+        $this->add_responsive_control(
+            'trad_label_width',
+            [
+                'label' => esc_html__( 'Label Width', 'turbo-addons' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 400,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 120,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .twentytwenty-horizontal .twentytwenty-after-label:before' => 'width: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .twentytwenty-horizontal .twentytwenty-before-label:before' => 'width: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .twentytwenty-vertical .twentytwenty-after-label:before'   => 'width: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .twentytwenty-vertical .twentytwenty-before-label:before'  => 'width: {{SIZE}}{{UNIT}} !important;',
+                ],
+            ]
+        );
+    //   background color
+       $this->add_control(  
+           'label_background_color',
+           [
+               'label' => esc_html__( 'Background Color', 'turbo-addons-elementor' ),
+               'type' => Controls_Manager::COLOR,
+               'default' => '#f5f5f562',
+               'selectors' => [
+                   '{{WRAPPER}} .twentytwenty-horizontal .twentytwenty-after-label:before' => 'background-color: {{VALUE}};',
+                   '{{WRAPPER}} .twentytwenty-horizontal .twentytwenty-before-label:before' => 'background-color: {{VALUE}};',
+                   '{{WRAPPER}} .twentytwenty-vertical .twentytwenty-after-label:before'   => 'background-color: {{VALUE}};',
+                   '{{WRAPPER}} .twentytwenty-vertical .twentytwenty-before-label:before'  => 'background-color: {{VALUE}};',
+               ],
+           ]
+       );
+       
         $this->end_controls_section();
 
 	}

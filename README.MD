@@ -57,7 +57,7 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/image-overlay-effect/"><strong>Image Overlay Effect –</strong></a> Transform static images into interactive elements using layered overlay styles, hover effects, and transitions in Elementor.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/accordion"><strong>Accordion –</strong></a> Organize your content with ease using this classic Elementor widget—ideal for FAQs, feature lists, and step-by-step guides.</li>
+   <li><a target="_blank" href="https://turbo-addons.com/accordion"><strong>Advance Accordion –</strong></a> Organize your content with ease using this classic Elementor widget—ideal for FAQs, feature lists, and step-by-step guides. Advance Accordion support Text Editor, Short Code and Elementor Template Library</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/business-hour/"><strong>Business Hour –</strong></a> Let visitors know exactly when you're open with a stylish and responsive Business Hour widget for Elementor—great for local businesses and professionals.</li>
 
