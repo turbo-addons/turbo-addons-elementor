@@ -33,6 +33,8 @@ class Helper {
                 'business-hour',
                 'carousel',
                 'call-to-action',
+                'accordion',
+                // 'tooltip',
                 // 'accordion',
                 'tooltip',
                 'floating-effect',
@@ -85,6 +87,8 @@ class Helper {
             'business-hour'            => 'Business Hour',
             'carousel'                 => 'Image Carousel',
             'call-to-action'           => 'Call To Action',
+            'accordion'                => 'Accordion',
+            // 'tooltip'                  => 'Turbo Tooltip',
             // 'accordion'                => 'Accordion',
             'tooltip'                  => 'Turbo Tooltip',
             'floating-effect'          => 'Floating Effect',
@@ -123,7 +127,7 @@ class Helper {
                 'data-table',
                 'single-testimonial',
                 'carousel',
-                'tooltip',
+                // 'tooltip',
                 'accordion',
                 'info-box',
                 'dual-header',
@@ -190,4 +194,25 @@ class Helper {
 
         return $data;
     }
+
+    public static function get_the_extension_lists() {
+        // Get saved extensions from DB
+        $extensions = get_option('turbo_addons_extensions', []);
+
+        // Define all available extensions
+        $all_extensions = [
+            'tooltip' => __( 'Tooltip Extension', 'turbo-addons-elementor' ),
+            // future extensions:
+            // 'modal'   => __( 'Modal Extension', 'turbo-addons-elementor' ),
+            // 'sticky'  => __( 'Sticky Element', 'turbo-addons-elementor' ),
+            // 'copy'    => __( 'Copy To Clipboard', 'turbo-addons-elementor' ),
+        ];
+
+        // 🟢 Logic: user controls activation manually — nothing auto-enabled
+        return [
+            'extensions'     => $extensions,
+            'all_extensions' => $all_extensions,
+        ];
+    }
+
 }

@@ -270,6 +270,8 @@ function get_widget_lists() {
         'business-hour'               => 'business-hour.php',                 // Business hour Widget
         'carousel'                    => 'carousel.php',                      // Carousel Widget 
         'call-to-action'              => 'call-to-action.php',                // Call to action Widget
+        'accordion'                   => 'accordion.php',                     // Accordion Widget
+        // 'tooltip'                     => 'tooltip.php',                        Tooltip Widget
         // 'accordion'                   => 'accordion.php',                     // Accordion Widget
         'tooltip'                     => 'tooltip.php',                       // Tooltip Widget
         'floating-effect'             => 'floating-effect.php',               // Image floating Widget 
@@ -357,7 +359,7 @@ function trad_enqueue_scripts_styles() {
     // wp_register_script( 'trad-accordion-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/accordion.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
     //Tooltip
-    wp_register_style( 'trad-tooltip-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/tooltip.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/tooltip.css' ), 'all' );
+    // wp_enqueue_style( 'trad-tooltip-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/tooltip.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/tooltip.css' ), 'all' );
 
     //Floating Effects
     wp_register_style( 'trad-floating-effect-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/trad-floating-effect.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/trad-floating-effect.css' ), 'all' );
@@ -482,11 +484,52 @@ function trad_enqueue_scripts_styles() {
     wp_register_script( 'trad-advanced-accordion-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/advance-accordion.js',['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
     wp_register_style('trad-advanced-accordion-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/advance-accordion.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/advance-accordion.css' ), 'all' );
 }
-  //----------------------------------------------------------- placeholder image functions--------------------------///
-  function trad_get_placeholder_image() {
+
+//----------------------------------------------------------- placeholder image functions--------------------------///
+function trad_get_placeholder_image() {
     $placeHolderImg = TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/images/tard-default-image.png';
     // return '<img decoding="async" src="' . esc_url($placeHolderImg) . '" alt="Placeholder Image">';
     return $placeHolderImg;
 }
+
+//----------------------------------------------------------- Extensions Loader --------------------------///
+function trad_extension_register() {
+    $active_extensions = get_option( 'turbo_addons_extensions', [] );
+    $available_extensions = [
+        'tooltip' => 'class-tooltip-extension.php',
+        // Future extensions just add here:
+        // 'modal'   => 'class-modal-extension.php',
+        // 'sticky'  => 'class-sticky-extension.php',
+        // 'copy'    => 'class-copy-to-clipboard-extension.php',
+    ];
+
+    foreach ( $available_extensions as $key => $file ) {
+
+        // Skip if this extension is not enabled
+        if ( ! in_array( $key, $active_extensions, true ) ) {
+            continue;
+        }
+
+        $path = TRAD_TURBO_ADDONS_PLUGIN_PATH . 'helper/extensions/' . $file;
+
+        if ( file_exists( $path ) ) {
+            require_once $path;
+
+            // Build PSR-4 style class name (e.g. TooltipExtension)
+            $class_name = '\\TurboAddons\\Extensions\\' . str_replace(
+                ' ',
+                '',
+                ucwords( str_replace( '-', ' ', str_replace( '.php', '', str_replace( 'class-', '', $file ) ) ) )
+            );
+
+            // ✅ Step 4: Instantiate the extension class
+            if ( class_exists( $class_name ) ) {
+                new $class_name();
+            }
+        }
+    }
+}
+add_action( 'elementor/init', 'trad_extension_register' );  
+//----------------------------------------------------------- End Extensions Loader --------------------------///
 
 

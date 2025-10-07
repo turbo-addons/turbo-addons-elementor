@@ -214,9 +214,11 @@ final class TRAD_Turbo_Addons {
             
         }
 
-        //Anik Template Library Logo ...............................................................................................................
+        //Template Library Logo ...............................................................................................................
 
 		add_action('elementor/preview/enqueue_styles', [$this, 'trad_editor_preview_widget_styles']);
+
+
     }
 
     /**
@@ -260,6 +262,8 @@ final class TRAD_Turbo_Addons {
                 'business-hour',           
                 'carousel',                     
                 'call-to-action',       
+                'accordion',                 
+                // 'tooltip',                      
                 // 'accordion',                 
                 'tooltip',                      
                 'floating-effect',       
