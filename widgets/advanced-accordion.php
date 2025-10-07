@@ -496,24 +496,20 @@ class Advanced_Accordion extends Widget_Base {
         );
         //-----------------content padding----------------------
        $this->add_responsive_control(
-            'trad_accordion_content_padding',
+            'trad_accordion_dynamic_padding',
             [
-                'label' => esc_html__('Content & Item Padding', 'turbo-addons-elementor'),
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
                 'type'  => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
                 'default' => [
-                    'top'    => 0,
-                    'right'  => 15,
-                    'bottom' => 0,
-                    'left'   => 15,
+                    'top'    => 16,
+                    'right'  => 16,
+                    'bottom' => 16,
+                    'left'   => 16,
                     'unit'   => 'px',
                 ],
                 'selectors' => [
-                    // Apply top, right, left (skip bottom here)
-                    '{{WRAPPER}} .trad-advance-accordion-item.trad-advance-accordion-open .trad-advanceaccordion-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} 0 {{LEFT}}{{UNIT}};',
-
-                    // Apply bottom separately to the container
-                    '{{WRAPPER}} .trad-advance-accordion-open' => 'padding-bottom: {{BOTTOM}}{{UNIT}};',
+                    '{{WRAPPER}} .advanced-accordion-dynamic-open' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -571,7 +567,7 @@ class Advanced_Accordion extends Widget_Base {
             [
                 'label' => esc_html__( 'Title Color', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#fff',
+                'default' => '#333',
                 'selectors' => [
                     '{{WRAPPER}} .trad-advance-accordion-title' => 'color: {{VALUE}}',
                 ],

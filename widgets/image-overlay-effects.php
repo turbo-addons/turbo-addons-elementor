@@ -163,7 +163,7 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                     ],
                     [
                         'icon' => [
-                            'value' => 'fab fa-youtube',
+                            'value' => 'fab fa-x-twitter',
                             'library' => 'fa-brands',
                         ],
                         'icon_color' => '#ffffff',
@@ -256,40 +256,23 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
         $this->start_controls_section(
                     'content_section_settings_overly_default',
                     [
-                        'label' => esc_html__('Primary Content', 'turbo-addons-elementor'),
+                        'label' => esc_html__('Primary Element to Show', 'turbo-addons-elementor'),
                         'tab' => Controls_Manager::TAB_CONTENT,
                     ]
                 );
-       $this->add_responsive_control(
-        'overlay_title_translate_y',
-        [
-            'label' => esc_html__( 'Title Vertical Position (Y)', 'turbo-addons-elementor' ),
-            'type'  => \Elementor\Controls_Manager::SLIDER,
-            'size_units' => [ 'px', '%' ],
-            'range' => [
-                'px' => [
-                    'min' => -500,
-                    'max' => 500,
-                    'step' => 1,
+        // ---------------------------------------------------------Show title by default
+         $this->add_control(
+			'image_effects_typography_heading_default_level',
+			[
+				'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'before',
+                'condition'    => [
+                    'show_overlay_title' => 'yes',
                 ],
-                '%' => [
-                    'min' => -100,
-                    'max' => 100,
-                    'step' => 1,
-                ],
-            ],
-            'default' => [
-                'unit' => 'px',
-                'size' => 200,
-            ],
-            'selectors' => [
-                '{{WRAPPER}} .trad-image-overlay-template-one-text-title' => 'transform: translateY({{SIZE}}{{UNIT}}); transition: all 0.5s ease;',
-            ],
-            'condition' => [
-                'show_overlay_title' => 'yes',
-            ],
-        ]
-    );         
+			]
+		);
+
         // Title Default View
        $this->add_control(
             'dynamic_class_default_title',
@@ -305,8 +288,52 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 ],
             ]
         );
+        // Title Position Y axis 
+       $this->add_responsive_control(
+        'overlay_title_translate_y',
+            [
+                'label' => esc_html__( 'Title Vertical Position (Y)', 'turbo-addons-elementor' ),
+                'type'  => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => -500,
+                        'max' => 500,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => -100,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 100,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-template-one-text-title' => 'transform: translateY({{SIZE}}{{UNIT}}); transition: all 0.5s ease;',
+                ],
+                'condition' => [
+                    'dynamic_class_default_title' => 'yes',
+                ],
+            ]
+        );   
 
-        // --Show Text by Default
+        // ---------------------------------------------------------------------Show paragraph by default
+       $this->add_control(
+			'image_effects_typography_paragraph_default_level',
+			[
+				'label' => esc_html__( 'Paragraph', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'before',
+                'condition'    => [
+                    'show_overlay_text' => 'yes',
+                ],
+			]
+		);
+
+       
         $this->add_control(
             'dynamic_class_default_paragraph',
             [
@@ -321,8 +348,52 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 ],
             ]
         );
+        
+        $this->add_responsive_control(
+        'overlay_paragraph_translate_y',
+            [
+                'label' => esc_html__( 'Paragraph Position (Y)', 'turbo-addons-elementor' ),
+                'type'  => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => -500,
+                        'max' => 500,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => -100,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 0,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-text-area' => 'transform: translateY({{SIZE}}{{UNIT}}); transition: all 0.5s ease;',
+                ],
+                'condition' => [
+                    'dynamic_class_default_paragraph' => 'yes',
+                ],
+            ]
+        );   
 
-        // Show Icons by Default
+      // ----------------------------------------------------------------------------Show Icons by Default
+        $this->add_control(
+			'image_effects_typography_icons_default_level',
+			[
+				'label' => esc_html__( 'Icons', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'before',
+                'condition'    => [
+                    'show_overlay_icons' => 'yes',
+                ],
+			]
+		);
+
+       
         $this->add_control(
             'dynamic_class_default_icons',
             [
@@ -337,8 +408,50 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 ],
             ]
         );
+        $this->add_responsive_control(
+        'overlay_icons_translate_y',
+            [
+                'label' => esc_html__('Icons Position (Y)', 'turbo-addons-elementor'),
+                'type'  => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => -500,
+                        'max' => 500,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => -100,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 0,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-template-one-social-icons' => 'transform: translateY({{SIZE}}{{UNIT}}); transition: all 0.5s ease;',
+                ],
+                'condition' => [
+                    'dynamic_class_default_icons' => 'yes',
+                ],
+            ]
+        );
 
-        // Show button by Default
+        // -----------------------------------------------------------------------------Show button by Default
+         $this->add_control(
+			'image_effects_typography_buttons_default_level',
+			[
+				'label' => esc_html__( 'Button', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'before',
+                'condition'    => [
+                    'show_overlay_button' => 'yes',
+                ],
+			]
+		);
+
         $this->add_control(
             'dynamic_class_default_button',
             [
@@ -350,6 +463,36 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 'default'      => 'no',
                 'condition'    => [
                     'show_overlay_button' => 'yes',
+                ],
+            ]
+        );
+         $this->add_responsive_control(
+        'overlay_button_translate_y',
+            [
+                'label' => esc_html__('Button Position (Y)', 'turbo-addons-elementor'),
+                'type'  => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => -500,
+                        'max' => 500,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => -100,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 0,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-template-two-text-link' => 'transform: translateY({{SIZE}}{{UNIT}}); transition: all 0.5s ease;',
+                ],
+                'condition' => [
+                    'dynamic_class_default_button' => 'yes',
                 ],
             ]
         );
@@ -460,32 +603,7 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
             ]
         );
 
-        // $this->add_control(
-        //     'trad_overlay_image_template_two_button_text_color',
-        //     [
-        //         'label' => esc_html__('Button Text Color', 'turbo-addons-elementor'),
-        //         'type' => Controls_Manager::COLOR,
-        //         'default' => '#fff',
-        //         'selectors' => [
-        //             '{{WRAPPER}} .trad-image-overlay-template-two-text-link' => 'color: {{VALUE}};',
-        //         ],
-        //         'condition' => [
-        //             'template_select' => 'template-2',
-        //         ],
-        //     ]
-        // );
-
-        // $this->add_group_control(
-        //     Group_Control_Typography::get_type(),
-        //     [
-        //         'name'     => 'trad_overlay_image_template_two_button_text_typography', // Unique name for the control
-        //         'label'    => esc_html__( 'Typography', 'turbo-addons-elementor' ),
-        //         'selector' => '{{WRAPPER}} .trad-image-overlay-template-two-text-link',
-        //         'condition' => [
-        //             'template_select' => 'template-2',
-        //         ],
-        //     ]
-        // );
+      
         // Border
         $this->add_group_control(
             \Elementor\Group_Control_Border::get_type(),
@@ -748,7 +866,50 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
                 ],
             ]
         );
-         // icon sections
+        //icon padding
+        $this->add_responsive_control(
+            'trad_overlay_image_template_one_icon_padding',
+            [
+                'label' => esc_html__('Icon Padding', 'turbo-addons-elementor'),
+                'type'  => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-template-one-social-icons .trad-social-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        // icon background color
+        $this->add_control(
+            'trad_overlay_image_template_one_icon_background_color',
+            [
+                'label' => esc_html__('Icon Background Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-template-one-social-icons .trad-social-icon' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+        // icon border group control
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name'     => 'trad_overlay_image_template_one_icon_border',
+                'label'    => esc_html__( 'Icon Border', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-image-overlay-template-one-social-icons .trad-social-icon',
+            ]
+        );
+        // icon border radius
+        $this->add_responsive_control(
+            'trad_overlay_image_template_one_icon_border_radius',
+            [
+                'label' => esc_html__('Icon Border Radius', 'turbo-addons-elementor'),
+                'type'  => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-image-overlay-template-one-social-icons .trad-social-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
         $this->add_responsive_control(
             'trad_overlay_image_template_icon_gap',
             [
