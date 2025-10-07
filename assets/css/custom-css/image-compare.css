@@ -4,7 +4,7 @@
     position: relative;
     width: 100%;
     max-width: 100%;
-    margin: 0em auto;
+    margin: 0 auto;
 }
 .trad-image-compare img {
     width: 100%;
@@ -39,12 +39,16 @@
 
 
 .twentytwenty-vertical .twentytwenty-handle:before{
-    margin-top: 1px !important;
+    margin-top: 0px !important;
  }
 .twentytwenty-vertical .twentytwenty-handle:after{
-    margin-top: 1px !important;
+    margin-top: 0px !important;
  }
  .twentytwenty-horizontal .twentytwenty-handle:before,
  .twentytwenty-horizontal .twentytwenty-handle:after{
-    margin-left: 1px !important;
+    margin-left: 0px !important;
+ }
+
+ .twentytwenty-handle{
+    transform: translateX(0px);
  }
