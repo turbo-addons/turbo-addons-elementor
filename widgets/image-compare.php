@@ -201,7 +201,7 @@ class Trad_Image_Compare extends Widget_Base {
         $this->add_control(
             'trad_handle_icon_color',
             [
-                'label' => esc_html__( 'Handle Icon Color', 'turbo-addons' ),
+                'label' => esc_html__( 'Handle Icon Color', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#c9c9c9ff',
                 'selectors' => [
@@ -216,7 +216,7 @@ class Trad_Image_Compare extends Widget_Base {
         $this->add_control(
             'trad_handle_line_color',
             [
-                'label' => esc_html__( 'Handle Line Color', 'turbo-addons' ),
+                'label' => esc_html__( 'Handle Line Color', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#f9f9f9ff',
                 'selectors' => [
@@ -242,7 +242,7 @@ class Trad_Image_Compare extends Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name'     => 'trad_label_typography',
-                'label'    => esc_html__( 'Label Typography', 'turbo-addons' ),
+                'label'    => esc_html__( 'Label Typography', 'turbo-addons-elementor' ),
                 'selector' => '
                      {{WRAPPER}} .twentytwenty-horizontal .twentytwenty-after-label:before, 
                      {{WRAPPER}} .twentytwenty-horizontal .twentytwenty-before-label:before, 
@@ -254,7 +254,7 @@ class Trad_Image_Compare extends Widget_Base {
         $this->add_responsive_control(
             'trad_label_width',
             [
-                'label' => esc_html__( 'Label Width', 'turbo-addons' ),
+                'label' => esc_html__( 'Label Width', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range' => [
