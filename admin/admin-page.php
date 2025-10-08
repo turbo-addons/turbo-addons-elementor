@@ -78,13 +78,13 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.1</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.2</h3>
                         <hr>
                         <div class="trad-updated-list">
                         <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                         <div class="trad-updated-list-typography">
                             <h4>Updated</h4>
-                            <p>Data Table widget with new background, text, and icon color options for header and body.</p>
+                            <p>New Tooltip Extension added for adding tooltips to any Elementor widget easily.</p>
                         </div>
                         </div>
                         <hr>

@@ -1,10 +1,10 @@
 === Turbo Addons Elementor ===  
 Contributors: TurboAddons, siraji2017, wpanik, sharifok, rabiulalam01833
-Tags: elementor addons, turbo addons, header footer builder, woocommerce widgets, free templates
+Tags: elementor addons, elementor widgets, elementor templates, header footer builder, elementor woocommerce
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -85,8 +85,6 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/shape-divider/"><strong>Section Divider –</strong></a> Visually separate your content using stylish dividers in Elementor. This free widget adds flair to any page with minimal effort.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/turbo-tooltip/"><strong>Turbo Tooltip –</strong></a> Add tooltips to any section in Elementor with support for custom HTML, hover effects, and click triggers—no coding required.</li>
-
    <li><a target="_blank" href="https://turbo-addons.com/food-menu/"><strong>Food Menu –</strong></a> Build attractive, mobile-friendly food menus using this Elementor widget—perfect for restaurants, cafes, or food delivery sites.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/coupon-code/"><strong>Coupon Code –</strong></a> Display clickable discount codes in style. This Elementor widget is perfect for marketing deals, offers, and promotions.</li>
@@ -127,7 +125,7 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/contact-form-7/"><strong>Contact Form 7</strong></a> Elevate your forms in Elementor with advanced design controls—style your Contact Form 7 fields, buttons, and layout without touching a single line of code.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/logo-carousel/"><strong>Logo Carousel <span style="color:rgba(24, 10, 151, 0.38);">– New!</span></strong></a> Showcase brand or client logos in a sleek, responsive carousel. This Elementor widget supports auto-scroll, navigation arrows, and full customization.</li>
+   <li><a target="_blank" href="https://turbo-addons.com/logo-carousel/"><strong>Logo Carousel</strong></a> Showcase brand or client logos in a sleek, responsive carousel. This Elementor widget supports auto-scroll, navigation arrows, and full customization.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/counter/"><strong>Counter</strong></a> Animate numbers to highlight stats, milestones, or achievements in Elementor—customize icons, styles, and layouts to match your design.</li>
 
@@ -218,6 +216,13 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
   <li><strong>WOO Product Cart –</strong> Display the WooCommerce Add to Cart button with quantity controls, icon options, and layout flexibility in Elementor.</li>
 </ul>
 
+== Extensions (More Coming Soon): ==
+
+<ul>
+<li><a target="_blank" href="https://turbo-addons.com/turbo-tooltip/"><strong>Turbo Tooltip Extension <span style="color:rgba(24, 10, 151, 0.38);">– New!</span> </strong></a>Add tooltips to any Elementor widget instantly. Just activate the extension from the Turbo Addons dashboard — no shortcode or coding needed. Once enabled, a Tooltip control panel appears in every Elementor widget for easy setup.</li>
+</ul>
+
+
 
 == Installation ==
 
@@ -261,6 +266,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 == Changelog ==
+
+### Version 1.8.2
+
+1. Added: New Tooltip Extension for adding tooltips to any Elementor widget directly from the editor — no shortcode or coding required.  
+2. Enhanced: Widget customization options with additional styling and layout controls for greater design freedom.  
+3. Optimized: Plugin performance, security, and code quality with improved PHPCS compliance and input sanitization.
 
 ### Version 1.8.1
 
