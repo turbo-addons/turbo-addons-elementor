@@ -50,9 +50,34 @@ class Trad_Single_Testimonial extends Widget_Base {
                 'default' => 'style-1',
             ]
         );
+
+        $this->end_controls_section();
+
+        // ------------------------------User Section------------------//
+        $this->start_controls_section(
+                    'trad_single_testimonial_user_section',
+                    [
+                        'label' => esc_html__( 'User Info', 'turbo-addons-elementor' ),
+                    ]
+                );
+        // User Image
         $this->add_control(
+                    'testimonial_img', [
+                        'label' => esc_html__( 'Img of User', 'turbo-addons-elementor' ),
+                        'type' => \Elementor\Controls_Manager::MEDIA,
+                        'label_block' => true,
+                        'dynamic' => [
+                            'active' => true,
+                        ],
+                        'default' => [
+                            'url' => trad_get_placeholder_image(),
+                        ],
+                    ]
+                );
+        //user name
+         $this->add_control(
             'testimonial_name', [
-                'label' => esc_html__( 'Name', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'User Name', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::TEXT,
                 'dynamic' => [
                     'active' => true,
@@ -61,28 +86,49 @@ class Trad_Single_Testimonial extends Widget_Base {
                 'label_block' => true,
             ]
         );
+        //designation
         $this->add_control(
             'testimonial_designation', [
-                'label' => esc_html__( 'Designation', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'dynamic' => [
-                    'active' => true,
-                ],
-                'default' => esc_html__( 'CEO,' , 'turbo-addons-elementor' ),
-                'label_block' => true,
+            'label' => esc_html__( 'Designation', 'turbo-addons-elementor' ),
+            'type' => \Elementor\Controls_Manager::TEXT,
+              'dynamic' => ['active' => true, ],
+              'default' => esc_html__( 'Digital Marketer' , 'turbo-addons-elementor' ),
+              'label_block' => true,
             ]
         );
+        //location 
+        // $this->add_control(
+        //     'testimonial_location', [
+        //         'label' => esc_html__( 'Location', 'turbo-addons-elementor' ),
+        //         'type' => \Elementor\Controls_Manager::TEXT,
+        //         'dynamic' => [
+        //             'active' => true,
+        //         ],
+        //         'default' => esc_html__( 'California, USA' , 'turbo-addons-elementor' ),
+        //         'label_block' => true,
+        //     ]
+        // );
+        $this->end_controls_section();
+
+        //feed back content
+        $this->start_controls_section(
+            'trad_single_testimonial_review_content',
+            [
+                'label' => esc_html__( 'Review Content', 'turbo-addons-elementor' ),
+            ]
+        );
+       
         $this->add_control(
-            'testimonial_location', [
-                'label' => esc_html__( 'Location', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'dynamic' => [
-                    'active' => true,
-                ],
-                'default' => esc_html__( 'California, USA' , 'turbo-addons-elementor' ),
+            'testimonial_title',
+            [
+                'label'       => __( 'Feedback Title', 'turbo-addons' ),
+                'type'        => \Elementor\Controls_Manager::TEXT,
+                'default'     => __( 'Excellent Support!', 'turbo-addons' ),
+                'placeholder' => __( 'Enter feedback title', 'turbo-addons' ),
                 'label_block' => true,
             ]
         );
+        
         $this->add_control(
             'testimonial_rating', [
                 'label' => esc_html__( 'Rating', 'turbo-addons-elementor' ),
@@ -95,7 +141,7 @@ class Trad_Single_Testimonial extends Widget_Base {
                     '5' => esc_html__( '5', 'turbo-addons-elementor' ),
                     'none' => esc_html__( 'None', 'turbo-addons-elementor' )
                 ],
-                'default' => 4
+                'default' => 4.5
             ]
         );
         $this->add_control(
@@ -109,19 +155,7 @@ class Trad_Single_Testimonial extends Widget_Base {
                 'label_block' => true,
             ]
         );
-        $this->add_control(
-            'testimonial_img', [
-                'label' => esc_html__( 'Picture', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::MEDIA,
-                'label_block' => true,
-                'dynamic' => [
-                    'active' => true,
-                ],
-                'default' => [
-                    'url' => trad_get_placeholder_image(),
-                ],
-            ]
-        );
+        
         $this->end_controls_section(); // End Testimonial Content
 
         $this->start_controls_section(
@@ -189,6 +223,133 @@ class Trad_Single_Testimonial extends Widget_Base {
                 ],
             ]
         );
+        //text align 
+        $this->add_responsive_control(
+            'testimonial_text_align',
+            [
+                'label' => __( 'Text Alignment', 'turbo-addons' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => __( 'Left', 'turbo-addons' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => __( 'Center', 'turbo-addons' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => __( 'Right', 'turbo-addons' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'toggle' => false,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-single-testimonial,
+                    {{WRAPPER}} .trad-testimonial-content,
+                    {{WRAPPER}} .trad-testimonial-user-section' => 'text-align: {{VALUE}} !important;',
+                ],
+            ]
+        );
+        // item direction--------------------------
+       $this->add_responsive_control(
+            'testimonial_direction',
+            [
+                'label'   => __( 'Direction', 'turbo-addons' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'row' => [
+                        'title' => __( 'Row', 'turbo-addons' ),
+                        'icon'  => 'eicon-arrow-right',
+                    ],
+                    'column' => [
+                        'title' => __( 'Column', 'turbo-addons' ),
+                        'icon'  => 'eicon-arrow-down',
+                    ],
+                    'row-reverse' => [
+                        'title' => __( 'Row Reverse', 'turbo-addons' ),
+                        'icon'  => 'eicon-arrow-left',
+                    ],
+                    'column-reverse' => [
+                        'title' => __( 'Column Reverse', 'turbo-addons' ),
+                        'icon'  => 'eicon-arrow-up',
+                    ],
+                ],
+                'default'     => 'column',
+                'selectors'   => [
+                    '{{WRAPPER}} .trad-single-testimonial' => 'flex-direction: {{VALUE}};',
+                ],
+            ]
+        );
+       $this->add_responsive_control(
+            'testimonial_justify_content',
+            [
+                'label'   => __( 'Justify Content', 'turbo-addons' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => __( 'Start', 'turbo-addons' ),
+                        'icon'  => 'eicon-h-align-left',
+                    ],
+                    'center' => [
+                        'title' => __( 'Center', 'turbo-addons' ),
+                        'icon'  => 'eicon-h-align-center',
+                    ],
+                    'flex-end' => [
+                        'title' => __( 'End', 'turbo-addons' ),
+                        'icon'  => 'eicon-h-align-right',
+                    ],
+                    'space-between' => [
+                        'title' => __( 'Space Between', 'turbo-addons' ),
+                        'icon'  => 'eicon-justify-space-between-h',
+                    ],
+                    'space-around' => [
+                        'title' => __( 'Space Around', 'turbo-addons' ),
+                        'icon'  => 'eicon-justify-space-around-h',
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-single-testimonial' => 'justify-content: {{VALUE}};',
+                ],
+                'condition' => [
+                    'testimonial_direction' => [ 'row', 'row-reverse' ],
+                ],
+            ]
+        );
+
+        //align items 
+       $this->add_responsive_control(
+            'testimonial_align_items',
+            [
+                'label'   => __( 'Align Items', 'turbo-addons' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => __( 'Start', 'turbo-addons' ),
+                        'icon'  => 'eicon-align-start-v',
+                    ],
+                    'center' => [
+                        'title' => __( 'Center', 'turbo-addons' ),
+                        'icon'  => 'eicon-align-center-v',
+                    ],
+                    'flex-end' => [
+                        'title' => __( 'End', 'turbo-addons' ),
+                        'icon'  => 'eicon-align-end-v',
+                    ],
+                    'stretch' => [
+                        'title' => __( 'Stretch', 'turbo-addons' ),
+                        'icon'  => 'eicon-align-stretch-v',
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-single-testimonial' => 'align-items: {{VALUE}};',
+                ],
+                // 'condition' => [
+                //     'testimonial_direction' => [ 'column', 'column-reverse' ],
+                // ],
+            ]
+        );
         // Border Control (Group Control)
         $this->add_group_control(
             Group_Control_Border::get_type(),
@@ -236,191 +397,54 @@ class Trad_Single_Testimonial extends Widget_Base {
         );
         $this->end_controls_section();
 
-        /**
-         * Style Tab
-         * ------------------------------ Testimonial layout Settings ------------------------------
-         *
-         */
-        $this->start_controls_section(
-            'trad_single_testimonial_layout', [
-                'label' => esc_html__( 'Item Style', 'turbo-addons-elementor' ),
+        // ----------------user section style//
+         $this->start_controls_section(
+            'trad_single_testimonial_user_layouta_alignment', [
+                'label' => esc_html__( 'User Section', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
-
-        $this->add_control(
-            'author_info_alignment',
-            [
-                'label' => esc_html__( 'Author Info Position', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'top' => [
-                        'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
-                        'icon' => 'fas fa-angle-up',
-                    ],
-                    'bottom' => [
-                        'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
-                        'icon' => 'fas fa-angle-down',
-                    ]
+        $this->add_responsive_control(
+        'testimonial_user_section_align_items',
+        [
+            'label' => __( 'Align Items', 'turbo-addons' ),
+            'type' => \Elementor\Controls_Manager::CHOOSE,
+            'options' => [
+                'flex-start' => [
+                    'title' => __( 'Start', 'turbo-addons' ),
+                    'icon'  => 'eicon-align-start-v',
                 ],
-                'default' => 'top',
-                'toggle' => true
+                'center' => [
+                    'title' => __( 'Center', 'turbo-addons' ),
+                    'icon'  => 'eicon-align-center-v',
+                ],
+                'flex-end' => [
+                    'title' => __( 'End', 'turbo-addons' ),
+                    'icon'  => 'eicon-align-end-v',
+                ],
+            ],
+            'default'   => 'center',
+            'selectors' => [
+                '{{WRAPPER}} .trad-testimonial-user-section' => 'align-items: {{VALUE}} !important;',
+            ],
+            'toggle' => false,
+        ]
+    );
+      
+        $this->end_controls_section();
+
+        /**
+         * Style Tab
+         * ------------------------------ Testimonial content style Sections------------------------------
+         *
+         */
+        $this->start_controls_section(
+            'trad_single_testimonial_layout_content_section', [
+                'label' => esc_html__( 'Review Section', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
-
-            $this->add_control(
-                'thumbnail_alignment',
-                [
-                    'label' => esc_html__( 'Thumbnail Position', 'turbo-addons-elementor' ),
-                    'type' => \Elementor\Controls_Manager::CHOOSE,
-                    'options' => [
-                        'top' => [
-                            'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
-                            'icon' => 'fas fa-angle-up',
-                        ],
-                        'bottom' => [
-                            'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
-                            'icon' => 'fas fa-angle-down',
-                        ]
-                    ],
-                    'default' => 'top',
-                    'toggle' => true
-                ]
-            );
-
-            $this->add_control(
-                'rating_alignment',
-                [
-                    'label' => esc_html__( 'Rating Position', 'turbo-addons-elementor' ),
-                    'type' => \Elementor\Controls_Manager::CHOOSE,
-                    'options' => [
-                        'top' => [
-                            'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
-                            'icon' => 'fas fa-angle-up',
-                        ],
-                        'bottom' => [
-                            'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
-                            'icon' => 'fas fa-angle-down',
-                        ]
-                    ],
-                    'default' => 'top',
-                    'toggle' => true,
-                    'condition' => [
-                        'author_rating_visibility' => 'block', // Show only if 'author_location_visibility' is 'block'
-                    ],
-                ]
-            );
-
-            $this->add_responsive_control(
-                'layout_content_text_alignment',
-                [
-                    'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
-                    'type' => \Elementor\Controls_Manager::CHOOSE,
-                    'options' => [
-                        'left' => [
-                            'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-                            'icon' => 'eicon-text-align-left',
-                        ],
-                        'center' => [
-                            'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                            'icon' => 'eicon-text-align-center',
-                        ],
-                        'right' => [
-                            'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-                            'icon' => 'eicon-text-align-right',
-                        ],
-                    ],
-                    'default' => 'center',
-                    'toggle' => true,
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-single-testimonial' => 'text-align: {{VALUE}} !important',
-                    ],
-                    'condition' => ['trad_single_testimonial_style' => 'style-1' ]
-                ]
-            );
-
-            $this->add_control(
-                'trad_portfolio_justify_content',
-                [
-                    'label' => __('Image Alignment', 'turbo-addons-elementor'),
-                    'type' => \Elementor\Controls_Manager::SELECT,
-                    'options' => [
-                        'flex-start' => __('Left', 'turbo-addons-elementor'),
-                        'center' => __('Center', 'turbo-addons-elementor'),
-                        'flex-end' => __('Right', 'turbo-addons-elementor'),
-                        'space-between' => __('Space Between', 'turbo-addons-elementor'),
-                        'space-around' => __('Space Around', 'turbo-addons-elementor'),
-                        'space-evenly' => __('Space Evenly', 'turbo-addons-elementor'),
-                    ],
-                    'default' => 'center',
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-single-testimonial .trad-author-meta-wrap' => 'display: flex; justify-content: {{VALUE}}; align-items: center;',
-                    ],
-                    'condition' => ['trad_single_testimonial_style' => 'style-2' ]
-                ]
-            );
             
-            $this->add_responsive_control(
-                'layout_area_margin',
-                [
-                    'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::DIMENSIONS,
-                    'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                    'size_units' => [ 'px', '%', 'em' ],
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-single-testimonial' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    ],
-                ]
-            );
-            $this->add_responsive_control(
-                'layout_area_padding',
-                [
-                    'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::DIMENSIONS,
-                    'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                    'size_units' => [ 'px', '%', 'em' ],
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-single-testimonial' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    ],
-                ]
-            );
-            $this->add_group_control(
-                \Elementor\Group_Control_Border::get_type(),
-                [
-                    'name' => 'single_testimonial_border',
-                    'label' => esc_html__( 'Border', 'turbo-addons-elementor' ),
-                    'selector' => '{{WRAPPER}} .trad-single-testimonial',
-                ]
-            );
-            $this->add_responsive_control(
-                'layout_area_border_radius',
-                [
-                    'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
-                    'type' => Controls_Manager::DIMENSIONS,
-                    'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                    'size_units' => [ 'px', '%', 'em' ],
-                    'selectors' => [
-                        '{{WRAPPER}} .trad-single-testimonial' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-                    ],
-                ]
-            );
-            $this->add_group_control(
-                \Elementor\Group_Control_Box_Shadow::get_type(),
-                [
-                    'name' => 'layout_area_shadow',
-                    'label' => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-                    'selector' => '{{WRAPPER}} .trad-single-testimonial',
-                ]
-            ); 
-            $this->add_group_control(
-                \Elementor\Group_Control_Background::get_type(),
-                [
-                    'name' => 'layout_area_background',
-                    'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
-                    'types' => [ 'classic', 'gradient' ],
-                    'selector' => '{{WRAPPER}} .trad-single-testimonial',
-                ]
-            );
 
         $this->end_controls_section();
 
@@ -454,31 +478,8 @@ class Trad_Single_Testimonial extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad-single-testimonial .trad-author-name',
             ]
         );
-        $this->add_responsive_control(
-            'name_margin',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-single-testimonial .trad-author-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'name_padding',
-            [
-                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-single-testimonial .trad-author-name' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
 
+ 
         $this->end_controls_section();
 
         /**
