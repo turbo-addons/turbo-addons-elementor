@@ -11,9 +11,10 @@
                     }
                 }
 
+              echo '<div class="trad-testimonial-user-info">';
                 // 2. Rating Stars (Below Image)
-                if (!empty($settings['testimonial_rating'])) {
-                    echo '<div class="trad-testimonial-rating">';
+                if ( ! empty( $settings['testimonial_rating'] ) && $settings['author_rating_visibility'] === 'block' ) {
+                     echo '<div class="trad-testimonial-rating" style="display:' . esc_attr( $settings['author_rating_visibility'] ) . ';">';
                     echo '<div class="elementor-icon">';
                     $rating = $settings['testimonial_rating'];
                     for ($i = 1; $i <= 5; $i++) {
@@ -52,6 +53,7 @@
                 if (!empty($settings['testimonial_designation'])) {
                     echo '<p class="trad-author-designation">' . esc_html($settings['testimonial_designation']) . '</p>';
                 }
+                echo '</div>';
         echo '</div>';
         
         echo '<div class="trad-testimonial-content">';
