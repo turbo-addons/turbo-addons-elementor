@@ -100,309 +100,216 @@ class TRAD_Team_Slider extends Widget_Base {
         $this->end_controls_section();
         
         $this->start_controls_section(
-            'team_slider_content',
+    'team_slider_content',
+    [
+        'label' => esc_html__('Team Members', 'turbo-addons-elementor'),
+        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+    ]
+);
+
+$repeater = new \Elementor\Repeater();
+
+// --- Image
+$repeater->add_control(
+    'team_member_image',
+    [
+        'label' => esc_html__('Upload Image', 'turbo-addons-elementor'),
+        'type'  => \Elementor\Controls_Manager::MEDIA,
+        'default' => [
+            'url' => trad_get_placeholder_image(),
+        ],
+    ]
+);
+
+// --- Name
+$repeater->add_control(
+    'team_member_name',
+    [
+        'label' => esc_html__('Name', 'turbo-addons-elementor'),
+        'type'  => \Elementor\Controls_Manager::TEXT,
+        'default' => esc_html__('John Doe', 'turbo-addons-elementor'),
+        'placeholder' => esc_html__('Enter Team Member Name', 'turbo-addons-elementor'),
+    ]
+);
+
+// --- Designation
+$repeater->add_control(
+    'team_member_designation',
+    [
+        'label' => esc_html__('Designation', 'turbo-addons-elementor'),
+        'type'  => \Elementor\Controls_Manager::TEXT,
+        'default' => esc_html__('Web Developer', 'turbo-addons-elementor'),
+        'placeholder' => esc_html__('Enter Team Member Designation', 'turbo-addons-elementor'),
+    ]
+);
+
+// ---------------------------------------
+// 4 Static Social Icon+Link Slots
+// ---------------------------------------
+for ( $i = 1; $i <= 4; $i++ ) {
+    $repeater->add_control(
+        "team_member_social_icon_{$i}",
+        [
+            'label' => esc_html__( "Social Icon {$i}", 'turbo-addons-elementor' ),
+            'type'  => \Elementor\Controls_Manager::ICONS,
+            'default' => [
+                'value' => 'fab fa-facebook-f',
+                'library' => 'fa-brands',
+            ],
+            'fa4compatibility' => 'icon',
+             'skin' => 'inline',
+             'label_block'  => false, 
+        ]
+    );
+
+    $repeater->add_control(
+        "team_member_social_url_{$i}",
+        [
+            // 'label' => esc_html__( "Social URL {$i}", 'turbo-addons-elementor' ),
+            'type'  => \Elementor\Controls_Manager::URL,
+            'label_block' => true,
+            'placeholder' => esc_html__( "Social URL {$i}", 'turbo-addons-elementor' ),
+            'default' => [
+                'url' => '#',
+                'is_external' => true,
+            ],
+        ]
+    );
+}
+
+// ✅ Attach the main repeater
+$this->add_control(
+    'team_member_items',
+    [
+        'label'   => esc_html__('Team Members', 'turbo-addons-elementor'),
+        'type'    => \Elementor\Controls_Manager::REPEATER,
+        'fields'  => $repeater->get_controls(),
+        'default' => [
             [
-                'label' => esc_html__('Team Member', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_CONTENT,
-            ]
-        );
-
-        $repeater = new Repeater();
-
-        $repeater->add_control(
-            'team_member_image', 
+                'team_member_image' => ['url' => trad_get_placeholder_image()],
+                'team_member_name'  => 'John Doe',
+                'team_member_designation' => 'Web Developer',
+            ],
             [
-                'label' => esc_html__('Upload Image', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::MEDIA,
-                'default' => [
-                    'url' => trad_get_placeholder_image(),
-                ],
-            ]
-        );
-        $repeater->add_control(
-            'team_member_name',
-            [
-                'label' => esc_html__('Name', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::TEXT,
-                'default' => esc_html__('John Doe', 'turbo-addons-elementor'),
-                'placeholder' => esc_html__('Enter Team Member Name', 'turbo-addons-elementor'),
-            ]
-        );
+                'team_member_image' => ['url' => trad_get_placeholder_image()],
+                'team_member_name'  => 'Jane Smith',
+                'team_member_designation' => 'Graphic Designer',
+            ],
+        ],
+        'title_field' => '{{ team_member_name }}',
+    ]
+);
 
-        $repeater->add_control(
-            'team_member_designation',
-            [
-                'label' => esc_html__('Designation', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::TEXT,
-                'default' => esc_html__('Web Developer', 'turbo-addons-elementor'),
-                'placeholder' => esc_html__('Enter Team Member Designation', 'turbo-addons-elementor'),
-            ]
-        );
+$this->end_controls_section();
 
-        $repeater->add_control(
-            'team_member_other_info',
-            [
-                'label' => esc_html__('More Information', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::WYSIWYG,
-                'label_block' => true,
-                'default' => esc_html__('admin@gmail.com', 'turbo-addons-elementor'),
-                'placeholder' => esc_html__('Enter Team Member Other Information', 'turbo-addons-elementor'),
-            ]
-        );
 
-        $repeater->add_control(
-			'team_member_facebook_link',
-			[
-				'label'       => __( 'Facebook URL', 'turbo-addons-elementor' ),
-				'type'        => Controls_Manager::URL,
-				'label_block' => true,
-				'default'     => [
-					'url'         => '#',
-					'is_external' => 'true'
-				],
-				'dynamic'     => [
-					'active'  => true
-				],
-				'placeholder' => __( 'https://your-link.com', 'turbo-addons-elementor' ),
-			]
-		);
 
-        $repeater->add_control(
-			'team_member_twiter_link',
-			[
-				'label'       => __( 'Twiter URL', 'turbo-addons-elementor' ),
-				'type'        => Controls_Manager::URL,
-				'label_block' => true,
-				'default'     => [
-					'url'         => '#',
-					'is_external' => 'true'
-				],
-				'dynamic'     => [
-					'active'  => true
-				],
-				'placeholder' => __( 'https://your-link.com', 'turbo-addons-elementor' ),
-			]
-		);
+        //==========================================================================style tab==============
+        //=================================================================================================
 
-        $repeater->add_control(
-			'team_member_linkedin_link',
-			[
-				'label'       => __( 'Linkedin URL', 'turbo-addons-elementor' ),
-				'type'        => Controls_Manager::URL,
-				'label_block' => true,
-				'default'     => [
-					'url'         => '#',
-					'is_external' => 'true'
-				],
-				'dynamic'     => [
-					'active'  => true
-				],
-				'placeholder' => __( 'https://your-link.com', 'turbo-addons-elementor' ),
-			]
-		);
-
-        $repeater->add_control(
-			'team_member_instagram_link',
-			[
-				'label'       => __( 'Instagram URL', 'turbo-addons-elementor' ),
-				'type'        => Controls_Manager::URL,
-				'label_block' => true,
-				'default'     => [
-					'url'         => '#',
-					'is_external' => 'true'
-				],
-				'dynamic'     => [
-					'active'  => true
-				],
-				'placeholder' => __( 'https://your-link.com', 'turbo-addons-elementor' ),
-			]
-		);
-
-        $repeater->add_control(
-			'team_member_additional_link',
-			[
-				'label'       => __( 'Additional URL', 'turbo-addons-elementor' ),
-				'type'        => Controls_Manager::URL,
-				'label_block' => true,
-				'default'     => [
-					'url'         => '#',
-					'is_external' => 'true'
-				],
-				'dynamic'     => [
-					'active'  => true
-				],
-				'placeholder' => __( 'https://your-link.com', 'turbo-addons-elementor' ),
-                'description' => esc_html__( "To remove the icon, simply remove the '#'.", 'turbo-addons-elementor' ),
-			]
-		);
-
-        $this->add_control(
-            'team_member_items',
-            [
-                'label'       => esc_html__('Team Members', 'turbo-addons-elementor'),
-                'type'        => Controls_Manager::REPEATER,
-                'fields'      => $repeater->get_controls(),
-                'default'     => [
-                    [
-                        'team_member_image' => ['url' => trad_get_placeholder_image()],
-                        'team_member_name' => esc_html__('John Doe', 'turbo-addons-elementor'),
-                        'team_member_designation' => esc_html__('Web Developer', 'turbo-addons-elementor'),
-                        'team_member_other_info' => esc_html__('admin@gmail.com', 'turbo-addons-elementor'),
-                        'team_member_facebook_link' => ['url' => 'https://facebook.com/johndoe'],
-                        'team_member_twiter_link' => ['url' => 'https://twitter.com/johndoe'],
-                        'team_member_linkedin_link' => ['url' => 'https://linkedin.com/in/johndoe'],
-                        'team_member_instagram_link' => ['url' => 'https://instagram.com/johndoe'],
-                        'team_member_additional_link' => ['url' => '#'],
-                    ],
-                    [
-                        'team_member_image' => ['url' => trad_get_placeholder_image()],
-                        'team_member_name' => esc_html__('Jane Smith', 'turbo-addons-elementor'),
-                        'team_member_designation' => esc_html__('Graphic Designer', 'turbo-addons-elementor'),
-                        'team_member_other_info' => esc_html__('jane@example.com', 'turbo-addons-elementor'),
-                        'team_member_facebook_link' => ['url' => 'https://facebook.com/janesmith'],
-                        'team_member_twiter_link' => ['url' => 'https://twitter.com/janesmith'],
-                        'team_member_linkedin_link' => ['url' => 'https://linkedin.com/in/janesmith'],
-                        'team_member_instagram_link' => ['url' => 'https://instagram.com/janesmith'],
-                        'team_member_additional_link' => ['url' => '#'],
-                    ],
-                    [
-                        'team_member_image' => ['url' => trad_get_placeholder_image()],
-                        'team_member_name' => esc_html__('David Brown', 'turbo-addons-elementor'),
-                        'team_member_designation' => esc_html__('Project Manager', 'turbo-addons-elementor'),
-                        'team_member_other_info' => esc_html__('david@example.com', 'turbo-addons-elementor'),
-                        'team_member_facebook_link' => ['url' => 'https://facebook.com/davidbrown'],
-                        'team_member_twiter_link' => ['url' => 'https://twitter.com/davidbrown'],
-                        'team_member_linkedin_link' => ['url' => 'https://linkedin.com/in/davidbrown'],
-                        'team_member_instagram_link' => ['url' => 'https://instagram.com/davidbrown'],
-                        'team_member_additional_link' => ['url' => '#'],
-                    ],
-                ],
-                'title_field' => '{{ team_member_name }}',
-            ]
-        );
-        
-        $this->end_controls_section();
+        //----------------------------- template style//
         $this->start_controls_section(
-            'team_slider_box_section',
+            'team_slider_template_style_section',
             [
-                'label' => esc_html__('Box', 'turbo-addons-elementor'),
+                'label' => esc_html__('Style Template', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
-        
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
+
+        $this->add_control(
+            'team_slider_style',
             [
-                'name' => 'team_slider_box_bg',
-                'label' => esc_html__('Background', 'turbo-addons-elementor'),
-                'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .trad-team-slider-wrapper-main',
+                'label'   => esc_html__( 'Select Style', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::SELECT,
+                'default' => 'style1',
+                'options' => [
+                    'style1' => esc_html__( 'Style 1', 'turbo-addons-elementor' ),
+                    'style2' => esc_html__( 'Style 2', 'turbo-addons-elementor' ),
+                    'style3' => esc_html__( 'Style 3', 'turbo-addons-elementor' ),
+                ],
+            ]
+        );
+      $this->end_controls_section();
+
+      //---------------------------------------------------------------------- slider item
+        $this->start_controls_section(
+            'team_slider_template_style_section_item',
+            [
+                'label' => esc_html__('Item', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
         $this->add_control(
-            'team_slider_overlay_bg_color',
+            'team_content_alignment',
             [
-                'label' => esc_html__('Overlay Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
+                'label'   => esc_html__( 'Content Alignment', 'turbo-addons-elementor' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left'   => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-text-align-center',
+                    ],
+                    'right'  => [
+                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-overlay' => 'background-color: {{VALUE}};',
+                    /* 🔹 For text alignment in style1 overlay */
+                    '{{WRAPPER}} .trad-team-slider-overlay.style1' => 'text-align: {{VALUE}};',
+                    /* 🔹 For social icon alignment */
+                    '{{WRAPPER}} .trad-team-slider-social-icons' => 'justify-content: {{VALUE}};',
                 ],
             ]
         );
+        //card Background
         $this->add_group_control(
-            Group_Control_Border::get_type(),
+            Group_Control_Background::get_type(),
             [
-                'name' => 'team_slider_box_border',
-                'label' => esc_html__('Border', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-team-slider-wrapper-main',
+                'name' => 'team_slider_items_bg',
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-team-slider-member',
             ]
         );
-
-        $this->add_responsive_control(
-            'team_slider_box_border_radius',
-            [
-                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', '%', 'em'],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-wrapper-main' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-        
-        $this->add_group_control(
-            Group_Control_Box_Shadow::get_type(),
-            [
-                'name' => 'team_slider_box_shadow',
-                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-team-slider-wrapper-main',
-            ]
-        );
-
-        $this->add_responsive_control(
-            'team_slider_box_margin',
-            [
-                'label' => esc_html__('Margin', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', '%', 'em'],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-wrapper-main' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'team_slider_box_padding',
+         $this->add_responsive_control(
+            'team_slider_item_box_padding',
             [
                 'label' => esc_html__('Padding', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-wrapper-main' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-team-slider-member' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         ); 
-
-        // Width Control
-        $this->add_responsive_control(
-            'trad_team_slider_width',
+         $this->add_group_control(
+            Group_Control_Border::get_type(),
             [
-                'label' => esc_html__('Width', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px', '%', 'em', 'vw'],
-                'range' => [
-                    'px' => ['min' => 10, 'max' => 2000, 'step' => 1],
-                    '%' => ['min' => 10, 'max' => 100, 'step' => 1],
-                    'em' => ['min' => 1, 'max' => 50, 'step' => 0.1],
-                    'vw' => ['min' => 10, 'max' => 100, 'step' => 1],
-                ],
+                'name' => 'team_slider_item_box_border',
+                'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-team-slider-member',
+            ]
+        );
+          $this->add_responsive_control(
+            'team_slider_box_border_radius_slider-item',
+            [
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-wrapper-main' => 'width: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .trad-team-slider-member' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
+       $this->end_controls_section();
 
-        // Height Control
-        $this->add_responsive_control(
-            'trad_team_slider_height',
-            [
-                'label' => esc_html__('Height', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px', 'em', 'vh', '%'],
-                'range' => [
-                    'px' => ['min' => 10, 'max' => 2000, 'step' => 1],
-                    'em' => ['min' => 1, 'max' => 50, 'step' => 0.1],
-                    'vh' => ['min' => 10, 'max' => 100, 'step' => 1],
-                    '%' => ['min' => 10, 'max' => 100, 'step' => 1],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-wrapper-main' => 'height: {{SIZE}}{{UNIT}} !important;',
-                ],
-            ]
-        );
-
-        $this->end_controls_section();
-
+        // ------------------------------------------------------------- Image Style
         $this->start_controls_section(
             'team_slider_image_section',
             [
@@ -482,11 +389,12 @@ class TRAD_Team_Slider extends Widget_Base {
         );
 
         $this->end_controls_section();
-        // Add Typhography
+
+        // ------------------------------------------------------------- Typography
         $this->start_controls_section(
             'team_slider_typhography_section',
             [
-                'label' => esc_html__('Content', 'turbo-addons-elementor'),
+                'label' => esc_html__('Typography', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -510,24 +418,6 @@ class TRAD_Team_Slider extends Widget_Base {
             ]
         );
 
-        // Padding control for .trad-team-slider-name
-        $this->add_responsive_control(
-            'trad_team_slider_name_padding',
-            [
-                'label' => esc_html__( 'Name Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'default' => [
-                    'top' => '0',
-                    'right' => '0',
-                    'bottom' => '0',
-                    'left' => '0',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-name' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
 
         // Margin control for .trad-team-slider-name
         $this->add_responsive_control(
@@ -548,12 +438,6 @@ class TRAD_Team_Slider extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-			'trad_designation_before_hr',
-			[
-				'type' => \Elementor\Controls_Manager::DIVIDER,
-			]
-		);
         $this->add_group_control(
             Group_Control_Typography::get_type(),
             [
@@ -569,25 +453,6 @@ class TRAD_Team_Slider extends Widget_Base {
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-team-slider-text' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Padding control for .trad-team-slider-name
-        $this->add_responsive_control(
-            'trad_team_slider_designation_padding',
-            [
-                'label' => esc_html__( 'Designation Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'default' => [
-                    'top' => '0',
-                    'right' => '0',
-                    'bottom' => '0',
-                    'left' => '0',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -616,105 +481,10 @@ class TRAD_Team_Slider extends Widget_Base {
 				'type' => \Elementor\Controls_Manager::DIVIDER,
 			]
 		);
-        $this->add_group_control(
-            Group_Control_Typography::get_type(),
-            [
-                'name' => 'team_slider_typhography_more_info',
-                'label' => esc_html__('More Information Typography', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-team-slider-overlay p',
-            ]
-        );
-
-        $this->add_control(
-            'trad_team_slider_more_info_color',
-            [
-                'label' => esc_html__( 'More Information Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-overlay p' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Padding control for .trad-team-slider-name
-        $this->add_responsive_control(
-            'trad_team_slider_more_info_padding',
-            [
-                'label' => esc_html__( 'More Information Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'default' => [
-                    'top' => '0',
-                    'right' => '0',
-                    'bottom' => '0',
-                    'left' => '0',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-overlay p' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        // Margin control for .trad-team-slider-name
-        $this->add_responsive_control(
-            'trad_team_slider_more_info_margin',
-            [
-                'label' => esc_html__( 'More Information Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'default' => [
-                    'top' => '0',
-                    'right' => '0',
-                    'bottom' => '0',
-                    'left' => '0',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-overlay p' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-        
-        
+      
         $this->end_controls_section();
 
-        $this->start_controls_section(
-            'team_slider_alignment_section',
-            [
-                'label' => esc_html__('Alignment', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_STYLE,
-            ]
-        );
-
-        $this->add_responsive_control(
-            'team_slider_overlay_alignment',
-            [
-                'label' => esc_html__( 'Overlay Alignment', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::CHOOSE,
-                'options' => [
-                    'flex-start' => [
-                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-h-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-h-align-center',
-                    ],
-                    'flex-end' => [
-                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-h-align-right',
-                    ],
-                ],
-                'default' => 'center',
-                'toggle' => true,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-overlay' => 'align-items: {{VALUE}};',
-                ],
-            ]
-        );
-        
-
-        $this->end_controls_section();
-        // Add Icon
+        // -------------------------------------------------------------------Add Icon
         $this->start_controls_section(
             'team_slider_social_icon_section',
             [
@@ -722,16 +492,24 @@ class TRAD_Team_Slider extends Widget_Base {
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
-        $this->start_controls_tabs( 'trad_team_slider_social_icon_style_tab' );
-        //  Controls tab For Normal
-        $this->start_controls_tab(
-            'trad_team_slider_social_icon_normal_tab',
+        // Gap control for social icons
+        $this->add_responsive_control(
+            'team_slider_social_icons_gap',
             [
-                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+                'label' => esc_html__( 'Gap', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em', '%'],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 10,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-team-slider-social-icons' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+                'label_block' => true,
             ]
         );
-        // Font size control for .trad-team-slider-social-link
-        $this->add_responsive_control(
+         $this->add_responsive_control(
             'team_slider_social_link_font_size',
             [
                 'label' => esc_html__( 'Size', 'turbo-addons-elementor' ),
@@ -741,25 +519,20 @@ class TRAD_Team_Slider extends Widget_Base {
                     'unit' => 'px',
                     'size' => 18,
                 ],
-                'range' => [
-                    'px' => [
-                        'min' => 10,
-                        'max' => 50,
-                    ],
-                    'em' => [
-                        'min' => 0.5,
-                        'max' => 3,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-social-link' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-team-slider-social-icons .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}} !important;',
                 ],
             ]
         );
+
+        $this->start_controls_tabs( 'trad_team_slider_social_icon_style_tab' );
+        //  Controls tab For Normal
+        $this->start_controls_tab(
+            'trad_team_slider_social_icon_normal_tab',
+            [
+                'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+            ]
+        );    
 
         //Social Icons Background
         $this->add_group_control(
@@ -769,6 +542,20 @@ class TRAD_Team_Slider extends Widget_Base {
                 'label' => esc_html__('Background', 'turbo-addons-elementor'),
                 'types' => ['classic', 'gradient'],
                 'selector' => '{{WRAPPER}} .trad-team-slider-social-link',
+            ]
+        );
+        //Padding control for social icons
+        $this->add_responsive_control(
+            'team_slider_social_icons_padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+    
+                'selectors' => [
+                    '{{WRAPPER}} .trad-team-slider-social-link' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'label_block' => true,
             ]
         );
         //Social Icons Border
@@ -801,77 +588,6 @@ class TRAD_Team_Slider extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad-team-slider-social-link',
             ]
         );
-        // Gap control for social icons
-        $this->add_responsive_control(
-            'team_slider_social_icons_gap',
-            [
-                'label' => esc_html__( 'Gap', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px', 'em', '%'],
-                'default' => [
-                    'unit' => 'px',
-                    'size' => 10,
-                ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 50,
-                    ],
-                    'em' => [
-                        'min' => 0,
-                        'max' => 3,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-social-icons' => 'gap: {{SIZE}}{{UNIT}};',
-                ],
-                'label_block' => true,
-            ]
-        );
-
-        // Margin control for social icons
-        $this->add_responsive_control(
-            'team_slider_social_icons_margin',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'default' => [
-                    'top' => '0',
-                    'right' => '0',
-                    'bottom' => '0',
-                    'left' => '0',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-social-icons' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-                'label_block' => true,
-            ]
-        );
-
-        //Padding control for social icons
-        $this->add_responsive_control(
-            'team_slider_social_icons_padding',
-            [
-                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'default' => [
-                    'top' => '0',
-                    'right' => '0',
-                    'bottom' => '0',
-                    'left' => '0',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-social-link' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-                'label_block' => true,
-            ]
-        );
         $this->end_controls_tab();
         $this->start_controls_tab(
             'trad_team_slider_social_icon_hover_tab',
@@ -880,27 +596,42 @@ class TRAD_Team_Slider extends Widget_Base {
             ]
         );
         //Social Icons Background
+         //Social Icons Background
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
-                'name' => 'team_slider_icons_hover_bg',
+                'name' => 'team_slider_icons_bg_hover',
                 'label' => esc_html__('Background', 'turbo-addons-elementor'),
                 'types' => ['classic', 'gradient'],
                 'selector' => '{{WRAPPER}} .trad-team-slider-social-link:hover',
+            ]
+        );
+        //Padding control for social icons
+        $this->add_responsive_control(
+            'team_slider_social_icons_padding_hover',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+    
+                'selectors' => [
+                    '{{WRAPPER}} .trad-team-slider-social-link:hover' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'label_block' => true,
             ]
         );
         //Social Icons Border
         $this->add_group_control(
             Group_Control_Border::get_type(),
             [
-                'name' => 'team_slider_icons_hover_border',
+                'name' => 'team_slider_icons_border_hover',
                 'label' => esc_html__('Border', 'turbo-addons-elementor'),
                 'selector' => '{{WRAPPER}} .trad-team-slider-social-link:hover',
             ]
         );
         //Social Icons Border Radius
         $this->add_responsive_control(
-            'team_slider_icons_border_hover_radius',
+            'team_slider_icons_border_radius_hover',
             [
                 'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::DIMENSIONS,
@@ -914,7 +645,7 @@ class TRAD_Team_Slider extends Widget_Base {
         $this->add_group_control(
             Group_Control_Box_Shadow::get_type(),
             [
-                'name' => 'team_slider_icons_hover_box_shadow',
+                'name' => 'team_slider_icons_box_shadow_hover',
                 'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
                 'selector' => '{{WRAPPER}} .trad-team-slider-social-link:hover',
             ]
@@ -1195,77 +926,133 @@ class TRAD_Team_Slider extends Widget_Base {
     }
 
     protected function render() {
-        $settings = $this->get_settings_for_display();
-        $team_responsive = [];
-        if (!empty($settings['team_slider_responsive_items'])) {
-            foreach ($settings['team_slider_responsive_items'] as $item) {
-                $team_responsive[$item['breakpoint']] = $item['items'];
-            }
+    $settings = $this->get_settings_for_display();
+    $team_responsive = [];
+
+    if ( ! empty( $settings['team_slider_responsive_items'] ) ) {
+        foreach ( $settings['team_slider_responsive_items'] as $item ) {
+            $team_responsive[ $item['breakpoint'] ] = $item['items'];
         }
-        if (empty($settings['team_member_items'])) return;
-       ?>
-        <div class="trad-team-slider-wrapper-main">
-            <div class="trad-team-slider owl-carousel">
-                <?php foreach ($settings['team_member_items'] as $member) : ?>
-                    <div class="trad-team-slider-member">
-                    <?php // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- fallback for default images without attachment ID ?>
-                        <img class="trad-team-slider-image" src="<?php echo esc_url($member['team_member_image']['url']); ?>" alt="<?php echo esc_attr(sanitize_text_field($member['team_member_name'])); ?>">
-                        <div class="trad-team-slider-overlay">
-                            <h3 class="trad-team-slider-name"><?php echo esc_html(sanitize_text_field($member['team_member_name'])); ?></h3>
-                            <h4 class="trad-team-slider-text"><?php echo esc_html(sanitize_text_field($member['team_member_designation'])); ?></h4>
-                            <p class="trad-team-slider-text-description"><?php echo wp_kses_post($member['team_member_other_info']); ?></p>
-                            <div class="trad-team-slider-social-icons">
-                                <?php if (!empty($member['team_member_facebook_link']['url'])) : ?>
-                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_facebook_link']['url']); ?>" target="_blank" rel="noopener" ><i class="fab fa-facebook"></i></a>
-                                <?php endif; ?>
-                                <?php if (!empty($member['team_member_twiter_link']['url'])) : ?>
-                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_twiter_link']['url']); ?>" target="_blank" rel="noopener" ><i class="fab fa-twitter"></i></a>
-                                <?php endif; ?>
-                                <?php  if (!empty($member['team_member_linkedin_link']['url'])) : ?>
-                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_linkedin_link']['url']); ?>" target="_blank" rel="noopener" ><i class="fab fa-linkedin"></i></a>
-                                <?php endif; ?>
-                                <?php if (!empty($member['team_member_instagram_link']['url'])) : ?>
-                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_instagram_link']['url']); ?>" target="_blank" rel="noopener" ><i class="fab fa-instagram"></i></a>
-                                <?php endif; ?>
-                                <?php if (!empty($member['team_member_additional_link']['url'])) : ?>
-                                    <a class="trad-team-slider-social-link" href="<?php echo esc_url($member['team_member_additional_link']['url']); ?>" target="_blank" rel="noopener" ><i class="fas fa-info-circle"></i></a>
-                                <?php endif; ?>
-                            </div>
+    }
+
+    if ( empty( $settings['team_member_items'] ) ) {
+        return;
+    }
+    ?>
+    <div class="trad-team-slider-wrapper-main">
+    <div class="trad-team-slider owl-carousel">
+        <?php foreach ( $settings['team_member_items'] as $member ) : ?>
+            <div class="trad-team-slider-member">
+                <?php 
+                $style = $settings['team_slider_style'];
+
+                // ✅ Common image
+                if ( ! empty( $member['team_member_image']['url'] ) ) :
+                    ?>
+                    <img class="trad-team-slider-image" 
+                        src="<?php echo esc_url( $member['team_member_image']['url'] ); ?>" 
+                        alt="<?php echo esc_attr( sanitize_text_field( $member['team_member_name'] ) ); ?>">
+                <?php endif; ?>
+
+                <?php if ( $style === 'style1' ) : ?>
+                    <!-- 🔹 Style 1: Card layout (social icons under text) -->
+                    <div class="trad-team-slider-overlay style1">
+                        <h3 class="trad-team-slider-name">
+                            <?php echo esc_html( sanitize_text_field( $member['team_member_name'] ) ); ?>
+                        </h3>
+                        <h4 class="trad-team-slider-text">
+                            <?php echo esc_html( sanitize_text_field( $member['team_member_designation'] ) ); ?>
+                        </h4>
+                        <div class="trad-team-slider-social-icons">
+                            <?php for ( $i = 1; $i <= 4; $i++ ) :
+                                $icon = $member["team_member_social_icon_{$i}"] ?? '';
+                                $url  = $member["team_member_social_url_{$i}"]['url'] ?? '';
+                                if ( ! empty( $icon['value'] ) ) :
+                                    echo '<a class="trad-team-slider-social-link elementor-icon" href="' . esc_url( $url ?: '#' ) . '" target="_blank" rel="noopener">';
+                                    \Elementor\Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] );
+                                    echo '</a>';
+                                endif;
+                            endfor; ?>
                         </div>
                     </div>
-                <?php endforeach; ?>
+
+                <?php elseif ( $style === 'style2' ) : ?>
+                    <!-- 🔹 Style 2: Horizontal image with right-side vertical icons -->
+                    <div class="trad-team-slider-overlay style2">
+                        <div class="trad-team-slider-social-icons vertical">
+                            <?php for ( $i = 1; $i <= 4; $i++ ) :
+                                $icon = $member["team_member_social_icon_{$i}"] ?? '';
+                                $url  = $member["team_member_social_url_{$i}"]['url'] ?? '';
+                                if ( ! empty( $icon['value'] ) ) :
+                                    echo '<a class="trad-team-slider-social-link" href="' . esc_url( $url ?: '#' ) . '" target="_blank" rel="noopener">';
+                                    \Elementor\Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] );
+                                    echo '</a>';
+                                endif;
+                            endfor; ?>
+                        </div>
+                        <div class="trad-team-slider-info">
+                            <h3 class="trad-team-slider-name"><?php echo esc_html( sanitize_text_field( $member['team_member_name'] ) ); ?></h3>
+                            <h4 class="trad-team-slider-text"><?php echo esc_html( sanitize_text_field( $member['team_member_designation'] ) ); ?></h4>
+                        </div>
+                    </div>
+
+                <?php elseif ( $style === 'style3' ) : ?>
+                    <!-- 🔹 Style 3: Overlay gradient with right vertical icons -->
+                    <div class="trad-team-slider-overlay style3">
+                        <div class="trad-team-slider-gradient"></div>
+                        <div class="trad-team-slider-social-icons vertical-boxed">
+                            <?php for ( $i = 1; $i <= 4; $i++ ) :
+                                $icon = $member["team_member_social_icon_{$i}"] ?? '';
+                                $url  = $member["team_member_social_url_{$i}"]['url'] ?? '';
+                                if ( ! empty( $icon['value'] ) ) :
+                                    echo '<a class="trad-team-slider-social-link boxed" href="' . esc_url( $url ?: '#' ) . '" target="_blank" rel="noopener">';
+                                    \Elementor\Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] );
+                                    echo '</a>';
+                                endif;
+                            endfor; ?>
+                        </div>
+                        <div class="trad-team-slider-info bottom">
+                            <h3 class="trad-team-slider-name"><?php echo esc_html( sanitize_text_field( $member['team_member_name'] ) ); ?></h3>
+                            <h4 class="trad-team-slider-text"><?php echo esc_html( sanitize_text_field( $member['team_member_designation'] ) ); ?></h4>
+                        </div>
+                    </div>
+                <?php endif; ?>
             </div>
-        </div>
+        <?php endforeach; ?>
+    </div>
+</div>
 
-        <script>
-        jQuery(document).ready(function(){
-            jQuery(".trad-team-slider").owlCarousel({
-                loop: true,
-                margin: 20,
-                autoplay: true,
-                autoplayTimeout: 3000,
-                nav: <?php echo esc_js($settings['team_slider_nav_display'] === 'yes' ? 'true' : 'false'); ?>,
-                dots: <?php echo esc_js($settings['team_slider_dots_display'] === 'yes' ? 'true' : 'false'); ?>,
-                navText: [
-                                '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg>',
-                                '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>'],
-                responsive: {
-                    <?php
-                        foreach ($team_responsive as $breakpoint => $items) {
-                            $clean_breakpoint = preg_replace('/[^a-zA-Z0-9_-]/', '', $breakpoint);
-                            $clean_items = intval($items);
-                            if ($clean_breakpoint !== '') {
-                                echo "'" . esc_js($clean_breakpoint) . "': { items: " . esc_js($clean_items) . " },";
-                            }
-                        }
-                    ?>
+
+    <script>
+    jQuery(document).ready(function($){
+        $(".trad-team-slider").owlCarousel({
+            loop: true,
+            margin: 20,
+            autoplay: true,
+            autoplayTimeout: 3000,
+            nav: <?php echo esc_js( $settings['team_slider_nav_display'] === 'yes' ? 'true' : 'false' ); ?>,
+            dots: <?php echo esc_js( $settings['team_slider_dots_display'] === 'yes' ? 'true' : 'false' ); ?>,
+            navText: [
+                '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg>',
+                '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>'
+            ],
+            responsive: {
+                <?php
+                foreach ( $team_responsive as $breakpoint => $items ) {
+                    $clean_breakpoint = preg_replace( '/[^a-zA-Z0-9_-]/', '', $breakpoint );
+                    $clean_items = intval( $items );
+                    if ( $clean_breakpoint !== '' ) {
+                        echo "'" . esc_js( $clean_breakpoint ) . "': { items: " . esc_js( $clean_items ) . " },";
+                    }
                 }
-            });
+                ?>
+            }
         });
-        </script>
+    });
+    </script>
+    <?php
+}
 
-       <?php
-    }
 }
 
 // Register the widget with Elementor.

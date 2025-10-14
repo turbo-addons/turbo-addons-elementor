@@ -1,4 +1,4 @@
-.trad-team-slider {
+/* .trad-team-slider {
     max-width: 1200px;
     margin: auto;
 }
@@ -39,10 +39,7 @@
     margin: 5px 0;
     font-size: 14px;
 }
-.trad-team-slider-overlay p {
-    margin: 5px 0;
-    font-size: 14px;
-}
+
 .trad-team-slider-social-icons {
     display: flex;
     gap: 10px;
@@ -57,7 +54,6 @@
     color:rgb(22, 32, 175);
 }
 
- /* Added navigation button styles */
 .trad-team-slider .owl-nav button {
     position: absolute;
     top: 50%;
@@ -100,3 +96,123 @@
 .trad-team-slider-wrapper-main .owl-dots button.owl-dot:focus {
     outline: none;
 }
+.elementor-control-team_member_social_icons .elementor-repeater-add {
+    display: none !important;
+} 
+    */
+
+
+
+/* common styles */
+.trad-team-slider-member {
+    background-color: rgb(255, 255, 255);
+    padding: 15px;
+    border-radius: 15px;
+}
+/* -------------------------------
+   🔹 Style 1 — Card layout
+--------------------------------*/
+.trad-team-slider-overlay.style1 .trad-team-slider-social-icons .elementor-icon{
+    font-size: 20px;
+    fill: red;
+    
+}
+.trad-team-slider-overlay.style1 .trad-team-slider-social-icons{
+    display: flex;
+    gap: 10px;
+}
+.trad-team-slider-overlay.style1 {
+    text-align: end;
+    padding: 20px 0;
+}
+.trad-team-slider-overlay.style1 .trad-team-slider-image {
+    border-radius: 15px;
+}
+.trad-team-slider-overlay.style1 .trad-team-slider-name {
+    font-weight: 600;
+    font-size: 18px;
+    margin-top: 15px;
+}
+.trad-team-slider-overlay.style1 .trad-team-slider-text {
+    color: #777;
+    font-size: 14px;
+}
+.trad-team-slider-overlay.style1 .trad-team-slider-social-icons {
+    margin-top: 12px;
+}
+
+/* -------------------------------
+   🔹 Style 2 — Right-side icons
+--------------------------------*/
+.trad-team-slider-overlay.style2 {
+    position: relative;
+    background: transparent;
+}
+.trad-team-slider-overlay.style2 .trad-team-slider-social-icons.vertical {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.trad-team-slider-overlay.style2 .trad-team-slider-info {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    color: #000;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+/* -------------------------------
+   🔹 Style 3 — Gradient overlay
+--------------------------------*/
+.trad-team-slider-overlay.style3 {
+    position: relative;
+    overflow: hidden;
+}
+.trad-team-slider-overlay.style3 .trad-team-slider-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7));
+    z-index: 1;
+}
+.trad-team-slider-overlay.style3 .trad-team-slider-info.bottom {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    color: #fff;
+    z-index: 2;
+}
+.trad-team-slider-overlay.style3 .trad-team-slider-social-icons.vertical-boxed {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+}
+.trad-team-slider-overlay.style3 .trad-team-slider-social-link.boxed {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+.trad-team-slider-overlay.style3 .trad-team-slider-social-link.boxed:hover {
+    background: #fff;
+    color: #000;
+}
+
