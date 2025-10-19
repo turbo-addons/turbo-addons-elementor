@@ -70,11 +70,11 @@ class TRAD_Team_Slider extends Widget_Base {
                     ],
                     [
                         'breakpoint' => '1024',
-                        'items' => 2,
+                        'items' => 3,
                     ],
                     [
                         'breakpoint' => '1366',
-                        'items' => 2,
+                        'items' => 3,
                     ],
                 ],
                 'fields' => [
@@ -221,7 +221,7 @@ $this->end_controls_section();
             [
                 'label'   => esc_html__( 'Select Style', 'turbo-addons-elementor' ),
                 'type'    => \Elementor\Controls_Manager::SELECT,
-                'default' => 'style1',
+                'default' => 'style3',
                 'options' => [
                     'style1' => esc_html__( 'Style 1', 'turbo-addons-elementor' ),
                     'style2' => esc_html__( 'Style 2', 'turbo-addons-elementor' ),
@@ -245,7 +245,7 @@ $this->end_controls_section();
         $this->add_control(
             'social_icons_hover_enable',
             [
-                'label' => esc_html__('Enable Hover Effect', 'turbo-addons-elementor'),
+                'label' => esc_html__('Icon Hover Visibility', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'label_on' => esc_html__('Yes', 'turbo-addons-elementor'),
                 'label_off' => esc_html__('No', 'turbo-addons-elementor'),
@@ -289,7 +289,7 @@ $this->end_controls_section();
                 ],
             ]
         );
-        //card Background
+        //card Background style 1 & 2
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
@@ -297,6 +297,22 @@ $this->end_controls_section();
                 'label' => esc_html__('Background', 'turbo-addons-elementor'),
                 'types' => ['classic', 'gradient'],
                 'selector' => '{{WRAPPER}} .trad-team-slider-member',
+                 'condition' => [
+                    'team_slider_style' => ['style1', 'style2'],
+                ],
+            ]
+        );
+        //card Background style3
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'team_slider_items_bg_style3',
+                'label' => esc_html__('Background', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-team-slider-overlay.style3:hover',
+                 'condition' => [
+                    'team_slider_style' => 'style3',
+                ],
             ]
         );
         //--------------padding------------------common
@@ -338,6 +354,22 @@ $this->end_controls_section();
             [
                 'label' => esc_html__('Image', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_control(
+            'enable_image_zoom',
+            [
+                'label'        => esc_html__('Enable Image Zoom on Hover', 'turbo-addons-elementor'),
+                'type'         => \Elementor\Controls_Manager::SWITCHER,
+                'label_on'     => esc_html__('Yes', 'turbo-addons-elementor'),
+                'label_off'    => esc_html__('No', 'turbo-addons-elementor'),
+                'return_value' => 'yes',
+                'default'      => 'No',
+                'separator'    => 'before',
+                 'condition' => [
+                    'team_slider_style' => 'style3',
+                ],
             ]
         );
         // Image Width Control
@@ -417,10 +449,54 @@ $this->end_controls_section();
         $this->start_controls_section(
             'team_slider_typhography_section',
             [
-                'label' => esc_html__('Typography', 'turbo-addons-elementor'),
+                'label' => esc_html__('Slider Info', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
+        //------info align items for style3
+        $this->add_responsive_control(
+                'team_info_alignment_style_three',
+                [
+                    'label' => esc_html__('Align Items', 'turbo-addons-elementor'),
+                    'type' => \Elementor\Controls_Manager::CHOOSE,
+                    'options' => [
+                        'flex-start' => [
+                            'title' => esc_html__('Left', 'turbo-addons-elementor'),
+                            'icon' => 'eicon-h-align-left',
+                        ],
+                        'center' => [
+                            'title' => esc_html__('Center', 'turbo-addons-elementor'),
+                            'icon' => 'eicon-h-align-center',
+                        ],
+                        'flex-end' => [
+                            'title' => esc_html__('Right', 'turbo-addons-elementor'),
+                            'icon' => 'eicon-h-align-right',
+                        ],
+                    ],
+                    'default' => 'center',
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-team-slider-info-style3' => 'align-items: {{VALUE}} !important;',
+                    ],
+                    'condition' => [
+                        'team_slider_style' => 'style3',
+                    ],
+                ]
+        );
+        //padding for info
+        $this->add_responsive_control(
+            'team_slider_info_padding',
+            [
+                'label' => esc_html__('Padding', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-team-slider-overlay.style1' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-team-slider-info' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-team-slider-info-style3' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
          $this->add_control(
 			'team_slider_user_name',
 			[
@@ -535,13 +611,13 @@ $this->end_controls_section();
                 'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-overlay.style1 .trad-team-slider-social-icons .elementor-icon' => 'fill: {{VALUE}} !important;',
+                    '{{WRAPPER}} .trad-team-slider-social-icons .elementor-icon' => 'fill: {{VALUE}} !important;',
                 ],
             ]
         );
         // ------------------icon vertical movement-------------------for style 2----------
         $this->add_responsive_control(
-            'social_icons_vertical_move',
+            'social_icons_vertical_move_style2',
             [
                 'label' => esc_html__('Vertical Movement (Y)', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::SLIDER,
@@ -570,6 +646,7 @@ $this->end_controls_section();
                 ],
             ]
         );
+
 
         //-----------------------icon horizontal movement-------------------for style 2----------
         $this->add_responsive_control(
@@ -600,6 +677,67 @@ $this->end_controls_section();
                 ],
             ]
         );
+         // ------------------icon vertical movement-------------------for style 3----------
+        $this->add_responsive_control(
+            'social_icons_vertical_move_style3',
+            [
+                'label' => esc_html__('Vertical Movement (Y)', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 30,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-team-slider-overlay.style3:hover .trad-team-slider-social-icons' => 'top:{{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'team_slider_style' => 'style3',
+                ],
+            ]
+        );
+
+        //-----------------------icon horizontal movement-------------------for style 3----------
+        $this->add_responsive_control(
+            'social_icons_horizontal_side_style3',
+            [
+                'label' => esc_html__('Horizontal Position', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__('Left', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-h-align-left',
+                    ],
+                    'right' => [
+                        'title' => esc_html__('Right', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-h-align-right',
+                    ],
+                ],
+                'default' => 'right',
+                'selectors_dictionary' => [
+                    'left' => 'left: 15px; right: auto;',
+                    'right' => 'right: 15px; left: auto;',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-team-slider-overlay.style3 .trad-team-slider-social-icons' => '{{VALUE}}',
+                ],
+                'condition' => [
+                    'team_slider_style' => 'style3',
+                ],
+            ]
+        );
 
         // Gap control for social icons----------------common
         $this->add_responsive_control(
@@ -627,7 +765,7 @@ $this->end_controls_section();
                 'size_units' => ['px', 'em', '%'],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 18,
+                    'size' => 24,
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-team-slider-social-icons .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}} !important;',
@@ -1037,6 +1175,8 @@ $this->end_controls_section();
 
     protected function render() {
     $settings = $this->get_settings_for_display();
+    //image zoomin animation
+    $zoom_enabled = ( isset( $settings['enable_image_zoom'] ) && $settings['enable_image_zoom'] === 'yes' ) ? 'trad-zoom-active' : '';
     $team_responsive = [];
 
     if ( ! empty( $settings['team_slider_responsive_items'] ) ) {
@@ -1049,7 +1189,7 @@ $this->end_controls_section();
         return;
     }
     ?>
-    <div class="trad-team-slider-wrapper-main">
+    <div class="trad-team-slider-wrapper-main <?php echo esc_attr( $zoom_enabled ); ?>">
      <div class="trad-team-slider owl-carousel">
         <?php foreach ( $settings['team_member_items'] as $member ) : ?>
             <div class="trad-team-slider-member">
@@ -1109,7 +1249,7 @@ $this->end_controls_section();
                 <?php elseif ( $style === 'style3' ) : ?>
                     <!-- 🔹 Style 3: Overlay gradient with right vertical icons -->
                     <div class="trad-team-slider-overlay style3">
-                        <div class="trad-team-slider-gradient"></div>
+                        <!-- <div class="trad-team-slider-gradient"></div> -->
                         <div class="trad-team-slider-social-icons">
                             <?php for ( $i = 1; $i <= 4; $i++ ) :
                                 $icon = $member["team_member_social_icon_{$i}"] ?? '';
