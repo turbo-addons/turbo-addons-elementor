@@ -1152,8 +1152,6 @@ class Trad_Image_Overlay_Effects extends Widget_Base {
         $dynamic_class_default_paragraph = ( 'yes' === $settings['dynamic_class_default_paragraph'] )  ? 'dynamic_class_default_paragraph' : '';
         $dynamic_class_default_icons = ( 'yes' === $settings['dynamic_class_default_icons'] )  ? 'dynamic_class_default_icons' : '';
         $dynamic_class_default_button = ( 'yes' === $settings['dynamic_class_default_button'] )  ? 'dynamic_class_default_button' : '';
-        
-
         $button_url = !empty($settings['trad_overlay_image_button_link']['url']) 
             ? esc_url_raw($settings['trad_overlay_image_button_link']['url']) 
             : '#'; // Sanitize and escape URL

@@ -592,6 +592,36 @@ class TRAD_Icon_Button extends Widget_Base {
 		$this->end_controls_tab(); //end hover tab
         $this->end_controls_tabs();
         $this->end_controls_section();
+
+
+        $this->start_controls_section(
+        'trad_button_effect_style_section',
+                    [
+                        'label' => esc_html__( 'Button Animation', 'turbo-addons-elementor' ),
+                        'tab' => Controls_Manager::TAB_STYLE,
+                    ]
+                    );
+
+          $this->add_control(
+                'trad_button_animation_effect',
+                [
+                    'label'   => esc_html__('Animation Effect', 'turbo-addons-elementor'),
+                    'type'    => \Elementor\Controls_Manager::SELECT,
+                    'default' => 'expand-vertical',
+                    'options' => [
+                        'none'             => esc_html__( 'None', 'turbo-addons-elementor' ),
+                        'from-left'        => esc_html__('From Left', 'turbo-addons-elementor'),
+                        'reveal-radial'        => esc_html__('Reveal Radial', 'turbo-addons-elementor'),
+                        'from-right'       => esc_html__('From Right', 'turbo-addons-elementor'),
+                        'from-top'         => esc_html__('From Top', 'turbo-addons-elementor'),
+                        'from-bottom'      => esc_html__('From Bottom', 'turbo-addons-elementor'),
+                        'expand-vertical'  => esc_html__('Expand Vertical', 'turbo-addons-elementor'),
+                        'expand-horizontal'=> esc_html__('Expand Horizontal', 'turbo-addons-elementor'),
+                        'expand-circular'  => esc_html__('Expand Circular', 'turbo-addons-elementor'),
+                    ],
+                ]
+            );
+        $this->end_controls_section();
     }
 
     protected function render() {
@@ -635,6 +665,7 @@ class TRAD_Icon_Button extends Widget_Base {
         // Add classes and attributes to the button
         $this->add_render_attribute( 'button', 'class', 'trad-custom-button' ); 
         $this->add_render_attribute( 'button', 'href', $button_url );
+        $this->add_render_attribute( 'button', 'class', esc_attr( $settings['trad_button_animation_effect'] ) );
     
         if ( isset($settings['link']['is_external']) && $settings['link']['is_external'] ) {
             $this->add_render_attribute( 'button', 'target', '_blank' );
@@ -645,16 +676,14 @@ class TRAD_Icon_Button extends Widget_Base {
         }
     
         ?>
-        
         <div class="trad-custom-button-container">
             <a <?php echo wp_kses( $this->get_render_attribute_string( 'button' ), array(
                     'a' => array(
                         'href' => array(),
                         'class' => array(),
                         'id' => array(),
-                        'style' => array(),
-                    )
-                )); ?> style="display: inline-flex; align-items: center;">
+                        'style' => array(), )));?> 
+                    style="display: inline-flex; align-items: center;">
                 
                 <?php if ( 'left' === $icon_position && $icon_html ) : ?>
                     <span class="trad-icon-button-wrapper"><?php echo wp_kses( $icon_html, $allowed_html ); ?></span>
