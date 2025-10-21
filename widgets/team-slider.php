@@ -38,7 +38,7 @@ class TRAD_Team_Slider extends Widget_Base {
     }
 
     public function get_style_depends() {
-        return ['trad-team-slider-style', 'trad-owl-carousel-style', 'owl-carousel-theme' ];
+        return ['trad-team-slider-style', 'trad-owl-carousel-style', 'owl-carousel-theme','animate-css', ];
     }
 
     public function get_script_depends() {
@@ -902,22 +902,24 @@ $this->end_controls_section();
         $this->end_controls_tabs();
         $this->end_controls_section();
 
-        // Add Arrow
+        //-------------------------------------------------------------------- Add Arrow
         $this->start_controls_section(
             'team_slider_nav_arrow_section',
             [
-                'label' => esc_html__('Arrow', 'turbo-addons-elementor'),
+                'label' => esc_html__('Navigation Arrow', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
+         $this->add_control(
+            'team_slider_nav_display',
             [
-                'name' => 'team_slider_nav_bg',
-                'label' => esc_html__('Background', 'turbo-addons-elementor'),
-                'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .trad-team-slider-wrapper-main .owl-nav button',
+                'label' => esc_html__('Show Navigation', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__('Yes', 'turbo-addons-elementor'),
+                'label_off' => esc_html__('No', 'turbo-addons-elementor'),
+                'return_value' => 'yes',
+                'default' => 'No',
             ]
         );
 
@@ -929,36 +931,9 @@ $this->end_controls_section();
                 'selectors' => [
                     '{{WRAPPER}} .trad-team-slider-wrapper-main .owl-nav button svg' => 'fill: {{VALUE}};', // Apply the color to the SVG icons
                 ],
-            ]
-        );
-
-        $this->add_group_control(
-            Group_Control_Border::get_type(),
-            [
-                'name' => 'team_slider_nav_button_border',
-                'label' => esc_html__('Border', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-team-slider-wrapper-main .owl-nav button',
-            ]
-        );
-
-        $this->add_responsive_control(
-            'team_slider_nav_button_border_radius',
-            [
-                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', '%', 'em'],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-wrapper-main .owl-nav button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                 'condition' => [
+                    'team_slider_nav_display' => 'yes',
                 ],
-            ]
-        );
-        
-        $this->add_group_control(
-            Group_Control_Box_Shadow::get_type(),
-            [
-                'name' => 'team_slider_nav_button_box_shadow',
-                'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-team-slider-wrapper-main .owl-nav button',
             ]
         );
         
@@ -989,6 +964,13 @@ $this->end_controls_section();
                 'selectors' => [
                     '{{WRAPPER}} .trad-team-slider-wrapper-main .owl-nav button svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
+                 'default' => [
+                        'unit' => 'px',
+                        'size' => 20, 
+                    ],
+                 'condition' => [
+                    'team_slider_nav_display' => 'yes',
+                ],
             ]
         );
 
@@ -1004,8 +986,8 @@ $this->end_controls_section();
                 ],
                 'range' => [
                     'px' => [
-                        'min' => -100,
-                        'max' => 100,
+                        'min' => -500,
+                        'max' => 500,
                         'step' => 1,
                     ],
                     'em' => [
@@ -1022,154 +1004,161 @@ $this->end_controls_section();
                 'selectors' => [
                     '{{WRAPPER}} .trad-team-slider-wrapper-main .owl-nav button svg' => 'top: {{SIZE}}{{UNIT}}; position: relative;',
                 ],
+                 'condition' => [
+                    'team_slider_nav_display' => 'yes',
+                ],
             ]
         );
 
-        
-        $this->add_responsive_control(
-            'team_slider_nav_top_position',
-            [
-                'label' => esc_html__('Arrow Position', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px', 'em', '%'],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 50,
-                    ],
-                ],
-                'default' => [
-                    'unit' => '%',
-                    'size' => 50,
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-team-slider-wrapper-main .owl-nav button' => 'top: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        ); 
-
-        $this->add_control(
-            'team_slider_nav_display',
-            [
-                'label' => esc_html__('Show Navigation', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SWITCHER,
-                'label_on' => esc_html__('Yes', 'turbo-addons-elementor'),
-                'label_off' => esc_html__('No', 'turbo-addons-elementor'),
-                'return_value' => 'yes',
-                'default' => 'yes',
-            ]
-        );
         $this->end_controls_section();
 
         // Add Dots
+        // $this->start_controls_section(
+        //     'team_slider_nav_dot_section',
+        //     [
+        //         'label' => esc_html__('Dots', 'turbo-addons-elementor'),
+        //         'tab' => Controls_Manager::TAB_STYLE,
+        //     ]
+        // );
+        // $this->add_responsive_control(
+        //     'team_slider_dots_top',
+        //     [
+        //         'label' => esc_html__('Dots Top', 'turbo-addons-elementor'),
+        //         'type' => Controls_Manager::SLIDER,
+        //         'size_units' => ['px', 'em', '%'],
+        //         'default' => [
+        //             'unit' => '%',
+        //             'size' => 100, // Default value
+        //         ],
+        //         'range' => [
+        //             'px' => [
+        //                 'min' => -500,
+        //                 'max' => 500,
+        //                 'step' => 1,
+        //             ],
+        //             'em' => [
+        //                 'min' => -10,
+        //                 'max' => 10,
+        //                 'step' => 0.1,
+        //             ],
+        //             '%' => [
+        //                 'min' => -100,
+        //                 'max' => 100,
+        //                 'step' => 1,
+        //             ],
+        //         ],
+        //         'selectors' => [
+        //             '{{WRAPPER}} .owl-dots' => 'position: absolute; top: {{SIZE}}{{UNIT}};', // Apply the to owl-dots
+        //         ],
+        //     ]
+        // );
+
+        // $this->add_responsive_control(
+        //     'team_slider_dots_left',
+        //     [
+        //         'label' => esc_html__('Dots Left', 'turbo-addons-elementor'),
+        //         'type' => Controls_Manager::SLIDER,
+        //         'size_units' => ['px', 'em', '%'],
+        //         'default' => [
+        //             'unit' => '%',
+        //             'size' => 48, // Default value
+        //         ],
+        //         'range' => [
+        //             'px' => [
+        //                 'min' => -500,
+        //                 'max' => 500,
+        //                 'step' => 1,
+        //             ],
+        //             'em' => [
+        //                 'min' => -10,
+        //                 'max' => 10,
+        //                 'step' => 0.1,
+        //             ],
+        //             '%' => [
+        //                 'min' => -100,
+        //                 'max' => 100,
+        //                 'step' => 1,
+        //             ],
+        //         ],
+        //         'selectors' => [
+        //             '{{WRAPPER}} .owl-dots' => 'position: absolute; left: {{SIZE}}{{UNIT}};', // Apply the to owl-dots
+        //         ],
+        //     ]
+        // );
+
+        // $this->add_control(
+        //     'team_slider_dots_background_color',
+        //     [
+        //         'label' => esc_html__('Dots Background Color', 'turbo-addons-elementor'),
+        //         'type' => Controls_Manager::COLOR,
+        //         'selectors' => [
+        //             '{{WRAPPER}} .owl-dots button' => 'background-color: {{VALUE}};',
+        //         ],
+        //     ]
+        // );
+
+        // $this->add_control(
+        //     'team_slider_active_dots_background_color',
+        //     [
+        //         'label' => esc_html__('Active Dots Background Color', 'turbo-addons-elementor'),
+        //         'type' => Controls_Manager::COLOR,
+        //         'selectors' => [
+        //             '{{WRAPPER}} .owl-dots button.active' => 'background-color: {{VALUE}};',
+        //         ],
+        //     ]
+        // );
+
+        // $this->add_control(
+        //     'team_slider_dots_display',
+        //     [
+        //         'label' => esc_html__('Show Dots', 'turbo-addons-elementor'),
+        //         'type' => Controls_Manager::SWITCHER,
+        //         'label_on' => esc_html__('Yes', 'turbo-addons-elementor'),
+        //         'label_off' => esc_html__('No', 'turbo-addons-elementor'),
+        //         'return_value' => 'yes',
+        //         'default' => 'yes',
+        //     ]
+        // );
+
+        // $this->end_controls_section();
+
         $this->start_controls_section(
-            'team_slider_nav_dot_section',
+            'team_slider_animation_section',
             [
-                'label' => esc_html__('Dots', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_STYLE,
+                'label' => esc_html__('Animation', 'turbo-addons-elementor'),
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
-        $this->add_responsive_control(
-            'team_slider_dots_top',
+        // 🔹 Animation Speed (transition time)
+        $this->add_control(
+            'team_slider_animation_speed',
             [
-                'label' => esc_html__('Dots Top', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px', 'em', '%'],
-                'default' => [
-                    'unit' => '%',
-                    'size' => 100, // Default value
+                'label'       => esc_html__('Animation Speed (ms)', 'turbo-addons-elementor'),
+                'type'        => \Elementor\Controls_Manager::SLIDER,
+                'size_units'  => ['px'],
+                'range'       => [
+                    'px' => ['min' => 100, 'max' => 10000, 'step' => 100],
                 ],
-                'range' => [
-                    'px' => [
-                        'min' => -500,
-                        'max' => 500,
-                        'step' => 1,
-                    ],
-                    'em' => [
-                        'min' => -10,
-                        'max' => 10,
-                        'step' => 0.1,
-                    ],
-                    '%' => [
-                        'min' => -100,
-                        'max' => 100,
-                        'step' => 1,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .owl-dots' => 'position: absolute; top: {{SIZE}}{{UNIT}};', // Apply the to owl-dots
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'team_slider_dots_left',
-            [
-                'label' => esc_html__('Dots Left', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => ['px', 'em', '%'],
-                'default' => [
-                    'unit' => '%',
-                    'size' => 48, // Default value
-                ],
-                'range' => [
-                    'px' => [
-                        'min' => -500,
-                        'max' => 500,
-                        'step' => 1,
-                    ],
-                    'em' => [
-                        'min' => -10,
-                        'max' => 10,
-                        'step' => 0.1,
-                    ],
-                    '%' => [
-                        'min' => -100,
-                        'max' => 100,
-                        'step' => 1,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .owl-dots' => 'position: absolute; left: {{SIZE}}{{UNIT}};', // Apply the to owl-dots
-                ],
+                'default'     => ['size' => 600],
+                'description' => esc_html__('Controls slide transition speed. Default 600ms.', 'turbo-addons-elementor'),
             ]
         );
 
         $this->add_control(
-            'team_slider_dots_background_color',
+            'team_slider_autoplay_hover_pause',
             [
-                'label' => esc_html__('Dots Background Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .owl-dots button' => 'background-color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'team_slider_active_dots_background_color',
-            [
-                'label' => esc_html__('Active Dots Background Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .owl-dots button.active' => 'background-color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'team_slider_dots_display',
-            [
-                'label' => esc_html__('Show Dots', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SWITCHER,
-                'label_on' => esc_html__('Yes', 'turbo-addons-elementor'),
-                'label_off' => esc_html__('No', 'turbo-addons-elementor'),
+                'label'        => esc_html__('Pause on Hover', 'turbo-addons-elementor'),
+                'type'         => \Elementor\Controls_Manager::SWITCHER,
+                'label_on'     => esc_html__('Yes', 'turbo-addons-elementor'),
+                'label_off'    => esc_html__('No', 'turbo-addons-elementor'),
                 'return_value' => 'yes',
-                'default' => 'yes',
+                'default'      => 'yes',
             ]
         );
+       
 
         $this->end_controls_section();
+
 
     }
 
@@ -1189,7 +1178,8 @@ $this->end_controls_section();
         return;
     }
     ?>
-    <div class="trad-team-slider-wrapper-main <?php echo esc_attr( $zoom_enabled ); ?>">
+    <div class="trad-team-slider-wrapper-main <?php echo esc_attr( $zoom_enabled ); 
+            echo $settings['team_slider_nav_display'] === 'yes' ? ' trad-nav-enabled' : ' trad-nav-disabled';?>">
      <div class="trad-team-slider owl-carousel">
         <?php foreach ( $settings['team_member_items'] as $member ) : ?>
             <div class="trad-team-slider-member">
@@ -1271,13 +1261,15 @@ $this->end_controls_section();
         <?php endforeach; ?>
     </div>
 </div>
-    <script>
+   <script>
     jQuery(document).ready(function($){
         $(".trad-team-slider").owlCarousel({
             loop: true,
             margin: 20,
             autoplay: true,
             autoplayTimeout: 3000,
+            autoplayHoverPause: <?php echo ($settings['team_slider_autoplay_hover_pause'] === 'yes') ? 'true' : 'false'; ?>,
+            smartSpeed: <?php echo isset($settings['team_slider_animation_speed']['size']) ? intval($settings['team_slider_animation_speed']['size']) : 600; ?>,
             nav: <?php echo esc_js( $settings['team_slider_nav_display'] === 'yes' ? 'true' : 'false' ); ?>,
             dots: <?php echo esc_js( $settings['team_slider_dots_display'] === 'yes' ? 'true' : 'false' ); ?>,
             navText: [

@@ -2,16 +2,24 @@
     max-width: 1200px;
     margin: auto;
 }
+
+.trad-team-slider .owl-nav {
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none; /* container transparent to clicks */
+}
+
+
+
+
 .trad-team-slider .owl-nav button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.7);
-    color: #fff;
-    padding: 10px 15px;
-    border-radius: 50%;
-    transition: all 0.3s ease-in-out;
-    font-size: 24px;
+     pointer-events: all;  /* buttons clickable */
+     z-index: 99;
 }
 .trad-team-slider .owl-nav button.owl-prev {
     left: 20px;
@@ -47,16 +55,27 @@
 .elementor-control-team_member_social_icons .elementor-repeater-add {
     display: none !important;
 } 
+
+/* ✅ Default hidden when disabled */
+.trad-nav-disabled .owl-nav {
+    display: none !important;
+}
+
+/* ✅ Force visible when enabled, even if Owl marks as disabled */
+.trad-nav-enabled .owl-nav.disabled {
+    display: flex !important;
+}
+
+
+
    
-
-
-
 /* common styles */
 .trad-team-slider-member {
     position: relative;
     border-radius: 15px;
     overflow: hidden;
 }
+
 /* -------------------------------
 ----------- Style 1
 --------------------------------*/
