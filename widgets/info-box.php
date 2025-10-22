@@ -269,33 +269,66 @@ class TRAD_Info_Box extends Widget_Base {
 
 
         // Vertical Alignment (only when row or row-reverse)
-        $this->add_responsive_control(
-            'icon_vertical_alignment',
+        // $this->add_responsive_control(
+        //     'icon_image_vertical_alignment',
+        //     [
+        //         'label'   => esc_html__( 'Image/Icon Vertical Alignment', 'turbo-addons-elementor' ),
+        //         'type'    => \Elementor\Controls_Manager::SLIDER,
+        //         'default' => [
+        //             'unit' => ['px','%'],
+        //             'size' => 0,
+        //         ],
+        //         'range'   => [
+        //             'px' => [
+        //                 'min' => -100,
+        //                 'max' => 100,
+        //                 'step' => 1,
+        //             ],
+        //         ],
+        //         'selectors' => [
+        //             '{{WRAPPER}} .trad-infobox-image img'  => 'top:{{VALUE}};',
+        //             '{{WRAPPER}} .info-box-icon-box'       => 'position:relative; top:{{VALUE}};',
+        //         ],
+        //         'condition' => [
+        //             'info_box_image_position' => [ 'row', 'row-reverse' ], // Only active when image position is row or row-reverse
+        //         ],
+        //         'toggle' => true,
+        //     ]
+        // );
+      $this->add_responsive_control(
+            'icon_image_vertical_alignment',
             [
-                'label'   => esc_html__( 'Image/Icon Vertical Alignment', 'turbo-addons-elementor' ),
-                'type'    => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'flex-start' => [
-                        'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
-                        'icon'  => 'eicon-v-align-top',
+                'label' => esc_html__('Image/Icon Vertical Alignment', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%', 'em'],
+                'default' => [
+                    'size' => 0,
+                    'unit' => 'px',
+                ],
+                'range' => [
+                    'px' => [
+                        'min' => -100,  // Minimum value (moves the element upwards)
+                        'max' => 100,   // Maximum value (moves the element downwards)
+                        'step' => 1,    // Step size (1px increment)
                     ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                        'icon'  => 'eicon-v-align-middle',
+                    'percent' => [
+                        'min' => -100,
+                        'max' => 100,
+                        'step' => 1,
                     ],
-                    'flex-end' => [
-                        'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
-                        'icon'  => 'eicon-v-align-bottom',
+                    'em' => [
+                        'min' => -10,
+                        'max' => 10,
+                        'step' => 0.1,
                     ],
                 ],
-                'default' => 'center',
                 'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-icon-wrapper' => 'display:flex; flex-direction:column; justify-content: {{VALUE}};',
+                    '{{WRAPPER}} .trad-infobox-image img'  => 'transform: translateY({{VALUE}});',
+                    '{{WRAPPER}} .info-box-icon-box'       => 'transform: translateY({{VALUE}});',
                 ],
                 'condition' => [
-                    'info_box_image_position' => [ 'row', 'row-reverse' ], // only active when horizontal
+                    'info_box_image_position' => [ 'row', 'row-reverse' ], // Only active when image position is row or row-reverse
                 ],
-                'toggle' => true,
             ]
         );
 
@@ -322,7 +355,7 @@ class TRAD_Info_Box extends Widget_Base {
                 'default' => 'center',
 
                 // This adds a class like: .trad-content-align-center on the widget wrapper
-                'prefix_class' => 'trad-content-align-%s ',
+                'prefix_class' => 'trad-content-align-%s',
 
                 'selectors' => [
                     '{{WRAPPER}} .trad-infobox-heading'        => 'text-align: {{VALUE}};',
@@ -331,6 +364,8 @@ class TRAD_Info_Box extends Widget_Base {
                     '{{WRAPPER}} .trad-infobox-image'          => 'text-align: {{VALUE}};',
                     '{{WRAPPER}} .trad-infobox-image img'      => 'display:inline-block;max-width:100%;height:auto;',
                     '{{WRAPPER}} .trad-infobox-icon'           => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .trad-infobox-icon-wrapper'   => 'justify-content: {{VALUE}};',
+                    //  '{{WRAPPER}} .trad-infobox-icon-wrapper' => 'display:flex; flex-direction:column; justify-content: {{VALUE}};',
                 ]
             ]
         );
