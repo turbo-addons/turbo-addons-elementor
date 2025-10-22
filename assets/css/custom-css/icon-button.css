@@ -47,7 +47,7 @@
     top: 0;
     left: -100%;
     transition: left 0.3s ease-in-out, background-color 0.5s ease-in-out;
-    background: rgba(238, 169, 42, 0.925);
+    background:rgba(5, 163, 255, 0.925);
 }
 .trad-custom-button.from-left:hover::before{
     left: 0;
@@ -55,7 +55,7 @@
 
 /* --------------------------------------------//from right/// */
 .trad-custom-button.from-right::before{
-    background: rgba(238, 169, 42, 0.925);
+    background:rgba(5, 163, 255, 0.925);
     position: absolute;
     content: "";
     width: 100%;
@@ -71,7 +71,7 @@
 
 /* ---------------------------------------------From Top */
 .trad-custom-button.from-top::before {
-    background: rgba(238, 169, 42, 0.925);
+    background:rgba(5, 163, 255, 0.925);
     content: "";
     position: absolute;
     top: -100%;          
@@ -86,7 +86,7 @@
 
 /* -----------------------------------------From Bottom */
 .trad-custom-button.from-bottom::before {
-    background: rgba(238, 169, 42, 0.925);
+    background:rgba(5, 163, 255, 0.925);
     content: "";
     position: absolute;
     bottom: -100%;               
@@ -101,7 +101,7 @@
 
 /* -------------------------------------------Expand Vertical */
 .trad-custom-button.expand-vertical::before {
-    background: rgba(238, 169, 42, 0.925);
+    background:rgba(5, 163, 255, 0.925);
     content: "";
     position: absolute;
     top: 50%;
@@ -119,7 +119,7 @@
 
 /* ----------------------------------------------Expand Horizontal */
 .trad-custom-button.expand-horizontal::before {
-    background: rgba(238, 169, 42, 0.925);
+    background:rgba(5, 163, 255, 0.925);
     content: "";
     position: absolute;
     top: 0;
@@ -135,7 +135,7 @@
 
 /* ---------------------------------------------Expand Circular */
 .trad-custom-button.expand-circular::before {
-    background: rgba(238, 169, 42, 0.925);
+    background:rgba(5, 163, 255, 0.925);
     content: "";
     position: absolute;
     top: 50%;
@@ -160,7 +160,7 @@
   left: 0;
   width: 45%;
   height: 100%;
-  background:rgba(238, 169, 42, 0.925);
+  background:rgba(5, 163, 255, 0.925);
   transition: all 0.3s ease-in-out;
   z-index: 0;
   clip-path: polygon(0 0, 50% 0, 100% 100%, 0% 100%);

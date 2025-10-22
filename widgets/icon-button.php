@@ -593,7 +593,7 @@ class TRAD_Icon_Button extends Widget_Base {
         $this->end_controls_tabs();
         $this->end_controls_section();
 
-
+        // -----------------------------------------button animation effect
         $this->start_controls_section(
         'trad_button_effect_style_section',
                     [
@@ -621,6 +621,26 @@ class TRAD_Icon_Button extends Widget_Base {
                     ],
                 ]
             );
+
+          // Button effect Background
+       $this->add_group_control(
+        \Elementor\Group_Control_Background::get_type(),
+        [
+            'name'     => 'trad_button_effect_background',
+            'label'    => esc_html__( 'Effect Background', 'turbo-addons-elementor' ),
+            'types'    => [ 'classic', 'gradient' ],
+            'selector' => '
+                {{WRAPPER}} .trad-custom-button.from-left::before,
+                {{WRAPPER}} .trad-custom-button.from-right::before,
+                {{WRAPPER}} .trad-custom-button.from-top::before,
+                {{WRAPPER}} .trad-custom-button.from-bottom::before,
+                {{WRAPPER}} .trad-custom-button.expand-vertical::before,
+                {{WRAPPER}} .trad-custom-button.expand-horizontal::before,
+                {{WRAPPER}} .trad-custom-button.expand-circular::before,
+                {{WRAPPER}} .trad-custom-button.reveal-radial::before
+            ',
+        ]
+    );
         $this->end_controls_section();
     }
 
