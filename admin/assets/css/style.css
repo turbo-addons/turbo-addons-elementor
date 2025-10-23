@@ -573,7 +573,9 @@
     color: #eee;
 }
 .trad_dashboard_copun code{
-    font-size: 28px;
+    position: relative;
+    top: 15px;
+    font-size: 24px;
     background-color: #f5f830;
     border-radius: 5px;
     color: #121212;
