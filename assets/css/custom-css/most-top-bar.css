@@ -32,3 +32,9 @@
         flex-wrap: wrap;
     }
 }
+
+.trad-most-top-bar .trad-most-top-bar-icon-wrapper i,
+.trad-most-top-bar .trad-most-top-bar-icon-wrapper svg{
+   color: rgb(247, 247, 247);
+   fill: rgb(255, 255, 255);
+}
