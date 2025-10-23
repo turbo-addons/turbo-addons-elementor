@@ -33,18 +33,21 @@ function turbo_addons_admin_page() {
             </div>
             
             <div class="trad-dashboard-top-banner-container-40">
-                <div>
+                <a href="https://turbo-addons.com/deals/" target="_blank" rel="noopener noreferrer" style="focus:outline:none; text-decoration:none;">
+                    <img style="width: 100%" class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/offer.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">    
+                </a>  
+                <!-- <div>
                     <?php 
                         $offerBadge = plugin_dir_url( __FILE__ ) . 'assets/images/seventyoffer.webp';
                     ?> 
-                <img style="width: 200px" src="<?php echo esc_url($offerBadge);?>" alt="badge">
+                    <img style="width: 200px" src="<?php echo esc_url($offerBadge);?>" alt="badge">
                 </div>
                 <div class="turbo-dashboard-banner-branding">
-                   <img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/turbo-logo.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">
-                    <a href="https://turbo-addons.com/elementor-addons-pricing/" target="blank">
-                                <button class="trad-dashboard-top-banner-button" >Explore</button> 
-                    </a>
-                </div>
+                    <img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/turbo-logo.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">
+                        <a href="https://turbo-addons.com/elementor-addons-pricing/" target="blank">
+                                    <button class="trad-dashboard-top-banner-button" >Explore</button> 
+                        </a>
+                </div> -->
 
             </div>
 
@@ -78,21 +81,21 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.2</h3>
-                        <hr>
-                        <div class="trad-updated-list">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
-                        <div class="trad-updated-list-typography">
-                            <h4>Updated</h4>
-                            <p>New Tooltip Extension added for adding tooltips to any Elementor widget easily.</p>
-                        </div>
-                        </div>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.3</h3>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
                                 <h4>Added features to multiple widgets</h4>
                                 <p>More flexibility controls across other widgets for improved customization.</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="trad-updated-list">
+                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
+                            <div class="trad-updated-list-typography">
+                               <h4>Updated</h4>
+                               <p>Added several new templates and updated multiple existing ones for better design consistency and performance.</p>
                             </div>
                         </div>
                         <hr>
@@ -130,18 +133,18 @@ function turbo_addons_admin_page() {
                 </div>
 
                 <!-- ------------------tab1-----section 3// ---------------------------->
-                <div class="trad-dashboard-sec-three">
+                <!-- <div class="trad-dashboard-sec-three">
                     <div class="trad-dashboard-sec-three-promotion-bnr">
                         <img style="width: 360px" class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/seventyoffer.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">    
                         <div class="turbo-dashboard-banner-branding">
-                        <h2>🚀 Supercharge with Turbo Addons! 🎨✨</h2>
-                        <p>
-                            Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping you <br/>create professional, interactive websites easily and quickly.
-                        </p>   
+                            <h2>🚀 Supercharge with Turbo Addons! 🎨✨</h2>
+                            <p>
+                                Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping you <br/>create professional, interactive websites easily and quickly.
+                            </p>   
                         </div>
 
                     </div>
-                </div>
+                </div> -->
                 <!-- ------------------tab1-----section  4// ---------------------------->
                 <div class="trad-dashboard-sec-four">
                     <div class="trad-dashboard-sec-four-card">
@@ -394,8 +397,9 @@ function turbo_addons_admin_page() {
                     <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/DashboardBanner.webp'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                     
                     <div class="trad_dashboard_pro_tabs_cta">
-                        <h3>Discover Our Lates Creation Enjoy Flat 20% Off copy coupon ( Limited Time ) <span class="trad_dashboard_copun"><code>TURBO20</code></span></h3>
-                        <a href="https://turbo-addons.com/pricing/" target="blank"><button class="trad-dashboard-pro-tabs-top-btn">Upgrade Now</button></a>
+
+                        <h3>Discover Our Lates Creation Enjoy Flat 50% Off for any package ( Limited Time ) <span class="trad_dashboard_copun"><code>TURBO50</code></span></h3>
+                        <a href="https://turbo-addons.com/deals/" target="blank"><button class="trad-dashboard-pro-tabs-top-btn">Upgrade Now</button></a>
                      
                     </div>
                 </div>
