@@ -150,7 +150,8 @@ for ( $i = 1; $i <= 4; $i++ ) {
     $repeater->add_control(
         "team_member_social_icon_{$i}",
         [
-            'label' => esc_html__( "Social Icon {$i}", 'turbo-addons-elementor' ),
+            // translators: %d is the social icon index number (1–4).
+            'label' => sprintf( esc_html__( 'Social Icon %d', 'turbo-addons-elementor' ), $i ),
             'type'  => \Elementor\Controls_Manager::ICONS,
             'default' => [
                 'value' => 'fab fa-facebook-f',
@@ -165,9 +166,9 @@ for ( $i = 1; $i <= 4; $i++ ) {
     $repeater->add_control(
         "team_member_social_url_{$i}",
         [
-            // 'label' => esc_html__( "Social URL {$i}", 'turbo-addons-elementor' ),
             'type'  => \Elementor\Controls_Manager::URL,
             'label_block' => true,
+             // translators: %d is the social URL index number (1–4).
             'placeholder' => esc_html__( "Social URL {$i}", 'turbo-addons-elementor' ),
             'default' => [
                 'url' => '#',
@@ -1180,7 +1181,8 @@ $this->end_controls_section();
     ?>
     <div class="trad-team-slider-wrapper-main <?php echo esc_attr( $zoom_enabled ); 
             echo $settings['team_slider_nav_display'] === 'yes' ? ' trad-nav-enabled' : ' trad-nav-disabled';?>">
-     <div class="trad-team-slider owl-carousel">
+     
+     <div class="trad-team-slider owl-carousel" id="trad-team-slider-<?php echo esc_attr($this->get_id()); ?>">
         <?php foreach ( $settings['team_member_items'] as $member ) : ?>
             <div class="trad-team-slider-member">
                 <?php 
@@ -1258,38 +1260,39 @@ $this->end_controls_section();
                     </div>
                 <?php endif; ?>
             </div>
+
         <?php endforeach; ?>
     </div>
 </div>
    <script>
-    jQuery(document).ready(function($){
-        $(".trad-team-slider").owlCarousel({
-            loop: true,
-            margin: 20,
-            autoplay: true,
-            autoplayTimeout: 3000,
-            autoplayHoverPause: <?php echo ($settings['team_slider_autoplay_hover_pause'] === 'yes') ? 'true' : 'false'; ?>,
-            smartSpeed: <?php echo isset($settings['team_slider_animation_speed']['size']) ? intval($settings['team_slider_animation_speed']['size']) : 600; ?>,
-            nav: <?php echo esc_js( $settings['team_slider_nav_display'] === 'yes' ? 'true' : 'false' ); ?>,
-            dots: <?php echo esc_js( $settings['team_slider_dots_display'] === 'yes' ? 'true' : 'false' ); ?>,
-            navText: [
-                '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg>',
-                '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>'
-            ],
-            responsive: {
-                <?php
-                foreach ( $team_responsive as $breakpoint => $items ) {
-                    $clean_breakpoint = preg_replace( '/[^a-zA-Z0-9_-]/', '', $breakpoint );
-                    $clean_items = intval( $items );
-                    if ( $clean_breakpoint !== '' ) {
-                        echo "'" . esc_js( $clean_breakpoint ) . "': { items: " . esc_js( $clean_items ) . " },";
+        jQuery(document).ready(function($){
+            var slider_id = "#trad-team-slider-<?php echo esc_js($this->get_id()); ?>";
+
+            $(slider_id).owlCarousel({
+                loop: true,
+                margin: 20,
+                autoplay: true,
+                autoplayTimeout: 3000,
+                autoplayHoverPause: <?php echo ($settings['team_slider_autoplay_hover_pause'] === 'yes') ? 'true' : 'false'; ?>,
+                smartSpeed: <?php echo isset($settings['team_slider_animation_speed']['size']) ? intval($settings['team_slider_animation_speed']['size']) : 600; ?>,
+                nav: <?php echo esc_js( $settings['team_slider_nav_display'] === 'yes' ? 'true' : 'false' ); ?>,
+                dots: <?php echo esc_js( $settings['team_slider_dots_display'] === 'yes' ? 'true' : 'false' ); ?>,
+                navText: [
+                    '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg>',
+                    '<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>'
+                ],
+                responsive: {
+                    <?php
+                    foreach ( $team_responsive as $breakpoint => $items ) {
+                        $clean_breakpoint = preg_replace( '/[^0-9]/', '', $breakpoint );
+                        $clean_items = intval( $items );
+                        echo "'$clean_breakpoint': { items: $clean_items },";
                     }
+                    ?>
                 }
-                ?>
-            }
+            });
         });
-    });
-    </script>
+        </script>
     <?php
 }
 
