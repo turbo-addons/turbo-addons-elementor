@@ -114,10 +114,10 @@ class Trad_Single_Testimonial extends Widget_Base {
         $this->add_control(
             'testimonial_title',
             [
-                'label'       => __( 'Feedback Title', 'turbo-addons' ),
+                'label'       => __( 'Feedback Title', 'turbo-addons-elementor' ),
                 'type'        => \Elementor\Controls_Manager::TEXT,
-                'default'     => __( 'Excellent Support!', 'turbo-addons' ),
-                'placeholder' => __( 'Enter feedback title', 'turbo-addons' ),
+                'default'     => __( 'Excellent Support!', 'turbo-addons-elementor' ),
+                'placeholder' => __( 'Enter feedback title', 'turbo-addons-elementor' ),
                 'label_block' => true,
             ]
         );
@@ -205,7 +205,7 @@ class Trad_Single_Testimonial extends Widget_Base {
          $this->add_responsive_control(
             'trad_single_testimonial_section_gap',
             [
-                'label' => __( 'Gap', 'your-textdomain' ),
+                'label' => __( 'Gap', 'turbo-addons-elementor' ),
                 'type'  => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range' => [
@@ -221,19 +221,19 @@ class Trad_Single_Testimonial extends Widget_Base {
         $this->add_responsive_control(
             'testimonial_text_align',
             [
-                'label' => __( 'Text Alignment', 'turbo-addons' ),
+                'label' => __( 'Text Alignment', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'left' => [
-                        'title' => __( 'Left', 'turbo-addons' ),
+                        'title' => __( 'Left', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-left',
                     ],
                     'center' => [
-                        'title' => __( 'Center', 'turbo-addons' ),
+                        'title' => __( 'Center', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-center',
                     ],
                     'right' => [
-                        'title' => __( 'Right', 'turbo-addons' ),
+                        'title' => __( 'Right', 'turbo-addons-elementor' ),
                         'icon' => 'eicon-text-align-right',
                     ],
                 ],
@@ -250,23 +250,23 @@ class Trad_Single_Testimonial extends Widget_Base {
        $this->add_responsive_control(
             'testimonial_direction',
             [
-                'label'   => __( 'Direction', 'turbo-addons' ),
+                'label'   => __( 'Direction', 'turbo-addons-elementor' ),
                 'type'    => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'row' => [
-                        'title' => __( 'Row', 'turbo-addons' ),
+                        'title' => __( 'Row', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-arrow-right',
                     ],
                     'column' => [
-                        'title' => __( 'Column', 'turbo-addons' ),
+                        'title' => __( 'Column', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-arrow-down',
                     ],
                     'row-reverse' => [
-                        'title' => __( 'Row Reverse', 'turbo-addons' ),
+                        'title' => __( 'Row Reverse', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-arrow-left',
                     ],
                     'column-reverse' => [
-                        'title' => __( 'Column Reverse', 'turbo-addons' ),
+                        'title' => __( 'Column Reverse', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-arrow-up',
                     ],
                 ],
@@ -279,27 +279,27 @@ class Trad_Single_Testimonial extends Widget_Base {
        $this->add_responsive_control(
             'testimonial_justify_content',
             [
-                'label'   => __( 'Justify Content', 'turbo-addons' ),
+                'label'   => __( 'Justify Content', 'turbo-addons-elementor' ),
                 'type'    => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'flex-start' => [
-                        'title' => __( 'Start', 'turbo-addons' ),
+                        'title' => __( 'Start', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-h-align-left',
                     ],
                     'center' => [
-                        'title' => __( 'Center', 'turbo-addons' ),
+                        'title' => __( 'Center', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-h-align-center',
                     ],
                     'flex-end' => [
-                        'title' => __( 'End', 'turbo-addons' ),
+                        'title' => __( 'End', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-h-align-right',
                     ],
                     'space-between' => [
-                        'title' => __( 'Space Between', 'turbo-addons' ),
+                        'title' => __( 'Space Between', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-justify-space-between-h',
                     ],
                     'space-around' => [
-                        'title' => __( 'Space Around', 'turbo-addons' ),
+                        'title' => __( 'Space Around', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-justify-space-around-h',
                     ],
                 ],
@@ -316,23 +316,23 @@ class Trad_Single_Testimonial extends Widget_Base {
        $this->add_responsive_control(
             'testimonial_align_items',
             [
-                'label'   => __( 'Align Items', 'turbo-addons' ),
+                'label'   => __( 'Align Items', 'turbo-addons-elementor' ),
                 'type'    => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'flex-start' => [
-                        'title' => __( 'Start', 'turbo-addons' ),
+                        'title' => __( 'Start', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-align-start-v',
                     ],
                     'center' => [
-                        'title' => __( 'Center', 'turbo-addons' ),
+                        'title' => __( 'Center', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-align-center-v',
                     ],
                     'flex-end' => [
-                        'title' => __( 'End', 'turbo-addons' ),
+                        'title' => __( 'End', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-align-end-v',
                     ],
                     'stretch' => [
-                        'title' => __( 'Stretch', 'turbo-addons' ),
+                        'title' => __( 'Stretch', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-align-stretch-v',
                     ],
                 ],
@@ -400,15 +400,15 @@ class Trad_Single_Testimonial extends Widget_Base {
         $this->add_responsive_control(
             'testimonial_author_direction',
             [
-                'label'   => __( 'Direction', 'turbo-addons' ),
+                'label'   => __( 'Direction', 'turbo-addons-elementor' ),
                 'type'    => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'row' => [
-                        'title' => __( 'Row', 'turbo-addons' ),
+                        'title' => __( 'Row', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-arrow-right',
                     ],
                     'column' => [
-                        'title' => __( 'Column', 'turbo-addons' ),
+                        'title' => __( 'Column', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-arrow-down',
                     ],
                 ],
@@ -422,19 +422,19 @@ class Trad_Single_Testimonial extends Widget_Base {
         $this->add_responsive_control(
             'testimonial_user_section_align_items',
             [
-                'label' => __( 'Align Items', 'turbo-addons' ),
+                'label' => __( 'Align Items', 'turbo-addons-elementor' ),
                 'type' => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'flex-start' => [
-                        'title' => __( 'Start', 'turbo-addons' ),
+                        'title' => __( 'Start', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-align-start-h',
                     ],
                     'center' => [
-                        'title' => __( 'Center', 'turbo-addons' ),
+                        'title' => __( 'Center', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-align-center-h',
                     ],
                     'flex-end' => [
-                        'title' => __( 'End', 'turbo-addons' ),
+                        'title' => __( 'End', 'turbo-addons-elementor' ),
                         'icon'  => 'eicon-align-end-h',
                     ],
                 ],
@@ -450,7 +450,7 @@ class Trad_Single_Testimonial extends Widget_Base {
         $this->add_responsive_control(
             'user_section_gap',
             [
-                'label' => __( 'Item Gap', 'your-textdomain' ),
+                'label' => __( 'Item Gap', 'turbo-addons-elementor' ),
                 'type'  => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range' => [
@@ -599,7 +599,7 @@ class Trad_Single_Testimonial extends Widget_Base {
          $this->add_responsive_control(
             'review_section_gap',
             [
-                'label' => __( 'Item Gap', 'your-textdomain' ),
+                'label' => __( 'Item Gap', 'turbo-addons-elementor' ),
                 'type'  => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range' => [

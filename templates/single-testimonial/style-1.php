@@ -37,7 +37,7 @@
                                 ['aria-hidden' => 'true']
                             );
                         }
-
+                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe output, escaped by Elementor Icons_Manager.
                         echo ob_get_clean();
                         echo '</span>';
                     }

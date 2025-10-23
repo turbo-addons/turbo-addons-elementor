@@ -4,7 +4,7 @@ Tags: elementor addons, elementor widgets, elementor templates, header footer bu
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.8.3
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
