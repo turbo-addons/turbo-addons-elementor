@@ -38,3 +38,9 @@
    color: rgb(247, 247, 247);
    fill: rgb(255, 255, 255);
 }
+
+.trad-most-top-bar-icon-wrapper a{
+    background-color: purple;
+    padding:10px;
+    border-radius: 50px;
+}

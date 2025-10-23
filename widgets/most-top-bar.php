@@ -301,7 +301,7 @@ class TRAD_Top_Bar extends Widget_Base {
                 'label' => esc_html__('Icon Background Color', 'turbo-addons'),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-most-top-bar .trad-most-top-bar-icon-wrapper i, {{WRAPPER}} .trad-most-top-bar .trad-most-top-bar-icon-wrapper svg' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-most-top-bar-icon-wrapper a' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -313,7 +313,7 @@ class TRAD_Top_Bar extends Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-most-top-bar .trad-most-top-bar-icon-wrapper i, {{WRAPPER}} .trad-most-top-bar .trad-most-top-bar-icon-wrapper svg' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-most-top-bar-icon-wrapper a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -323,7 +323,7 @@ class TRAD_Top_Bar extends Widget_Base {
             [
                 'name' => 'icon_border',
                 'label' => esc_html__('Icon Border', 'turbo-addons'),
-                'selector' => '{{WRAPPER}} .trad-most-top-bar .trad-most-top-bar-icon-wrapper i, {{WRAPPER}} .trad-most-top-bar .trad-most-top-bar-icon-wrapper svg',
+                'selector' => '{{WRAPPER}} .trad-most-top-bar-icon-wrapper a',
             ]
         );
         //icon border radious
@@ -334,7 +334,7 @@ class TRAD_Top_Bar extends Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-most-top-bar .trad-most-top-bar-icon-wrapper i, {{WRAPPER}} .trad-most-top-bar .trad-most-top-bar-icon-wrapper svg' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-most-top-bar-icon-wrapper a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
