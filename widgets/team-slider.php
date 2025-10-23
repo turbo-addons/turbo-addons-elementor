@@ -169,7 +169,7 @@ for ( $i = 1; $i <= 4; $i++ ) {
             'type'  => \Elementor\Controls_Manager::URL,
             'label_block' => true,
              // translators: %d is the social URL index number (1–4).
-            'placeholder' => esc_html__( "Social URL {$i}", 'turbo-addons-elementor' ),
+            'placeholder' => sprintf( esc_html__( 'Social Icon %d', 'turbo-addons-elementor' ), $i ),
             'default' => [
                 'url' => '#',
                 'is_external' => true,
@@ -1286,7 +1286,7 @@ $this->end_controls_section();
                     foreach ( $team_responsive as $breakpoint => $items ) {
                         $clean_breakpoint = preg_replace( '/[^0-9]/', '', $breakpoint );
                         $clean_items = intval( $items );
-                        echo "'$clean_breakpoint': { items: $clean_items },";
+                        echo "'" . esc_js( $clean_breakpoint ) . "': { items: " . intval( $clean_items ) . " },";
                     }
                     ?>
                 }

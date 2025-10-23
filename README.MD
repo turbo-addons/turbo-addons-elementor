@@ -39,7 +39,7 @@ https://youtu.be/AuFtapU3G2s?feature=shared
 
 Turbo Addons includes **85+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
-<h4>49 FREE ADVANCED WIDGETS:</h4>
+<h4>46 FREE ADVANCED WIDGETS:</h4>
 <ul>
     <li><a target="_blank" href="https://turbo-addons.com/preview-card/"><strong>Preview Card –</strong></a> An interactive Elementor widget that lets you showcase content with images, headlines, descriptions, and buttons—perfect for portfolios, features, or product highlights.</li>
 
@@ -135,7 +135,8 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
 </ul>
 
-== 39 Pro Features(more are coming): ==
+== 39 Pro Widgets: ==
+
 <ul>
   <li><strong>Turbo Testimonial Slider Pro –</strong> Create powerful testimonial sliders with ready-made, fully customizable templates. Ideal for boosting trust and showcasing client feedback in your Elementor site.</li>
 
@@ -175,7 +176,7 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
   <li><strong>Live Visitor Counter –</strong> Show how many users are browsing your website in real time. A great Elementor widget for increasing trust and urgency.</li>
 
-  <li><strong>Word Counter –</strong> Instantly count text words live or target content by section ID—ideal for content writers, bloggers, and publishers using Elementor.</li>
+  <!-- <li><strong>Word Counter –</strong> Instantly count text words live or target content by section ID—ideal for content writers, bloggers, and publishers using Elementor.</li> -->
 
   <li><strong>Advanced Post Filter –</strong> Filter blog posts by category or subcategory dynamically in Elementor. Boost content discovery and improve browsing UX.</li>
 
@@ -266,6 +267,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 == Changelog ==
+
+### Version 1.8.3
+
+1. More flexibility controls across other widgets for improved customization.
+2. Added several new templates and updated multiple existing ones for better design consistency and performance.
+3. Overall plugin flexibility and security with better PHPCS compliance and code sanitization.
 
 ### Version 1.8.2
 

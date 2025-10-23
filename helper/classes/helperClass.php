@@ -92,7 +92,7 @@ class Helper {
             // 'accordion'                => 'Accordion',
             'tooltip'                  => 'Turbo Tooltip',
             'floating-effect'          => 'Floating Effect',
-            'image-overlay-effects'    => 'Hover Overlay',
+            'image-overlay-effects'    => 'Image Overlay Effect',
             'food-menu'                => 'Food Menu List',
             'coupon-code'              => 'Coupon Code',
             'single-testimonial'       => 'Single Testimonial',

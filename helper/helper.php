@@ -26,12 +26,6 @@ function get_promotion_widgets_data() {
             'icon' => 'eicon-person trad-icon',
             'categories' => '["' . $category . '"]',
         ],
-        [
-            'name' => 'word-count',
-            'title' => __('Word Count', 'turbo-addons-elementor'),
-            'icon' => 'eicon-number-field trad-icon',
-            'categories' => '["' . $category . '"]',
-        ],
         // Add additional promotion widgets here
     ];
 }
