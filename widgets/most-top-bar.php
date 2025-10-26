@@ -65,18 +65,6 @@ class TRAD_Top_Bar extends Widget_Base {
             ]
         );
 
-        // Swap Left and Right Content
-        $this->add_control(
-            'swap_content',
-            [
-                'label' => esc_html__( 'Swap Left and Right Content', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SWITCHER,
-                'default' => '',
-                'label_on' => esc_html__( 'Yes', 'turbo-addons-elementor' ),
-                'label_off' => esc_html__( 'No', 'turbo-addons-elementor' ),
-            ]
-        );
-
         // Repeater for multiple icons
         $repeater = new Repeater();
 
@@ -129,6 +117,18 @@ class TRAD_Top_Bar extends Widget_Base {
             [
                 'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+         // Swap Left and Right Content
+        $this->add_control(
+            'swap_content',
+            [
+                'label' => esc_html__( 'Swap Left and Right Content', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SWITCHER,
+                'default' => '',
+                'label_on' => esc_html__( 'Yes', 'turbo-addons-elementor' ),
+                'label_off' => esc_html__( 'No', 'turbo-addons-elementor' ),
             ]
         );
 
