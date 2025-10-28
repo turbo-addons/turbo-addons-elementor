@@ -1,7 +1,7 @@
 (function ($) {
     'use strict';
-    const initClientLogo = function ($scope) {
-        const $wrap = $scope.find('.trad-client-logo');
+    const initLogoCarousel = function ($scope) {
+        const $wrap = $scope.find('.trad-carousel-logo');
         if (!$wrap.length) return;
 
         $wrap.each(function () {
@@ -66,7 +66,7 @@
     $(window).on('elementor/frontend/init', function () {
         elementorFrontend.hooks.addAction(
             'frontend/element_ready/trad-logo-carousel.default',
-            initClientLogo
+            initLogoCarousel
         );
     });
 })(jQuery);

@@ -7,7 +7,6 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Repeater;
-use Elementor\Utils;
 use Elementor\Icons_Manager;
 use Elementor\Plugin;
 
@@ -44,21 +43,21 @@ class Trad_Logo_Carousel extends Widget_Base {
 	protected function register_controls() {
 
 		$this->start_controls_section(
-			'section_client',
+			'section_logo',
 			array(
 				'label' => esc_html__( 'Logo', 'turbo-addons-elementor' ),
 			)
 		);
 
 		$this->add_control(
-			'slide_style',
+			'trad_logo_style',
 			array(
-				'label'   => esc_html__( 'Slide Style', 'turbo-addons-elementor' ),
+				'label'   => esc_html__( 'Logo Style', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::SELECT,
-				'default' => 'simple_logo_image',
+				'default' => 'normal_logo_image',
 				'options' => array(
-					'simple_logo_image' => esc_html__( 'Simple', 'turbo-addons-elementor' ),
-					'banner_logo_image' => esc_html__( 'Banner', 'turbo-addons-elementor' ),
+					'normal_logo_image' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+					'advance_logo_image' => esc_html__( 'Advance', 'turbo-addons-elementor' ),
 				),
 			)
 		);
@@ -68,10 +67,10 @@ class Trad_Logo_Carousel extends Widget_Base {
 		$repeater->add_control(
 			'title',
 			array(
-				'label'       => esc_html__( 'Client Name', 'turbo-addons-elementor' ),
+				'label'       => esc_html__( 'Logo Name', 'turbo-addons-elementor' ),
 				'type'        => Controls_Manager::TEXT,
 				'dynamic'     => array( 'active' => true ),
-				'default'     => esc_html__( 'Client Title', 'turbo-addons-elementor' ),
+				'default'     => esc_html__( 'Logo Title', 'turbo-addons-elementor' ),
 				'label_block' => true,
 			)
 		);
@@ -79,11 +78,11 @@ class Trad_Logo_Carousel extends Widget_Base {
 		$repeater->add_control(
 			'image_normal',
 			array(
-				'label'   => esc_html__( 'Client Logo', 'turbo-addons-elementor' ),
+				'label'   => esc_html__( 'Logo', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::MEDIA,
 				'dynamic' => array( 'active' => true ),
 				'default' => array(
-					'url' => Utils::get_placeholder_image_src(),
+					'url' => trad_get_placeholder_image(),
 					'id'  => -1,
 				),
 			)
@@ -108,7 +107,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'type'      => Controls_Manager::MEDIA,
 				'dynamic'   => array( 'active' => true ),
 				'default'   => array(
-					'url' => Utils::get_placeholder_image_src(),
+					'url' => trad_get_placeholder_image(),
 					'id'  => -1,
 				),
 				'condition' => array(
@@ -150,11 +149,11 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default'     => array(
-					array( 'title' => esc_html__( 'Title #1', 'turbo-addons-elementor' ) ),
-					array( 'title' => esc_html__( 'Title #2', 'turbo-addons-elementor' ) ),
-					array( 'title' => esc_html__( 'Title #3', 'turbo-addons-elementor' ) ),
-					array( 'title' => esc_html__( 'Title #4', 'turbo-addons-elementor' ) ),
-					array( 'title' => esc_html__( 'Title #5', 'turbo-addons-elementor' ) ),
+					array( 'title' => esc_html__( 'Logo #1', 'turbo-addons-elementor' ) ),
+					array( 'title' => esc_html__( 'Logo #2', 'turbo-addons-elementor' ) ),
+					array( 'title' => esc_html__( 'Logo #3', 'turbo-addons-elementor' ) ),
+					array( 'title' => esc_html__( 'Logo #4', 'turbo-addons-elementor' ) ),
+					array( 'title' => esc_html__( 'Logo #5', 'turbo-addons-elementor' ) ),
 				),
 				'title_field' => '{{{ title }}}',
 			)
@@ -167,6 +166,33 @@ class Trad_Logo_Carousel extends Widget_Base {
 			'section_settings',
 			array(
 				'label' => esc_html__( 'Settings', 'turbo-addons-elementor' ),
+			)
+		);
+
+		$this->add_control(
+			'rows',
+			array(
+				'label'   => esc_html__( 'Rows', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 1,
+				'options' => array(
+					'1' => esc_html__( 'One row', 'turbo-addons-elementor' ),
+                    '2' => esc_html__( 'Two rows', 'turbo-addons-elementor' ),
+                    '3' => esc_html__( 'Three rows', 'turbo-addons-elementor' ),
+				),
+			)
+		);
+
+		$this->add_control(
+			'loop',
+			array(
+				'label'        => esc_html__( 'Enable Loop?', 'turbo-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Yes', 'turbo-addons-elementor' ),
+				'label_off'    => esc_html__( 'No', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => '',
+				'condition'    => [ 'rows' => '1' ],
 			)
 		);
 
@@ -188,7 +214,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				),
 				'render_type' => 'template',
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo' => '--trad_client_logo_gap_lr: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo' => '--trad_carousel_logo_gap_lr: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -209,7 +235,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'default' => array( 'size' => 4, 'unit' => 'px' ),
 				'render_type' => 'template',
 				'selectors'   => array(
-					'{{WRAPPER}} .trad-client-logo' => '--trad_client_logo_slides_to_show: {{SIZE}};',
+					'{{WRAPPER}} .trad-carousel-logo' => '--trad_carousel_logo_slides_to_show: {{SIZE}};',
 				),
 			)
 		);
@@ -282,26 +308,14 @@ class Trad_Logo_Carousel extends Widget_Base {
 		);
 
 		$this->add_control(
-			'loop',
-			array(
-				'label'        => esc_html__( 'Enable Loop?', 'turbo-addons-elementor' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Yes', 'turbo-addons-elementor' ),
-				'label_off'    => esc_html__( 'No', 'turbo-addons-elementor' ),
-				'return_value' => 'yes',
-				'default'      => '',
-			)
-		);
-
-		$this->add_control(
 			'left_icon',
 			array(
 				'label'     => esc_html__( 'Left arrow Icon', 'turbo-addons-elementor' ),
 				'type'      => Controls_Manager::ICONS,
-				'default'   => array(
-					'value'   => 'eicon-chevron-left',
-					'library' => 'eicons',
-				),
+                'default' => [
+                    'value'   => 'fas fa-arrow-left',
+                    'library' => 'fa-solid',
+                ],
 				'condition' => array( 'show_arrow' => 'yes' ),
 			)
 		);
@@ -311,10 +325,10 @@ class Trad_Logo_Carousel extends Widget_Base {
 			array(
 				'label'     => esc_html__( 'Right arrow Icon', 'turbo-addons-elementor' ),
 				'type'      => Controls_Manager::ICONS,
-				'default'   => array(
-					'value'   => 'eicon-chevron-right',
-					'library' => 'eicons',
-				),
+                'default' => [
+                    'value'   => 'fas fa-arrow-right',
+                    'library' => 'fa-solid',
+                ],
 				'condition' => array( 'show_arrow' => 'yes' ),
 			)
 		);
@@ -331,37 +345,11 @@ class Trad_Logo_Carousel extends Widget_Base {
 			)
 		);
 
-		$this->add_control(
-			'rows',
-			array(
-				'label'   => esc_html__( 'Rows', 'turbo-addons-elementor' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 1,
-				'options' => array(
-					'1' => esc_html__( 'One row', 'turbo-addons-elementor' ),
-                    '2' => esc_html__( 'Two rows', 'turbo-addons-elementor' ),
-                    '3' => esc_html__( 'Three rows', 'turbo-addons-elementor' ),
-				),
-			)
-		);
-
-		$this->add_control(
-			'show_separator',
-			array(
-				'label'        => esc_html__( 'Show Separator', 'turbo-addons-elementor' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Show', 'turbo-addons-elementor' ),
-				'label_off'    => esc_html__( 'Hide', 'turbo-addons-elementor' ),
-				'return_value' => 'yes',
-				'default'      => '',
-			)
-		);
-
 		$this->end_controls_section();
 
 		/**
 		 * STYLE: Container, Logo, Arrows, Dots, Separator
-		 * (Mirrors the original options; selectors use .trad-client-logo*)
+		 * (Mirrors the original options; selectors use .trad-carousel-logo*)
 		 */
 
 		// Container
@@ -379,7 +367,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'name'     => 'container_bg',
 				'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo .trad-main-swiper',
+				'selector' => '{{WRAPPER}} .trad-carousel-logo .trad-main-swiper',
 			)
 		);
 
@@ -390,7 +378,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'type'      => Controls_Manager::DIMENSIONS,
 				'size_units'=> array( 'px', '%', 'em' ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -402,7 +390,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'type'      => Controls_Manager::DIMENSIONS,
 				'size_units'=> array( 'px', '%', 'em' ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -415,7 +403,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'size_units'=> array( 'px' ),
 				'range'     => array( 'px' => array( 'min' => 0, 'step' => 1 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .trad-client' => 'min-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .trad-carousel' => 'min-height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -441,7 +429,39 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'name'     => 'logo_bg',
 				'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo .trad-client',
+				'selector' => '{{WRAPPER}} .trad-carousel-logo .trad-carousel',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			array(
+				'name'     => 'logo_shadow',
+				'label'    => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-carousel-logo .trad-carousel',
+			)
+		);
+
+		$this->add_responsive_control(
+			'logo_opacity',
+			array(
+				'label'     => esc_html__( 'Opacity', 'turbo-addons-elementor' ),
+				'type'      => Controls_Manager::SLIDER,
+				'size_units'=> array( '' ),
+				'range'     => array( '' => array( 'min' => 0, 'max' => 1, 'step' => 0.1 ) ),
+				'default'   => array( 'unit' => '', 'size' => 1 ),
+				'selectors' => array(
+					'{{WRAPPER}} .trad-carousel-logo .trad-carousel img' => 'opacity: {{SIZE}};filter: alpha(opacity={{SIZE}})',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'logo_border',
+				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-carousel-logo .trad-carousel',
 			)
 		);
 
@@ -452,23 +472,109 @@ class Trad_Logo_Carousel extends Widget_Base {
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			array(
-				'name'     => 'logo_bg_hover_banner',
+				'name'     => 'logo_bg_hover_advance',
 				'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo.banner_logo_image .trad-client:before, {{WRAPPER}} .trad-client-logo.hover-bg-gradient .trad-client:before',
-				'condition'=> array( 'slide_style' => 'banner_logo_image' ),
+				'selector' => '{{WRAPPER}} .trad-carousel-logo.advance_logo_image .trad-carousel:before, {{WRAPPER}} .trad-carousel-logo.hover-bg-gradient .trad-carousel:before',
+				'condition'=> array( 'trad_logo_style' => 'advance_logo_image' ),
 			)
 		);
 
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			array(
-				'name'      => 'logo_bg_hover_simple',
+				'name'      => 'logo_bg_hover_normal',
 				'label'     => esc_html__( 'Background', 'turbo-addons-elementor' ),
 				'types'     => array( 'classic', 'gradient' ),
-				'selector'  => '{{WRAPPER}} .trad-client-logo .trad-client:hover',
-				'condition' => array( 'slide_style' => 'simple_logo_image' ),
+				'selector'  => '{{WRAPPER}} .trad-carousel-logo .trad-carousel:hover',
+				'condition' => array( 'trad_logo_style' => 'normal_logo_image' ),
 			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			array(
+				'name'     => 'logo_shadow_hover',
+				'label'    => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-carousel-logo.normal_logo_image .trad-carousel:hover',
+			)
+		);
+
+		$this->add_responsive_control(
+			'logo_opacity_hover',
+			array(
+				'label'     => esc_html__( 'Opacity', 'turbo-addons-elementor' ),
+				'type'      => Controls_Manager::SLIDER,
+				'size_units'=> array( '' ),
+				'range'     => array( '' => array( 'min' => 0, 'max' => 1, 'step' => 0.1 ) ),
+				'default'   => array( 'unit' => '', 'size' => 1 ),
+				'selectors' => array(
+					'{{WRAPPER}} .trad-carousel-logo .trad-carousel:hover .content-image img' => 'opacity: {{SIZE}};filter: alpha(opacity={{SIZE}})',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'logo_border_hover',
+				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-carousel-logo .trad-carousel:hover',
+			)
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'tab_logo_bg_overlay',
+			[
+				'label'     => esc_html__( 'Overlay', 'turbo-addons-elementor' ),
+				'condition' => [ 'trad_logo_style' => 'advance_logo_image' ],
+			]
+		);
+
+		$this->add_control(
+			'overlay_direction',
+			[
+				'label'   => esc_html__( 'Overlay Direction', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'options' => [
+					'hover_from_left' => [
+						'title' => esc_html__( 'From Left', 'turbo-addons-elementor' ),
+						'icon'  => 'eicon-arrow-right',
+					],
+					'hover_from_top' => [
+						'title' => esc_html__( 'From Top', 'turbo-addons-elementor' ),
+						'icon'  => 'eicon-arrow-down',
+					],
+					'hover_from_bottom' => [
+						'title' => esc_html__( 'From Bottom', 'turbo-addons-elementor' ),
+						'icon'  => 'eicon-arrow-up',
+					],
+					'hover_from_right' => [
+						'title' => esc_html__( 'From Right', 'turbo-addons-elementor' ),
+						'icon'  => 'eicon-arrow-left',
+					],
+				],
+				'default'   => 'hover_from_bottom',
+				'toggle'    => true,
+				'condition' => [ 'trad_logo_style' => 'advance_logo_image' ],
+			]
+		);
+
+
+		// Overlay Background Control
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name'      => 'overlay_bg_color',
+				'label'     => esc_html__( 'Overlay Background', 'turbo-addons-elementor' ),
+				'types'     => [ 'classic', 'gradient' ], // allow color or gradient
+				'selector'  => '{{WRAPPER}} .trad-carousel-logo.advance_logo_image .trad-carousel::before',
+				'condition' => [
+					'trad_logo_style' => 'advance_logo_image',
+				],
+			]
 		);
 
 		$this->end_controls_tab();
@@ -481,25 +587,8 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'type'      => Controls_Manager::DIMENSIONS,
 				'size_units'=> array( 'px', '%', 'em' ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .trad-client' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .trad-carousel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-			)
-		);
-
-		$this->add_control(
-			'overlay_direction',
-			array(
-				'label'   => esc_html__( 'Overlay Direction', 'turbo-addons-elementor' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'options' => array(
-					'hover_from_left'   => array( 'title' => esc_html__( 'From Left', 'turbo-addons-elementor' ),   'icon' => 'fa fa-caret-right' ),
-					'hover_from_top'    => array( 'title' => esc_html__( 'From Top', 'turbo-addons-elementor' ),    'icon' => 'fa fa-caret-down' ),
-					'hover_from_bottom' => array( 'title' => esc_html__( 'From Bottom', 'turbo-addons-elementor' ), 'icon' => 'fa fa-caret-up' ),
-					'hover_from_right'  => array( 'title' => esc_html__( 'From Right', 'turbo-addons-elementor' ),  'icon' => 'fa fa-caret-left' ),
-				),
-				'default'   => 'hover_from_bottom',
-				'toggle'    => true,
-				'condition' => array( 'slide_style' => 'banner_logo_image' ),
 			)
 		);
 
@@ -510,7 +599,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'type'      => Controls_Manager::DIMENSIONS,
 				'size_units'=> array( 'px', '%', 'em' ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .trad-client' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .trad-carousel' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'separator' => 'before',
 			)
@@ -523,93 +612,11 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'type'      => Controls_Manager::DIMENSIONS,
 				'size_units'=> array( 'px', '%', 'em' ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .trad-client' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .trad-carousel' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
 
-		$this->start_controls_tabs( 'tabs_logo_border' );
-
-		$this->start_controls_tab( 'tab_logo_border_normal', array( 'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ) ) );
-
-		$this->add_group_control(
-			Group_Control_Box_Shadow::get_type(),
-			array(
-				'name'     => 'logo_shadow',
-				'label'    => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo .trad-client',
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			array(
-				'name'     => 'logo_border',
-				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo .trad-client',
-			)
-		);
-
-		$this->end_controls_tab();
-
-		$this->start_controls_tab( 'tab_logo_border_hover', array( 'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ) ) );
-
-		$this->add_group_control(
-			Group_Control_Box_Shadow::get_type(),
-			array(
-				'name'     => 'logo_shadow_hover',
-				'label'    => esc_html__( 'Box Shadow', 'turbo-addons-elementor' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo.simple_logo_image .trad-client:hover',
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			array(
-				'name'     => 'logo_border_hover',
-				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo .trad-client:hover',
-			)
-		);
-
-		$this->end_controls_tab();
-		$this->end_controls_tabs();
-
-		$this->start_controls_tabs( 'tabs_logo_opacity' );
-
-		$this->start_controls_tab( 'tab_logo_opacity_normal', array( 'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ) ) );
-		$this->add_responsive_control(
-			'logo_opacity',
-			array(
-				'label'     => esc_html__( 'Opacity', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( '' ),
-				'range'     => array( '' => array( 'min' => 0, 'max' => 1, 'step' => 0.1 ) ),
-				'default'   => array( 'unit' => '', 'size' => 1 ),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .trad-client img' => 'opacity: {{SIZE}};filter: alpha(opacity={{SIZE}})',
-				),
-			)
-		);
-		$this->end_controls_tab();
-
-		$this->start_controls_tab( 'tab_logo_opacity_hover', array( 'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ) ) );
-		$this->add_responsive_control(
-			'logo_opacity_hover',
-			array(
-				'label'     => esc_html__( 'Opacity', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( '' ),
-				'range'     => array( '' => array( 'min' => 0, 'max' => 1, 'step' => 0.1 ) ),
-				'default'   => array( 'unit' => '', 'size' => 1 ),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .trad-client:hover .content-image img' => 'opacity: {{SIZE}};filter: alpha(opacity={{SIZE}})',
-				),
-			)
-		);
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
 		$this->end_controls_section();
 
 		// Arrows
@@ -637,20 +644,20 @@ class Trad_Logo_Carousel extends Widget_Base {
 
 		$this->add_responsive_control(
 			'arrow_size',
-			array(
-				'label'     => esc_html__( 'Size', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( 'px', '%' ),
-				'range'     => array(
-					'px' => array( 'min' => 10, 'max' => 200, 'step' => 1 ),
-					'%'  => array( 'min' => 0, 'max' => 100 ),
-				),
-				'default'   => array( 'unit' => 'px', 'size' => 20 ),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button' => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button svg' => 'font-size: {{SIZE}}{{UNIT}};',
-				),
-			)
+			[
+				'label' => esc_html__( 'Size', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px', '%'],
+				'range' => [
+					'px' => ['min' => 10, 'max' => 200, 'step' => 1],
+				],
+				'default' => ['unit' => 'px', 'size' => 14],
+				'render_type' => 'ui',
+				'selectors' => [
+					'{{WRAPPER}} .trad-carousel-logo .trad-arrow-icon i' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+					'{{WRAPPER}} .trad-carousel-logo .trad-arrow-icon svg' => 'width: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important;',
+				],
+			]
 		);
 
 		$this->add_responsive_control(
@@ -668,7 +675,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 					'isLinked' => true,
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -678,7 +685,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 			array(
 				'name'     => 'arrow_border',
 				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo .swiper-navigation-button',
+				'selector' => '{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button',
 			)
 		);
 
@@ -689,7 +696,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'type'      => Controls_Manager::DIMENSIONS,
 				'size_units'=> array( 'px', '%', 'em' ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -698,92 +705,98 @@ class Trad_Logo_Carousel extends Widget_Base {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'arrow_shadow',
-				'selector' => '{{WRAPPER}} .trad-client-logo .swiper-navigation-button',
+				'selector' => '{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button',
 			)
 		);
 
-		$this->add_control(
-			'arrow_position_toggle',
-			array(
-				'label'        => esc_html__( 'Arrow Position', 'turbo-addons-elementor' ),
-				'type'         => Controls_Manager::POPOVER_TOGGLE,
-				'label_off'    => esc_html__( 'Default', 'turbo-addons-elementor' ),
-				'label_on'     => esc_html__( 'Custom', 'turbo-addons-elementor' ),
-				'return_value' => 'yes',
-				'default'      => 'yes',
-			)
-		);
-		$this->start_popover();
+		// ==========================
+		// ✅ LEFT / RIGHT ARROW POSITION TABS
+		// ==========================
+		$this->start_controls_tabs( 'tabs_arrow_position' );
 
-		$this->add_control( 'arrow_left_heading', array( 'label' => esc_html__( 'Left Arrow Position', 'turbo-addons-elementor' ), 'type' => Controls_Manager::HEADING ) );
-		$this->add_responsive_control(
-			'arrow_left_x',
-			array(
-				'label'     => esc_html__( 'Left (X)', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( 'px', '%' ),
-				'range'     => array(
-					'px' => array( 'min' => -1000, 'max' => 1000, 'step' => 1 ),
-					'%'  => array( 'min' => -100, 'max' => 100 ),
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button.swiper-button-prev' => 'left: {{SIZE}}{{UNIT}};',
-				),
-				'condition' => array( 'arrow_position_toggle!' => '' ),
-			)
-		);
-		$this->add_responsive_control(
-			'arrow_left_y',
-			array(
-				'label'     => esc_html__( 'Top (Y)', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( 'px', '%' ),
-				'range'     => array(
-					'px' => array( 'min' => -1000, 'max' => 1000, 'step' => 1 ),
-					'%'  => array( 'min' => -100, 'max' => 100 ),
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button.swiper-button-prev' => 'top: {{SIZE}}{{UNIT}};',
-				),
-				'condition' => array( 'arrow_position_toggle!' => '' ),
-			)
-		);
+			// 🔹 Left Arrow Tab
+			$this->start_controls_tab(
+				'tab_arrow_left',
+				[ 'label' => esc_html__( 'Arrow Left', 'turbo-addons-elementor' ) ]
+			);
 
-		$this->add_control( 'arrow_right_heading', array( 'label' => esc_html__( 'Right Arrow Position', 'turbo-addons-elementor' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ) );
-		$this->add_responsive_control(
-			'arrow_right_x',
-			array(
-				'label'     => esc_html__( 'Right (X)', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( 'px', '%' ),
-				'range'     => array(
-					'px' => array( 'min' => -1000, 'max' => 1000, 'step' => 1 ),
-					'%'  => array( 'min' => -100, 'max' => 100 ),
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button.swiper-button-next' => 'right: {{SIZE}}{{UNIT}};',
-				),
-				'condition' => array( 'arrow_position_toggle!' => '' ),
-			)
-		);
-		$this->add_responsive_control(
-			'arrow_right_y',
-			array(
-				'label'     => esc_html__( 'Top (Y)', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( 'px', '%' ),
-				'range'     => array(
-					'px' => array( 'min' => -1000, 'max' => 1000, 'step' => 1 ),
-					'%'  => array( 'min' => -100, 'max' => 100 ),
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button.swiper-button-next' => 'top: {{SIZE}}{{UNIT}};',
-				),
-				'condition' => array( 'arrow_position_toggle!' => '' ),
-			)
-		);
+			$this->add_responsive_control(
+				'arrow_left_x',
+				[
+					'label' => esc_html__( 'Left (X)', 'turbo-addons-elementor' ),
+					'type'  => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', '%' ],
+					'range' => [
+						'px' => [ 'min' => -1000, 'max' => 1000, 'step' => 1 ],
+						'%'  => [ 'min' => -100, 'max' => 100 ],
+					],
+					'selectors' => [
+						'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button.swiper-button-prev' => 'left: {{SIZE}}{{UNIT}};',
+					],
+				]
+			);
 
-		$this->end_popover();
+			$this->add_responsive_control(
+				'arrow_left_y',
+				[
+					'label' => esc_html__( 'Top (Y)', 'turbo-addons-elementor' ),
+					'type'  => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', '%' ],
+					'range' => [
+						'px' => [ 'min' => -1000, 'max' => 1000, 'step' => 1 ],
+						'%'  => [ 'min' => -100, 'max' => 100 ],
+					],
+					'default' => [ 'unit' => '%', 'size' => 60 ],
+					'selectors' => [
+						'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button.swiper-button-prev' => 'top: {{SIZE}}{{UNIT}};',
+					],
+				]
+			);
+
+			$this->end_controls_tab();
+
+			// 🔹 Right Arrow Tab
+			$this->start_controls_tab(
+				'tab_arrow_right',
+				[ 'label' => esc_html__( 'Arrow Right', 'turbo-addons-elementor' ) ]
+			);
+
+			$this->add_responsive_control(
+				'arrow_right_x',
+				[
+					'label' => esc_html__( 'Right (X)', 'turbo-addons-elementor' ),
+					'type'  => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', '%' ],
+					'range' => [
+						'px' => [ 'min' => -1000, 'max' => 1000, 'step' => 1 ],
+						'%'  => [ 'min' => -100, 'max' => 100 ],
+					],
+					'selectors' => [
+						'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button.swiper-button-next' => 'right: {{SIZE}}{{UNIT}};',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
+				'arrow_right_y',
+				[
+					'label' => esc_html__( 'Top (Y)', 'turbo-addons-elementor' ),
+					'type'  => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', '%' ],
+					'range' => [
+						'px' => [ 'min' => -1000, 'max' => 1000, 'step' => 1 ],
+						'%'  => [ 'min' => -100, 'max' => 100 ],
+					],
+					'default' => [ 'unit' => '%', 'size' => 60 ],
+					'selectors' => [
+						'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button.swiper-button-next' => 'top: {{SIZE}}{{UNIT}};',
+					],
+				]
+			);
+
+			$this->end_controls_tab();
+
+		$this->end_controls_tabs();
 
 		$this->start_controls_tabs( 'tabs_arrow_colors' );
 
@@ -795,8 +808,8 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#101010',
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button' => 'color: {{VALUE}}',
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button svg' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button svg' => 'fill: {{VALUE}}',
 				),
 			)
 		);
@@ -806,7 +819,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'label'     => esc_html__( 'Background', 'turbo-addons-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button' => 'background: {{VALUE}}',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button' => 'background: {{VALUE}}',
 				),
 			)
 		);
@@ -819,8 +832,8 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'turbo-addons-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button:hover' => 'color: {{VALUE}}',
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button:hover svg' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button:hover svg' => 'fill: {{VALUE}}',
 				),
 			)
 		);
@@ -830,7 +843,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'label'     => esc_html__( 'Background', 'turbo-addons-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-navigation-button:hover' => 'background: {{VALUE}}',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-navigation-button:hover' => 'background: {{VALUE}}',
 				),
 			)
 		);
@@ -873,7 +886,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'default'   => array( 'size' => 8 ),
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 1000, 'step' => 1 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-pagination > span' => 'margin-right: {{SIZE}}{{UNIT}};margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-pagination > span' => 'margin-right: {{SIZE}}{{UNIT}};margin-left: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -887,7 +900,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'range'     => array( 'px' => array( 'min' => -120, 'max' => 120, 'step' => 1 ) ),
 				'default'   => array( 'unit' => 'px', 'size' => -50 ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-pagination' => 'bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-pagination' => 'bottom: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -898,7 +911,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'label'     => esc_html__( 'Dot Color', 'turbo-addons-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo.dot_paginated .swiper-pagination > span' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .trad-carousel-logo.dot_paginated .swiper-pagination > span' => 'color: {{VALUE}}',
 				),
 				'condition' => array( 'dot_style' => 'dot_paginated' ),
 			)
@@ -913,7 +926,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 100, 'step' => 1 ) ),
 				'default'   => array( 'unit' => 'px', 'size' => 8 ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-pagination > span' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-pagination > span' => 'width: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -927,7 +940,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 100, 'step' => 1 ) ),
 				'default'   => array( 'unit' => 'px', 'size' => 8 ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-pagination > span' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-pagination > span' => 'height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -939,7 +952,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'type'      => Controls_Manager::DIMENSIONS,
 				'size_units'=> array( 'px', '%', 'em' ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-pagination > span' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-pagination > span' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -950,7 +963,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'name'     => 'dot_bg',
 				'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo .swiper-pagination > span',
+				'selector' => '{{WRAPPER}} .trad-carousel-logo .swiper-pagination > span',
 			)
 		);
 
@@ -962,7 +975,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'name'     => 'dot_active_bg',
 				'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo .swiper-pagination span.swiper-pagination-bullet-active',
+				'selector' => '{{WRAPPER}} .trad-carousel-logo .swiper-pagination span.swiper-pagination-bullet-active',
 			)
 		);
 
@@ -975,7 +988,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 100, 'step' => 1 ) ),
 				'default'   => array( 'unit' => 'px', 'size' => 40 ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-pagination span.swiper-pagination-bullet-active' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-pagination span.swiper-pagination-bullet-active' => 'width: {{SIZE}}{{UNIT}};',
 				),
 				'condition' => array( 'dot_style' => 'dot_dashed' ),
 			)
@@ -990,107 +1003,12 @@ class Trad_Logo_Carousel extends Widget_Base {
 				'range'     => array( 'px' => array( 'min' => 0.5, 'max' => 3, 'step' => 0.1 ) ),
 				'default'   => array( 'unit' => 'px', 'size' => 1.2 ),
 				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .swiper-pagination span.swiper-pagination-bullet-active' => 'transform: scale({{SIZE}});',
+					'{{WRAPPER}} .trad-carousel-logo .swiper-pagination span.swiper-pagination-bullet-active' => 'transform: scale({{SIZE}});',
 				),
 				'condition' => array( 'dot_style' => 'dot_dotted' ),
 			)
 		);
 
-		$this->end_controls_section();
-
-		// Separator
-		$this->start_controls_section(
-			'section_separator',
-			array(
-				'label'     => esc_html__( 'Separator', 'turbo-addons-elementor' ),
-				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => array( 'show_separator' => 'yes' ),
-			)
-		);
-
-		$this->add_responsive_control(
-			'separator_h',
-			array(
-				'label'     => esc_html__( 'Height', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( 'px', '%' ),
-				'range'     => array( 'px' => array( 'min' => 5, 'max' => 100, 'step' => 1 ) ),
-				'default'   => array( 'unit' => 'px', 'size' => 30 ),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .trad-client-item.log-separator:after' => 'height: {{SIZE}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->add_responsive_control(
-			'separator_w',
-			array(
-				'label'     => esc_html__( 'Width', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( 'px', '%' ),
-				'range'     => array( 'px' => array( 'min' => 1, 'max' => 10, 'step' => 1 ) ),
-				'default'   => array( 'unit' => 'px', 'size' => 2 ),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .trad-client-item.log-separator:after' => 'width: {{SIZE}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->add_responsive_control(
-			'separator_y',
-			array(
-				'label'     => esc_html__( 'Top/Bottom', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( '%' ),
-				'range'     => array( '%' => array( 'min' => -10, 'max' => 110, 'step' => 1 ) ),
-				'default'   => array( 'unit' => '%', 'size' => 50 ),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .trad-client-item.log-separator:after' => 'top: {{SIZE}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->add_responsive_control(
-			'separator_x',
-			array(
-				'label'     => esc_html__( 'Left/Right', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( '%' ),
-				'range'     => array( '%' => array( 'min' => -5, 'max' => 120, 'step' => 1 ) ),
-				'default'   => array( 'unit' => '%', 'size' => 100 ),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-client-logo .trad-client-item.log-separator:after' => 'left: {{SIZE}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->start_controls_tabs( 'tabs_separator_color' );
-
-		$this->start_controls_tab( 'tab_separator_normal', array( 'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ) ) );
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
-			array(
-				'name'     => 'separator_bg',
-				'label'    => esc_html__( 'Separator Color', 'turbo-addons-elementor' ),
-				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo .trad-client-item.log-separator:after',
-			)
-		);
-		$this->end_controls_tab();
-
-		$this->start_controls_tab( 'tab_separator_hover', array( 'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ) ) );
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
-			array(
-				'name'     => 'separator_bg_hover',
-				'label'    => esc_html__( 'Separator Color', 'turbo-addons-elementor' ),
-				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .trad-client-logo:hover .trad-client-item.log-separator:after',
-			)
-		);
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
 		$this->end_controls_section();
 	}
 
@@ -1108,23 +1026,41 @@ class Trad_Logo_Carousel extends Widget_Base {
             'slidesPerGroup' => ! empty( $settings['slides_to_scroll']['size'] ) ? (int) $settings['slides_to_scroll']['size'] : 1,
             'pauseOnHover'   => ( ! empty( $settings['pause_on_hover'] ) && 'yes' === $settings['pause_on_hover'] ),
             'loop'           => ( ! empty( $settings['loop'] ) && 'yes' === $settings['loop'] ),
-            'breakpoints'    => array(
-                320  => array(
-                    'slidesPerView'  => ! empty( $settings['slides_to_show_mobile']['size'] ) ? (int) $settings['slides_to_show_mobile']['size'] : 1,
-                    'slidesPerGroup' => 1,
-                    'spaceBetween'   => 10,
-                ),
-                768  => array(
-                    'slidesPerView'  => ! empty( $settings['slides_to_show_tablet']['size'] ) ? (int) $settings['slides_to_show_tablet']['size'] : 2,
-                    'slidesPerGroup' => 1,
-                    'spaceBetween'   => 15,
-                ),
-                1024 => array(
-                    'slidesPerView'  => ! empty( $settings['slides_to_show']['size'] ) ? (int) $settings['slides_to_show']['size'] : 4,
-                    'slidesPerGroup' => 1,
-                    'spaceBetween'   => 20,
-                ),
-            ),
+			'breakpoints' => [
+				320 => [
+					'slidesPerView'  => !empty($settings['slides_to_show_mobile']['size'])
+						? (int) $settings['slides_to_show_mobile']['size']
+						: 1,
+					'slidesPerGroup' => !empty($settings['slides_to_scroll_mobile']['size'])
+						? (int) $settings['slides_to_scroll_mobile']['size']
+						: 1,
+					'spaceBetween'   => !empty($settings['gap_lr_mobile']['size'])
+						? (int) $settings['gap_lr_mobile']['size']
+						: 10,
+				],
+				768 => [
+					'slidesPerView'  => !empty($settings['slides_to_show_tablet']['size'])
+						? (int) $settings['slides_to_show_tablet']['size']
+						: 2,
+					'slidesPerGroup' => !empty($settings['slides_to_scroll_tablet']['size'])
+						? (int) $settings['slides_to_scroll_tablet']['size']
+						: 1,
+					'spaceBetween'   => !empty($settings['gap_lr_tablet']['size'])
+						? (int) $settings['gap_lr_tablet']['size']
+						: 15,
+				],
+				1024 => [
+					'slidesPerView'  => !empty($settings['slides_to_show']['size'])
+						? (int) $settings['slides_to_show']['size']
+						: 4,
+					'slidesPerGroup' => !empty($settings['slides_to_scroll']['size'])
+						? (int) $settings['slides_to_scroll']['size']
+						: 1,
+					'spaceBetween'   => !empty($settings['gap_lr']['size'])
+						? (int) $settings['gap_lr']['size']
+						: 20,
+				],
+			],
         );
 
         if ( ! empty( $settings['rows'] ) && (int) $settings['rows'] > 1 ) {
@@ -1134,22 +1070,19 @@ class Trad_Logo_Carousel extends Widget_Base {
             );
         }
 
-        // ✅ Arrow Position Class Add (Elementskit Style)
         $arrow_position = ! empty( $settings['arrow_pos'] ) ? $settings['arrow_pos'] : 'arrow_inside';
         $wrapper_classes = array(
-            'trad-client-logo',
-            esc_attr( $settings['slide_style'] ?? 'simple_logo_image' ),
+            'trad-carousel-logo',
+            esc_attr( $settings['trad_logo_style'] ?? 'normal_logo_image' ),
             esc_attr( $arrow_position ),
             esc_attr( $settings['dot_style'] ?? 'dot_default' ),
             esc_attr( $settings['overlay_direction'] ?? '' ),
         );
-
-        $separator_class = ( ! empty( $settings['show_separator'] ) && 'yes' === $settings['show_separator'] ) ? 'log-separator' : '';
         $widget_id = $this->get_id();
         ?>
 
         <div class="<?php echo esc_attr( implode( ' ', array_filter( $wrapper_classes ) ) ); ?>"
-            id="<?php echo esc_attr( 'trad-client-logo-' . $widget_id ); ?>"
+            id="<?php echo esc_attr( 'trad-carousel-logo-' . $widget_id ); ?>"
             data-config='<?php echo wp_json_encode( $config ); ?>'>
 
             <div class="swiper trad-main-swiper">
@@ -1163,12 +1096,12 @@ class Trad_Logo_Carousel extends Widget_Base {
                             $this->add_link_attributes( $link_key, $item['link'] );
                         }
                         ?>
-                        <div class="trad-client-item swiper-slide <?php echo esc_attr( $separator_class ); ?>">
-                            <div class="trad-client image-switcher" title="<?php echo esc_attr( $title ); ?>">
+                        <div class="trad-carousel-item swiper-slide">
+                            <div class="trad-carousel image-switcher <?php echo esc_attr( $hover_on ? 'has-hover-logo' : '' ); ?>" title="<?php echo esc_attr( $title ); ?>">
                                 <?php if ( $enable_link ) : ?>
                                     <a <?php $this->print_render_attribute_string( $link_key ); ?>>
                                         <span class="content-image">
-                                            <img src="<?php echo esc_url( $item['image_normal']['url'] ?? Utils::get_placeholder_image_src() ); ?>" alt="<?php echo esc_attr( $title ); ?>">
+                                            <img src="<?php echo esc_url( $item['image_normal']['url'] ?? trad_get_placeholder_image() ); ?>" alt="<?php echo esc_attr( $title ); ?>">
                                             <?php if ( $hover_on && ! empty( $item['image_hover']['url'] ) ) : ?>
                                                 <img src="<?php echo esc_url( $item['image_hover']['url'] ); ?>" alt="<?php echo esc_attr( $title ); ?>" class="hover-image">
                                             <?php endif; ?>
@@ -1176,7 +1109,7 @@ class Trad_Logo_Carousel extends Widget_Base {
                                     </a>
                                 <?php else : ?>
                                     <span class="content-image">
-                                        <img src="<?php echo esc_url( $item['image_normal']['url'] ?? Utils::get_placeholder_image_src() ); ?>" alt="<?php echo esc_attr( $title ); ?>">
+                                        <img src="<?php echo esc_url( $item['image_normal']['url'] ?? trad_get_placeholder_image() ); ?>" alt="<?php echo esc_attr( $title ); ?>">
                                         <?php if ( $hover_on && ! empty( $item['image_hover']['url'] ) ) : ?>
                                             <img src="<?php echo esc_url( $item['image_hover']['url'] ); ?>" alt="<?php echo esc_attr( $title ); ?>" class="hover-image">
                                         <?php endif; ?>
@@ -1188,14 +1121,17 @@ class Trad_Logo_Carousel extends Widget_Base {
                 </div>
             </div>
 
-            <!-- ✅ Navigation Arrows (Wrapper-level like Elementskit) -->
             <?php if ( ! empty( $settings['show_arrow'] ) && 'yes' === $settings['show_arrow'] ) : ?>
-                <div class="swiper-navigation-button swiper-button-prev">
-                    <?php \Elementor\Icons_Manager::render_icon( $settings['left_icon'], [ 'aria-hidden' => 'true' ] ); ?>
-                </div>
-                <div class="swiper-navigation-button swiper-button-next">
-                    <?php \Elementor\Icons_Manager::render_icon( $settings['right_icon'], [ 'aria-hidden' => 'true' ] ); ?>
-                </div>
+				<div class="swiper-navigation-button swiper-button-prev">
+					<span class="trad-arrow-icon">
+						<?php Icons_Manager::render_icon( $settings['left_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+					</span>
+				</div>
+				<div class="swiper-navigation-button swiper-button-next">
+					<span class="trad-arrow-icon">
+						<?php Icons_Manager::render_icon( $settings['right_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+					</span>
+				</div>
             <?php endif; ?>
 
             <?php if ( ! empty( $settings['show_dot'] ) && 'yes' === $settings['show_dot'] ) : ?>

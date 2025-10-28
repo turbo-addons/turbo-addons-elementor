@@ -2,33 +2,33 @@
    TURBO LOGO CAROUSEL - FINAL (One-row + Multi-row supported)
    ============================== */
 
-.trad-client-logo {
+.trad-carousel-logo {
     position: relative;
     overflow: visible !important;
 }
 
 /* Swiper Container */
-.trad-client-logo .trad-main-swiper {
+.trad-carousel-logo .trad-main-swiper {
     position: relative;
     z-index: 1;
     overflow: hidden;
 }
 
 /* ✅ Handle both single & multi-row cases */
-.trad-client-logo .trad-main-swiper .swiper-wrapper {
+.trad-carousel-logo .trad-main-swiper .swiper-wrapper {
     height: auto !important;
 }
 
-.trad-client-logo.has-multi-row .trad-main-swiper .swiper-wrapper {
+.trad-carousel-logo.has-multi-row .trad-main-swiper .swiper-wrapper {
     flex-wrap: wrap !important;
 }
 
 /* Slides */
-.trad-client-logo .trad-client-item {
+.trad-carousel-logo .trad-carousel-item {
     position: relative;
 }
 
-.trad-client-logo .trad-client {
+.trad-carousel-logo .trad-carousel {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -41,7 +41,7 @@
     z-index: 1;
 }
 
-.trad-client-logo .trad-client img {
+.trad-carousel-logo .trad-carousel img {
     transition: all 0.3s ease;
     max-width: 100%;
     position: relative;
@@ -51,7 +51,7 @@
 /* ==============================
    ✅ HOVER OVERLAY
    ============================== */
-.trad-client-logo.banner_logo_image .trad-client::before {
+.trad-carousel-logo.advance_logo_image .trad-carousel::before {
     content: "";
     position: absolute;
     top: 100%;
@@ -64,7 +64,7 @@
     z-index: 1;
 }
 
-.trad-client-logo.banner_logo_image .trad-client:hover::before {
+.trad-carousel-logo.advance_logo_image .trad-carousel:hover::before {
     top: 0;
     opacity: 1;
 }
@@ -72,7 +72,7 @@
 /* ==============================
    ✅ NAVIGATION ARROWS
    ============================== */
-.trad-client-logo .swiper-navigation-button {
+.trad-carousel-logo .swiper-navigation-button {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -90,46 +90,46 @@
     cursor: pointer;
 }
 
-.trad-client-logo .swiper-navigation-button:hover {
-    background: #000;
+.trad-carousel-logo .swiper-navigation-button:hover {
+    background: #fff;
     color: #fff;
 }
 
 /* inside/outside positioning */
-.trad-client-logo.arrow_inside .swiper-button-prev {
+.trad-carousel-logo.arrow_inside .swiper-button-prev {
     left: 10px;
 }
-.trad-client-logo.arrow_inside .swiper-button-next {
+.trad-carousel-logo.arrow_inside .swiper-button-next {
     right: 10px;
 }
 
 /* ✅ OUTSIDE position */
-.trad-client-logo.arrow_outside .swiper-button-prev,
-.trad-client-logo.arrow_outside .swiper-button-next {
+.trad-carousel-logo.arrow_outside .swiper-button-prev,
+.trad-carousel-logo.arrow_outside .swiper-button-next {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
     z-index: 15;
 }
 
-.trad-client-logo.arrow_outside .swiper-button-prev {
+.trad-carousel-logo.arrow_outside .swiper-button-prev {
     left: -55px;
 }
-.trad-client-logo.arrow_outside .swiper-button-next {
+.trad-carousel-logo.arrow_outside .swiper-button-next {
     right: -55px;
 }
 
-.trad-client-logo.arrow_outside {
+.trad-carousel-logo.arrow_outside {
     overflow: visible !important;
 }
-.trad-client-logo.arrow_outside .trad-main-swiper {
+.trad-carousel-logo.arrow_outside .trad-main-swiper {
     overflow: hidden !important;
 }
 
 /* ==============================
    ✅ DOTS (PAGINATION)
    ============================== */
-.trad-client-logo > .swiper-pagination {
+.trad-carousel-logo > .swiper-pagination {
     position: relative;
     display: flex;
     justify-content: center;
@@ -139,7 +139,7 @@
     z-index: 10;
 }
 
-.trad-client-logo > .swiper-pagination span {
+.trad-carousel-logo > .swiper-pagination span {
     width: 10px;
     height: 10px;
     background-color: #ddd;
@@ -149,29 +149,29 @@
     cursor: pointer;
 }
 
-.trad-client-logo > .swiper-pagination span.swiper-pagination-bullet-active {
+.trad-carousel-logo > .swiper-pagination span.swiper-pagination-bullet-active {
     background-color: #000;
     opacity: 1;
     transform: scale(1.3);
 }
 
 /* dashed/dotted styles */
-.trad-client-logo.dot_dotted > .swiper-pagination span,
-.trad-client-logo.dot_dashed > .swiper-pagination span {
+.trad-carousel-logo.dot_dotted > .swiper-pagination span,
+.trad-carousel-logo.dot_dashed > .swiper-pagination span {
     background-color: #101010;
 }
 
-.trad-client-logo.dot_dotted > .swiper-pagination span.swiper-pagination-bullet-active,
-.trad-client-logo.dot_dashed > .swiper-pagination span.swiper-pagination-bullet-active {
+.trad-carousel-logo.dot_dotted > .swiper-pagination span.swiper-pagination-bullet-active,
+.trad-carousel-logo.dot_dashed > .swiper-pagination span.swiper-pagination-bullet-active {
     transform: scale(2);
     opacity: 1;
 }
 
 /* paginated (numbered) style */
-.trad-client-logo.dot_paginated > .swiper-pagination {
+.trad-carousel-logo.dot_paginated > .swiper-pagination {
     counter-reset: myCounter;
 }
-.trad-client-logo.dot_paginated > .swiper-pagination > span {
+.trad-carousel-logo.dot_paginated > .swiper-pagination > span {
     width: 40px;
     height: 40px;
     line-height: 40px;
@@ -181,11 +181,109 @@
     font-weight: 600;
     border-radius: 50%;
 }
-.trad-client-logo.dot_paginated > .swiper-pagination > span::before {
+.trad-carousel-logo.dot_paginated > .swiper-pagination > span::before {
     counter-increment: myCounter;
     content: counter(myCounter);
 }
-.trad-client-logo.dot_paginated > .swiper-pagination > span.swiper-pagination-bullet-active {
+.trad-carousel-logo.dot_paginated > .swiper-pagination > span.swiper-pagination-bullet-active {
     background-color: #2575fc;
     color: #fff;
 }
+
+/* ==============================
+   ✅ SMOOTH HOVER LOGO SWITCH EFFECT (only when has-hover-logo class)
+   ============================== */
+.trad-carousel-logo .trad-carousel.has-hover-logo .content-image {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.trad-carousel-logo .trad-carousel.has-hover-logo .content-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    backface-visibility: hidden;
+}
+
+/* 🔹 Default (normal logo visible, hover hidden) */
+.trad-carousel-logo .trad-carousel.has-hover-logo .content-image img.hover-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.05);
+    z-index: 3;
+}
+
+/* 🔹 Hover effect (only when has-hover-logo class present) */
+.trad-carousel-logo .trad-carousel.has-hover-logo:hover .content-image img.hover-image {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.trad-carousel-logo .trad-carousel.has-hover-logo:hover .content-image img:not(.hover-image) {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+}
+
+/* ==============================
+   ✅ ADVANCE LOGO IMAGE - OVERLAY DIRECTIONS
+   ============================== */
+
+/* Base overlay layer */
+.trad-carousel-logo.advance_logo_image .trad-carousel::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: all 0.5s ease-in-out;
+    opacity: 0;
+    z-index: 1;
+}
+
+/* ----- From Bottom ----- */
+.trad-carousel-logo.hover_from_bottom .trad-carousel::before {
+    top: 100%;
+    left: 0;
+}
+.trad-carousel-logo.hover_from_bottom .trad-carousel:hover::before {
+    top: 0;
+    opacity: 1;
+}
+
+/* ----- From Top ----- */
+.trad-carousel-logo.hover_from_top .trad-carousel::before {
+    top: -100%;
+    left: 0;
+}
+.trad-carousel-logo.hover_from_top .trad-carousel:hover::before {
+    top: 0;
+    opacity: 1;
+}
+
+/* ----- From Left ----- */
+.trad-carousel-logo.hover_from_left .trad-carousel::before {
+    top: 0;
+    left: -100%;
+}
+.trad-carousel-logo.hover_from_left .trad-carousel:hover::before {
+    left: 0;
+    opacity: 1;
+}
+
+/* ----- From Right ----- */
+.trad-carousel-logo.hover_from_right .trad-carousel::before {
+    top: 0;
+    left: 100%;
+}
+.trad-carousel-logo.hover_from_right .trad-carousel:hover::before {
+    left: 0;
+    opacity: 1;
+}
+
