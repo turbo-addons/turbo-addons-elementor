@@ -1,7 +1,8 @@
 <?php
+use Elementor\Plugin;
+use Elementor\Utils;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
-use Elementor\Plugin;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Typography;
 
@@ -38,13 +39,33 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         $this->start_controls_section(
             'content_section',
             [
-                'label' => esc_html__('Content', 'turbo-addons-elementor'),
+                'label' => esc_html__('Typography', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+        
+        $this->add_control(
+            'trad_cta_sub_heading',
+            [
+                'label' => esc_html__('Add Sub Heading', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__('Sub heading text', 'turbo-addons-elementor'),
+                'label_block' => true,
             ]
         );
 
         $this->add_control(
-            'trad_heading',
+            'trad_cta_sub_heading',
+            [
+                'label' => esc_html__('Add Sub Heading', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__('Sub heading text', 'turbo-addons-elementor'),
+                'label_block' => true,
+            ]
+        );
+
+        $this->add_control(
+            'trad_cta_heading',
             [
                 'label' => esc_html__('Heading', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::TEXT,
@@ -63,8 +84,54 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
+        $this->end_controls_section();
+        // -----------------------------------button ----------------------------------
+        $this->start_controls_section(
+            'trad_button_section',
+            [
+                'label' => esc_html__('Button', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+        // --------------button one----------------------
         $this->add_control(
-            'trad_button_text',
+            'trad_button1_heading',
+            [
+                'label' => esc_html__('Button One', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'after',
+            ]
+        );
+        $this->add_control(
+            'trad_button1_text',
+            [
+                'label' => esc_html__('Button-One Text', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__('Contact Us Now', 'turbo-addons-elementor'),
+                'label_block' => true,
+            ]
+        );
+
+        $this->add_control(
+            'trad_button1_url',
+            [
+                'label' => esc_html__('Button-One URL', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
+            ]
+        );
+
+        // --------------button two----------------------
+        $this->add_control(
+            'trad_button2_heading',
+            [
+                'label' => esc_html__('Button Two', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'after',
+            ]
+        );
+        $this->add_control(
+            'trad_button2_text',
             [
                 'label' => esc_html__('Button Text', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::TEXT,
@@ -74,11 +141,31 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         );
 
         $this->add_control(
-            'trad_button_url',
+            'trad_button2_url',
             [
                 'label' => esc_html__('Button URL', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::URL,
                 'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
+            ]
+        );
+        $this->end_controls_section();
+
+        // -----------------------------------image ----------------------------------
+        $this->start_controls_section(
+            'trad_image_section',
+            [
+                'label' => esc_html__('Image', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+        $this->add_control(
+            'trad_cta_image',
+            [
+                'label' => esc_html__('Choose Image', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::MEDIA,
+                'default' => [
+                    'url' =>trad_get_placeholder_image(),
+                ],
             ]
         );
 
@@ -132,15 +219,15 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         );
         $this->end_controls_tab();
         $this->end_controls_tabs();
-        $this->end_controls_section(); //--------------------------- end background controller
-        
-        $this->start_controls_section(
-            'cta_box_Background_section_overlay',
+
+         $this->add_control(
+            'trad_cta_background_overlay_heading',
             [
                 'label' => esc_html__('Background Overlay', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_STYLE,
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'after',
             ]
-        ); 
+        );
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
@@ -151,25 +238,15 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
-        $this->add_responsive_control(
-			'cta_background_overlay_opacity',
-			[
-				'label' => esc_html__( 'Opacity', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::SLIDER,
-				'default' => [
-					'size' => .5,
-				],
-				'range' => [
-					'px' => [
-						'max' => 1,
-						'step' => 0.1,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} > .elementor-element-populated > .trad-wrapper-full::after' => 'opacity: {{SIZE}};',
-				],
-			]
-		);
+        $this->end_controls_section(); //--------------------------- end background controller
+        
+        $this->start_controls_section(
+            'cta_box_Background_section_overlay',
+            [
+                'label' => esc_html__('Background Overlay', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
 
         $this->end_controls_section(); //--------------------------- end background overlay controller
 
@@ -534,16 +611,28 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         <div class="trad-wrapper-full">
             <div class="trad-cta-wrapper">
                 <div class="trad-details-wrapper">
-                    <h2>
-                        <?php echo esc_html($settings['trad_heading']); ?>
-                    </h2>
-                    <span class="trad-cta-description">
-                        <?php echo wp_kses_post($settings['trad_paragraph']); ?>
-                    </span>
+                        <h3>
+                            <?php echo esc_html($settings['trad_cta_sub_heading']); ?>
+                        </h3>
+                        <h2>
+                            <?php echo esc_html($settings['trad_cta_heading']); ?>
+                        </h2>
+                        <span class="trad-cta-description">
+                            <?php echo wp_kses_post($settings['trad_paragraph']); ?>
+                        </span>
+                        <div>
+                            <a class="trad-blue-cta-button" href="<?php echo esc_url($settings['trad_button1_url']['url']); ?>">
+                                <?php echo esc_html($settings['trad_button1_text']); ?>
+                            </a>
+                            <a class="trad-blue-cta-button" href="<?php echo esc_url($settings['trad_button2_url']['url']); ?>">
+                                <?php echo esc_html($settings['trad_button2_text']); ?>
+                            </a>
+                        </div>
                 </div>
-                <a class="trad-blue-cta-button" href="<?php echo esc_url($settings['trad_button_url']['url']); ?>">
-                    <?php echo esc_html($settings['trad_button_text']); ?>
-                </a>
+                <div>
+                        <img src="<?php echo esc_url($settings['trad_cta_image']['url']); ?>" alt="trad-cta-image"/>
+                </div>
+                
             </div>
         </div>
         <?php
