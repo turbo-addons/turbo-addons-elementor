@@ -477,6 +477,10 @@ function trad_enqueue_scripts_styles() {
     //Advanced accordion
     wp_register_script( 'trad-advanced-accordion-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/advance-accordion.js',['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
     wp_register_style('trad-advanced-accordion-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/advance-accordion.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/advance-accordion.css' ), 'all' );
+
+    //logo carousel
+    wp_register_style( 'trad-image-carousel-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image-carousel.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image-carousel.css' ), 'all' );
+    wp_register_script( 'trad-image-carousel-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/image-carousel.js',[], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 }
 
 //----------------------------------------------------------- placeholder image functions--------------------------///
