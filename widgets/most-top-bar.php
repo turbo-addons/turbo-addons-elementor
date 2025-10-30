@@ -5,6 +5,7 @@ use Elementor\Icons_Manager;
 use Elementor\Repeater;
 use Elementor\Group_Control_Background; 
 use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Border;
 use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -64,18 +65,6 @@ class TRAD_Top_Bar extends Widget_Base {
             ]
         );
 
-        // Swap Left and Right Content
-        $this->add_control(
-            'swap_content',
-            [
-                'label' => esc_html__( 'Swap Left and Right Content', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::SWITCHER,
-                'default' => '',
-                'label_on' => esc_html__( 'Yes', 'turbo-addons-elementor' ),
-                'label_off' => esc_html__( 'No', 'turbo-addons-elementor' ),
-            ]
-        );
-
         // Repeater for multiple icons
         $repeater = new Repeater();
 
@@ -106,15 +95,6 @@ class TRAD_Top_Bar extends Widget_Base {
             ]
         );
 
-        $repeater->add_responsive_control(
-            'icon_color',
-            [
-                'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#fff',
-            ]
-        );
-
         $this->add_control(
             'icon_list',
             [
@@ -129,7 +109,149 @@ class TRAD_Top_Bar extends Widget_Base {
             ]
         );
 
-        // Spacing between icons
+        $this->end_controls_section();
+
+        // ==================================Style Section==============================
+        $this->start_controls_section(
+            'topbar_style_section',
+            [
+                'label' => esc_html__( 'Box', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+         // Swap Left and Right Content
+        $this->add_control(
+            'swap_content',
+            [
+                'label' => esc_html__( 'Swap Left and Right Content', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::SWITCHER,
+                'default' => '',
+                'label_on' => esc_html__( 'Yes', 'turbo-addons-elementor' ),
+                'label_off' => esc_html__( 'No', 'turbo-addons-elementor' ),
+            ]
+        );
+
+        // Background Color (with fallback for default)
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'background_color',
+                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-most-top-bar',
+                'fields_options' => [
+                    'background' => [
+                        'default' => 'classic',
+                    ],
+                    'color' => [
+                        'default' => '#2e3192', // Default background color
+                    ]
+                ],
+            ]
+        );
+        // padding//
+        $this->add_responsive_control(
+            'padding',
+            [
+                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-most-top-bar' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        // Margin Control
+        $this->add_responsive_control(
+            'margin',
+            [
+                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-most-top-bar' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        // Border Section
+            $this->add_group_control(
+                Group_Control_Border::get_type(),
+                [
+                    'name' => 'top_bar_border',
+                    'label' => esc_html__('Border', 'turbo-addons-elementor'),
+                    'selector' => '{{WRAPPER}} .trad-most-top-bar',
+                ]
+            );
+            // Border Radius
+            $this->add_responsive_control(
+                'top_bar_border_radius',
+                [
+                    'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                    'type' => Controls_Manager::DIMENSIONS,
+                    'size_units' => ['px', '%', 'em'],
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-most-top-bar' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+        $this->end_controls_section();
+
+
+
+        //------------------------------typography------------------
+        $this->start_controls_section(
+            'topbar_typography_section',
+              [
+                 'label' => esc_html__( 'Typography', 'turbo-addons-elementor' ),
+                  'tab' => Controls_Manager::TAB_STYLE,
+            ]);
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'typography',
+                'label' => esc_html__( 'Typography', 'turbo-addons-elementor' ),
+                'selector' => '{{WRAPPER}} .trad-most-top-bar',
+            ]
+        );
+
+        // Text Color
+        $this->add_responsive_control(
+            'text_color',
+            [
+                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffffff',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-most-top-bar' => 'color: {{VALUE}};',
+                ],
+            ]
+        ); 
+
+        $this->end_controls_section();
+        
+          //------------------------------Icons style------------------
+        $this->start_controls_section(
+            'topbar_icons_section',
+              [
+                 'label' => esc_html__( 'Icons', 'turbo-addons-elementor' ),
+                  'tab' => Controls_Manager::TAB_STYLE,
+            ]);
+
+        $this->add_control(
+            'icon_color',
+            [
+                'label' => esc_html__('Icon Color', 'turbo-addons'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-most-top-bar-icon-wrapper i' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-most-top-bar-icon-wrapper svg' => 'fill: {{VALUE}};',
+                ],
+            ]
+        );
+         // Spacing between icons
         $this->add_responsive_control(
             'icon_spacing',
             [
@@ -157,7 +279,7 @@ class TRAD_Top_Bar extends Widget_Base {
                 'label' => esc_html__( 'Icon Size', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::SLIDER,
                 'default' => [
-                    'size' => 16,
+                    'size' => 18,
                     'unit' => 'px',
                 ],
                 'range' => [
@@ -172,82 +294,47 @@ class TRAD_Top_Bar extends Widget_Base {
                 ],
             ]
         );
-
-        $this->end_controls_section();
-
-        // Style Section
-        $this->start_controls_section(
-            'style_section',
+       
+        $this->add_control(
+            'icon_background_color',
             [
-                'label' => esc_html__( 'Style', 'turbo-addons-elementor' ),
-                'tab' => Controls_Manager::TAB_STYLE,
+                'label' => esc_html__('Icon Background Color', 'turbo-addons'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-most-top-bar-icon-wrapper a' => 'background-color: {{VALUE}};',
+                ],
             ]
         );
 
-        // Background Color (with fallback for default)
+        $this->add_responsive_control(
+            'icon_padding',
+            [
+                'label' => esc_html__('Icon Padding', 'turbo-addons'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-most-top-bar-icon-wrapper a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->add_group_control(
-            Group_Control_Background::get_type(),
+            \Elementor\Group_Control_Border::get_type(),
             [
-                'name' => 'background_color',
-                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
-                'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .trad-most-top-bar',
-                'fields_options' => [
-                    'background' => [
-                        'default' => 'classic',
-                    ],
-                    'color' => [
-                        'default' => '#2e3192', // Default background color
-                    ]
-                ],
+                'name' => 'icon_border',
+                'label' => esc_html__('Icon Border', 'turbo-addons'),
+                'selector' => '{{WRAPPER}} .trad-most-top-bar-icon-wrapper a',
             ]
         );
-
-        // Text Color
+        //icon border radious
         $this->add_responsive_control(
-            'text_color',
+            'icon_border_radius',
             [
-                'label' => esc_html__( 'Text Color', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#ffffff',
+                'label' => esc_html__('Icon Border Radius', 'turbo-addons'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-most-top-bar' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Typography
-        $this->add_group_control(
-            Group_Control_Typography::get_type(),
-            [
-                'name' => 'typography',
-                'label' => esc_html__( 'Typography', 'turbo-addons-elementor' ),
-                'selector' => '{{WRAPPER}} .trad-most-top-bar',
-            ]
-        );
-
-        // Padding Control
-        $this->add_responsive_control(
-            'padding',
-            [
-                'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-most-top-bar' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        // Margin Control
-        $this->add_responsive_control(
-            'margin',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-most-top-bar' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-most-top-bar-icon-wrapper a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );

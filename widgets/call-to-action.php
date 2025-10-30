@@ -1,9 +1,11 @@
 <?php
+use Elementor\Plugin;
+use Elementor\Utils;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
-use Elementor\Plugin;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Typography;
+use Elementor\Icons_Manager;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -38,13 +40,33 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         $this->start_controls_section(
             'content_section',
             [
-                'label' => esc_html__('Content', 'turbo-addons-elementor'),
+                'label' => esc_html__('Typography', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+        
+        $this->add_control(
+            'trad_cta_sub_heading',
+            [
+                'label' => esc_html__('Add Sub Heading', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__('Sub heading text', 'turbo-addons-elementor'),
+                'label_block' => true,
             ]
         );
 
         $this->add_control(
-            'trad_heading',
+            'trad_cta_sub_heading',
+            [
+                'label' => esc_html__('Add Sub Heading', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__('Sub heading text', 'turbo-addons-elementor'),
+                'label_block' => true,
+            ]
+        );
+
+        $this->add_control(
+            'trad_cta_heading',
             [
                 'label' => esc_html__('Heading', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::TEXT,
@@ -63,22 +85,152 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'trad_button_text',
+        $this->end_controls_section();
+
+        // -----------------------------------button one----------------------
+        $this->start_controls_section(
+            'trad_cta_button_one_section',
             [
-                'label' => esc_html__('Button Text', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::TEXT,
-                'default' => esc_html__('Contact Us Now!', 'turbo-addons-elementor'),
-                'label_block' => true,
+                'label' => esc_html__('Button One', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
 
-        $this->add_control(
-            'trad_button_url',
+        $this->add_responsive_control(
+			'show_cta_button_one',
+			[
+				'label'        => esc_html__( 'Show Button', 'turbo-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'turbo-addons-elementor' ),
+				'label_off'    => esc_html__( 'Hide', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+        $this->add_responsive_control(
+			'trad_button1_text',
+			[
+				'label'       => esc_html__( 'Text', 'turbo-addons-elementor' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Contact Us Now', 'turbo-addons-elementor' ),
+				'placeholder' => esc_html__( 'Contact Us Now', 'turbo-addons-elementor' ),
+				'condition'   => [
+					'show_cta_button_one' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
+            'trad_button1_url',
             [
                 'label' => esc_html__('Button URL', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::URL,
                 'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
+                'condition'   => [
+					'show_cta_button_one' => 'yes',
+				],
+            ]
+        );
+
+		$this->add_control(
+			'cta_button1_icon',
+			[
+				'label' => esc_html__( 'Button Icon', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::ICONS,
+				'label_block' => true,
+                'default' => [
+                    'value' => 'fas fa-arrow-right', // Default Font Awesome icon
+                    'library' => 'fa-solid',
+                ],
+                'condition'   => [
+					'show_cta_button_one' => 'yes',
+				],
+			]
+		);
+
+        $this->end_controls_section();
+
+        // -------------------------------------------button two---------------------------------------------
+         $this->start_controls_section(
+            'trad_cta_button_two_section',
+            [
+                'label' => esc_html__('Button Two', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+        
+         $this->add_responsive_control(
+			'show_cta_button_two',
+			[
+				'label'        => esc_html__( 'Show Button', 'turbo-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'turbo-addons-elementor' ),
+				'label_off'    => esc_html__( 'Hide', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+      
+        $this->add_control(
+            'trad_button2_text',
+            [
+                'label' => esc_html__('Button Text', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'default' => esc_html__('Documentation', 'turbo-addons-elementor'),
+                'label_block' => true,
+                'condition'   => [
+                        'show_cta_button_two' => 'yes',
+                    ],
+            ]
+        );
+
+        $this->add_control(
+            'trad_button2_url',
+            [
+                'label' => esc_html__('Button URL', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::URL,
+                'placeholder' => esc_html__('https://your-link.com', 'turbo-addons-elementor'),
+                'condition'   => [
+                        'show_cta_button_two' => 'yes',
+                    ],
+            ]
+        );
+        $this->add_control(
+			'cta_button2_icon',
+			[
+				'label' => esc_html__( 'Button Icon', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::ICONS,
+				'label_block' => true,
+                'default'     => [
+                    'value'    => 'far fa-copy', 
+                    'library'  => 'fa-solid',
+                ],
+                'condition'   => [
+                        'show_cta_button_two' => 'yes',
+                    ],
+			]
+		);
+        $this->end_controls_section();
+
+
+
+        // -----------------------------------image ----------------------------------
+        $this->start_controls_section(
+            'trad_image_section',
+            [
+                'label' => esc_html__('Image', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+        $this->add_control(
+            'trad_cta_image',
+            [
+                'label' => esc_html__('Choose Image', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::MEDIA,
+                'default' => [
+                    'url' =>trad_get_placeholder_image(),
+                ],
             ]
         );
 
@@ -131,16 +283,17 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
         $this->end_controls_tab();
+
         $this->end_controls_tabs();
-        $this->end_controls_section(); //--------------------------- end background controller
-        
-        $this->start_controls_section(
-            'cta_box_Background_section_overlay',
+
+         $this->add_control(
+            'trad_cta_background_overlay_heading',
             [
                 'label' => esc_html__('Background Overlay', 'turbo-addons-elementor'),
-                'tab' => Controls_Manager::TAB_STYLE,
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'after',
             ]
-        ); 
+        );
         $this->add_group_control(
             Group_Control_Background::get_type(),
             [
@@ -151,29 +304,8 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
-        $this->add_responsive_control(
-			'cta_background_overlay_opacity',
-			[
-				'label' => esc_html__( 'Opacity', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::SLIDER,
-				'default' => [
-					'size' => .5,
-				],
-				'range' => [
-					'px' => [
-						'max' => 1,
-						'step' => 0.1,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} > .elementor-element-populated > .trad-wrapper-full::after' => 'opacity: {{SIZE}};',
-				],
-			]
-		);
-
-        $this->end_controls_section(); //--------------------------- end background overlay controller
-
-
+        $this->end_controls_section(); //--------------------------- end background controller
+        
 
         $this->start_controls_section(
             'cta_box_style_section',
@@ -182,32 +314,6 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         ); 
-        $this->add_responsive_control(
-            'cta_content_alignment',
-            [
-                'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'flex-start' => [
-                        'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-v-align-top',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-v-align-middle',
-                    ],
-                    'flex-end' => [
-                        'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
-                        'icon' => 'eicon-v-align-bottom',
-                    ],
-                ],
-                'default' => 'flex-start',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-cta-wrapper' => 'align-items: {{VALUE}};',
-                    '{{WRAPPER}} .trad-details-wrapper' => 'text-align: {{VALUE}};',
-                ],
-            ]
-        );
 
         $this->add_responsive_control(
             'trad_cta_flex_direction',
@@ -239,6 +345,81 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'cta_content_alignment_justify',
+            [
+                'label' => esc_html__( 'Content Alignment', 'turbo-addons-elementor' ),
+                'type'  => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__( 'Start', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-h-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-h-align-center',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__( 'End', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-h-align-right',
+                    ],
+                    'space-between' => [
+                        'title' => esc_html__( 'Space Between', 'turbo-addons-elementor' ),
+                        'icon'  => 'eicon-justify-space-between-h',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-wrapper'  => 'justify-content: {{VALUE}};',
+                ],
+                'condition' => [
+                    'trad_cta_flex_direction' => [ 'row', 'row-reverse' ],
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cta_content_alignment',
+            [
+                'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-top',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-middle',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-bottom',
+                    ],
+                ],
+                'default' => 'Center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-wrapper' => 'align-items: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'trad_cta_gap',
+            [
+                'label' => esc_html__('Gap Between Items', 'turbo-addons-elementor'),
+                'type'  => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em', 'rem'],
+                'range' => [
+                    'px' => [ 'min' => 0,'max' => 200, 'step' => 1, ],
+                    'em' => [ 'min' => 0,'max' => 10, 'step' => 0.1, ],
+                    'rem' => [ 'min' => 0,'max' => 10, 'step' => 0.1, ],
+                ],
+                'default' => [ 'unit' => 'px', 'size' => 20 ],
+                'selectors' => [ '{{WRAPPER}} .trad-cta-wrapper' => 'gap: {{SIZE}}{{UNIT}};', ],
+            ]
+        );
+
         $this->add_control(
             'trad_cta_padding',
             [
@@ -258,61 +439,15 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
-          // Button border style controller
-          $this->add_control(
-            'trad_cta_border_style',
-            [
-                'label' => esc_html__('Border Style', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SELECT,
-                'options' => [
-                    'solid' => esc_html__('Solid', 'turbo-addons-elementor'),
-                    'dashed' => esc_html__('Dashed', 'turbo-addons-elementor'),
-                    'dotted' => esc_html__('Dotted', 'turbo-addons-elementor'),
-                    'double' => esc_html__('Double', 'turbo-addons-elementor'),
-                    'groove' => esc_html__('Groove', 'turbo-addons-elementor'),
-                    'ridge' => esc_html__('Ridge', 'turbo-addons-elementor'),
-                    'inset' => esc_html__('Inset', 'turbo-addons-elementor'),
-                    'outset' => esc_html__('Outset', 'turbo-addons-elementor'),
-                    'none' => esc_html__('None', 'turbo-addons-elementor'),
-                ],
-                'default' => 'solid',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-wrapper-full' => 'border-style: {{VALUE}};'
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'trad_cta_border',
-            [
-                'label' => esc_html__('Border Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#D1D1D1',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-wrapper-full' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Button border controller
-        $this->add_control(
-            'trad_cta_border_width',
-            [
-                'label' => esc_html__('Border Width', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'default' => [
-                    'top' => '1',
-                    'right' => '1',
-                    'bottom' => '1',
-                    'left' => '1',
-                    'unit' => 'px',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-wrapper-full' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
+        //button border
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'trad_cta_box',
+				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-wrapper-full',
+			]
+		);
 
         // Button border radius controller
         $this->add_control(
@@ -343,6 +478,61 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             [
                 'label' => esc_html__('Content', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        // content section background//
+        //   $this->add_group_control(
+        //     Group_Control_Background::get_type(),
+        //     [
+        //         'name' => 'trad_cta_content_background',
+        //         'label' => esc_html__('Background', 'turbo-addons-elementor'),
+        //         'types' => ['classic', 'gradient', 'video'],
+        //         'selector' => '{{WRAPPER}} .trad-details-wrapper',
+        //     ]
+        // );
+        // content section width//
+        $this->add_responsive_control(
+			'trad_cta_content_width',
+			[
+				'label' => esc_html__('Width', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+                'range' => [
+                    'px' => [ 'min' => 0, 'max' => 500, ],
+                    '%' => [ 'min' => 0, 'max' => 100, ],
+                    'em' => [ 'min' => 0, 'max' => 100, ],
+                ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-details-wrapper' => 'width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+         $this->add_responsive_control(
+            'cta_content_alignment_text_part',
+            [
+                'label' => esc_html__( 'Alignment', 'turbo-addons-elementor' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'start' => [
+                        'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'end' => [
+                        'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'Center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-details-wrapper' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .trad-cta-button-wrapper' => 'justify-content: {{VALUE}};',
+                ],
             ]
         );
 
@@ -386,145 +576,545 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                 ],
             ]
         );
+        $this->end_controls_section();
+
+          //-----------------------------------image section
+         $this->start_controls_section(
+            'cta_box_image_style_section',
+            [
+                'label' => esc_html__('Image', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        ); 
+
+        $this->add_responsive_control(
+            'trad_cta_image_width',
+            [
+                'label' => esc_html__('Width', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em', '%'],
+                'range' => [
+                    'px' => [
+                        'min' => 50,
+                        'max' => 600,
+                        'step' => 1,
+                    ],
+                    'em' => [
+                        'min' => 1,
+                        'max' => 50,
+                        'step' => 0.1,
+                    ],
+                    '%' => [
+                        'min' => 10,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 50,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-image-wrapper' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
 
         $this->end_controls_section();
 
-
-
+        // -------------------------------------------button one--------------------------------------------//
         $this->start_controls_section(
-            'button_section',
+            'trad_cta_button_section',
             [
-                'label' => esc_html__('Button', 'turbo-addons-elementor'),
+                'label' => esc_html__('Button One', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
-        // Button background color controller
-        $this->add_control(
-            'trad_button_bg_color',
-            [
-                'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-blue-cta-button' => 'background-color: {{VALUE}};',
+        //---------------button width------------------------
+		$this->add_responsive_control(
+			'trad_cta_button1_width',
+			[
+				'label' => esc_html__('Width', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+                'range' => [
+                    'px' => [ 'min' => 0, 'max' => 500, ],
+                    '%' => [ 'min' => 0, 'max' => 100, ],
+                    'em' => [ 'min' => 0, 'max' => 100, ],
                 ],
-            ]
-        );
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button1' => 'width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+        //-------------------------------button padding----------------
+		$this->add_responsive_control(
+			'trad_cta_btn_padding_one',
+			[
+				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [ 'top'    => '6', 'right'  => '10', 'bottom' => '6', 'left'   => '10','unit'   => 'px', ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button1' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
 
-        // Button text color controller
-        $this->add_control(
-            'trad_button_text_color',
-            [
-                'label' => esc_html__('Text Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#3686BE',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-blue-cta-button' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
+        // button typography//
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'  => 'trad_cta_button1_typography',
+				'label' => __('Typography', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-blue-cta-button1 span',
+			]
+		);
 
-        // Button hover background color controller
+        // ------------------button icon direction--------------------
         $this->add_control(
-            'trad_button_hover_bg_color',
+            'cta_button_direction',
             [
-                'label' => esc_html__('Hover Background Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-blue-cta-button:hover' => 'background-color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Button hover text color controller
-        $this->add_control(
-            'trad_button_hover_text_color',
-            [
-                'label' => esc_html__('Hover Text Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-blue-cta-button:hover' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'trad_button_border_color',
-            [
-                'label' => esc_html__('Border Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#fff',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-blue-cta-button' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        // Button border controller
-        $this->add_control(
-            'trad_button_border',
-            [
-                'label' => esc_html__('Border Width', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-blue-cta-button' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-                'default' => [
-                    'top' => '2',
-                    'right' => '2',
-                    'bottom' => '2',
-                    'left' => '2',
-                    'unit' => 'px',
-                ],
-            ]
-        );
-
-        // Button border style controller
-        $this->add_control(
-            'trad_button_border_style',
-            [
-                'label' => esc_html__('Border Style', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::SELECT,
+                'label' => esc_html__('Icon Direction', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'default' => 'row-reverse',
                 'options' => [
-                    'solid' => esc_html__('Solid', 'turbo-addons-elementor'),
-                    'dashed' => esc_html__('Dashed', 'turbo-addons-elementor'),
-                    'dotted' => esc_html__('Dotted', 'turbo-addons-elementor'),
-                    'double' => esc_html__('Double', 'turbo-addons-elementor'),
-                    'groove' => esc_html__('Groove', 'turbo-addons-elementor'),
-                    'ridge' => esc_html__('Ridge', 'turbo-addons-elementor'),
-                    'inset' => esc_html__('Inset', 'turbo-addons-elementor'),
-                    'outset' => esc_html__('Outset', 'turbo-addons-elementor'),
-                    'none' => esc_html__('None', 'turbo-addons-elementor'),
+                    'row' => [
+                        'title' => esc_html__('Row', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-h-align-left',
+                    ],
+                    'row-reverse' => [
+                        'title' => esc_html__('Row Reverse', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-h-align-right',
+                    ],
                 ],
-                'default' => 'solid',
+                'toggle' => false,
                 'selectors' => [
-                    '{{WRAPPER}} .trad-blue-cta-button' => 'border-style: {{VALUE}};'
+                    '{{WRAPPER}} .trad-blue-cta-button1' => 'flex-direction: {{VALUE}};',
                 ],
             ]
         );
+        
 
-        // Button border radius controller
-        $this->add_control(
-            'trad_button_border_radius',
-            [
-                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', '%'],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-blue-cta-button' => 'border-top-left-radius: {{TOP}}{{UNIT}}; border-top-right-radius: {{RIGHT}}{{UNIT}}; border-bottom-left-radius: {{BOTTOM}}{{UNIT}}; border-bottom-right-radius: {{LEFT}}{{UNIT}};',
+		//icon size 
+		$this->add_responsive_control(
+			'preview_button_icon_size',
+			[
+				'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::SLIDER,
+				'size_units' => [ 'px'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
                 ],
                 'default' => [
-                    'top' => '5',
-                    'right' => '5',
-                    'bottom' => '5',
-                    'left' => '5',
+                    'size' => 16,
                     'unit' => 'px',
                 ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button1 svg' => 'width: {{SIZE}}{{UNIT}};',
+				],
+
+			]
+		);
+
+        $this->add_responsive_control(
+            'trad_cta_btn1_icon_gap',
+            [
+                'label' => esc_html__('Icon Gap', 'turbo-addons-elementor'),
+                'type'  => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range' => [
+                    'px' => [ 'min' => 0,'max' => 200, 'step' => 1, ],
+
+                ],
+                'default' => [ 'unit' => 'px', 'size' => 10 ],
+                'selectors' => [ '{{WRAPPER}} .trad-blue-cta-button1' => 'gap: {{SIZE}}{{UNIT}};', ],
+            ]
+        );
+		
+		$this->start_controls_tabs(
+			'style_tabs'
+		);
+
+		// -------Normal control tab start
+		$this->start_controls_tab(
+			'style_trad_cta_button_style_normal_tab',
+			[
+				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+			]
+		);
+
+		//button background
+		$this->add_responsive_control(
+			'button1_background_color',
+			[
+				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::COLOR,
+				'default' => '#001166',
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button1' => 'background-color: {{VALUE}};',
+				],
+
+			]
+		);	
+		//button text color
+		$this->add_responsive_control(
+			// text color//
+			'trad_button_text_color',
+			[
+				'label' => esc_html__('Text Color', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::COLOR,
+				'default' => '#fff',
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button1' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-blue-cta-button1 svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .trad-blue-cta-button1 i' => 'color: {{VALUE}};',
+				],
+
+			]
+		);
+		//button border
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'trad_cta_button1_border',
+				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-blue-cta-button1',
+			]
+		);
+
+		// Button Border Radius Control
+		$this->add_responsive_control(
+			'trad_button_border_radius',
+			[
+				'label'   => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%','em'],
+				'default'    => [
+					'top'    => '5',
+					'right'  => '5',
+					'bottom' => '5',
+					'left'   => '5',
+					'unit'   => 'px',
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-blue-cta-button1' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		$this->end_controls_tab(); // ends normal tabs
+
+
+		// -------- hover control tabs start
+		$this->start_controls_tab(
+			'trad_cta_button1_style_hover_tab',
+			[
+				'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+			]
+		);
+		//button background
+		$this->add_responsive_control(
+			'button1_background_color_hover',
+			[
+				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button1:hover' => 'background-color: {{VALUE}};',
+				],
+
+			]
+		);	
+		//button text color
+		$this->add_responsive_control(
+			// text color//
+			'trad_button_text_color_hover',
+			[
+				'label' => esc_html__('Text Color', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button1:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-blue-cta-button1:hover svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .trad-blue-cta-button1:hover i' => 'color: {{VALUE}};',
+				],
+
+			]
+		);
+		//button border
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'trad_cta_button1_border_hover',
+				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-blue-cta-button1:hover',
+			]
+		);
+
+		// Button Border Radius Control
+		$this->add_responsive_control(
+			'trad_button_border_radius_hover',
+			[
+				'label'   => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%','em'],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-blue-cta-button1:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		$this->end_controls_tab(); // ends hover control tabs................
+		$this->end_controls_tabs(); //end tabs wraper normal/hover---------------
+		$this->end_controls_section();
+
+
+        // -------------------------------------------button two--------------------------------------------//
+        $this->start_controls_section(
+            'trad_cta_button2_section',
+            [
+                'label' => esc_html__('Button Two', 'turbo-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
 
-        $this->end_controls_section();
+        //button width
+		$this->add_responsive_control(
+			'trad_cta_button2_width',
+			[
+				'label' => esc_html__('Width', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+                'range' => [ 
+                    'px' => [ 'min' => 0, 'max' => 500, ],
+                    '%' => [ 'min' => 0, 'max' => 100, ],
+                    ],
+        
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button2' => 'width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+        //----------------------button padding----------------
+		$this->add_responsive_control(
+			'trad_cta_btn_padding_two',
+			[
+				'label' => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default'    => [ 'top'    => '6', 'right'  => '10', 'bottom' => '6', 'left'   => '10','unit'   => 'px', ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button2' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+        
+        // button typography//
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'  => 'trad_cta_button2_typography',
+				'label' => __('Typography', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-blue-cta-button2 span',
+			]
+		);
+        // -----------------icon direction----------
+        $this->add_control(
+            'cta_button_direction_two',
+            [
+                'label' => esc_html__('Icon Direction', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'default' => 'row',
+                'options' => [
+                    'row' => [
+                        'title' => esc_html__('Row', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-h-align-left',
+                    ],
+                    'row-reverse' => [
+                        'title' => esc_html__('Row Reverse', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-h-align-right',
+                    ],
+                ],
+                'toggle' => false,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-blue-cta-button2' => 'flex-direction: {{VALUE}};',
+                ],
+            ]
+        );
+		//icon size 
+		$this->add_responsive_control(
+			'preview_button2_icon_size',
+			[
+				'label' => esc_html__('Icon Size', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::SLIDER,
+				'size_units' => [ 'px'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'size' => 16,
+                    'unit' => 'px',
+                ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button2 svg' => 'width: {{SIZE}}{{UNIT}};',
+				],
+
+			]
+		);
+
+        $this->add_responsive_control(
+            'trad_cta_btn2_icon_gap',
+            [
+                'label' => esc_html__('Icon Gap', 'turbo-addons-elementor'),
+                'type'  => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range' => [
+                    'px' => [ 'min' => 0,'max' => 200, 'step' => 1, ],
+
+                ],
+                'default' => [ 'unit' => 'px', 'size' => 10 ],
+                'selectors' => [ '{{WRAPPER}} .trad-blue-cta-button2' => 'gap: {{SIZE}}{{UNIT}};', ],
+            ]
+        );
+		
+		$this->start_controls_tabs(
+			'style_tabs'
+		);
+
+		// -------Normal control tab start
+		$this->start_controls_tab(
+			'style_trad_cta_button2_style_normal_tab',
+			[
+				'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+			]
+		);
+
+		//button background
+		$this->add_responsive_control(
+			'button2_background_color',
+			[
+				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::COLOR,
+				'default' => '#c3cbf1ff',
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button2' => 'background-color: {{VALUE}};',
+				],
+
+			]
+		);	
+		//button text color
+		$this->add_responsive_control(
+			// text color//
+			'trad_button2_text_color',
+			[
+				'label' => esc_html__('Text Color', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::COLOR,
+				'default' => '#fff',
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button2' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-blue-cta-button2 svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .trad-blue-cta-button2 i' => 'color: {{VALUE}};',
+				],
+
+			]
+		);
+		//button border
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'trad_cta_button2_border',
+				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-blue-cta-button2',
+			]
+		);
+
+		// Button Border Radius Control
+		$this->add_responsive_control(
+			'trad_button2_border_radius',
+			[
+				'label'   => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%','em'],
+				'default'    => [
+					'top'    => '5',
+					'right'  => '5',
+					'bottom' => '5',
+					'left'   => '5',
+					'unit'   => 'px',
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-blue-cta-button2' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		$this->end_controls_tab(); // ends normal tabs
+
+
+		// -------- hover control tabs start
+		$this->start_controls_tab(
+			'trad_cta_button2_style_hover_tab',
+			[
+				'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+			]
+		);
+		//button background
+		$this->add_responsive_control(
+			'button2_background_color_hover',
+			[
+				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button2:hover' => 'background-color: {{VALUE}};',
+				],
+
+			]
+		);	
+		//button text color
+		$this->add_responsive_control(
+			// text color//
+			'trad_button2_text_color_hover',
+			[
+				'label' => esc_html__('Text Color', 'turbo-addons-elementor'),
+				'type' =>  Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-blue-cta-button2:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-blue-cta-button2:hover svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .trad-blue-cta-button2:hover i' => 'color: {{VALUE}};',
+				],
+
+			]
+		);
+		//button border
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'trad_cta_button2_border_hover',
+				'label'    => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-blue-cta-button2:hover',
+			]
+		);
+
+		// Button Border Radius Control
+		$this->add_responsive_control(
+			'trad_button2_border_radius_hover',
+			[
+				'label'   => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+				'type'    => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%','em'],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-blue-cta-button2:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		$this->end_controls_tab(); // ends hover control tabs................
+		$this->end_controls_tabs(); //end tabs wraper normal/hover---------------
+		$this->end_controls_section();
+     
     }
 
     protected function render() {
@@ -532,19 +1122,46 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         ?>
         
         <div class="trad-wrapper-full">
+            
             <div class="trad-cta-wrapper">
                 <div class="trad-details-wrapper">
-                    <h2>
-                        <?php echo esc_html($settings['trad_heading']); ?>
-                    </h2>
-                    <span class="trad-cta-description">
-                        <?php echo wp_kses_post($settings['trad_paragraph']); ?>
-                    </span>
+                        <h3>
+                            <?php echo esc_html($settings['trad_cta_sub_heading']); ?>
+                        </h3>
+                        <h2>
+                            <?php echo esc_html($settings['trad_cta_heading']); ?>
+                        </h2>
+                        <span class="trad-cta-description">
+                            <?php echo wp_kses_post($settings['trad_paragraph']); ?>
+                        </span>
+                        
+                        <div class="trad-cta-button-wrapper">
+                            <!-- ----------------button one----------- -->
+                            <?php if ( 'yes' === $settings['show_cta_button_one'] ) : ?>
+                                <a href="<?php echo esc_url( $settings['trad_button1_url']['url'] ); ?>"
+                                class="trad-blue-cta-button1">
+                                    <?php Icons_Manager::render_icon( $settings['cta_button1_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                    <span><?php echo esc_html( $settings['trad_button1_text'] ); ?></span>
+                                </a>
+                            <?php endif; ?>
+
+                            <!-- ----------------button two----------- -->
+                            <?php if ( 'yes' === $settings['show_cta_button_two'] ) : ?>
+                                <a href="<?php echo esc_url( $settings['trad_button2_url']['url'] ); ?>"
+                                class="trad-blue-cta-button2">
+                                    <?php Icons_Manager::render_icon( $settings['cta_button2_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                    <span><?php echo esc_html( $settings['trad_button2_text'] ); ?></span>
+                                </a>
+                            <?php endif; ?>
+
+                        </div>
                 </div>
-                <a class="trad-blue-cta-button" href="<?php echo esc_url($settings['trad_button_url']['url']); ?>">
-                    <?php echo esc_html($settings['trad_button_text']); ?>
-                </a>
+                <div class="trad-cta-image-wrapper">
+                        <img src="<?php echo esc_url($settings['trad_cta_image']['url']); ?>" alt="trad-cta-image"/>
+                </div>
+                
             </div>
+
         </div>
         <?php
     }
