@@ -40,21 +40,11 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         $this->start_controls_section(
             'content_section',
             [
-                'label' => esc_html__('Typography', 'turbo-addons-elementor'),
+                'label' => esc_html__('Content', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
         
-        $this->add_control(
-            'trad_cta_sub_heading',
-            [
-                'label' => esc_html__('Add Sub Heading', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::TEXT,
-                'default' => esc_html__('Sub heading text', 'turbo-addons-elementor'),
-                'label_block' => true,
-            ]
-        );
-
         $this->add_control(
             'trad_cta_sub_heading',
             [
@@ -160,7 +150,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
         
-         $this->add_responsive_control(
+        $this->add_responsive_control(
 			'show_cta_button_two',
 			[
 				'label'        => esc_html__( 'Show Button', 'turbo-addons-elementor' ),
@@ -213,8 +203,6 @@ class TR_Call_To_Action_Widget extends Widget_Base {
 		);
         $this->end_controls_section();
 
-
-
         // -----------------------------------image ----------------------------------
         $this->start_controls_section(
             'trad_image_section',
@@ -223,6 +211,19 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
+
+         $this->add_responsive_control(
+			'show_cta_image_show_hide',
+			[
+				'label'        => esc_html__( 'Show Image', 'turbo-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'turbo-addons-elementor' ),
+				'label_off'    => esc_html__( 'Hide', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
         $this->add_control(
             'trad_cta_image',
             [
@@ -231,6 +232,9 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                 'default' => [
                     'url' =>trad_get_placeholder_image(),
                 ],
+                'condition'   => [
+                        'show_cta_image_show_hide' => 'yes',
+                    ],
             ]
         );
 
@@ -481,17 +485,6 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
-        // content section background//
-        //   $this->add_group_control(
-        //     Group_Control_Background::get_type(),
-        //     [
-        //         'name' => 'trad_cta_content_background',
-        //         'label' => esc_html__('Background', 'turbo-addons-elementor'),
-        //         'types' => ['classic', 'gradient', 'video'],
-        //         'selector' => '{{WRAPPER}} .trad-details-wrapper',
-        //     ]
-        // );
-        // content section width//
         $this->add_responsive_control(
 			'trad_cta_content_width',
 			[
@@ -535,6 +528,45 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                 ],
             ]
         );
+        // sub-title
+        $this->add_control(
+            'trad_cta_subtitle_heading_sepparator',
+            [
+                'label' => esc_html__('Sub Title', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'after',
+            ]
+        );
+
+        // sub-title typography
+        $this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name' => 'cta_subtitle_typography',
+				'label' => __('Subtitle Typography', 'turbo-addons-elementor'),
+				'selector' => '{{WRAPPER}} .trad-cta-sub-title',
+			]
+		);
+
+        $this->add_control(
+            'trad_cta_subtitle_color',
+            [
+                'label' => esc_html__('Subtitle Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-sub-title' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+        //heading sepparator
+         $this->add_control(
+            'trad_cta_heading_sepparator',
+            [
+                'label' => esc_html__('Title', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'after',
+            ]
+        );
 
         // Heading controller
         $this->add_group_control(
@@ -545,6 +577,25 @@ class TR_Call_To_Action_Widget extends Widget_Base {
 				'selector' => '{{WRAPPER}} .trad-details-wrapper h2',
 			]
 		);
+         // padding//
+        $this->add_responsive_control(
+            'trad_cta_paragraph_margin',
+            [
+                'label' => esc_html__('Margin', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'default' => [
+                    'top' => '0',
+                    'right' => '0',
+                    'bottom' => '0',
+                    'left' => '0',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-details-wrapper h2' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                ],
+            ]
+        );
 
         $this->add_control(
             'trad_cta_heading_color',
@@ -558,6 +609,14 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         );
 
         // Paragraph controller
+         $this->add_control(
+            'trad_cta_paragraph_sepparator',
+            [
+                'label' => esc_html__('Paragraph', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'after',
+            ]
+        );
         $this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
@@ -576,6 +635,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                 ],
             ]
         );
+       
         $this->end_controls_section();
 
           //-----------------------------------image section
@@ -584,6 +644,9 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             [
                 'label' => esc_html__('Image', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
+                'condition'   => [
+                        'show_cta_image_show_hide' => 'yes',
+                    ],
             ]
         ); 
 
@@ -620,6 +683,46 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
+        //image padding
+        $this->add_responsive_control(
+            'trad_cta_image_padding',
+            [
+                'label' => esc_html__('Padding', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'default' => [
+                    'top' => '0',
+                    'right' => '0',
+                    'bottom' => '0',
+                    'left' => '0',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-image-wrapper img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        //IMAGE BORDER RADIUS
+        $this->add_control(
+            'trad_cta_image_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'default' => [
+                    'top' => '5',
+                    'right' => '5',
+                    'bottom' => '5',
+                    'left' => '5',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-image-wrapper img' => 'border-top-left-radius: {{TOP}}{{UNIT}}; border-top-right-radius: {{RIGHT}}{{UNIT}}; border-bottom-left-radius: {{BOTTOM}}{{UNIT}}; border-bottom-right-radius: {{LEFT}}{{UNIT}};',
+                ],
+                
+            ]
+        );
+
         $this->end_controls_section();
 
         // -------------------------------------------button one--------------------------------------------//
@@ -628,6 +731,29 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             [
                 'label' => esc_html__('Button One', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
+                 'condition'   => [
+                        'show_cta_button_one' => 'yes',
+                 ],
+            ]
+            
+        );
+        //button wrapper margin
+        $this->add_responsive_control(
+            'trad_cta_buttons_wrapper_margin',
+            [
+                'label' => esc_html__('Margin', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'default' => [
+                    'top' => '0',
+                    'right' => '0',
+                    'bottom' => '0',
+                    'left' => '0',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-button-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
             ]
         );
 
@@ -737,7 +863,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         );
 		
 		$this->start_controls_tabs(
-			'style_tabs'
+			'button_one_style_tabs'
 		);
 
 		// -------Normal control tab start
@@ -876,6 +1002,9 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             [
                 'label' => esc_html__('Button Two', 'turbo-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
+                'condition'   => [
+                        'show_cta_button_two' => 'yes',
+                    ],
             ]
         );
 
@@ -983,7 +1112,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
         );
 		
 		$this->start_controls_tabs(
-			'style_tabs'
+			'button_two_style_tabs'
 		);
 
 		// -------Normal control tab start
@@ -1125,9 +1254,9 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             
             <div class="trad-cta-wrapper">
                 <div class="trad-details-wrapper">
-                        <h3>
+                        <p class="trad-cta-sub-title">
                             <?php echo esc_html($settings['trad_cta_sub_heading']); ?>
-                        </h3>
+                        </p>
                         <h2>
                             <?php echo esc_html($settings['trad_cta_heading']); ?>
                         </h2>
@@ -1141,7 +1270,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                                 <a href="<?php echo esc_url( $settings['trad_button1_url']['url'] ); ?>"
                                 class="trad-blue-cta-button1">
                                     <?php Icons_Manager::render_icon( $settings['cta_button1_icon'], [ 'aria-hidden' => 'true' ] ); ?>
-                                    <span><?php echo esc_html( $settings['trad_button1_text'] ); ?></span>
+                                    <?php echo esc_html( $settings['trad_button1_text'] ); ?>
                                 </a>
                             <?php endif; ?>
 
@@ -1157,7 +1286,9 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                         </div>
                 </div>
                 <div class="trad-cta-image-wrapper">
+                    <?php if ( 'yes' === $settings['show_cta_image_show_hide'] ) : ?>
                         <img src="<?php echo esc_url($settings['trad_cta_image']['url']); ?>" alt="trad-cta-image"/>
+                    <?php endif; ?>
                 </div>
                 
             </div>
