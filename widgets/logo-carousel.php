@@ -347,10 +347,8 @@ class Trad_Logo_Carousel extends Widget_Base {
 
 		$this->end_controls_section();
 
-		/**
-		 * STYLE: Container, Logo, Arrows, Dots, Separator
-		 * (Mirrors the original options; selectors use .trad-carousel-logo*)
-		 */
+		// ===================================================style section====================================
+		// ======================================================================================================//
 
 		// Container
 		$this->start_controls_section(
@@ -416,6 +414,24 @@ class Trad_Logo_Carousel extends Widget_Base {
 			array(
 				'label' => esc_html__( 'Logo', 'turbo-addons-elementor' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+		//logo height
+		$this->add_responsive_control(
+			'logo_height',
+			array(
+				'label'      => esc_html__( 'Logo Height', 'turbo-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em', '%' ),
+				'range'      => array(
+					'px' => array( 'min' => 10, 'max' => 500, 'step' => 1 ),
+					'em' => array( 'min' => 1, 'max' => 50, 'step' => 0.1 ),
+					'%'  => array( 'min' => 1, 'max' => 100, 'step' => 1 ),
+				),
+
+				'selectors'  => array(
+					'{{WRAPPER}} .trad-carousel-logo .trad-carousel img' => 'height: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
