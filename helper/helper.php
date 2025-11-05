@@ -118,12 +118,7 @@ function get_expert_widgets_data() {
             'icon' => 'eicon-notes trad-icon',
             'categories' => '["' . $category . '"]',
         ],
-        [
-            'name' => 'flip-book',
-            'title' => __('Flip Book', 'turbo-addons-elementor'),
-            'icon' => 'eicon-library-open trad-icon',
-            'categories' => '["' . $category . '"]',
-        ],
+       
         [
             'name' => 'text-gradient',
             'title' => __('Text Gradient', 'turbo-addons-elementor'),
@@ -258,7 +253,6 @@ function get_widget_lists() {
         'review-star'                 => 'review-star.php',                   // Review star Widget
         'most-top-bar'                => 'most-top-bar.php',                  // Most top bar Widget
         'team-slider'                 => 'team-slider.php',                   // Team slider Widget
-        'fancy-alert'                 => 'fancy-alert.php',                   // Fancy alert Widget
         'dual-header'                 => 'dual-header.php',                   // Dual header Widget 
         'info-box'                    => 'info-box.php',                      // Info box Widget
         'business-hour'               => 'business-hour.php',                 // Business hour Widget
@@ -285,7 +279,6 @@ function get_widget_lists() {
         'advance-search'              => 'advance-search.php',                // Advance Search
         'scroll-to-top'               => 'scroll-to-top.php',                 // Scroll To Top
         'scroll-navigation'           => 'scroll-navigation.php',             // Scroll Navigation
-        'flipbook-img'                => 'flipbook-img.php',                  // flip box
         'cookie-consent'              => 'cookie-consent.php',                // cookie consent
         'navigation-menu'             => 'navigation-menu.php',               // Navigation Menu
         'contact-form-7'              => 'contact-form-7.php',                // Conatct Form 7
@@ -326,10 +319,6 @@ function trad_enqueue_scripts_styles() {
     //Team slider
     wp_register_style( 'trad-team-slider-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/team-slider.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/team-slider.css' ), 'all' );
     wp_register_script( 'trad-team-slider-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/team-slider.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
-
-    //Fancy Alert
-    wp_register_style( 'trad-fancy-alert-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/fancy-alert.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/fancy-alert.css' ), 'all' );
-    wp_register_script( 'trad-fancy-alert-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/fancy-alert.js', [], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
     //Dual Header
     wp_register_style( 'trad-dual-header-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/dual-header.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/dual-header.css' ), 'all' );
@@ -410,10 +399,6 @@ function trad_enqueue_scripts_styles() {
 
     //Scroll Navigation
     wp_register_style( 'trad-scroll-navigation-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/scroll-navigation.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/scroll-navigation.css' ), 'all' );
-    
-    //flip book
-    wp_register_style( 'trad-flip-book-img-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/flipbook-img.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/flipbook-img.css' ), 'all' );
-    wp_register_script( 'trad-flip-book-img-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/flipbook-img.js',[], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     //cookieconsent
     wp_register_style( 'trad-cookie-consent-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/cookie-consent.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/cookie-consent.css' ), 'all' );
