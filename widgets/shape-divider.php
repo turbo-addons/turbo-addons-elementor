@@ -97,6 +97,10 @@ class TRAD_Shape_Divider extends Widget_Base {
             [
                 'label'     => esc_html__('Divider Icon', 'turbo-addons-elementor'),
                 'type'      => \Elementor\Controls_Manager::ICONS,
+                'default'   => [
+                        'value'   => 'fab fa-canadian-maple-leaf', 
+                        'library' => 'fa-solid',
+                    ],
                 'condition' => [
                     'divider_center_type' => 'icon',
                 ],

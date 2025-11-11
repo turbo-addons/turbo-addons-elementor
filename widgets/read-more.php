@@ -410,6 +410,18 @@ class TRAD_Read_More extends Widget_Base {
                     'show_heading' => 'yes', 
                 ],
         ]);
+        //headign margin
+        $this->add_responsive_control(
+            'heading_margin',
+            [
+                'label' => __('Margin', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-read-more-heading' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
         //----------------heading alignment---------
         $this->add_responsive_control(
             'heading_alignment',

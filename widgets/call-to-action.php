@@ -86,7 +86,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
 
-        $this->add_responsive_control(
+        $this->add_control(
 			'show_cta_button_one',
 			[
 				'label'        => esc_html__( 'Show Button', 'turbo-addons-elementor' ),
@@ -150,7 +150,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
         );
         
-        $this->add_responsive_control(
+        $this->add_control(
 			'show_cta_button_two',
 			[
 				'label'        => esc_html__( 'Show Button', 'turbo-addons-elementor' ),
@@ -737,6 +737,91 @@ class TR_Call_To_Action_Widget extends Widget_Base {
             ]
             
         );
+        // button direction
+        $this->add_responsive_control(
+            'trad_cta_button_direction',
+            [
+                'label' => esc_html__('Direction', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'row' => [
+                        'title' => esc_html__('Row', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-h-align-left',
+                    ],
+                    'column' => [
+                        'title' => esc_html__('Column', 'turbo-addons-elementor'),
+                        'icon' => 'eicon-v-align-top',
+                    ],
+                ],
+                'default' => 'row', // Default flex direction
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-button-wrapper' => 'flex-direction: {{VALUE}};',
+                ],
+            ]
+        );
+
+        // button alignment
+        $this->add_responsive_control(
+            'trad_cta_button_alignment',
+            [
+                'label' => esc_html__('Alignment', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-h-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-h-align-center',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-h-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-button-wrapper' => 'justify-content: {{VALUE}};',
+                ],
+                'condition' => [
+                    'trad_cta_button_direction' => ['row', 'row-reverse'],
+                ],
+            ]
+        );
+
+        // align items
+        $this->add_responsive_control(
+            'trad_cta_button_align_items',
+            [
+                'label' => esc_html__('Align Items', 'turbo-addons-elementor'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__( 'Top', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-top',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-middle',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__( 'Bottom', 'turbo-addons-elementor' ),
+                        'icon' => 'eicon-v-align-bottom',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-cta-button-wrapper' => 'align-items: {{VALUE}};',
+                ],
+                 'condition' => [
+                    'trad_cta_button_direction' => ['column', 'column-reverse'],
+                ],
+            ]
+        );
+
+        
+
         //button wrapper margin
         $this->add_responsive_control(
             'trad_cta_buttons_wrapper_margin',
@@ -794,7 +879,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
 			[
 				'name'  => 'trad_cta_button1_typography',
 				'label' => __('Typography', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-blue-cta-button1 span',
+                'selector' => '{{WRAPPER}} .trad-blue-cta-button1',
 			]
 		);
 
@@ -1129,7 +1214,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
 			[
 				'label' => esc_html__('Background Color', 'turbo-addons-elementor'),
 				'type' =>  Controls_Manager::COLOR,
-				'default' => '#c3cbf1ff',
+				'default' => '#ffffffff',
 				'selectors' => [
 					'{{WRAPPER}} .trad-blue-cta-button2' => 'background-color: {{VALUE}};',
 				],
@@ -1143,7 +1228,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
 			[
 				'label' => esc_html__('Text Color', 'turbo-addons-elementor'),
 				'type' =>  Controls_Manager::COLOR,
-				'default' => '#fff',
+				'default' => '#0a0a0aff',
 				'selectors' => [
 					'{{WRAPPER}} .trad-blue-cta-button2' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .trad-blue-cta-button2 svg' => 'fill: {{VALUE}};',
@@ -1279,7 +1364,7 @@ class TR_Call_To_Action_Widget extends Widget_Base {
                                 <a href="<?php echo esc_url( $settings['trad_button2_url']['url'] ); ?>"
                                 class="trad-blue-cta-button2">
                                     <?php Icons_Manager::render_icon( $settings['cta_button2_icon'], [ 'aria-hidden' => 'true' ] ); ?>
-                                    <span><?php echo esc_html( $settings['trad_button2_text'] ); ?></span>
+                                    <?php echo esc_html( $settings['trad_button2_text'] ); ?>
                                 </a>
                             <?php endif; ?>
 

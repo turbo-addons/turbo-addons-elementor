@@ -424,6 +424,19 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				'tab' => Controls_Manager::TAB_STYLE,
 			]
 		);
+		// label margin
+		$this->add_responsive_control(
+			'pricing_table_label_margin_controls',
+			[
+				'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-pr-table-popular>span' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->add_responsive_control(
 			'pricing_table_label_alignment',
 			[
@@ -598,6 +611,119 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 					'tab' => Controls_Manager::TAB_STYLE,
 				]
 		);
+		// .trad-pricing-table-price  ALIGNMENT//
+		$this->add_responsive_control(
+			'pricing_table_price_alignment',
+			[
+				'label' => __('Alignment', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::CHOOSE,
+				'options' => [
+					'left' => [
+						'title' => __('Left', 'turbo-addons-elementor'),
+						'icon' => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => __('Center', 'turbo-addons-elementor'),
+						'icon' => 'eicon-text-align-center',
+					],
+					'right' => [
+						'title' => __('Right', 'turbo-addons-elementor'),
+						'icon' => 'eicon-text-align-right',
+					],
+				],
+				'default' => 'center',
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-table-price' => 'justify-content: {{VALUE}};',
+				],
+				'condition' => [
+					'pricing_table_price_flex_direction' => ['row', 'row-reverse'],
+				],
+			]
+		);
+
+		// .trad-pricing-table-price  align items//
+			$this->add_responsive_control(
+			'pricing_table_price_align_items',
+			[
+				'label' => __('Align Items', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::CHOOSE,
+				'options' => [
+					'flex-start' => [
+						'title' => __('Left', 'turbo-addons-elementor'),
+						'icon' => 'eicon-v-align-top',
+					],
+					'center' => [
+						'title' => __('Center', 'turbo-addons-elementor'),
+						'icon' => 'eicon-v-align-middle',
+					],
+					'flex-end' => [
+						'title' => __('Right', 'turbo-addons-elementor'),
+						'icon' => 'eicon-v-align-bottom',
+					],
+				],
+				'default' => 'center',
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-table-price' => 'align-items: {{VALUE}};',
+				],
+				'condition' => [
+					'pricing_table_price_flex_direction' => ['column', 'column-reverse'],
+				],
+			]
+		);
+
+		//ITEM DIRECTION
+		$this->add_responsive_control(
+			'pricing_table_price_flex_direction',
+			[
+				'label' => __('Direction', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::CHOOSE,
+				'options' => [
+					'row' => [
+						'title' => __('Row', 'turbo-addons-elementor'),
+						'icon' => 'eicon-h-align-right',
+					],
+					'column' => [
+						'title' => __('Column', 'turbo-addons-elementor'),
+						'icon' => 'eicon-v-align-top',
+					],
+				],
+				'default' => 'row',
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-table-price' => 'flex-direction: {{VALUE}};',
+				],
+			]
+		);
+
+		//item gap
+		$this->add_responsive_control(
+			'pricing_table_price_flex_gap',
+			[
+				'label' => __('Gap', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 100,
+					],
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+					'em' => [
+						'min' => 0,
+						'max' => 10,
+					],
+				],
+				'default' => [
+					'size' => 7,
+					'unit' => 'px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-table-price' => 'gap: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
 
 		$this->add_responsive_control(
 			'pricing_table_price_background_color',
@@ -673,6 +799,32 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				'label' => esc_html__( 'Pricing Duration', 'turbo-addons-elementor' ),
 				'type' => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
+			]
+		);
+		//duration position relative top to bottom
+		$this->add_responsive_control(
+			'pricing_duration_position',
+			[
+				'label' => __('Position', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+				'range' => [
+					'px' => [
+						'min' => -50,
+						'max' => 100,
+					],
+					'%' => [
+						'min' => -50,
+						'max' => 100,
+					],
+					'em' => [
+						'min' => -5,
+						'max' => 10,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-price-duration' => 'top: {{SIZE}}{{UNIT}};',
+				],
 			]
 		);
 
@@ -1045,7 +1197,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 
 			<div class="trad-pricing-table-price">
 				<h1 class="trad-priceing"><?php echo esc_html( $settings['pricing_price'] ); ?></h1>
-				<div class="trad-price-duration">/ <?php echo esc_html( $settings['pricing_duration'] ); ?></div>
+				<div class="trad-price-duration"> <?php echo esc_html( $settings['pricing_duration'] ); ?></div>
 			</div>
 
 			<!-- Feature list/// -->

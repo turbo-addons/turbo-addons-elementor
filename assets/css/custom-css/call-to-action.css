@@ -59,12 +59,6 @@
     display: flex;
     gap: 15px;
 }
-@media only screen and (max-width: 767px) {
-    .trad-cta-button-wrapper {
-        flex-direction: column;
-    }
-    
-}
 .trad-blue-cta-button1{
     display: flex;
     align-items: center;
@@ -74,7 +68,7 @@
 .trad-blue-cta-button2{
     display: flex;
     align-items: center;
-     justify-content: center;
+    justify-content: center;
 }
 .trad-blue-cta-button1 svg,
 .trad-blue-cta-button2 svg{
