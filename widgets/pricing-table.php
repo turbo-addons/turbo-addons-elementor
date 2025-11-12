@@ -106,11 +106,21 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				'placeholder' => __( 'Type your description here', 'turbo-addons-elementor' ),
 			]
 		);
+		$this->end_controls_section();
 
-		$this->add_control(
-			'show_badge',
+		// Header image/icon Section
+		$this->start_controls_section(
+			'header_image_icon_section',
 			[
-				'label' => __( 'Show Badge', 'turbo-addons-elementor' ),
+				'label' => __( 'Header Image/Icon', 'turbo-addons-elementor' ),
+				'tab' => Controls_Manager::TAB_CONTENT,
+					]
+				);
+		// Show Header Image/Icon Switcher
+		$this->add_control(
+			'trad_pricing_image_icon',
+			[
+				'label' => __( 'Show Header Image/Icon', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::SWITCHER,
 				'label_on' => __( 'Show', 'turbo-addons-elementor' ),
 				'label_off' => __( 'Hide', 'turbo-addons-elementor' ),
@@ -118,13 +128,80 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				'default' => 'yes',
 			]
 		);
+		// Header Media Type (Icon or Image)
+		$this->add_control(
+			'trad_pricing_table_media_type',
+			[
+				'label' => esc_html__( 'Show Icon or Image', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'icon' => [
+						'title' => esc_html__( 'Icon', 'turbo-addons-elementor' ),
+						'icon'  => 'eicon-star',
+					],
+					'image' => [
+						'title' => esc_html__( 'Image', 'turbo-addons-elementor' ),
+						'icon'  => 'eicon-image-bold',
+					],
+				],
+				'default' => 'icon',
+				'toggle' => false,
+				'condition' => [
+					'trad_pricing_image_icon' => 'yes',
+				],
+			]
+		);
+
+		// Icon field (only visible when icon selected)
+		$this->add_control(
+			'header_icon',
+			[
+				'label' => esc_html__( 'Header Icon', 'turbo-addons-elementor' ),
+				'type'  => \Elementor\Controls_Manager::ICONS,
+				'default' => [
+					'value' => 'eicon-star',
+					'library' => 'elementor',
+				],
+				'condition' => [
+					'trad_pricing_table_media_type' => 'icon',
+				],
+			]
+		);
+
+		// Image field (only visible when image selected)
+		$this->add_control(
+			'header_image',
+			[
+				'label' => esc_html__( 'Header Image', 'turbo-addons-elementor' ),
+				'type' => \Elementor\Controls_Manager::MEDIA,
+				'default' => [
+					'url' => \Elementor\Utils::get_placeholder_image_src(),
+				],
+				'condition' => [
+					'trad_pricing_table_media_type' => 'image',
+				],
+			]
+		);
 		$this->end_controls_section();
+
+
 
 		$this->start_controls_section(
 			'badge-section',
 			[
 				'label' => __( 'label', 'turbo-addons-elementor' ),
 				'tab' => Controls_Manager::TAB_CONTENT,
+			]
+		);
+		$this->add_control(
+			'show_badge',
+			[
+				'label' => __( 'Show label', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::SWITCHER,
+				'label_on' => __( 'Show', 'turbo-addons-elementor' ),
+				'label_off' => __( 'Hide', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default' => 'yes',
 			]
 		);
 		$this->add_control(
@@ -422,48 +499,11 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 			[
 				'label' => __( 'label', 'turbo-addons-elementor' ),
 				'tab' => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'show_badge' => 'yes'
+				]
 			]
 		);
-		// label margin
-		$this->add_responsive_control(
-			'pricing_table_label_margin_controls',
-			[
-				'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em' ],
-				'selectors' => [
-					'{{WRAPPER}} .trad-pr-table-popular>span' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'pricing_table_label_alignment',
-			[
-				'label' => __('Alignment', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => __('Left', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-left',
-					],
-					'center' => [
-						'title' => __('Center', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-center',
-					],
-					'right' => [
-						'title' => __('Right', 'turbo-addons-elementor'),
-						'icon' => 'eicon-text-align-right',
-					],
-				],
-				'default' => 'right',
-				'selectors' => [
-					'{{WRAPPER}} .trad-pr-table-popular ' => 'text-align: {{VALUE}};',
-				],
-			]
-		);
-		// -------------label color---------------//
-		
 		$this->add_responsive_control(
 			'pricing_table_label_background_color',
 			[
@@ -475,7 +515,28 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 				],
 			]
 		);
-
+		//typography
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name' => 'pricing_table_label_typography',
+				'label' => __('Typography', 'turbo-addons-elementor'),
+				'selector' => '{{WRAPPER}} .trad-pr-table-popular>span',
+			]
+		);
+		// label text color
+		$this->add_responsive_control(
+			'pricing_table_label_color',
+			[
+				'label' => __('Test Color', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::COLOR,
+				'default' => '#fff',
+				'selectors' => [
+					'{{WRAPPER}} .trad-pr-table-popular>span' => 'color: {{VALUE}};',
+				],
+			]
+		);
+		// padaing
 		$this->add_responsive_control(
             'pricing_table_label_padding_controls',
             [
@@ -487,6 +548,84 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
                 ],
             ]
         );
+		// label position
+		$this->add_responsive_control(
+			'pricing_table_label_y_position',
+			[
+				'label' => __('Vertical Position', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+				'range' => [
+					'px' => [
+						'min' => -200,
+						'max' => 200,
+					],
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+					'em' => [
+						'min' => 0,
+						'max' => 10,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-pr-table-popular>span' => 'top: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+	
+		$this->add_responsive_control(
+			'pricing_table_label_x_position',
+			[
+				'label' => __('Horizontal Position', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+				'range' => [
+					'px' => [
+						'min' => -400,
+						'max' => 400,
+					],
+					'%' => [
+						'min' => -100,
+						'max' => 100,
+					],
+					'em' => [
+						'min' => 0,
+						'max' => 10,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-pr-table-popular>span' => 'left: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+		// Label rotation degree
+		$this->add_responsive_control(
+			'pricing_table_label_rotation_degree',
+			[
+				'label' => __('Rotation Degree', 'turbo-addons-elementor'),
+				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [ // dummy key, only for range definition
+						'min' => -180,
+						'max' => 180,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-pr-table-popular > span' => 
+						'display:inline-block; transform: rotate({{SIZE}}deg);',
+				],
+			]
+		);
+		//label border style
+
+		$this->add_group_control(Group_Control_Border::get_type(), [
+			'name' => 'pricing_table_label_border_style',
+			'label' => esc_html__('Border', 'turbo-addons-elementor'),
+			'selector' => '{{WRAPPER}} .trad-pr-table-popular>span',
+		]);
+
 		// border radious
 		$this->add_responsive_control('pricing_table_label_border_radious_controls', [
             'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
@@ -499,15 +638,106 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
             'default' => ['unit' => 'px', 'size' => 10],
             'selectors' => ['{{WRAPPER}} .trad-pr-table-popular>span' => 'border-radius: {{SIZE}}{{UNIT}};'],
         ]);
-		// label text color
-		$this->add_responsive_control(
-			'pricing_table_label_color',
+		//label box shadow
+		$this->add_group_control(Group_Control_Box_Shadow::get_type(), [
+			'name' => 'pricing_table_label_box_shadow',
+			'label' => esc_html__('Box Shadow', 'turbo-addons-elementor'),
+			'selector' => '{{WRAPPER}} .trad-pr-table-popular>span',
+		]);
+		
+		$this->end_controls_section();
+		//------------------------------------------------------icon/image style----------------------------------//
+		//===============================================================================================================
+		$this->start_controls_section(
+			'trad_pricing_image_icon_section',
 			[
-				'label' => __('Test Color', 'turbo-addons-elementor'),
-				'type' => Controls_Manager::COLOR,
-				'default' => '#fff',
+				'label' => __( 'Image/Icon', 'turbo-addons-elementor' ),
+				'tab' => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'trad_pricing_image_icon' => 'yes'
+				]
+			]
+		);
+		//margin
+		$this->add_responsive_control(
+			'trad_pricing_image_icon_margin',
+			[
+				'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
 				'selectors' => [
-					'{{WRAPPER}} .trad-pr-table-popular>span' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-pricing-table-header .trad-header-image' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .trad-pricing-table-header .trad-header-icon' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		//icon size
+		$this->add_responsive_control(
+			'trad_pricing_image_icon_size',
+			[
+				'label' => __( 'Size', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 300,
+					],
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+					'em' => [
+						'min' => 0,
+						'max' => 10,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-pricing-table-header .trad-header-image img' => 'width: {{SIZE}}{{UNIT}}; height: auto;',
+					'{{WRAPPER}} .trad-pricing-table-header .trad-header-icon i' => 'font-size: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-pricing-table-header .trad-header-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+		// Alignment trad-header-media.trad-header-image & trad-header-media.trad-header-icon justify-content
+		$this->add_responsive_control(
+			'trad_pricing_image_icon_alignment',
+			[
+				'label' => __('Alignment', 'turbo-addons-elementor'),
+				'type' => Controls_Manager::CHOOSE,
+				'options' => [
+					'flex-start' => [
+						'title' => __('Left', 'turbo-addons-elementor'),
+						'icon' => 'eicon-h-align-left',
+					],
+					'center' => [
+						'title' => __('Center', 'turbo-addons-elementor'),
+						'icon' => 'eicon-h-align-center',
+					],
+					'flex-end' => [
+						'title' => __('Right', 'turbo-addons-elementor'),
+						'icon' => 'eicon-h-align-right',
+					],
+				],
+				'default' => 'center',
+				'selectors' => [
+					'{{WRAPPER}} .trad-header-media.trad-header-image' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .trad-header-media.trad-header-icon' => 'justify-content: {{VALUE}};',
+				],
+			]
+		);
+		//ICON COLOR
+		$this->add_control(
+			'trad_pricing_icon_color',
+			[
+				'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::COLOR,
+				'default' => '#181818ff',
+				'selectors' => [
+					'{{WRAPPER}} .trad-header-icon i, {{WRAPPER}} .trad-header-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				],
+				'condition' => [
+					'trad_pricing_table_media_type' => 'icon',
 				],
 			]
 		);
@@ -1191,6 +1421,20 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 						<span><?php echo esc_html( $settings['header_badge_text'] ); ?></span>
 					</div>
 				<?php endif; ?>
+
+					<!-- Header Media  -->	
+
+				<?php if ( 'icon' === $settings['trad_pricing_table_media_type'] && ! empty( $settings['header_icon']['value'] ) ) : ?>
+					<div class="trad-header-media trad-header-icon">
+						<?php \Elementor\Icons_Manager::render_icon( $settings['header_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+					</div>
+					<?php elseif ( 'image' === $settings['trad_pricing_table_media_type'] && ! empty( $settings['header_image']['url'] ) ) : ?>
+					<div class="trad-header-media trad-header-image">
+						<img src="<?php echo esc_url( $settings['header_image']['url'] ); ?>" alt="<?php echo esc_attr( $settings['header_title'] ); ?>" />
+					</div>
+				<?php endif; ?>
+
+
 				<h2 class="trad-header-title"><?php echo esc_html( $settings['header_title'] ); ?></h2>
 				<p class="trad-trad-header-subtitle"><?php echo esc_html( $settings['header_description'] ); ?></p>
 			</div>
