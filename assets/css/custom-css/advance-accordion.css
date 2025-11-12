@@ -82,12 +82,12 @@
 
 /* Hover background */
 .trad-advance-accordion-title:hover {
-    background: var(--accordion-title-background-hover, #0a4e6f); /* Hover background */
+    background: var(--accordion-title-background-hover, #d1e7f1); /* Hover background */
 }
 
 /* Active background when title is clicked */
 .trad-advance-accordion-title.trad-advance-accordion-title-active {
-    background: var(--accordion-title-background-active, #09465a); /* Active background */
+    background: var(--accordion-title-background-active, #d1e7f1); /* Active background */
 }
 
 
@@ -95,9 +95,13 @@
   padding-top: initial !important;
   padding-bottom: initial !important;
 }
-
-
 .advanced-accordion-dynamic-open{
  transform: translateY(0);
 transition: transform 0.3s ease;
+}
+.trad-advanceaccordion-content.advanced-accordion-dynamic-open{
+  transition: transform 0.3s ease;
+}
+.trad-advanceaccordion-content{
+  transition: display duration 0.3s ease, transform 0.3s ease;
 }

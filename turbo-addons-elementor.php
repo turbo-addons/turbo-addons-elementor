@@ -31,7 +31,6 @@ final class TRAD_Turbo_Addons {
     const TRAD_TURBO_ADDONS_PLUGIN_VERSION = '1.8.4';
     const TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION = '3.0.0';
     const TRAD_TURBO_ADDONS_MIN_PHP_VERSION = '7.4';
-    
     private static $_instance = null;
 
     /**
@@ -137,7 +136,7 @@ final class TRAD_Turbo_Addons {
     public function handle_activation_redirect() {
         if ( get_transient( 'turbo_addons_activation_redirect' ) ) {
             delete_transient( 'turbo_addons_activation_redirect' ); // Clean up the transient
-            wp_redirect( admin_url( 'admin.php?page=turbo_addons' ) ); // Redirect to the admin homepage
+            wp_safe_redirect( admin_url( 'admin.php?page=turbo_addons' ) ); 
             exit; // Always exit after redirecting
         }
     }
@@ -241,7 +240,7 @@ final class TRAD_Turbo_Addons {
         $widgets = get_option('turbo_addons_widgets', []);
     
         // Define an array to map widget keys to their corresponding file paths
-        $widget_files = get_widget_lists();
+        $widget_files = trad_get_widget_lists();
 
         if (empty($widgets)) {
             $widgets = [
@@ -328,11 +327,11 @@ final class TRAD_Turbo_Addons {
         $config['promotionWidgets'] = [];
 
         // Get promotion widgets data from the helper function
-        $promotion_widgets_data = get_promotion_widgets_data();
+        $promotion_widgets_data = trad_get_promotion_widgets_data();
         $config['promotionWidgets'] = array_merge($config['promotionWidgets'], $promotion_widgets_data);
 
         // Additional expert widgets
-        $expert_widgets_data = get_expert_widgets_data();
+        $expert_widgets_data = trad_get_expert_widgets_data();
         $config['promotionWidgets'] = array_merge($config['promotionWidgets'], $expert_widgets_data);
 
         return $config;

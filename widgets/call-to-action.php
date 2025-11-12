@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-class TR_Call_To_Action_Widget extends Widget_Base {
+class TRAD_Call_To_Action_Widget extends Widget_Base {
 
     public function get_name() {
         return 'trad-call-to-action';
@@ -1383,4 +1383,4 @@ class TR_Call_To_Action_Widget extends Widget_Base {
     }
 }
 
-Plugin::instance()->widgets_manager->register( new TR_Call_To_Action_Widget() );
+Plugin::instance()->widgets_manager->register( new TRAD_Call_To_Action_Widget() );

@@ -416,13 +416,13 @@ function turbo_addons_admin_page() {
     <?php
 }
 // Function to safely construct the URL for the icon
-function safe_url($url) {
-    return esc_url($url); // Use WordPress's esc_url() to sanitize the URL
+function trad_safe_url($url) {
+    return esc_url($url);
 }
 
 // Register the admin menu
 function turbo_addons_add_admin_menu() {
-    $icon_url = safe_url(plugin_dir_url(__FILE__) . 'assets/images/turbo-icon.png');
+    $icon_url = trad_safe_url(plugin_dir_url(__FILE__) . 'assets/images/turbo-icon.png');
     add_menu_page(
         'Turbo Addons',
         'Turbo Addons',
