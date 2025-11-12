@@ -1,5 +1,5 @@
 === Turbo Addons Elementor ===  
-Contributors: TurboAddons, siraji2017, wpanik, sharifok, rabiulalam01833
+Contributors: TurboAddons, siraji2017, sharifok, wpanik, rabiulalam01833
 Tags: elementor addons, elementor widgets, elementor templates, header footer builder, elementor woocommerce
 Requires at least: 3.0  
 Tested up to: 6.8
