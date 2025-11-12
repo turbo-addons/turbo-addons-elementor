@@ -243,7 +243,7 @@ class TRAD_Top_Bar extends Widget_Base {
         $this->add_control(
             'icon_color',
             [
-                'label' => esc_html__('Icon Color', 'turbo-addons'),
+                'label' => esc_html__('Icon Color', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-most-top-bar-icon-wrapper i' => 'color: {{VALUE}};',
@@ -298,7 +298,7 @@ class TRAD_Top_Bar extends Widget_Base {
         $this->add_control(
             'icon_background_color',
             [
-                'label' => esc_html__('Icon Background Color', 'turbo-addons'),
+                'label' => esc_html__('Icon Background Color', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-most-top-bar-icon-wrapper a' => 'background-color: {{VALUE}};',
@@ -309,7 +309,7 @@ class TRAD_Top_Bar extends Widget_Base {
         $this->add_responsive_control(
             'icon_padding',
             [
-                'label' => esc_html__('Icon Padding', 'turbo-addons'),
+                'label' => esc_html__('Icon Padding', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
@@ -322,7 +322,7 @@ class TRAD_Top_Bar extends Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'icon_border',
-                'label' => esc_html__('Icon Border', 'turbo-addons'),
+                'label' => esc_html__('Icon Border', 'turbo-addons-elementor'),
                 'selector' => '{{WRAPPER}} .trad-most-top-bar-icon-wrapper a',
             ]
         );
@@ -330,7 +330,7 @@ class TRAD_Top_Bar extends Widget_Base {
         $this->add_responsive_control(
             'icon_border_radius',
             [
-                'label' => esc_html__('Icon Border Radius', 'turbo-addons'),
+                'label' => esc_html__('Icon Border Radius', 'turbo-addons-elementor'),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
