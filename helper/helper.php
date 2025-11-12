@@ -1,5 +1,5 @@
 <?php
-function get_promotion_widgets_data() {
+function trad_get_promotion_widgets_data() {
     $category = 'trad-premium-widgets';
     return [
         [
@@ -30,7 +30,7 @@ function get_promotion_widgets_data() {
     ];
 }
 
-function get_expert_widgets_data() {
+function trad_get_expert_widgets_data() {
     $category = 'trad-premium-widgets';
     return [
         [
@@ -238,7 +238,7 @@ function get_expert_widgets_data() {
     ];
 }
 
-function get_widget_lists() {
+function trad_get_widget_lists() {
     return [
         'advanced-heading'            => 'advanced-heading.php' ,             // advance heading
         'contact-info'                => 'contact-info.php',                  // contact info widget
@@ -337,8 +337,8 @@ function trad_enqueue_scripts_styles() {
     //Call to action
     wp_register_style( 'trad-call-to-action-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/call-to-action.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/call-to-action.css' ), 'all' );
 
-    //Accordion
-    // wp_register_style( 'trad-accordion-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/accordion.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/accordion.css' ), 'all' );
+    // Accordion
+    wp_register_style( 'trad-accordion-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/trad_accordion.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/accordion.css' ), 'all' );
     // wp_register_script( 'trad-accordion-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/accordion.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
 
     //Tooltip

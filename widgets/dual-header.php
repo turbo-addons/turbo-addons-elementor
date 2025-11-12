@@ -80,11 +80,11 @@ class TRAD_Dual_Header extends Widget_Base {
                 ]
         );
 
-        $this->add_responsive_control(
-        'trad_dual_header_alignment',
+       $this->add_responsive_control(
+            'trad_dual_header_alignment',
             [
-                'label' => esc_html__('Alignment', 'turbo-addons-elementor'),
-                'type'  => \Elementor\Controls_Manager::CHOOSE,
+                'label'   => esc_html__('Alignment', 'turbo-addons-elementor'),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'flex-start' => [
                         'title' => esc_html__('Start', 'turbo-addons-elementor'),
@@ -100,8 +100,13 @@ class TRAD_Dual_Header extends Widget_Base {
                     ],
                 ],
                 'default' => 'center',
+                'selectors_dictionary' => [
+                    'flex-start' => 'justify-content:flex-start; text-align:left;',
+                    'center'     => 'justify-content:center; text-align:center;',
+                    'flex-end'   => 'justify-content:flex-end; text-align:right;',
+                ],
                 'selectors' => [
-                    '{{WRAPPER}} .trad-dual-header-text-container' => 'align-items: {{VALUE}};',
+                    '{{WRAPPER}} .trad-dual-header-text-container' => '{{VALUE}}',
                 ],
             ]
         );
@@ -168,7 +173,7 @@ class TRAD_Dual_Header extends Widget_Base {
         $this->start_controls_tabs(
             'primary_header_style_tabs'
         );
-        //--------------------------------normal tab
+        //--------------------------------normal tab--------------
         $this->start_controls_tab(
             'style_normal_tab',
             [
@@ -394,17 +399,18 @@ class TRAD_Dual_Header extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad-dual-header-secondary',
             ]
         );
+
         $this->start_controls_tabs(
             'secondary_header_style_tabs'
         );
-        //--------------------------------normal tab
+        //--------------------------------normal tab--------------
         $this->start_controls_tab(
-            'secondary_style_normal_tab',
+            'secondary-style_normal_tab',
             [
                 'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
             ]
         );
-          // Text Color Type (Color | Gradient)
+        // Text Color Type (Color | Gradient)
         $this->add_control(
             'secondary_text_color_type',
             [
@@ -452,7 +458,8 @@ class TRAD_Dual_Header extends Widget_Base {
                 ],
             ]
         );
-         $this->add_control(
+
+        $this->add_control(
             'secondary_text_stroke_width',
             [
                 'label' => esc_html__( 'Text Stroke Width', 'turbo-addons-elementor' ),
@@ -469,7 +476,7 @@ class TRAD_Dual_Header extends Widget_Base {
                 ],
             ]
         );
-        // Primary Text Stroke Color
+        // secondary Text Stroke Color
         $this->add_control(
             'secondary_text_stroke_color',
             [
@@ -483,15 +490,18 @@ class TRAD_Dual_Header extends Widget_Base {
                 ],
             ]
         );
-        $this->end_controls_tab();
 
+        $this->end_controls_tab(); //-end normal tab-------------
+
+        //--------------------------------hover tab-------------
         $this->start_controls_tab(
-            'secondary_style_hover_tab',
+            'secondary-style_hover_tab',
             [
-                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+                'label' => esc_html__('Hover', 'turbo-addons-elementor'),
             ]
         );
-           // Text Color Type (Color | Gradient)
+
+        // Text Color Type (Color | Gradient)
         $this->add_control(
             'secondary_text_color_type_hover',
             [
@@ -539,7 +549,8 @@ class TRAD_Dual_Header extends Widget_Base {
                 ],
             ]
         );
-         $this->add_control(
+
+        $this->add_control(
             'secondary_text_stroke_width_hover',
             [
                 'label' => esc_html__( 'Text Stroke Width', 'turbo-addons-elementor' ),
@@ -547,8 +558,8 @@ class TRAD_Dual_Header extends Widget_Base {
                 'range' => [
                     'px' => [
                         'min' => 0,
-                        'max' => 10,
-                        'step' => .5,
+                        'max' => 50,
+                        'step' => 1,
                     ],
                 ],
                 'selectors' => [
@@ -556,7 +567,7 @@ class TRAD_Dual_Header extends Widget_Base {
                 ],
             ]
         );
-        // Primary Text Stroke Color
+        // secondary Text Stroke Color
         $this->add_control(
             'secondary_text_stroke_color_hover',
             [
@@ -566,11 +577,12 @@ class TRAD_Dual_Header extends Widget_Base {
                     '{{WRAPPER}} .trad-dual-header-text-container .trad-dual-header-secondary:hover' => '-webkit-text-stroke-color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'secondary_text_stroke_width_hover[size]!' => '', // only show if stroke width is set
+                    'secondary_text_stroke_width_hover[size]!' => '',
                 ],
             ]
         );
-        $this->end_controls_tab();
+
+        $this->end_controls_tab(); //-----------------end hover tab-------------
         $this->end_controls_tabs();
         $this->end_controls_section();
     }

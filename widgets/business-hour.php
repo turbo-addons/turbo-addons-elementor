@@ -87,7 +87,19 @@ class TRAD_Business_Hour extends Widget_Base {
 				'label' => esc_html__( 'Day', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::TEXT,
 				'default' => '',
-				'label_block' => true,
+			]
+		);
+		$repeater->add_control(
+			'day_icon',
+			[
+				'label' => esc_html__('Day Icon', 'turbo-addons-elementor'),
+				'type'  => \Elementor\Controls_Manager::ICONS,
+				'label_block'  => false, 
+        		'skin'         => 'inline', 
+				'default'      => [
+					'value'   => 'far fa-calendar-check', 
+					'library' => 'fa-regular',           
+				],
 			]
 		);
         
@@ -96,7 +108,19 @@ class TRAD_Business_Hour extends Widget_Base {
 				'label' => esc_html__( 'Time', 'turbo-addons-elementor' ),
 				'type' => Controls_Manager::TEXT,
 				'default' => '',
-				'label_block' => true,
+			]
+		);
+		$repeater->add_control(
+			'time_icon',
+			[
+				'label' => esc_html__('Time Icon', 'turbo-addons-elementor'),
+				'type'  => \Elementor\Controls_Manager::ICONS,
+				'label_block'  => false, 
+        		'skin'         => 'inline', 
+				'default'      => [
+					'value'   => 'far fa-clock', 
+					'library' => 'fa-regular',  
+				],
 			]
 		);
         
@@ -134,6 +158,21 @@ class TRAD_Business_Hour extends Widget_Base {
 					'{{WRAPPER}} {{CURRENT_ITEM}} .trad-business-time' => 'color: {{VALUE}};'
 				]
 			]
+		);
+
+        $repeater->add_control(
+			'icon_color',
+			[
+				'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::COLOR,
+                'condition' => ['style_row' => 'yes'],
+				'selectors' => [
+					'{{WRAPPER}} {{CURRENT_ITEM}} .trad-business-time i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} {{CURRENT_ITEM}} .trad-business-time svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} {{CURRENT_ITEM}} .trad-business-day i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} {{CURRENT_ITEM}} .trad-business-day svg' => 'fill: {{VALUE}};',
+				],
+			],
 		);
         
         $repeater->add_control(
@@ -211,6 +250,8 @@ class TRAD_Business_Hour extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		// ----------------------------------------------title style
 
 		$this->start_controls_section(
 			'section_title_style',
@@ -347,6 +388,8 @@ class TRAD_Business_Hour extends Widget_Base {
 
 		$this->end_controls_section();
 
+		//--------------------------------List Item Style------------------
+
 		$this->start_controls_section(
 			'section_list_item_style',
 			[
@@ -354,7 +397,19 @@ class TRAD_Business_Hour extends Widget_Base {
 				'tab' => Controls_Manager::TAB_STYLE,
 			]
 		);
-        
+		//item gap
+		$this->add_responsive_control(
+			'list_item_gap',
+			[
+				'label' => esc_html__( 'Item Gap', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'rem' ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-business-hours' => 'gap: {{SIZE}}{{UNIT}};'
+				],
+			]
+		);
+
         $this->add_responsive_control(
 			'list_item_padding',
 			[
@@ -373,59 +428,32 @@ class TRAD_Business_Hour extends Widget_Base {
 				'type' => Controls_Manager::DIVIDER,
 			]
 		);
-        
-        $this->add_control(
-			'list_item_divider_color',
+    
+         $this->add_group_control(
+			Group_Control_Border::get_type(),
 			[
-				'label' => esc_html__( 'Border Color', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::COLOR, 
+				'name' => 'list_item_divider',
+				'label' => esc_html__( 'Border', 'turbo-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .trad-business-hour'
+			]
+		);
+
+      //item border radius
+		$this->add_responsive_control(
+			'list_item_border_radius',
+			[
+				'label' => esc_html__( 'Border Radius', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem' ],
 				'selectors' => [
-					'{{WRAPPER}} .trad-business-hour' => 'border-bottom-color: {{VALUE}};'
-				]
-			]
-		);
-        
-        $this->add_responsive_control(
-			'list_item_divider_width',
-			[
-				'label' => esc_html__( 'Border Height', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => [ 'px'],
-				'range' => [
-                    'px' => [
-						'min' => 0,
-						'max' => 20,
-					],
-				],
-                'default' => [
-					'unit' => 'px',
-					'size' => 0,
-				],
-				'selectors' => [
-                    '{{WRAPPER}} .trad-business-hour' => 'border-bottom-width: {{SIZE}}{{UNIT}};'
+					'{{WRAPPER}} .trad-business-hour' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
 				],
 			]
 		);
-        
-        $this->add_control(
-			'list_item_divider_style',
-			[
-				'label' => esc_html__( 'Border Style', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::SELECT,
-				'options' => [
-					'solid' => esc_html__( 'Solid', 'turbo-addons-elementor' ),
-					'dashed' => esc_html__( 'Dashed', 'turbo-addons-elementor' ),
-                    'dotted' => esc_html__( 'Dotted', 'turbo-addons-elementor' ),
-                    'double' => esc_html__( 'Double', 'turbo-addons-elementor' )
-				],
-				'default' => 'solid',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-business-hour' => 'border-bottom-style: {{VALUE}};'
-				],
-			]
-		);
-        
+
         $this->end_controls_section();
+
+		// typography and color for day and time//
 
 		$this->start_controls_section(
 			'section_day_time_style',
@@ -434,29 +462,7 @@ class TRAD_Business_Hour extends Widget_Base {
 				'tab' => Controls_Manager::TAB_STYLE,
 			]
 		);
-        
-        $this->add_responsive_control(
-			'day_width',
-			[
-				'label' => esc_html__( 'Day Width', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => [ '%'],
-				'range' => [
-                    '%' => [
-						'min' => 0,
-						'max' => 90,
-					],
-				],
-                'default' => [
-					'unit' => '%',
-					'size' => 50,
-				],
-				'selectors' => [
-                    '{{WRAPPER}} .trad-business-day' => 'width: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .trad-business-time' => 'width: calc(100% - {{SIZE}}{{UNIT}});'
-				],
-			]
-		);
+    
         
         $this->add_control(
 			'day_color',
@@ -479,33 +485,7 @@ class TRAD_Business_Hour extends Widget_Base {
 			]
 		);
         
-        $this->add_responsive_control(
-			'day_align',
-			[
-				'label' => esc_html__( 'Day Alignment', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-						'icon' => 'fa fa-align-left',
-					],
-					'center' => [
-						'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-						'icon' => 'fa fa-align-center',
-					],
-					'right' => [
-						'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-						'icon' => 'fa fa-align-right',
-					]
-				],
-                'default' => 'left',
-				'selectors' => [
-					'{{WRAPPER}} .trad-business-day' => 'text-align: {{VALUE}};'
-				],
-				'toggle' => false
-			]
-		);
-        
+      
         $this->add_control(
 			'hr_day_color_1',
 			[
@@ -533,34 +513,59 @@ class TRAD_Business_Hour extends Widget_Base {
 				'selector' => '{{WRAPPER}} .trad-business-time',
 			]
 		);
-        
-        $this->add_responsive_control(
-			'time_align',
+       
+		$this->end_controls_section();
+		//------------------------------------------icon style
+		$this->start_controls_section(
+			'section_icon_style',
 			[
-				'label' => esc_html__( 'Time Alignment', 'turbo-addons-elementor' ),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => esc_html__( 'Left', 'turbo-addons-elementor' ),
-						'icon' => 'fa fa-align-left',
-					],
-					'center' => [
-						'title' => esc_html__( 'Center', 'turbo-addons-elementor' ),
-						'icon' => 'fa fa-align-center',
-					],
-					'right' => [
-						'title' => esc_html__( 'Right', 'turbo-addons-elementor' ),
-						'icon' => 'fa fa-align-right',
-					]
-				],
-                'default' => 'right',
-				'selectors' => [
-					'{{WRAPPER}} .trad-business-time' => 'text-align: {{VALUE}};'
-				],
-				'toggle' => false
+				'label' => esc_html__( 'Icon Style', 'turbo-addons-elementor' ),
+				'tab' => Controls_Manager::TAB_STYLE,
 			]
 		);
-       
+		//icon size
+		$this->add_responsive_control(
+			'icon_size',
+			[
+				'label' => esc_html__( 'Icon Size', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', '%' ],
+				'range' => [
+					'px' => [
+						'min' => 8,
+						'max' => 100,
+					],
+					'em' => [
+						'min' => 0.5,
+						'max' => 10,
+					],
+					'%' => [
+						'min' => 50,
+						'max' => 200,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .trad-business-day i' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-business-day svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-business-time i' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .trad-business-time svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+		//icon color
+		$this->add_control(
+			'icon_color',
+			[
+				'label' => esc_html__( 'Icon Color', 'turbo-addons-elementor' ),
+				'type' => Controls_Manager::COLOR, 
+				'selectors' => [
+					'{{WRAPPER}} .trad-business-day i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-business-day svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .trad-business-time i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .trad-business-time svg' => 'fill: {{VALUE}};'
+				]
+			]
+		);
 		$this->end_controls_section();
   
 	}
@@ -584,11 +589,22 @@ class TRAD_Business_Hour extends Widget_Base {
             <?php foreach ( $settings['list'] as $item ) { ?> 
             <div class="trad-business-hour elementor-repeater-item-<?php echo esc_html($item['_id']); ?>">
                 <div class="trad-business-day">
-                    <?php echo esc_html( sanitize_text_field( $item['day'] ) ); ?>
-                </div>
-                <div class="trad-business-time">
-                     <?php echo esc_html( sanitize_text_field( $item['time'] ) ); ?>
-                </div>
+					<?php 
+					if ( ! empty( $item['day_icon']['value'] ) ) {
+						\Elementor\Icons_Manager::render_icon( $item['day_icon'], [ 'aria-hidden' => 'true' ] );
+					}
+					echo esc_html( sanitize_text_field( $item['day'] ) );
+					?>
+				</div>
+
+				<div class="trad-business-time">
+					<?php 
+					if ( ! empty( $item['time_icon']['value'] ) ) {
+						\Elementor\Icons_Manager::render_icon( $item['time_icon'], [ 'aria-hidden' => 'true' ] );
+					}
+					echo esc_html( sanitize_text_field( $item['time'] ) );
+					?>
+				</div>
             </div>
             <?php } ?>
         </div>

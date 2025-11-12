@@ -136,7 +136,6 @@ class Trad_Single_Testimonial extends Widget_Base {
                     '4' => esc_html__( '4', 'turbo-addons-elementor' ),
                     '4.5' => esc_html__( '4.5', 'turbo-addons-elementor' ),
                     '5' => esc_html__( '5', 'turbo-addons-elementor' ),
-                    '5.5' => esc_html__( '5.5', 'turbo-addons-elementor' ),
                     '0' => esc_html__( 'None', 'turbo-addons-elementor' )
                 ],
                 'default' => 4.5

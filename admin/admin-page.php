@@ -81,12 +81,12 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.3</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.4</h3>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Added features to multiple widgets</h4>
+                                <h4>Modern Trending Widgets for enhanced user engagement.</h4>
                                 <p>More flexibility controls across other widgets for improved customization.</p>
                             </div>
                         </div>
@@ -95,15 +95,15 @@ function turbo_addons_admin_page() {
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
                                <h4>Updated</h4>
-                               <p>Added several new templates and updated multiple existing ones for better design consistency and performance.</p>
+                               <p>Improved features and functionality of the Pricing Table widget for a more intuitive design experience.</p>
                             </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Improved</h4>
-                                <p>Overall plugin flexibility and security with better PHPCS compliance and code sanitization.</p>
+                                <h4>Updated</h4>
+                                <p>Enhanced and refined Carousel & Slider widgets, ensuring smoother transitions and improved performance.</p>
                             </div>
                         </div>
                     </div>
@@ -416,13 +416,13 @@ function turbo_addons_admin_page() {
     <?php
 }
 // Function to safely construct the URL for the icon
-function safe_url($url) {
-    return esc_url($url); // Use WordPress's esc_url() to sanitize the URL
+function trad_safe_url($url) {
+    return esc_url($url);
 }
 
 // Register the admin menu
 function turbo_addons_add_admin_menu() {
-    $icon_url = safe_url(plugin_dir_url(__FILE__) . 'assets/images/turbo-icon.png');
+    $icon_url = trad_safe_url(plugin_dir_url(__FILE__) . 'assets/images/turbo-icon.png');
     add_menu_page(
         'Turbo Addons',
         'Turbo Addons',

@@ -10,7 +10,7 @@ use Elementor\Plugin;
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-class Advanced_Accordion extends Widget_Base {
+class TRAD_Advanced_Accordion extends Widget_Base {
 
     public function get_name() {
         return 'advanced-accordion';
@@ -826,7 +826,7 @@ class Advanced_Accordion extends Widget_Base {
 }
 
 // Register the widget with Elementor.
-Plugin::instance()->widgets_manager->register_widget_type( new Advanced_Accordion() );
+Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Advanced_Accordion() );
 
 // add_action( 'elementor/widgets/register', function( $widgets_manager ) {
 //     $widgets_manager->register( new Advanced_Accordion() );

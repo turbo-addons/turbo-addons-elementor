@@ -4,29 +4,29 @@
          echo '<div class="trad-testimonial-user-section">';
                 // 1. Profile Image (Top)
                 if (!empty($settings['testimonial_img'])) {
-                    $img = $settings['testimonial_img'];
-                    if (!empty($img['url'])) {
-                        $altText = \Elementor\Control_Media::get_image_alt($img);
-                        echo '<div class="trad-testimonial-thumb"><img src="' . esc_url($img['url']) . '" alt="' . esc_attr($altText) . '"></div>';
+                    $trad_img = $settings['testimonial_img'];
+                    if (!empty($trad_img['url'])) {
+                        $trad_altText = \Elementor\Control_Media::get_image_alt($trad_img);
+                        echo '<div class="trad-testimonial-thumb"><img src="' . esc_url($trad_img['url']) . '" alt="' . esc_attr($trad_altText) . '"></div>';
                     }
                 }
 
               echo '<div class="trad-testimonial-user-info">';
                 // 2. Rating Stars (Below Image)
                 if ( ! empty( $settings['testimonial_rating'] ) && $settings['author_rating_visibility'] === 'block' ) {
-                     echo '<div class="trad-testimonial-rating" style="display:' . esc_attr( $settings['author_rating_visibility'] ) . ';">';
+                    echo '<div class="trad-testimonial-rating" style="display:' . esc_attr( $settings['author_rating_visibility'] ) . ';">';
                     echo '<div class="elementor-icon">';
-                    $rating = $settings['testimonial_rating'];
-                    for ($i = 1; $i <= 5; $i++) {
+                    $trad_rating = $settings['testimonial_rating'];
+                    for ($trad_i = 1; $trad_i <= 5; $trad_i++) {
                         echo '<span class="trad-testimonial-star">';
                         ob_start();
 
-                        if ($rating >= $i) {
+                        if ($trad_rating >= $trad_i) {
                             \Elementor\Icons_Manager::render_icon(
                                 ['value' => 'fas fa-star', 'library' => 'fa-solid'],
                                 ['aria-hidden' => 'true']
                             );
-                        } elseif ($rating > ($i - 1) && $rating < $i) {
+                        } elseif ($trad_rating > ($trad_i - 1) && $trad_rating < $trad_i) {
                             \Elementor\Icons_Manager::render_icon(
                                 ['value' => 'fas fa-star-half-alt', 'library' => 'fa-solid'],
                                 ['aria-hidden' => 'true']

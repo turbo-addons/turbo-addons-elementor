@@ -4,7 +4,7 @@ Tags: elementor addons, elementor widgets, elementor templates, header footer bu
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.8.3
+Stable tag: 1.8.4
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -15,13 +15,13 @@ Turbo Addons for Elementor offers advanced widgets to enhance Elementor, helping
 <a href="https://turbo-addons.com/" target="_blank">Turbo Addons</a> is your all-in-one toolkit for Elementor — featuring powerful widgets, WooCommerce support, a drag-and-drop Header & Footer Builder, and 100+ ready templates. Build fast, responsive, and professional WordPress websites with ease.
 
 
-## TURBO ADDONS ELEMENTOR HAS 85+ ADVANCED FREE AND PRO ELEMENTOR WIDGETS WITH 100+ READY TEMPLATES, SECTIONS, ELEMENTS & BEST WOOCOMMERCE WIDGETS FOR ELEMENTOR.
+## TURBO ADDONS ELEMENTOR HAS 80+ ADVANCED FREE AND PRO ELEMENTOR WIDGETS WITH 100+ READY TEMPLATES, SECTIONS, ELEMENTS & BEST WOOCOMMERCE WIDGETS FOR ELEMENTOR.
 
 ## Why Choose Turbo Addons for Elementor?
 
 Turbo Addons is your all-in-one Elementor toolkit to build stunning, fast, and fully responsive WordPress websites — without coding.
 
-✔️ 85+ powerful free and pro widgets  
+✔️ 80+ powerful free and pro widgets  
 ✔️ WooCommerce-ready: product grids, categories, cart buttons, product all details  
 ✔️ Drag-and-drop Header & Footer Builder  
 ✔️ 100+ ready-made templates and blocks  
@@ -37,7 +37,7 @@ https://youtu.be/AuFtapU3G2s?feature=shared
 
 == Key Features of Turbo Addons for Elementor ==
 
-Turbo Addons includes **85+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
+Turbo Addons includes **80+ (more are coming) highly customizable widgets** for Elementor, each designed to enhance the functionality of your website:
 
 <h4>46 FREE ADVANCED WIDGETS:</h4>
 <ul>
@@ -61,8 +61,6 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/business-hour/"><strong>Business Hour –</strong></a> Let visitors know exactly when you're open with a stylish and responsive Business Hour widget for Elementor—great for local businesses and professionals.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/fancy-alert/"><strong>Fancy Alert –</strong></a> Instantly notify users with eye-catching alert messages in Elementor—ideal for limited-time offers, updates, or important site announcements.</li>
-
    <li><a target="_blank" href="https://turbo-addons.com/top-bar/"><strong>Top Bar –</strong></a> Add a floating top section to your Elementor site to highlight offers, news, or contact info—fully customizable for color, content, and links.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/call-to-action/"><strong>Call To Action –</strong></a> Encourage users to take action with attention-grabbing CTA boxes in Elementor—perfect for landing pages and marketing campaigns.</li>
@@ -79,7 +77,7 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/contact-info/"><strong>Contact Info –</strong></a> Display your business contact details clearly using Elementor—include address, phone, email, and even icons for a modern touch.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/advance-header/"><strong>Heading –</strong></a> A free Elementor widget to create stunning and customizable headings with advanced typography and dual-style layouts—perfect for any section.</li>
+   <li><a target="_blank" href="https://turbo-addons.com/advance-header/"><strong> Advanced Heading –</strong></a> A free Elementor widget to create stunning and customizable headings with advanced typography and dual-style layouts—perfect for any section.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/popular-posts/"><strong>Popular Post –</strong></a> Automatically show trending blog posts or articles with this smart and responsive Elementor widget—ideal for boosting content visibility.</li>
 
@@ -117,10 +115,6 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 
    <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu</strong></a> Build responsive and fully customizable navigation menus using this advanced Elementor widget—great for headers, sidebars, and mobile layouts.</li>
 
-   <li><a target="_blank" href="https://turbo-addons.com/navigation-menu/"><strong>Navigation Menu</strong></a> Gain complete control over your site's menu design with this Elementor widget—style submenus, align items, and create mobile-ready menus with ease.</li>
-
-   <li><a target="_blank" href="https://turbo-addons.com/flip-book/"><strong>Flip Book</strong></a> Turn PDFs, brochures, or portfolios into interactive flipbooks with smooth animations—perfect for storytelling and product presentations in Elementor.</li>
-
    <li><a target="_blank" href="#"><strong>Cookie Consent</strong></a> Stay GDPR-compliant with a fully customizable cookie consent banner. This Elementor widget makes it easy to manage user consent with style and control.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/contact-form-7/"><strong>Contact Form 7</strong></a> Elevate your forms in Elementor with advanced design controls—style your Contact Form 7 fields, buttons, and layout without touching a single line of code.</li>
@@ -136,47 +130,45 @@ Turbo Addons includes **85+ (more are coming) highly customizable widgets** for 
 </ul>
 
 == 39 Pro Widgets: ==
-
 <ul>
-  <li><strong>Turbo Testimonial Slider Pro –</strong> Create powerful testimonial sliders with ready-made, fully customizable templates. Ideal for boosting trust and showcasing client feedback in your Elementor site.</li>
+  <li><strong>Testimonial Slider–</strong> Create powerful testimonial sliders with ready-made, fully customizable templates. Ideal for boosting trust and showcasing client feedback in your Elementor site.</li>
 
-  <li><strong>3D Carousel Pro –</strong> A visually striking 3D carousel widget for Elementor that lets you rotate content or images with interactive depth effects and complete design control.</li>
+  <li><strong>3D Carousel–</strong> A visually striking 3D carousel widget for Elementor that lets you rotate content or images with interactive depth effects and complete design control.</li>
 
-  <li><strong>3D Flip Box Pro –</strong> Add interactive 3D flip animations to boxes in Elementor, turning basic content into stylish, modern, and engaging visuals.</li>
+  <li><strong>3D Flip Box –</strong> Add interactive 3D flip animations to boxes in Elementor, turning basic content into stylish, modern, and engaging visuals.</li>
 
-  <li><strong>Turbo Timeline Pro –</strong> Build roadmaps, company timelines, or history sections with one-click templates. A perfect Elementor widget for startups and project milestones.</li>
+  <li><strong>Timeline–</strong> Build roadmaps, company timelines, or history sections with one-click templates. A perfect Elementor widget for startups and project milestones.</li>
 
-  <li><strong>Progress Milestones Pro –</strong> Visually display project progress, goals, or achievements using customizable progress bars and milestone indicators in Elementor.</li>
+  <li><strong>Progress Milestones –</strong> Visually display project progress, goals, or achievements using customizable progress bars and milestone indicators in Elementor.</li>
 
-  <li><strong>Turbo Review Archive Pro –</strong> Display responsive user reviews in grid or list views with pre-designed templates. Ideal for service or product-based Elementor sites.</li>
+  <li><strong>Review Archive –</strong> Display responsive user reviews in grid or list views with pre-designed templates. Ideal for service or product-based Elementor sites.</li>
 
-  <li><strong>Local Date Pro –</strong> Automatically show the current local date and time on your Elementor page, adapting to each visitor's timezone and language.</li>
+  <li><strong>Local Date –</strong> Automatically show the current local date and time on your Elementor page, adapting to each visitor's timezone and language.</li>
 
-  <li><strong>Post Date Pro –</strong> Show post or custom post type publish dates with localization and styling control—ideal for blogs and news sites built with Elementor.</li>
+  <li><strong>Post Date  –</strong> Show post or custom post type publish dates with localization and styling control—ideal for blogs and news sites built with Elementor.</li>
 
-  <li><strong>Post List Pro –</strong> Display posts, products, or custom content in clean card layouts with filtering, sorting, and pagination—fully optimized for Elementor.</li>
+  <li><strong>Post List  –</strong> Display posts, products, or custom content in clean card layouts with filtering, sorting, and pagination—fully optimized for Elementor.</li>
 
-  <li><strong>List Icon Widget Pro –</strong> Create stylish bullet lists in Elementor using icons, custom alignment, and layout flexibility to improve readability and design appeal.</li>
+  <li><strong>Icon List –</strong> Create stylish bullet lists in Elementor using icons, custom alignment, and layout flexibility to improve readability and design appeal.</li>
 
-  <li><strong>Image Auto Scrolling Pro –</strong> Add smooth auto-scrolling image galleries or banners to your Elementor section for a dynamic and modern visual experience.</li>
+  <li><strong>Image Vertical Scrolling –</strong> Add smooth auto-scrolling image galleries or banners to your Elementor section for a dynamic and modern visual experience.</li>
 
-  <li><strong>Category Post Counter Pro –</strong> Show real-time post counts inside categories with this dynamic Elementor widget—perfect for blogs, directories, or WooCommerce stores.</li>
+  <li><strong>Category Post Counter –</strong> Show real-time post counts inside categories with this dynamic Elementor widget—perfect for blogs, directories, or WooCommerce stores.</li>
 
-  <li><strong>Advanced Featured Card Pro –</strong> Highlight services or features in animated, responsive card layouts with advanced styling controls—all built for Elementor.</li>
+  <li><strong>Advanced Featured Card –</strong> Highlight services or features in animated, responsive card layouts with advanced styling controls—all built for Elementor.</li>
 
-  <li><strong>Advanced Pricing Table Pro –</strong> Create modern and eye-catching pricing tables with toggle support, custom ribbons, and animation effects in Elementor.</li>
+  <li><strong>Advanced Pricing Table –</strong> Create modern and eye-catching pricing tables with toggle support, custom ribbons, and animation effects in Elementor.</li>
 
   <li><strong>Hero Slider –</strong> Design full-screen hero sliders in Elementor with headings, images, buttons, and animations to highlight promotions or landing page content.</li>
 
   <li><strong>Tour Guide –</strong> Onboard users with an interactive tour across your website. This Elementor widget adds pop-up tooltips and step-by-step highlights for better UX.</li>
 
-  <li><strong>Flip Book –</strong> Turn documents, PDFs, or images into realistic flipbooks with page-turn effects—great for brochures, magazines, and product catalogs in Elementor.</li>
+  <li><strong>PDF Flip Book –</strong> Turn documents, PDFs, or images into realistic flipbooks with page-turn effects—great for brochures, magazines, and product catalogs in Elementor.</li>
 
   <li><strong>Text Gradient –</strong> Enhance your Elementor typography with gradient text styles and image overlays—offering creative control over each character and word.</li>
 
   <li><strong>Live Visitor Counter –</strong> Show how many users are browsing your website in real time. A great Elementor widget for increasing trust and urgency.</li>
-
-  <!-- <li><strong>Word Counter –</strong> Instantly count text words live or target content by section ID—ideal for content writers, bloggers, and publishers using Elementor.</li> -->
+  <li><strong>Dynamic Table –</strong> Widgets is a essential widgets that help to create html table from csv file. Dynamic table widgets convert csv file to html table.
 
   <li><strong>Advanced Post Filter –</strong> Filter blog posts by category or subcategory dynamically in Elementor. Boost content discovery and improve browsing UX.</li>
 
@@ -267,6 +259,12 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 == Changelog ==
+
+### Version 1.8.4
+
+1. **Added**: Modern Trending Widgets for enhanced user engagement.
+2. **Updated**: Improved features and functionality of the Pricing Table widget for a more intuitive design experience.
+3. **Updated**: Enhanced and refined Carousel & Slider widgets, ensuring smoother transitions and improved performance.
 
 ### Version 1.8.3
 

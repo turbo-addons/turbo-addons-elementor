@@ -344,19 +344,19 @@ class TRAD_Countdown_Timer extends Widget_Base {
                 'options' => [
                     'row' => [
                         'title' => esc_html__('Row', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-left',
+                        'icon' => 'eicon-arrow-right',
                     ],
                     'row-reverse' => [
                         'title' => esc_html__('Row Reverse', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-left',
+                        'icon' => 'eicon-arrow-left',
                     ],
                     'column' => [
                         'title' => esc_html__('Column', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-center',
+                        'icon' => 'eicon-arrow-down',
                     ],
                     'column-reverse' => [
                         'title' => esc_html__('Column Reverse', 'turbo-addons-elementor'),
-                        'icon' => 'eicon-text-align-center',
+                        'icon' => 'eicon-arrow-up',
                     ],
                 ],
                 'default' => 'column',
@@ -398,6 +398,26 @@ class TRAD_Countdown_Timer extends Widget_Base {
                 'name' => 'cards_counter_border',
                 'label' => esc_html__('Border', 'turbo-addons-elementor'),
                 'selector' => '{{WRAPPER}} .trad-countdown div',
+            ]
+        );
+
+        //border radius
+        $this->add_responsive_control(
+            'cards_counter_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'default' => [
+                    'top' => '5',
+                    'right' => '5',
+                    'bottom' => '5',
+                    'left' => '5',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-countdown div' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+                ],
             ]
         );
         //box shadow group controls

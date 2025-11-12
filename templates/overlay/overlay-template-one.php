@@ -15,24 +15,24 @@
 
     <?php if ( 'yes' === $settings['show_overlay_icons'] && ! empty( $settings['icon_list'] ) ) : ?>
         <div class="trad-image-overlay-template-one-social-icons <?php echo esc_attr( $dynamic_class_default_icons ); ?>">
-            <?php foreach ( $settings['icon_list'] as $index => $item ) :
-                $repeater_setting_key = $this->get_repeater_setting_key( 'icon', 'icon_list', $index );
-                $icon_color_style = ! empty( $item['icon_color'] ) ? 'fill: ' . esc_attr( $item['icon_color'] ) . ';' : '';
+            <?php foreach ( $settings['icon_list'] as $trad_index => $trad_item ) :
+                $trad_repeater_setting_key = $this->get_repeater_setting_key( 'icon', 'icon_list', $trad_index );
+                $trad_icon_color_style = ! empty( $trad_item['icon_color'] ) ? 'fill: ' . esc_attr( $trad_item['icon_color'] ) . ';' : '';
             ?>
                 <div class="elementor-icon trad-social-icon">
-                    <?php if ( ! empty( $item['icon']['value'] ) ) :
-                        $icon_link = $item['icon_link']['url'] ?? '';
-                        $icon_target = $item['icon_link']['is_external'] ? ' target="_blank"' : '';
-                        $icon_nofollow = $item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
+                    <?php if ( ! empty( $trad_item['icon']['value'] ) ) :
+                        $trad_icon_link = $trad_item['icon_link']['url'] ?? '';
+                        $trad_icon_target = $trad_item['icon_link']['is_external'] ? ' target="_blank"' : '';
+                        $trad_icon_nofollow = $trad_item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
                     ?>
-                        <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo esc_attr($icon_target) . esc_attr($icon_nofollow); ?>>
+                        <a href="<?php echo esc_url( $trad_icon_link ); ?>"<?php echo esc_attr($trad_icon_target) . esc_attr($trad_icon_nofollow); ?>>
                             <?php
                             \Elementor\Icons_Manager::render_icon(
-                                $item['icon'],
+                                $trad_item['icon'],
                                 [
                                     'aria-hidden'   => 'true',
-                                    'style'         => $icon_color_style,
-                                    'data-setting'  => $repeater_setting_key,
+                                    'style'         => $trad_icon_color_style,
+                                    'data-setting'  => $trad_repeater_setting_key,
                                 ]
                             );
                             ?>
@@ -44,12 +44,12 @@
     <?php endif; ?>
 
     <?php if ( 'yes' === $settings['show_overlay_button'] ) : 
-    $button_url    = ! empty( $settings['trad_overlay_image_button_link']['url'] ) ? esc_url( $settings['trad_overlay_image_button_link']['url'] ) : '#';
-    $button_target = $settings['trad_overlay_image_button_link']['is_external'] ? ' target="_blank"' : '';
-    $button_rel    = $settings['trad_overlay_image_button_link']['nofollow'] ? ' rel="nofollow"' : '';
+    $trad_button_url    = ! empty( $settings['trad_overlay_image_button_link']['url'] ) ? esc_url( $settings['trad_overlay_image_button_link']['url'] ) : '#';
+    $trad_button_target = $settings['trad_overlay_image_button_link']['is_external'] ? ' target="_blank"' : '';
+    $trad_button_rel    = $settings['trad_overlay_image_button_link']['nofollow'] ? ' rel="nofollow"' : '';
     ?>
         <a class="trad-image-overlay-template-two-text-link <?php echo esc_attr( $dynamic_class_default_button ); ?>"
-        href="<?php echo esc_url( $button_url) ; ?>"<?php echo esc_attr( $button_target ) . esc_attr($button_rel); ?>>
+        href="<?php echo esc_url( $trad_button_url) ; ?>"<?php echo esc_attr( $trad_button_target ) . esc_attr($trad_button_rel); ?>>
             <?php echo esc_html( sanitize_text_field( $settings['trad_overlay_image_button_text'] ) ); ?>
         </a>
     <?php endif; ?>
