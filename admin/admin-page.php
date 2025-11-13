@@ -27,7 +27,7 @@ function turbo_addons_admin_page() {
                     echo esc_html($current_user->display_name);
                    ?>
                 👋🏻</h3>
-                <p style="font-size:18px">Turbo Addons Pro is now available with full <strong>WooCommerce support, custom header and footer builder, and custom product pages.</strong> You’ll also get 85+ widgets and 100+ ready templates to speed up your design process.
+                <p style="font-size:18px">Turbo Addons Pro is now available with full <strong>WooCommerce support, custom header and footer builder, and custom product pages.</strong> You’ll also get 80+ widgets and 100+ ready templates to speed up your design process.
                 </p>
                 <p style="font-size:18px">Upgrade to Turbo Addons Pro today and unlock the full potential! 🚀 🚀</p>
             </div>
@@ -158,9 +158,9 @@ function turbo_addons_admin_page() {
                         </div>
                     </div>
                     <div class="trad-dashboard-sec-four-card">
-                        <h3 class="trad-dashboard-sub-heading">Explore 85+ Widgets</h3>
+                        <h3 class="trad-dashboard-sub-heading">Explore 80+ Widgets</h3>
                         <p>
-                            Discover a powerful collection of 85+ versatile widgets designed to enhance your website’s functionality, creativity, and user experience.
+                            Discover a powerful collection of 80+ versatile widgets designed to enhance your website’s functionality, creativity, and user experience.
                         </p>  
                         <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/widgets.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
                         <div class="trad-dashboard-center-btn">
