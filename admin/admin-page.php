@@ -20,16 +20,21 @@ function turbo_addons_admin_page() {
     <div id="turbo-dashboard-navbar">
         <div class="trad-dashboard-top-banner-container">
             <div class="trad-dashboard-top-banner-container-60">
-                <h3>
+                <!-- <h3> -->
                    <?php 
-                    $current_user = wp_get_current_user();
-                    esc_html_e('Hello, ', 'turbo-addons-elementor');
-                    echo esc_html($current_user->display_name);
+                  //  $current_user = wp_get_current_user();
+                  //  esc_html_e('Hello, ', 'turbo-addons-elementor');
+                  //  echo esc_html($current_user->display_name);
                    ?>
-                👋🏻</h3>
-                <p style="font-size:18px">Turbo Addons Pro is now available with full <strong>WooCommerce support, custom header and footer builder, and custom product pages.</strong> You’ll also get 80+ widgets and 100+ ready templates to speed up your design process.
+                <!-- 👋🏻</h3> -->
+                <p style="font-size:18px">Turbo Addons Pro is now available with full <strong>WooCommerce support with custom product pages.</strong> You’ll also get 80+ widgets and 100+ ready templates to speed up your design process.
                 </p>
-                <p style="font-size:18px">Upgrade to Turbo Addons Pro today and unlock the full potential! 🚀 🚀</p>
+                <p style="font-size:18px;">
+                    Upgrade to <strong>Turbo Addons Pro</strong> and unlock the full potential! 🚀  
+                    <a class="trad-dashboard-top-message-button" href="https://turbo-addons.com/elementor-addons-pricing/" target="_blank">
+                        Upgrade Now
+                    </a>
+                </p>
             </div>
             
             <div class="trad-dashboard-top-banner-container-40">
@@ -378,14 +383,9 @@ function turbo_addons_admin_page() {
                     </form>
                 </div>
             </div>
-
-
-
             
             <!-- ======tab-4/// ========================================Premium tabs=========================
              ====================================================================================================-->
-
-
 
             <div id="premium-tab" class="trad-tab-content tab-content trad-dashboard-premium-tab <?php echo $current_tab === 'premium-tab' ? 'active' : ''; ?>"
                 style=

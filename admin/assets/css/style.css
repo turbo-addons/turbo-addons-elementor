@@ -1,6 +1,19 @@
 .trad-turbo-addon-admin-dashboard-icon {
     padding: 0 0 !important;
 }
+
+.trad-dashboard-top-message-button {
+    background: linear-gradient(to right, #08007e, #18A6FF);
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-weight: 600;
+    display: inline-block;
+    text-decoration: none;
+}
+.trad-dashboard-top-message-button:hover {
+    color: #7ccdff;
+}
 /*----------------------- Dashboard top bar 
 ---------------------------------------------------------------*/
 #turbo-dashboard-navbar{

@@ -120,11 +120,11 @@ color: #ffffff;
     text-transform: uppercase;
     top: 5px;
     right: 5px;
-    padding: 3px 5px;
-    font-size: 9px;
+    padding: 3px 8px;
+    font-size: 14px;
     -webkit-border-radius: 2px;
-    border-radius: 2px;
-    background: #2e3194;  
+    border-radius: 3px;
+    background: #2e3194d5;  
 }
 
 .trad-lib-wrap .free{
@@ -133,11 +133,11 @@ color: #ffffff;
       text-transform: uppercase;
       top: 5px;
       right: 5px;
-      padding: 3px 5px;
-      font-size: 9px;
+      padding: 3px 8px;
+      font-size: 14px;
       -webkit-border-radius: 2px;
-      border-radius: 2px;
-      background: #cac8c8;  
+      border-radius: 3px;
+      background: #ff7221d7;  
 }
 
 .trad-lib-wrap .trad-lib-rhead{
