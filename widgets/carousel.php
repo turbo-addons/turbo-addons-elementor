@@ -65,10 +65,9 @@ class Trad_Image_Carousel extends Widget_Base {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'skin-1',
 				'options' => [
-					'skin-1' => esc_html__( 'Skin 1 (Current)', 'turbo-addons-elementor' ),
-					'skin-2' => esc_html__( 'Skin 2 (Coming Soon)', 'turbo-addons-elementor' ),
+					'skin-1' => esc_html__( 'Skin 1', 'turbo-addons-elementor' ),
+					'skin-2' => esc_html__( 'Skin 2', 'turbo-addons-elementor' ),
 				],
-				'description' => esc_html__( 'Skin 2 is a placeholder. All controls appear for Skin 1 only.', 'turbo-addons-elementor' ),
 			]
 		);
 
@@ -439,6 +438,258 @@ class Trad_Image_Carousel extends Widget_Base {
 
 		$this->end_controls_section();
 
+		// End of Skin 1 Content Controls
+
+		// Start of Skin 2 Content Controls
+
+		$this->start_controls_section(
+			'section_skin_two',
+			[
+				'label'     => esc_html__( 'Content', 'turbo-addons-elementor' ),
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		// Number of slides
+		$this->add_control(
+			'skin2_slide_count',
+			[
+				'label'   => __('Number of Slides', 'turbo-addons-elementor'),
+				'type'    => Controls_Manager::SELECT,
+				'default' => '3',
+				'options' => [
+					'3'  => '3',
+					'5'  => '5',
+					'7'  => '7',
+					'9'  => '9',
+					'11' => '11',
+					'13' => '13',
+					'15' => '15',
+				]
+			]
+		);
+
+		// Skin-2 repeater
+		$skin2_repeater = new \Elementor\Repeater();
+
+		$skin2_repeater->add_control(
+			's2_title',
+			[
+				'label' => __('Title', 'turbo-addons-elementor'),
+				'type'  => Controls_Manager::TEXT,
+				'default' => 'Slide Title',
+			]
+		);
+
+		$skin2_repeater->add_control(
+			's2_desc',
+			[
+				'label' => __('Description', 'turbo-addons-elementor'),
+				'type'  => Controls_Manager::TEXTAREA,
+				'default' => 'Slide description...',
+			]
+		);
+
+		$skin2_repeater->add_control(
+			's2_image',
+			[
+				'label' => __('Background Image', 'turbo-addons-elementor'),
+				'type'  => Controls_Manager::MEDIA,
+				'default' => [
+					'url' => \Elementor\Utils::get_placeholder_image_src(),
+				],
+			]
+		);
+
+		// final repeater control
+		$this->add_control(
+			'skin2_slides',
+			[
+				'label'       => __('Slides', 'turbo-addons-elementor'),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $skin2_repeater->get_controls(),
+				'title_field' => '{{{ s2_title }}}',
+
+				// ⭐ DEFAULT 3 SLIDES
+				'default' => [
+					[
+						's2_title' => 'Slide 1',
+						's2_desc'  => 'Slide description...',
+						's2_image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
+					],
+					[
+						's2_title' => 'Slide 2',
+						's2_desc'  => 'Slide description...',
+						's2_image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
+					],
+					[
+						's2_title' => 'Slide 3',
+						's2_desc'  => 'Slide description...',
+						's2_image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
+					],
+				],
+
+				'max_items' => 15,
+				'min_items' => 3,
+			]
+		);
+
+		/********* LOCK ADD / COPY / DELETE BUTTONS *********/
+		$this->add_control(
+			'lock_repeater_skin2_css',
+			[
+				'type' => Controls_Manager::RAW_HTML,
+				'raw'  => '
+					<style>
+						.elementor-control-skin2_slides .elementor-repeater-add {
+							display: none !important;
+						}
+						.elementor-control-skin2_slides .elementor-repeater-row-duplicate {
+							display: none !important;
+						}
+						.elementor-control-skin2_slides .elementor-repeater-row-remove {
+							display: none !important;
+						}
+					</style>
+				',
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_skin_two_settings',
+			[
+				'label'     => esc_html__( 'Settings', 'turbo-addons-elementor' ),
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->add_control(
+			'trad_skin2_show_title',
+			[
+				'label'        => esc_html__( 'Show Title', 'turbo-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Yes', 'turbo-addons-elementor' ),
+				'label_off'    => esc_html__( 'No', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'trad_skin2_show_desc',
+			[
+				'label'        => esc_html__( 'Show Description', 'turbo-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Yes', 'turbo-addons-elementor' ),
+				'label_off'    => esc_html__( 'No', 'turbo-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'skin2_autoplay',
+			[
+				'label'        => __('Autoplay', 'turbo-addons-elementor'),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __('Yes', 'turbo-addons-elementor'),
+				'label_off'    => __('No', 'turbo-addons-elementor'),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'condition'    => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+		$this->add_control(
+			'skin2_autoplay_delay',
+			[
+				'label'       => __('Autoplay Duration (ms)', 'turbo-addons-elementor'),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 3000,
+				'min'         => 100,
+				'step'        => 100,
+				'condition'   => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->add_control(
+			'skin2_loop',
+			[
+				'label'        => __('Loop', 'turbo-addons-elementor'),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'condition'    => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->add_control(
+			'skin2_show_pagination',
+			[
+				'label'        => __('Show Pagination (Dots)', 'turbo-addons-elementor'),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __('Show', 'turbo-addons-elementor'),
+				'label_off'    => __('Hide', 'turbo-addons-elementor'),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'condition'    => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->add_control(
+			'skin2_slides_mobile',
+			[
+				'label'     => __('Slides – Mobile', 'turbo-addons-elementor'),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 1,
+				'min'       => 1,
+				'max'       => 1,
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->add_control(
+			'skin2_slides_tablet',
+			[
+				'label'     => __('Slides – Tablet', 'turbo-addons-elementor'),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 1,
+				'min'       => 1,
+				'max'       => 5,
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->add_control(
+			'skin2_slides_desktop',
+			[
+				'label'     => __('Slides – Desktop', 'turbo-addons-elementor'),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 2,
+				'min'       => 1,
+				'max'       => 6,
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->add_control(
+			'skin2_slides_large',
+			[
+				'label'     => __('Slides – Large Screen', 'turbo-addons-elementor'),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 3,
+				'min'       => 1,
+				'max'       => 8,
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->end_controls_section();
+
+		// End of Skin 2 Content Controls
+
 		/**
 		 * STYLE: Container, Item, Arrows, Dots, Overlay
 		 */
@@ -448,10 +699,10 @@ class Trad_Image_Carousel extends Widget_Base {
 			[
 				'label'     => esc_html__( 'Container', 'turbo-addons-elementor' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => [ 'skin_select' => 'skin-1' ],
 			]
 		);
 
+		// Start Style for Skin 1
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			[
@@ -459,6 +710,7 @@ class Trad_Image_Carousel extends Widget_Base {
 				'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
 				'types'    => [ 'classic', 'gradient' ],
 				'selector' => '{{WRAPPER}} .trad-image-carousel .trad-main-swiper',
+				'condition' => [ 'skin_select' => 'skin-1' ],
 			]
 		);
 
@@ -471,6 +723,7 @@ class Trad_Image_Carousel extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .trad-image-carousel .swiper-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
+				'condition' => [ 'skin_select' => 'skin-1' ],
 			]
 		);
 
@@ -483,6 +736,7 @@ class Trad_Image_Carousel extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .trad-image-carousel .swiper-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
+				'condition' => [ 'skin_select' => 'skin-1' ],
 			]
 		);
 
@@ -496,8 +750,50 @@ class Trad_Image_Carousel extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .trad-image-carousel .trad-carousel' => 'min-height: {{SIZE}}{{UNIT}};',
 				],
+				'condition' => [ 'skin_select' => 'skin-1' ],
 			]
 		);
+
+		// End Style for Skin 1
+
+		// Start Container Style for Skin 2
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name'     => 'skin2_container_bg',
+				'label'    => esc_html__( 'Background', 'turbo-addons-elementor' ),
+				'types'    => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .trad-skin2-wrapper',
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'skin2_container_padding',
+			[
+				'label'     => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+				'type'      => Controls_Manager::DIMENSIONS,
+				'size_units'=> [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-skin2-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'skin2_container_margin',
+			[
+				'label'     => esc_html__( 'Margin', 'turbo-addons-elementor' ),
+				'type'      => Controls_Manager::DIMENSIONS,
+				'size_units'=> [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .trad-skin2-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+		// End Container Style for Skin 2
 
 		$this->end_controls_section();
 
@@ -1586,17 +1882,544 @@ class Trad_Image_Carousel extends Widget_Base {
                 '{{WRAPPER}} .trad-item-desc' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
             ],
         ]);
+
         $this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_container_skin2_style',
+			[
+				'label'     => esc_html__( 'Image', 'turbo-addons-elementor' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'skin_select' => 'skin-2',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'      => 'skin2_slide_border',
+				'label'     => __('Slide Border', 'turbo-addons-elementor'),
+				'selector'  => '{{WRAPPER}} .trad-skin2-wrapper .swiper-slide',
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+
+		$this->add_responsive_control(
+			'skin2_slide_radius',
+			[
+				'label'      => __('Slide Border Radius', 'turbo-addons-elementor'),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-skin2-wrapper .swiper-slide' =>
+						'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [ 'skin_select' => 'skin-2' ],
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_container_skin2_content_style',
+			[
+				'label' => esc_html__( 'Content', 'turbo-addons-elementor' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+
+				'conditions' => [
+					'relation' => 'and',
+					'terms' => [
+
+						// 1️⃣ Skin must be Skin-2 (AND)
+						[
+							'name'     => 'skin_select',
+							'operator' => '==',
+							'value'    => 'skin-2',
+						],
+
+						// 2️⃣ Title OR Description must be enabled (OR)
+						[
+							'relation' => 'or',
+							'terms' => [
+								[
+									'name'     => 'trad_skin2_show_title',
+									'operator' => '==',
+									'value'    => 'yes',
+								],
+								[
+									'name'     => 'trad_skin2_show_desc',
+									'operator' => '==',
+									'value'    => 'yes',
+								],
+							],
+						],
+
+					],
+				],
+			]
+		);
+
+
+		$this->add_responsive_control(
+			'skin2_content_v_align',
+			[
+				'label'   => __('Vertical Align', 'turbo-addons-elementor'),
+				'type'    => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'flex-start' => [
+						'title' => __('Top', 'turbo-addons-elementor'),
+						'icon'  => 'eicon-v-align-top',
+					],
+					'center' => [
+						'title' => __('Middle', 'turbo-addons-elementor'),
+						'icon'  => 'eicon-v-align-middle',
+					],
+					'flex-end' => [
+						'title' => __('Bottom', 'turbo-addons-elementor'),
+						'icon'  => 'eicon-v-align-bottom',
+					],
+				],
+				'default'   => 'flex-end',
+				'selectors' => [
+					'{{WRAPPER}} .trad-skin2-wrapper .swiper-slide' => 'justify-content: {{VALUE}};',
+				],
+				'conditions' => [
+					'relation' => 'and',
+					'terms' => [
+
+						// 1️⃣ Skin must be Skin-2 (AND)
+						[
+							'name'     => 'skin_select',
+							'operator' => '==',
+							'value'    => 'skin-2',
+						],
+
+						// 2️⃣ Title OR Description must be enabled (OR)
+						[
+							'relation' => 'or',
+							'terms' => [
+								[
+									'name'     => 'trad_skin2_show_title',
+									'operator' => '==',
+									'value'    => 'yes',
+								],
+								[
+									'name'     => 'trad_skin2_show_desc',
+									'operator' => '==',
+									'value'    => 'yes',
+								],
+							],
+						],
+
+					],
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'skin2_content_h_align',
+			[
+				'label'   => __('Horizontal Align', 'turbo-addons-elementor'),
+				'type'    => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'flex-start' => [
+						'title' => __('Left', 'turbo-addons-elementor'),
+						'icon'  => 'eicon-h-align-left',
+					],
+					'center' => [
+						'title' => __('Center', 'turbo-addons-elementor'),
+						'icon'  => 'eicon-h-align-center',
+					],
+					'flex-end' => [
+						'title' => __('Right', 'turbo-addons-elementor'),
+						'icon'  => 'eicon-h-align-right',
+					],
+				],
+				'default'   => 'flex-start',
+				'selectors' => [
+					'{{WRAPPER}} .trad-skin2-wrapper .swiper-slide' => 'align-items: {{VALUE}};',
+					'{{WRAPPER}} .trad-skin2-wrapper .trad-skin2-content' => 'text-align: {{VALUE}};',
+				],
+				'conditions' => [
+					'relation' => 'and',
+					'terms' => [
+
+						// 1️⃣ Skin must be Skin-2 (AND)
+						[
+							'name'     => 'skin_select',
+							'operator' => '==',
+							'value'    => 'skin-2',
+						],
+
+						// 2️⃣ Title OR Description must be enabled (OR)
+						[
+							'relation' => 'or',
+							'terms' => [
+								[
+									'name'     => 'trad_skin2_show_title',
+									'operator' => '==',
+									'value'    => 'yes',
+								],
+								[
+									'name'     => 'trad_skin2_show_desc',
+									'operator' => '==',
+									'value'    => 'yes',
+								],
+							],
+						],
+
+					],
+				],
+			]
+		);
+
+		$this->start_controls_tabs( 'tabs_skin2_text_style' );
+
+		/* =====================================
+		TAB 1: TITLE TAB
+		===================================== */
+		$this->start_controls_tab(
+			'tab_skin2_title_style',
+			[
+				'label' => esc_html__( 'Title', 'turbo-addons-elementor' ),
+			]
+		);
+
+		/* --- Title Typography --- */
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name'     => 'skin2_title_typography',
+				'selector' => '{{WRAPPER}} .trad-skin2-wrapper .trad-skin2-content .trad-skin2-content-title',
+			]
+		);
+
+		/* --- Title Color --- */
+		$this->add_control(
+			'skin2_title_color',
+			[
+				'label'     => __( 'Color', 'turbo-addons-elementor' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-skin2-wrapper .trad-skin2-content .trad-skin2-content-title' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		/* --- Title Padding --- */
+		$this->add_responsive_control(
+			'skin2_title_padding',
+			[
+				'label'      => __( 'Padding', 'turbo-addons-elementor' ),
+				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-skin2-wrapper .trad-skin2-content .trad-skin2-content-title' =>
+						'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		/* --- Title Margin --- */
+		$this->add_responsive_control(
+			'skin2_title_margin',
+			[
+				'label'      => __( 'Margin', 'turbo-addons-elementor' ),
+				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-skin2-wrapper .trad-skin2-content .trad-skin2-content-title' =>
+						'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_tab();
+
+
+		/* =====================================
+		TAB 2: DESCRIPTION TAB
+		===================================== */
+		$this->start_controls_tab(
+			'tab_skin2_description_style',
+			[
+				'label' => esc_html__( 'Description', 'turbo-addons-elementor' ),
+			]
+		);
+
+		/* --- Description Typography --- */
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name'     => 'skin2_desc_typography',
+				'selector' => '{{WRAPPER}} .trad-skin2-wrapper .trad-skin2-content .trad-skin2-content-description',
+			]
+		);
+
+		/* --- Description Color --- */
+		$this->add_control(
+			'skin2_desc_color',
+			[
+				'label'     => __( 'Color', 'turbo-addons-elementor' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-skin2-wrapper .trad-skin2-content .trad-skin2-content-description' =>
+						'color: {{VALUE}};',
+				],
+			]
+		);
+
+		/* --- Description Padding --- */
+		$this->add_responsive_control(
+			'skin2_desc_padding',
+			[
+				'label'      => __( 'Padding', 'turbo-addons-elementor' ),
+				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-skin2-wrapper .trad-skin2-content .trad-skin2-content-description' =>
+						'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		/* --- Description Margin --- */
+		$this->add_responsive_control(
+			'skin2_desc_margin',
+			[
+				'label'      => __( 'Margin', 'turbo-addons-elementor' ),
+				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-skin2-wrapper .trad-skin2-content .trad-skin2-content-description' =>
+						'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'skin2_pagination_style_section',
+			[
+				'label' => __('Pagination Dots', 'turbo-addons-elementor'),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'skin_select' => 'skin-2',
+					'skin2_show_pagination' => 'yes',
+				],
+			]
+		);
+
+		/* ============================
+		DEFAULT DOT COLOR
+		============================ */
+		$this->add_control(
+			'skin2_pagination_dot_color',
+			[
+				'label'     => __('Dot Color', 'turbo-addons-elementor'),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-skin2-wrapper .swiper-pagination-bullet' =>
+						'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		/* ============================
+		ACTIVE DOT COLOR
+		============================ */
+		$this->add_control(
+			'skin2_pagination_active_color',
+			[
+				'label'     => __('Active Dot Color', 'turbo-addons-elementor'),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .trad-skin2-wrapper .swiper-pagination-bullet-active' =>
+						'background-color: {{VALUE}};',
+				],
+				'separator' => 'before'
+			]
+		);
+
+		/* ============================
+		DOT SIZE (WIDTH + HEIGHT)
+		============================ */
+		$this->add_responsive_control(
+			'skin2_pagination_dot_size',
+			[
+				'label'      => __('Dot Size', 'turbo-addons-elementor'),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => ['px'],
+				'range'      => [
+					'px' => [
+						'min' => 2,
+						'max' => 30,
+						'step'=> 1,
+					],
+				],
+				'default'    => [
+					'unit' => 'px',
+					'size' => 8,
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-skin2-wrapper .swiper-pagination-bullet' =>
+						'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+				'separator' => 'before'
+			]
+		);
+
+		/* ============================
+		SPACE BETWEEN DOTS
+		============================ */
+		$this->add_responsive_control(
+			'skin2_pagination_dot_spacing',
+			[
+				'label'      => __('Dot Spacing', 'turbo-addons-elementor'),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => ['px'],
+				'range'      => [
+					'px' => [
+						'min' => 0,
+						'max' => 50,
+						'step'=> 1,
+					],
+				],
+				'default'    => [ 'size' => 6 ],
+				'selectors'  => [
+					'{{WRAPPER}} .trad-skin2-wrapper .swiper-pagination-bullet' =>
+						'margin: 0 {{SIZE}}{{UNIT}};',
+				]
+			]
+		);
+
+		$this->end_controls_section();
 
 	}
 
     protected function render() {
         $settings = $this->get_settings_for_display();
 
-		// If Skin-2 selected, render a simple placeholder (no controls active yet)
-		if ( isset($settings['skin_select']) && 'skin-2' === $settings['skin_select'] ) {
-			echo '<div class="trad-image-carousel skin-2-placeholder"><div class="trad-main-swiper"><div class="swiper-wrapper"><div class="swiper-slide"><div class="trad-carousel"><span class="content-image"><img src="' . esc_url( trad_get_placeholder_image() ) . '" alt="' . esc_attr__('Placeholder','turbo-addons-elementor') . '"></span></div></div></div></div></div>';
-			return;
+		/********************************************
+		 * SKIN 2 – FINAL RENDER OUTPUT
+		 ********************************************/
+		if ( isset($settings['skin_select']) && $settings['skin_select'] === 'skin-2' ) {
+
+			/* AUTO GENERATE FIXED NUMBER OF SLIDES */
+			$count = intval($settings['skin2_slide_count']);
+			$list  = is_array($settings['skin2_slides']) ? $settings['skin2_slides'] : [];
+
+			$fixed = [];
+			for ($i = 0; $i < $count; $i++) {
+				$fixed[] = [
+					's2_title' => $list[$i]['s2_title'] ?? "Slide " . ($i+1),
+					's2_desc'  => $list[$i]['s2_desc'] ?? "Write description...",
+					's2_image' => $list[$i]['s2_image'] ?? [
+						'url' => \Elementor\Utils::get_placeholder_image_src()
+					],
+					's2_link'  => $list[$i]['s2_link'] ?? [ 'url' => '#' ],
+				];
+			}
+
+			?>
+			<main class="trad-skin2-wrapper">
+				<div class="swiper trad-skin2-swiper">
+					<div class="swiper-wrapper">
+						<?php foreach ( $fixed as $s ) : 
+							$bg = $s['s2_image']['url'];
+						?>
+						<div class="swiper-slide"
+							style="background-image:url('<?php echo esc_url($bg); ?>')">
+
+							<div class="trad-skin2-content">
+
+								<?php if ( $settings['trad_skin2_show_title'] === 'yes' ) : ?>
+									<h2 class="trad-skin2-content-title"><?php echo esc_html($s['s2_title']); ?></h2>
+								<?php endif; ?>
+
+								<?php if ( $settings['trad_skin2_show_desc'] === 'yes' ) : ?>
+									<p class="trad-skin2-content-description"><?php echo esc_html($s['s2_desc']); ?></p>
+								<?php endif; ?>
+
+							</div>
+
+						</div>
+						<?php endforeach; ?>
+					</div>
+
+					<?php if ( $settings['skin2_show_pagination'] === 'yes' ) : ?>
+						<div class="swiper-pagination"></div>
+					<?php endif; ?>
+				</div>
+			</main>
+
+			<script>
+			jQuery(function($){
+
+				var autoplayEnabled = "<?php echo esc_js( $settings['skin2_autoplay'] ); ?>";
+				var autoplayDelay   = <?php echo intval( $settings['skin2_autoplay_delay'] ); ?>;
+				var loopEnabled     = "<?php echo esc_js( $settings['skin2_loop'] ); ?>";
+
+				var slidesMobile  = <?php echo intval( $settings['skin2_slides_mobile'] ); ?>;
+				var slidesTablet  = <?php echo intval( $settings['skin2_slides_tablet'] ); ?>;
+				var slidesDesktop = <?php echo intval( $settings['skin2_slides_desktop'] ); ?>;
+				var slidesLarge   = <?php echo intval( $settings['skin2_slides_large'] ); ?>;
+
+				var showPagination = "<?php echo esc_js( $settings['skin2_show_pagination'] ); ?>";
+
+
+				var swiper = new Swiper(".trad-skin2-swiper", {
+					effect: "coverflow",
+					grabCursor: true,
+					centeredSlides: true,
+
+					coverflowEffect: {
+						rotate: 0,
+						stretch: 0,
+						depth: 100,
+						modifier: 3,
+						slideShadows: true
+					},
+
+					keyboard: { enabled: true },
+					mousewheel: { thresholdDelta: 70 },
+
+					autoplay: autoplayEnabled === "yes" ? {
+						delay: autoplayDelay,
+						disableOnInteraction: false
+					} : false,
+
+					loop: loopEnabled === "yes" ? true : false,
+
+					pagination: showPagination === "yes" ? {
+						el: ".trad-skin2-wrapper .swiper-pagination",
+						clickable: true
+					} : false,
+
+					breakpoints: {
+						640:  { slidesPerView: slidesMobile },
+						768:  { slidesPerView: slidesTablet },
+						1024: { slidesPerView: slidesDesktop },
+						1560: { slidesPerView: slidesLarge }
+					}
+				});
+
+			});
+			</script>
+
+
+			<?php
+
+			return; // STOP Skin-1 from rendering
 		}
 
         $items = isset( $settings['items'] ) && is_array( $settings['items'] ) ? $settings['items'] : array();
@@ -1760,6 +2583,7 @@ class Trad_Image_Carousel extends Widget_Base {
                 <div class="swiper-pagination"></div>
             <?php endif; ?>
         </div>
+		
         <?php
     }
 }

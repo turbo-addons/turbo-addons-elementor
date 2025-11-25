@@ -1,5 +1,5 @@
 /* ==============================
-   TURBO IMAGE CAROUSEL - FINAL
+   TURBO IMAGE CAROUSEL - Skin - 1 FINAL
    ============================== */
 
 .trad-image-carousel {
@@ -303,5 +303,151 @@
     font-size: 14px;
     opacity: 0.85;
 }
+
+/* ==============================
+   TURBO IMAGE CAROUSEL - Skin - 2 FINAL
+   ============================== */
+
+   		.trad-skin2-wrapper main a {
+		display: inline-block;
+		text-decoration: none;
+		text-transform: uppercase;
+		color: #717171;
+		font-weight: 500;
+		background: #fff;
+		border-radius: 3.125rem;
+		transition: 0.3s ease-in-out;
+		}
+
+		.trad-skin2-wrapper main > div > a {
+		border: 2px solid #c2c2c2;
+		margin-top: 2.188rem;
+		padding: 0.625rem 1.875rem;
+		}
+
+		.trad-skin2-wrapper main > div > a:hover {
+		border: 0.125rem solid #005baa;
+		color: #005baa;
+		}
+
+		/* Swiper main wrapper */
+		.trad-skin2-wrapper .swiper {
+		width: 100%;
+		/* padding-top: 3.125rem; */
+		}
+
+		/* Pagination bullets */
+		.trad-skin2-wrapper .swiper-pagination-bullet,
+		.trad-skin2-wrapper .swiper-pagination-bullet-active {
+		background: #fff;
+		}
+
+		.trad-skin2-wrapper .swiper-pagination {
+		bottom: 1.25rem !important;
+		}
+
+		/* Slide box */
+		.trad-skin2-wrapper .swiper-slide {
+		width: 18.75rem;
+		height: 28.125rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: end;
+		align-items: flex-start;
+		background-size: cover !important;
+		background-position: center !important;
+		background-repeat: no-repeat !important;
+
+		/* same gradient layer */
+		background-image: linear-gradient(
+			to top,
+			rgba(15, 32, 39, 0.8),
+			rgba(32, 58, 67, 0),
+			rgba(44, 83, 100, 0)
+			);
+		}
+
+        .trad-skin2-wrapper .trad-skin2-content {
+            width: 100%; /* Required for proper horizontal align */
+        }
+
+		/* Title */
+		.trad-skin2-wrapper .swiper-slide h2 {
+		color: #fff;
+		font-family: "Roboto", sans-serif;
+		font-weight: 400;
+		font-size: 1.4rem;
+		line-height: 1.4;
+		margin-bottom: 0.625rem;
+		padding: 0 0 0 1.563rem;
+		text-transform: uppercase;
+		}
+
+		/* Description */
+		.trad-skin2-wrapper .swiper-slide p {
+		color: #dadada;
+		font-family: "Roboto", sans-serif;
+		font-weight: 300;
+		padding: 0 1.563rem;
+		line-height: 1.6;
+		font-size: 0.75rem;
+		display: -webkit-box;
+		-webkit-line-clamp: 4;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		}
+
+		/* Explore button */
+		.trad-skin2-wrapper .swiper-slide a {
+		margin: 1.25rem 1.563rem 3.438rem 1.563rem;
+		padding: 0.438em 1.875rem;
+		font-size: 0.9rem;
+		border: 2px solid #c2c2c2;
+		text-decoration: none;
+		border-radius: 3.125rem;
+		text-transform: uppercase;
+		background: #fff;
+		transition: 0.3s ease;
+		color: #717171;
+		}
+
+		.trad-skin2-wrapper .swiper-slide a:hover {
+		border-color: #005baa;
+		color: #005baa;
+		}
+
+		/* Hide content by default */
+		.trad-skin2-wrapper .swiper-slide .trad-skin2-content {
+		display: none;
+		opacity: 0;
+		padding-bottom: 0.625rem;
+		transition: opacity 0.3s ease-in-out;
+		}
+
+		/* Show only active slide content */
+		.trad-skin2-wrapper .swiper-slide-active .trad-skin2-content {
+		display: block;
+		opacity: 1;
+		}
+
+		/* Remove swiper shadow */
+		.trad-skin2-wrapper .swiper-3d .swiper-slide-shadow-left,
+		.trad-skin2-wrapper .swiper-3d .swiper-slide-shadow-right {
+		background-image: none !important;
+		}
+
+		/* Responsive */
+		@media screen and (min-width: 48rem) {
+            .trad-skin2-wrapper main {
+                display: flex;
+                align-items: center;
+            }
+		}
+
+		@media screen and (min-width: 93.75rem) {
+            .trad-skin2-wrapper .swiper {
+                width: 100%;
+            }
+		}
 
 
