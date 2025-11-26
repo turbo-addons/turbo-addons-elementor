@@ -238,7 +238,7 @@ class Trad_Image_Carousel extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Rows', 'turbo-addons-elementor' ),
 				'type'    => Controls_Manager::SELECT,
-				'default' => 1,
+				'default' => '1',
 				'options' => [
 					'1' => esc_html__( 'One row', 'turbo-addons-elementor' ),
 					'2' => esc_html__( 'Two rows', 'turbo-addons-elementor' ),
