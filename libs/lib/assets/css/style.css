@@ -423,3 +423,34 @@ margin-bottom: 20px;
   }
 }
 
+/* New inline layout */
+.trad-lib-search-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 20px;
+}
+
+.trad-left-filter select {
+    padding: 5px 12px !important;
+    background: #fff;
+    border: 1px solid #d2d2d2;
+    width: 180px;
+}
+
+.trad-right-search input {
+    width: 350px;
+    padding: 5px 12px !important;
+    background: #fff;
+    border: none;
+    border-bottom: 2px solid #ddd;
+    font-size: 14px;
+}
+
+.trad-right-search input:focus {
+    outline: none;
+    border-bottom-color: #000;
+}
+

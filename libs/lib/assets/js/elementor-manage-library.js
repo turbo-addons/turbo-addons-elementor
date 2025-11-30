@@ -38,8 +38,18 @@
                                             +"</div>"                                            
                                         +"</div>"
                                         +"<div class='trad-lib-inner'>"
-                                            +"<div class='trad-lib-search-input'>"
-                                                +"<input class='trad-lib-xl-search' type='text' placeholder='Find Your Best Match'>"
+                                            +"<div class='trad-lib-search-row'>"
+                                                +"<div class='trad-left-filter'>"
+                                                    + "<select class='trad-filter-profree'>"
+                                                    +     "<option value='all'>All</option>"
+                                                    +     "<option value='free'>Free</option>"
+                                                    +     "<option value='pro'>Pro</option>"
+                                                    + "</select>"
+                                                +"</div>"
+
+                                                +"<div class='trad-right-search'>"
+                                                    +"<input class='trad-lib-xl-search' type='text' placeholder='Find Your Best Match'>"
+                                                +"</div>"
                                             +"</div>"
                                             +"<div class='trad-lib-content'>"
                                             +"</div>"
@@ -165,6 +175,13 @@
                     search : search,
                 };
                 process_data(ajax_data);
+                // ----------------------------------------------------
+                // 🔥 FIX GRID BREAKING AFTER PAGINATION
+                // Re-apply free/pro filter after new page loads
+                // ----------------------------------------------------
+                setTimeout(function () {
+                    applyProFreeFilter();
+                }, 300);
             });
 
             $(document).on('click', '.filter-wrap a', function(e) {
@@ -220,26 +237,120 @@
                     },
 
                     success: function(data, textStatus, XMLHttpRequest) {
-
                         $('.trad-lib-content').removeClass('loading');
                         $('.trad-lib-content').html(data);
 
-                        $('.item-wrap').masonry({
-                            itemSelector: '.item',
-                            isAnimated: false,
-                            transitionDuration: 0
+                        // ⭐ UPDATE HERE — Safe Masonry Init
+                        if ($('.item-wrap .item').length > 0) {
+                            $('.item-wrap').masonry({
+                                itemSelector: '.item',
+                                isAnimated: false,
+                                transitionDuration: 0
+                            });
+                        }
+
+                        // ⭐ UPDATE HERE — Only call if masonry initialized
+                        if ($('.item-wrap').data('masonry')) {
+                            $('.item-wrap').masonry('reloadItems');
+                            $('.item-wrap').masonry('layout');
+                        }
+
+                        // ⭐ UPDATE HERE — Layout only when masonry exists
+                        $('.item-wrap').imagesLoaded(function() {
+                            if ($('.item-wrap').data('masonry')) {
+                                $('.item-wrap').masonry('layout');
+                            }
                         });
 
-                        $('.item-wrap').masonry('reloadItems');
-                        $('.item-wrap').masonry('layout');
-
-                        $('.item-wrap').imagesLoaded( function() {
-                        $('.item-wrap').masonry('layout');
-                        });
+                        applyProFreeFilter();
                     },
 
                   });
             }
+
+            function applyProFreeFilter() {
+
+                var filter = $('.trad-filter-profree').val();
+                var wrap = $('.item-wrap');
+
+                // Destroy Masonry
+                if (wrap.data('masonry')) {
+                    wrap.masonry('destroy');
+                }
+
+                $('#trad-free-grid-css').remove();
+
+                // Reset visible state first
+                $('.item').show();
+
+                // --- PRO FILTER ---
+                if (filter === 'pro') {
+                    $('.item').hide();
+                    $('.item .pro').closest('.item').show();
+                }
+
+                // --- FREE FILTER ---
+                if (filter === 'free') {
+
+                    $('.item').hide();
+                    $('.item .free').closest('.item').show();
+
+                    // Remove only Masonry positions, not display
+                    $('.item').each(function () {
+                        $(this).css({
+                            position: '',
+                            top: '',
+                            left: ''
+                        });
+                    });
+
+                    $('.item-wrap').css({ height: 'auto' });
+
+                    $('head').append(`
+                        <style id="trad-free-grid-css">
+                            .item-wrap { 
+                                display: flex !important; 
+                                flex-wrap: wrap !important; 
+                                gap: 20px; 
+                            }
+                            .item-wrap .item {
+                                width: 25% !important;
+                            }
+                            @media(max-width:1400px){ .item-wrap .item{width:33.33%!important;} }
+                            @media(max-width:1024px){ .item-wrap .item{width:50%!important;} }
+                            @media(max-width:767px){ .item-wrap .item{width:100%!important;} }
+                        </style>
+                    `);
+
+                    return; // stop here for FREE
+                }
+
+                // --- ALL (default Masonry restore) ---
+                // ⭐ UPDATE HERE — Safe Masonry for "All" filter
+                wrap.imagesLoaded(function () {
+
+                    // Only init Masonry when items available
+                    if ($('.item-wrap .item').length > 0) {
+                        wrap.masonry({
+                            itemSelector: '.item',
+                            columnWidth: '.item',
+                            percentPosition: true,
+                            transitionDuration: 0
+                        });
+                    }
+
+                    // Layout only if Masonry initialized
+                    if (wrap.data('masonry')) {
+                        wrap.masonry('layout');
+                    }
+                });
+
+            }
+
+            $(document).on('change', '.trad-filter-profree', function () {
+                applyProFreeFilter();
+            });
+
 
             $('#elementor-editor-wrapper').find('.trad-lib-close').click(function(){
                 $('#elementor-editor-wrapper').find('.trad-lib-wrap').hide();
@@ -254,6 +365,12 @@
 
                 // Clear any stored content to force reload
                 $('.trad-lib-content').html('');
+                // ⭐ Reset Pro/Free filter to ALL
+                $('.trad-filter-profree').val('all');
+
+                // ⭐ Re-apply filter
+                applyProFreeFilter();
+                
             });
         },
 
