@@ -2,9 +2,9 @@
 Contributors: TurboAddons, siraji2017, sharifok, wpanik, rabiulalam01833
 Tags: elementor addons, elementor widgets, elementor templates, header footer builder, elementor woocommerce
 Requires at least: 3.0  
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.8.4
+Stable tag: 1.8.5
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -259,6 +259,11 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 == Changelog ==
+
+### Version 1.8.5
+
+1. **Updated**: Add query filter inside the template library 
+2. **Tested**: The plugin has been tested and is fully compatible with the latest version of WordPress, 6.9.
 
 ### Version 1.8.4
 
