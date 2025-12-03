@@ -86,13 +86,13 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.4</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.5</h3>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Modern Trending Widgets for enhanced user engagement.</h4>
-                                <p>More flexibility controls across other widgets for improved customization.</p>
+                                <h4>Add query filter inside the template library .</h4>
+                                <p>The plugin has been tested and is fully compatible with the latest version of WordPress, 6.9</p>
                             </div>
                         </div>
                         <hr>
