@@ -113,103 +113,108 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 
 		function ajax_data()
 		{
-			// error handle
-			// $direct_data = json_decode(wp_remote_retrieve_body(wp_safe_remote_get(self::$plugin_data['remote_site'] . 'api/ta/v1/' . self::$plugin_data['widget'])), true);
-
+			// ⭐ NEW FILTERS — ADD HERE
+			$pro_filter     = isset($_POST['data']['pro']) ? sanitize_text_field(wp_unslash($_POST['data']['pro'])) : 'all';
+			$website_type   = isset($_POST['data']['website_type']) ? sanitize_text_field(wp_unslash($_POST['data']['website_type'])) : 'all';
+			// ⭐ END NEW FILTERS
 			$remote_site = isset(self::$plugin_data['remote_site']) ? esc_url_raw(self::$plugin_data['remote_site']) : '';
 			$widget      = isset(self::$plugin_data['widget']) ? sanitize_key(wp_unslash(self::$plugin_data['widget'])) : '';
 
 			$request_url = trailingslashit($remote_site) . 'api/ta/v1/' . $widget;
 
-			$response = wp_safe_remote_get($request_url);
+			$response = wp_safe_remote_get(add_query_arg([
+				'pro' => $pro_filter,
+				'website_type' => $website_type
+			], $request_url));
 
 			$direct_data = [];
 
 			if (!is_wp_error($response)) {
 				$direct_data = json_decode(wp_remote_retrieve_body($response), true);
 			}
-			// start error handle
-			// $option_type = $this->choose_option_table($_POST['data']['type']);
+
+			// TYPE selection
 			$option_data_item = '';
-
 			if (
-				isset( $_POST['data']['type'], $_POST['nonce'] ) &&
-				wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'trad_turbo_lib_nonce_verify' ) &&
-				is_string( $_POST['data']['type'] )
+				isset($_POST['data']['type'], $_POST['nonce']) &&
+				wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'trad_turbo_lib_nonce_verify') &&
+				is_string($_POST['data']['type'])
 			) {
-				$option_data_item = sanitize_text_field( wp_unslash( $_POST['data']['type'] ) );
-
+				$option_data_item = sanitize_text_field(wp_unslash($_POST['data']['type']));
 			}
+
 			$option_type = $this->choose_option_table($option_data_item);
-			//end error handle
-			$nav = '';
+
 			$data = get_option('trad_turbo_addons_template_items');
-
-			if ($data) {
-				$products = $data[$option_type];
-			} else {
-				$products = $direct_data[$option_type];
-			}
-
+			$products = $data ? $data[$option_type] : $direct_data[$option_type];
 
 			if (is_array($products)) {
-				//error handle 
-				// $category = isset($_POST['data']['category']) ? $_POST['data']['category'] : '';
-				// $page_number = esc_attr($_POST['data']['page']);
-				// $search = isset($_POST['data']['search']) ? $_POST['data']['search'] : '';
-				$category = isset($_POST['data']['category']) ? sanitize_text_field(wp_unslash($_POST['data']['category'])) : '';
-				$page_number = isset($_POST['data']['page']) ? sanitize_text_field(wp_unslash($_POST['data']['page'])) : '';
-				$search = isset($_POST['data']['search']) ? sanitize_text_field(wp_unslash($_POST['data']['search'])) : '';
-				//error handle end
+
+				// INPUT VALUES
+				$category     = isset($_POST['data']['category']) ? sanitize_text_field(wp_unslash($_POST['data']['category'])) : '';
+				$page_number  = isset($_POST['data']['page']) ? sanitize_text_field(wp_unslash($_POST['data']['page'])) : '';
+				$search       = isset($_POST['data']['search']) ? sanitize_text_field(wp_unslash($_POST['data']['search'])) : '';
+
+
 				$limit = 16;
 				$offset = 0;
 
-				$current_page = 1;
-				if (isset($page_number)) {
-					$current_page = (int)$page_number;
-					$offset = ($current_page * $limit) - $limit;
-				}
+				$current_page = (int) $page_number ?: 1;
+				$offset = ($current_page * $limit) - $limit;
+
+				// SEARCH FILTER
 				$search_filter = strtolower($search);
-				//$paged = $total_products > count($paged_products) ? true : false;
-
 				if (!empty($search_filter)) {
-					$filtered_products = array();
-					foreach ($products as $product) {
-						if (!empty($search_filter)) {
-							if (preg_match("/{$search_filter}/", strtolower($product['name']))) {
-								$filtered_products[] = $product;
-							}
-						}
-					}
-
-					$products = $filtered_products;
-					
+					$products = array_filter($products, function ($product) use ($search_filter) {
+						return preg_match("/{$search_filter}/", strtolower($product['name']));
+					});
 				}
 
+				// ⭐ APPLY PRO / FREE FILTER — ADD HERE
+				if ($pro_filter !== 'all') {
+					$products = array_filter($products, function ($product) use ($pro_filter) {
+						if ($pro_filter === 'pro') {
+							return ($product['pro'] === 'on');
+						} elseif ($pro_filter === 'free') {
+							return ($product['pro'] === 'false');
+						}
+						return true;
+					});
+				}
+				// ⭐ END PRO / FREE FILTER
+
+
+				// ⭐ APPLY WEBSITE TYPE FILTER — ADD HERE
+				if ($website_type !== 'all') {
+					$products = array_filter($products, function ($product) use ($website_type) {
+						return isset($product['type']) && $product['type'] === $website_type;
+					});
+				}
+				// ⭐ END WEBSITE TYPE FILTER
+
+
+				// PAGINATION
 				$paged_products = array_slice($products, $offset, $limit);
 				$total_products = count($products);
-				$total_pages = is_float($total_products / $limit) ? intval($total_products / $limit) + 1 : $total_products / $limit;
-				
-				//echo '<div class="filter-wrap"><a data-cat="" href="#">All</a>'.$nav.'</div>';
-				echo '<div class="item-inner">';
-				echo '<div class="item-wrap">';
+				$total_pages    = ceil($total_products / $limit);
+
+				echo '<div class="item-inner"><div class="item-wrap">';
+
 				if (count($paged_products)) {
-					
 					foreach ($paged_products as $product) {
-						$template_type = $product['pro'] == 'on' ? '<span class="pro">pro</span>' : '<span class="free">free</span>';
-						
+
+						$template_type = $product['pro'] == 'on'
+							? '<span class="pro">pro</span>'
+							: '<span class="free">free</span>';
+
 						$parent_site = substr($product['thumb'], 0, strpos($product['thumb'], 'wp-content'));
-						// var_dump($parent_site);
+
 						if ($product['pro'] == 'on' && !class_exists('TRAD_Turbo_Addons_Pro')) {
-
 							$btn = '<a target="_blank" href="' . self::$plugin_data['pro-link'] . '" class="buy-tmpl"><i class="eicon-external-link-square"></i> Buy pro</a>';
-
 						} else {
 							$btn = '<a href="#" data-parentsite="' . $parent_site . '" data-id="' . $product['id'] . '" class="insert-tmpl"><i class="eicon-file-download"></i> Insert</a>';
 						}
-
-
-?>
+		?>
 						<div class="item">
 							<div class="product">
 								<div data-preview='<?php echo esc_attr($product['preview']); ?>' class='lib-img-wrap'>
@@ -221,26 +226,27 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 									<p class="lib-name"><?php echo esc_html($product['name']); ?></p>
 									<?php echo wp_kses_post($btn); ?>
 								</div>
-
 							</div>
 						</div>
-
-						<?php }
-					if ($total_pages > 1) {
-						echo '</div><div class="pagination-wrap"><ul>';
-						for ($page_number = 1; $page_number <= $total_pages; $page_number++) { ?>
-							<li class="page-item <?php echo $_POST['data']['page'] == $page_number ? 'active' : ''; ?>"><a class="page-link" href="#" data-page-number="<?php echo esc_attr($page_number); ?>"><?php echo esc_html($page_number); ?></a></li>
-
-<?php }
-						echo '</ul></div></div>';
+		<?php
 					}
+
+					echo '</div><div class="pagination-wrap"><ul>';
+
+					for ($i = 1; $i <= $total_pages; $i++) {
+						$active = ($current_page == $i) ? 'active' : '';
+						echo '<li class="page-item ' . $active . '"><a class="page-link" href="#" data-page-number="' . esc_attr($i) . '">' . esc_html($i) . '</a></li>';
+					}
+
+					echo '</ul></div></div>';
 				} else {
-					$trad_turbo_template_found = esc_html__('No template found', 'turbo-addons-elementor');
-					echo '<h3 class="no-found">' . esc_html($trad_turbo_template_found) . '</h3>';
+					echo '<h3 class="no-found">' . esc_html__('No template found', 'turbo-addons-elementor') . '</h3>';
 				}
+
 				die();
 			}
 		}
+
 	}
 
 	TRAD_Turbo_Template_Library::init();
