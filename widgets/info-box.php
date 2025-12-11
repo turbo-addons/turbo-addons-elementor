@@ -837,18 +837,18 @@ class TRAD_Info_Box extends Widget_Base {
 				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 		);
-        $this->add_responsive_control(
-            'heading_color',
+
+        
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
             [
-                'label' => esc_html__('Heading Color', 'turbo-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .trad-infobox-heading' => 'color: {{VALUE}};',
-                ],
+                'name' => 'heading_typography',
+                'label' => esc_html__('Heading Typography', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-infobox-heading',
             ]
         );
 
-        $this->add_responsive_control(
+         $this->add_responsive_control(
             'info_box_heading_margin',
             [
                 'label' => esc_html__('Heading Margin', 'turbo-addons-elementor'),
@@ -871,15 +871,50 @@ class TRAD_Info_Box extends Widget_Base {
                 ],
             ]
         );
+        
+         $this->start_controls_tabs(
+			'heading_style_tabs'
+            );
 
-        $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+        //---------normal------------
+        $this->start_controls_tab(
+                'heading_style_normal_tab',
+                [
+                    'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+                ]
+            );
+
+        $this->add_responsive_control(
+            'heading_color',
             [
-                'name' => 'heading_typography',
-                'label' => esc_html__('Heading Typography', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-infobox-heading',
+                'label' => esc_html__('Heading Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .trad-infobox-heading' => 'color: {{VALUE}};',
+                ],
             ]
-        );
+            );
+        $this->end_controls_tab();
+        //---------hover------------
+        $this->start_controls_tab(
+        'heading_style_hover_tab',
+            [
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+            ]
+            );
+        $this->add_responsive_control(
+                'heading_color_hover',
+                [
+                    'label' => esc_html__('Heading Color', 'turbo-addons-elementor'),
+                    'type' => Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-info-box:hover .trad-infobox-heading' => 'color: {{VALUE}};',
+                    ],
+                ]
+            );
+
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
         $this->end_controls_section();
         // -----------------------------------------------------------description-------------
         $this->start_controls_section(
@@ -889,6 +924,16 @@ class TRAD_Info_Box extends Widget_Base {
 				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 		);
+
+         $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'description_typography',
+                'label' => esc_html__('Description Typography', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-infobox-description',
+            ]
+        );
+
         $this->add_responsive_control(
             'description_margin',
             [
@@ -913,28 +958,50 @@ class TRAD_Info_Box extends Widget_Base {
             ]
         );
 
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
-            [
-                'name' => 'description_typography',
-                'label' => esc_html__('Description Typography', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-infobox-description',
-            ]
-        );
-
         // description color control//
+        $this->start_controls_tabs(
+			'heading_style_tabs'
+            );
+
+        //---------normal------------
+        $this->start_controls_tab(
+                'description_style_normal_tab',
+                [
+                    'label' => esc_html__( 'Normal', 'turbo-addons-elementor' ),
+                ]
+            );
+
         $this->add_responsive_control(
             'description_text_color',
             [
-                'label' => esc_html__('Description Text Color', 'turbo-addons-elementor'),
+                'label' => esc_html__('Description Color', 'turbo-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .trad-infobox-description' => 'color: {{VALUE}};',
                 ],
             ]
-        );
+            );
+        $this->end_controls_tab();
+        //---------hover------------
+        $this->start_controls_tab(
+        'description_style_hover_tab',
+            [
+                'label' => esc_html__( 'Hover', 'turbo-addons-elementor' ),
+            ]
+            );
+        $this->add_responsive_control(
+                'description_text_color_hover',
+                [
+                    'label' => esc_html__('Description Color', 'turbo-addons-elementor'),
+                    'type' => Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-info-box:hover .trad-infobox-description' => 'color: {{VALUE}};',
+                    ],
+                ]
+            );
 
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
         $this->end_controls_section();
 
 

@@ -89,16 +89,18 @@
 }
 
 .trad-scroll-label {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     position: relative;
     transition: all .3s;
+    width: 200px;
     display: none;
 }
+
 .trad-scroll-nav .trad-scroll-link:hover .trad-scroll-label {
     right: -50px;
     color: #000000;
-    display: flex;
+    display: block;
     font-size: 16px;
+    border-radius: 5px;
+    padding: 5px 10px;
+
 }

@@ -235,7 +235,11 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 
 					for ($i = 1; $i <= $total_pages; $i++) {
 						$active = ($current_page == $i) ? 'active' : '';
-						echo '<li class="page-item ' . $active . '"><a class="page-link" href="#" data-page-number="' . esc_attr($i) . '">' . esc_html($i) . '</a></li>';
+						// $active_class = esc_attr($active);
+
+						echo '<li class="page-item ' . esc_attr($active) . '">
+								<a class="page-link" href="#" data-page-number="' . esc_attr($i) . '">' . esc_html($i) . '</a>
+							</li>';
 					}
 
 					echo '</ul></div></div>';

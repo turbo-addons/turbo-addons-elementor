@@ -38,21 +38,9 @@ function turbo_addons_admin_page() {
             </div>
             
             <div class="trad-dashboard-top-banner-container-40">
-                <a href="https://turbo-addons.com/deals/" target="_blank" rel="noopener noreferrer" style="focus:outline:none; text-decoration:none;">
-                    <img style="width: 100%" class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/offer.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">    
+                <a href="https://wordpress.org/plugins/header-footer-builder-for-elementor/" target="_blank" rel="noopener noreferrer" style="focus:outline:none; text-decoration:none;">
+                    <img style="width: 100%" class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/h_and_f_promotion.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">    
                 </a>  
-                <!-- <div>
-                    <?php 
-                        $offerBadge = plugin_dir_url( __FILE__ ) . 'assets/images/seventyoffer.webp';
-                    ?> 
-                    <img style="width: 200px" src="<?php echo esc_url($offerBadge);?>" alt="badge">
-                </div>
-                <div class="turbo-dashboard-banner-branding">
-                    <img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/turbo-logo.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">
-                        <a href="https://turbo-addons.com/elementor-addons-pricing/" target="blank">
-                                    <button class="trad-dashboard-top-banner-button" >Explore</button> 
-                        </a>
-                </div> -->
 
             </div>
 
@@ -86,13 +74,13 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.5</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.6</h3>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Add query filter inside the template library .</h4>
-                                <p>The plugin has been tested and is fully compatible with the latest version of WordPress, 6.9</p>
+                                <h4>Widget features and overall styling consistency .</h4>
+                                <p>The plugin widgets has been updated. Make sure to explore the new features and improvements for a better experience.</p>
                             </div>
                         </div>
                         <hr>
@@ -100,7 +88,7 @@ function turbo_addons_admin_page() {
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
                                <h4>Updated</h4>
-                               <p>Improved features and functionality of the Pricing Table widget for a more intuitive design experience.</p>
+                               <p>Compatibility warnings with the latest versions of WordPress and Elementor now fully compatible with the latest version of WordPress, 6.9</p>
                             </div>
                         </div>
                         <hr>
@@ -169,7 +157,7 @@ function turbo_addons_admin_page() {
                         </p>  
                         <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/widgets.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
                         <div class="trad-dashboard-center-btn">
-                            <a href="https://turbo-addons.com/dynamic-widgets/" target="_blank" rel="noopener" >Explore⤴</a>
+                            <a href="https://turbo-addons.com/widgets/" target="_blank" rel="noopener" >Explore⤴</a>
                         </div>
                     </div>
                     <div class="trad-dashboard-sec-four-card">
@@ -179,7 +167,7 @@ function turbo_addons_admin_page() {
                         </p>  
                         <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/support.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>"> 
                         <div class="trad-dashboard-center-btn">
-                            <a href="https://turbo-addons.com/contact/" target="_blank" rel="noopener" >Get Support ⤴</a>
+                            <a href="https://turbo-addons.com/get-support/" target="_blank" rel="noopener" >Get Support ⤴</a>
                         </div>
                     </div>
                 </div>

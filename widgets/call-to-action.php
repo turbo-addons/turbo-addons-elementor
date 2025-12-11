@@ -1131,7 +1131,7 @@ class TRAD_Call_To_Action_Widget extends Widget_Base {
 			[
 				'name'  => 'trad_cta_button2_typography',
 				'label' => __('Typography', 'turbo-addons-elementor'),
-                'selector' => '{{WRAPPER}} .trad-blue-cta-button2 span',
+                'selector' => '{{WRAPPER}} .trad-blue-cta-button2',
 			]
 		);
         // -----------------icon direction----------

@@ -47,7 +47,7 @@ class TRAD_Icon_Button extends Widget_Base {
             [
                 'label' => esc_html__( 'Button Text', 'turbo-addons-elementor' ),
                 'type' => Controls_Manager::TEXTAREA,
-                'default' => esc_html__( 'Click Me', 'turbo-addons-elementor' ),
+                'default' => esc_html__( 'Click Button', 'turbo-addons-elementor' ),
                 'sanitize_callback' => 'sanitize_text_field',
                 'dynamic' => [
                     'active' => true,
@@ -607,7 +607,7 @@ class TRAD_Icon_Button extends Widget_Base {
                 [
                     'label'   => esc_html__('Animation Effect', 'turbo-addons-elementor'),
                     'type'    => \Elementor\Controls_Manager::SELECT,
-                    'default' => 'expand-vertical',
+                    'default' => 'none',
                     'options' => [
                         'none'             => esc_html__( 'None', 'turbo-addons-elementor' ),
                         'from-left'        => esc_html__('From Left', 'turbo-addons-elementor'),

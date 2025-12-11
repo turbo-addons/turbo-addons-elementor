@@ -11,8 +11,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #2e3192; 
+    background-color: #3547ee; 
     overflow: hidden;
+}
+.trad-custom-button-container a{
+    color: #ffffff;
 }
 .trad-custom-button i,
 .trad-custom-button svg{
