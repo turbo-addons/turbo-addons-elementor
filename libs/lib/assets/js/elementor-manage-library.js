@@ -29,7 +29,7 @@
                                                    +"<li data-type='section'>Section</li>"
                                                    + /*"<li data-type='header-footer'>Header footer</li>"
                                                    +"<li data-type='theme-builder'>Theme builder</li>"
-                                                   +*/"<li data-type='element'>Elements</li>"
+                                                   +*/"<li data-type='element'>Blocks</li>"
                                                 +"<ul>"
                                             +"</div>"                                            
                                             +"<div class='trad-lib-rhead'>"
@@ -38,14 +38,37 @@
                                             +"</div>"                                            
                                         +"</div>"
                                         +"<div class='trad-lib-inner'>"
-                                            +"<div class='trad-lib-search-row'>"
-                                                +"<div class='trad-left-filter'>"
-                                                    + "<select class='trad-filter-profree'>"
-                                                    +     "<option value='all'>All</option>"
-                                                    +     "<option value='free'>Free</option>"
-                                                    +     "<option value='pro'>Pro</option>"
-                                                    + "</select>"
+                                        +"<div class='trad-lib-search-row'>"
+                                            +"<div class='trad-left-filter' style='display:flex;gap:40px;'>"
+
+                                                // Access Type Filter
+                                                +"<div class='trad-filter-field' style='display:flex;flex-direction:column;'>"
+                                                    +"<label class='trad-label' style='font-size:12px;color:#555;margin-bottom:4px;'>Access Type</label>"
+                                                    +"<select class='trad-filter-profree'>"
+                                                        +"<option value='all'>All</option>"
+                                                        +"<option value='free'>Free</option>"
+                                                        +"<option value='pro'>Pro</option>"
+                                                    +"</select>"
                                                 +"</div>"
+
+                                                // Template Category Filter
+                                                +"<div class='trad-filter-field' style='display:flex;flex-direction:column;'>"
+                                                    +"<label class='trad-label' style='font-size:12px;color:#555;margin-bottom:4px;'>Template Category</label>"
+                                                    +"<select class='trad-filter-website'>"
+                                                        +"<option value='all'>All Types</option>"
+                                                        +"<option value='woocommerce'>WooCommerce</option>"
+                                                        +"<option value='corporate'>Corporate</option>"
+                                                        +"<option value='creative'>Creative</option>"
+                                                        +"<option value='portfolio'>Portfolio</option>"
+                                                        +"<option value='technology'>Technology</option>"
+                                                        +"<option value='service'>Service</option>"
+                                                        +"<option value='real_estate'>Real Estate</option>"
+                                                        +"<option value='landing'>Landing</option>"
+                                                    +"</select>"
+                                                +"</div>"
+
+                                            +"</div>"
+
 
                                                 +"<div class='trad-right-search'>"
                                                     +"<input class='trad-lib-xl-search' type='text' placeholder='Find Your Best Match'>"
@@ -175,13 +198,6 @@
                     search : search,
                 };
                 process_data(ajax_data);
-                // ----------------------------------------------------
-                // 🔥 FIX GRID BREAKING AFTER PAGINATION
-                // Re-apply free/pro filter after new page loads
-                // ----------------------------------------------------
-                setTimeout(function () {
-                    applyProFreeFilter();
-                }, 300);
             });
 
             $(document).on('click', '.filter-wrap a', function(e) {
@@ -217,6 +233,9 @@
                 $('.trad-lib-content').addClass('loading');
                 $('.trad-lib-xl-search').val('');
                 $('#elementor-editor-wrapper').find('.trad-lib-xl-settings').attr('data-search','');
+                // ⭐ RESET FILTERS ON TAB CHANGE
+                $('.trad-filter-profree').val('all');      // Reset PRO/FREE dropdown
+                $('.trad-filter-website').val('all');      // Reset Website Type dropdown
                 var ajax_data = {
                     page : '1',
                     category:'',
@@ -237,118 +256,67 @@
                     },
 
                     success: function(data, textStatus, XMLHttpRequest) {
+
                         $('.trad-lib-content').removeClass('loading');
                         $('.trad-lib-content').html(data);
 
-                        // ⭐ UPDATE HERE — Safe Masonry Init
-                        if ($('.item-wrap .item').length > 0) {
-                            $('.item-wrap').masonry({
-                                itemSelector: '.item',
-                                isAnimated: false,
-                                transitionDuration: 0
-                            });
-                        }
-
-                        // ⭐ UPDATE HERE — Only call if masonry initialized
-                        if ($('.item-wrap').data('masonry')) {
-                            $('.item-wrap').masonry('reloadItems');
-                            $('.item-wrap').masonry('layout');
-                        }
-
-                        // ⭐ UPDATE HERE — Layout only when masonry exists
-                        $('.item-wrap').imagesLoaded(function() {
-                            if ($('.item-wrap').data('masonry')) {
-                                $('.item-wrap').masonry('layout');
-                            }
+                        $('.item-wrap').masonry({
+                            itemSelector: '.item',
+                            isAnimated: false,
+                            transitionDuration: 0
                         });
 
-                        applyProFreeFilter();
+                        $('.item-wrap').masonry('reloadItems');
+                        $('.item-wrap').masonry('layout');
+
+                        $('.item-wrap').imagesLoaded( function() {
+                        $('.item-wrap').masonry('layout');
+                        });
                     },
 
                   });
             }
 
-            function applyProFreeFilter() {
-
-                var filter = $('.trad-filter-profree').val();
-                var wrap = $('.item-wrap');
-
-                // Destroy Masonry
-                if (wrap.data('masonry')) {
-                    wrap.masonry('destroy');
-                }
-
-                $('#trad-free-grid-css').remove();
-
-                // Reset visible state first
-                $('.item').show();
-
-                // --- PRO FILTER ---
-                if (filter === 'pro') {
-                    $('.item').hide();
-                    $('.item .pro').closest('.item').show();
-                }
-
-                // --- FREE FILTER ---
-                if (filter === 'free') {
-
-                    $('.item').hide();
-                    $('.item .free').closest('.item').show();
-
-                    // Remove only Masonry positions, not display
-                    $('.item').each(function () {
-                        $(this).css({
-                            position: '',
-                            top: '',
-                            left: ''
-                        });
-                    });
-
-                    $('.item-wrap').css({ height: 'auto' });
-
-                    $('head').append(`
-                        <style id="trad-free-grid-css">
-                            .item-wrap { 
-                                display: flex !important; 
-                                flex-wrap: wrap !important; 
-                                gap: 20px; 
-                            }
-                            .item-wrap .item {
-                                width: 25% !important;
-                            }
-                            @media(max-width:1400px){ .item-wrap .item{width:33.33%!important;} }
-                            @media(max-width:1024px){ .item-wrap .item{width:50%!important;} }
-                            @media(max-width:767px){ .item-wrap .item{width:100%!important;} }
-                        </style>
-                    `);
-
-                    return; // stop here for FREE
-                }
-
-                // --- ALL (default Masonry restore) ---
-                // ⭐ UPDATE HERE — Safe Masonry for "All" filter
-                wrap.imagesLoaded(function () {
-
-                    // Only init Masonry when items available
-                    if ($('.item-wrap .item').length > 0) {
-                        wrap.masonry({
-                            itemSelector: '.item',
-                            columnWidth: '.item',
-                            percentPosition: true,
-                            transitionDuration: 0
-                        });
-                    }
-
-                    // Layout only if Masonry initialized
-                    if (wrap.data('masonry')) {
-                        wrap.masonry('layout');
-                    }
-                });
-
-            }
-
+            // ⭐ PRO/FREE AJAX FILTER
             $(document).on('change', '.trad-filter-profree', function () {
-                applyProFreeFilter();
+
+                var pro = $(this).val();
+                var website_type = $('.trad-filter-website').val();
+                var current_tab = $('.trad-lib-centerhead li.active').data('type');
+
+                $('.trad-lib-content').addClass('loading');
+
+                var ajax_data = {
+                    page: 1,
+                    category: '',
+                    pro: pro,
+                    website_type: website_type,
+                    type: current_tab,
+                    search: ''
+                };
+
+                process_data(ajax_data);
+            });
+
+            // ⭐ WEBSITE TYPE AJAX FILTER
+            $(document).on('change', '.trad-filter-website', function () {
+
+                var website_type = $(this).val();
+                var pro = $('.trad-filter-profree').val();
+                var current_tab = $('.trad-lib-centerhead li.active').data('type');
+
+                $('.trad-lib-content').addClass('loading');
+
+                var ajax_data = {
+                    page: 1,
+                    category: '',
+                    pro: pro,
+                    website_type: website_type,
+                    type: current_tab,
+                    search: ''
+                };
+
+                process_data(ajax_data);
             });
 
 
@@ -363,14 +331,12 @@
                 $('.trad-lib-centerhead li').removeClass('active');
                 $('.trad-lib-centerhead li[data-type="page"]').addClass('active');
 
+                // ⭐ RESET FILTERS on Close
+                $('.trad-filter-profree').val('all');      // Reset Pro/Free
+                $('.trad-filter-website').val('all');      // Reset Website Type
+
                 // Clear any stored content to force reload
                 $('.trad-lib-content').html('');
-                // ⭐ Reset Pro/Free filter to ALL
-                $('.trad-filter-profree').val('all');
-
-                // ⭐ Re-apply filter
-                applyProFreeFilter();
-                
             });
         },
 
