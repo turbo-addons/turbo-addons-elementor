@@ -393,19 +393,6 @@ class Trad_Logo_Carousel extends Widget_Base {
 			)
 		);
 
-		$this->add_responsive_control(
-			'item_min_height',
-			array(
-				'label'     => esc_html__( 'Min Height', 'turbo-addons-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'size_units'=> array( 'px' ),
-				'range'     => array( 'px' => array( 'min' => 0, 'step' => 1 ) ),
-				'selectors' => array(
-					'{{WRAPPER}} .trad-carousel-logo .trad-carousel' => 'min-height: {{SIZE}}{{UNIT}};',
-				),
-			)
-		);
-
 		$this->end_controls_section();
 
 		// Logo item styles: (Normal/Hover background, radius, margin, padding, shadow, border, opacity, etc.)

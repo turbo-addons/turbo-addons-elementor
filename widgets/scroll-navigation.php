@@ -209,7 +209,7 @@ class Trad_Scroll_Navigation extends Widget_Base {
                 ],
                 'default' => [
                     'unit' => 'px',
-                    'size' => 15, // Default width in pixels
+                    'size' => 15, 
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .trad-scroll-link' => 'width: {{SIZE}}{{UNIT}};',
@@ -281,18 +281,35 @@ class Trad_Scroll_Navigation extends Widget_Base {
                 'selector' => '{{WRAPPER}} .trad-scroll-link:hover',
             ]
         );
+    
+        $this->end_controls_section();
 
-        $this->add_control(
-            'scroll_navigation_label_bg_color',
+        //hover label style
+        $this->start_controls_section(
+            'style_scroll_navigation_label',
             [
-                'label' => __( 'Label Background Color', 'turbo-addons-elementor' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#ffffff',
-                'selectors' => [
-                    '{{WRAPPER}} .trad-scroll-link:hover .trad-scroll-label' => 'background-color: {{VALUE}};',
-                ],
+                'label' => __( 'Hover Navigation Label', 'turbo-addons-elementor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
+      
+        $this->add_group_control(Group_Control_Typography::get_type(), [
+                'name' => 'scroll_navigation_label_typography',
+                'label' => esc_html__('Label Typography', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-scroll-link:hover .trad-scroll-label',
+            ]);
+       
+        $this->add_control(
+            'scroll_navigation_label_bg_color',
+                [
+                    'label' => __( 'Label Background Color', 'turbo-addons-elementor' ),
+                    'type' => \Elementor\Controls_Manager::COLOR,
+                    'default' => '#ffffff',
+                    'selectors' => [
+                        '{{WRAPPER}} .trad-scroll-link:hover .trad-scroll-label' => 'background-color: {{VALUE}};',
+                    ],
+                ]
+            );
         
         $this->add_control(
             'scroll_navigation_label_color',
@@ -305,12 +322,6 @@ class Trad_Scroll_Navigation extends Widget_Base {
                 ],
             ]
         );
-
-        $this->add_group_control(Group_Control_Typography::get_type(), [
-            'name' => 'scroll_navigation_label_typography',
-            'label' => esc_html__('Label Typography', 'turbo-addons-elementor'),
-            'selector' => '{{WRAPPER}} .trad-scroll-link:hover .trad-scroll-label',
-        ]);
 
         $this->add_responsive_control(
             'scroll_navigation_label_radius',
@@ -360,21 +371,10 @@ class Trad_Scroll_Navigation extends Widget_Base {
                 ],
             ]
         );
-        // -------------- Margin
-        $this->add_responsive_control(
-            'scroll_navigation_label_margin',
-            [
-                'label' => esc_html__( 'Margin', 'turbo-addons-elementor' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'devices' => [ 'desktop', 'tablet', 'mobile' ],
-                'size_units' => [ 'px', '%', 'em' ],
-                'selectors' => [
-                    '{{WRAPPER}} .trad-scroll-link:hover .trad-scroll-label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-    
+
         $this->end_controls_section();
+
+
         $this->start_controls_section(
             'style_scroll_navigation_active_section',
             [

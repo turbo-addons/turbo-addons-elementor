@@ -45,13 +45,13 @@
     background-color: #FFFDF1;
     width: 40%;
     border-radius: 10px;
-    padding:20px;
+    padding:15px;
     gap: 40px;
-    border: 2px solid #EEB720;
+    border: 2px solid #da06b6;
 }
 .turbo-dashboard-banner-add{
     width:160px;
-    border-radius: 10px;
+    border-radius: 5px;
 }
 .turbo-dashboard-navbar-logo {
     width: 50%;
@@ -68,7 +68,7 @@
 }
 .trad-dashboard-top-banner-button{
     border: none;
-    background-color: #EEB720;
+    background-color: #a527b6;
     color: #fff;
     padding: 10px 30px;
     border-radius: 6px;
