@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 class TRAD_Top_Bar extends Widget_Base {
 
     public function get_name() {
-        return 'top_bar_widget';
+        return 'most_top_bar_widget';
     }
 
     public function get_title() {
