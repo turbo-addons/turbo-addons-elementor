@@ -74,7 +74,7 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.6</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.7</h3>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
@@ -87,8 +87,8 @@ function turbo_addons_admin_page() {
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                               <h4>Updated</h4>
-                               <p>Compatibility warnings with the latest versions of WordPress and Elementor now fully compatible with the latest version of WordPress, 6.9</p>
+                               <h4>Improved Stability</h4>
+                               <p>We’ve fixed PHP deprecated warnings to keep things running smoothly on modern PHP versions.</p>
                             </div>
                         </div>
                         <hr>
@@ -96,7 +96,7 @@ function turbo_addons_admin_page() {
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
                                 <h4>Updated</h4>
-                                <p>Enhanced and refined Carousel & Slider widgets, ensuring smoother transitions and improved performance.</p>
+                                <p>Tested and verified compatibility with PHP 8.1 and later versions.</p>
                             </div>
                         </div>
                     </div>
