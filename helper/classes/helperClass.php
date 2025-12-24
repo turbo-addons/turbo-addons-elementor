@@ -59,6 +59,7 @@ class Helper {
                 'news-ticker',
                 'audio-player',
                 'advanced-accordion',
+                'like-unlike',
             ];
         }
 
@@ -111,6 +112,7 @@ class Helper {
             'news-ticker'              => 'News Ticker',
             'audio-player'             => 'Audio Player',
             'advanced-accordion'      => 'Advanced Accordion',
+            'like-unlike'              => 'Post Like Counter',
         ];
 
         $widget_categories = [
@@ -143,6 +145,7 @@ class Helper {
                 'popular-post',
                 'contact-form-7',
                 'advance-search',
+                'like-unlike',
             ],
             'MARKETING' => [
                 'debit-card',
