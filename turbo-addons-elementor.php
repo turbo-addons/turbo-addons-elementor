@@ -218,6 +218,7 @@ final class TRAD_Turbo_Addons {
         }
 
         require_once plugin_dir_path(__FILE__) . 'includes/call-admin-ajax.php';
+        require_once plugin_dir_path(__FILE__) . 'includes/ajax/trad-post-like-ajax.php';
         
         
         add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
@@ -309,6 +310,7 @@ final class TRAD_Turbo_Addons {
                 'logo-carousel',
                 'counter',
                 'news-ticker',
+                'like-unlike',
             ];
         }
 

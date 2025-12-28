@@ -287,6 +287,7 @@ function trad_get_widget_lists() {
         'news-ticker'                 => 'news-ticker.php',                   // News Ticker
         'audio-player'                => 'audio-player.php',                  // Audio Player
         'advanced-accordion'          => 'advanced-accordion.php',            // Advanced Accordion
+        'like-unlike'                 => 'like-unlike.php',                   //Post Like Unlike Counter
     ];
 }
 
@@ -466,6 +467,19 @@ function trad_enqueue_scripts_styles() {
     //logo carousel
     wp_register_style( 'trad-image-carousel-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image-carousel.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image-carousel.css' ), 'all' );
     wp_register_script( 'trad-image-carousel-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/image-carousel.js',[], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+
+    //post like unlike counter
+    wp_register_style( 'trad-post-like-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/trad-post-like.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/trad-post-like.css' ), 'all' );
+    wp_register_script( 'trad-post-like-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/trad-post-like.js',['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+
+    wp_localize_script(
+        'trad-post-like-script',
+        'tradPostLike',
+        [
+            'ajaxurl' => admin_url('admin-ajax.php'),
+            'nonce'   => wp_create_nonce('trad_post_like_nonce'),
+        ]
+    );
 }
 
 //----------------------------------------------------------- placeholder image functions--------------------------///
