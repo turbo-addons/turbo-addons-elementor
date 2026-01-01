@@ -38,6 +38,10 @@ class Trad_Post_Like_Unlike_Counter extends Widget_Base {
         return [ 'trad-post-like-script' ];
     }
 
+    public function get_keywords() {
+        return ['Like','Unlike', 'Vote', 'Voting', 'Post Like', 'Post Vote', 'Voting System', 'Poll', 'Post Like Button', 'Post Unlike Button', 'Like Button', 'Unlike Button', 'Like Counter', 'Unlike Counter', 'Post Like Counter', 'Post Unlike Counter', 'Vote Counter', 'Vote Button', 'Voting Poll'];
+    }
+
     protected function get_upsale_data() {
 		return [
 			'condition' => ! Utils::has_pro(),
@@ -119,292 +123,293 @@ class Trad_Post_Like_Unlike_Counter extends Widget_Base {
 
         $this->end_controls_section();
 
-/* ================= Box ================= */
+        /* ================= Box ================= */
 
-$this->start_controls_section(
-    'section_wrapper_style',
-    [
-        'label' => __('Wrapper', 'turbo-addons-elementor'),
-        'tab'   => Controls_Manager::TAB_STYLE,
-    ]
-);
+        $this->start_controls_section(
+            'section_wrapper_style',
+            [
+                'label' => __('Wrapper', 'turbo-addons-elementor'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
 
-$this->add_responsive_control(
-    'wrapper_alignment',
-    [
-        'label' => __('Alignment', 'turbo-addons-elementor'),
-        'type'  => Controls_Manager::CHOOSE,
-        'options' => [
-            'flex-start' => [
-                'title' => __('Left', 'turbo-addons-elementor'),
-                'icon'  => 'eicon-text-align-left',
-            ],
-            'center' => [
-                'title' => __('Center', 'turbo-addons-elementor'),
-                'icon'  => 'eicon-text-align-center',
-            ],
-            'flex-end' => [
-                'title' => __('Right', 'turbo-addons-elementor'),
-                'icon'  => 'eicon-text-align-right',
-            ],
-        ],
-        'default' => 'flex-start',
-        'selectors' => [
-            '{{WRAPPER}} .trad-post-like-wrapper' =>
-                'justify-content: {{VALUE}};',
-        ],
-    ]
-);
+        $this->add_responsive_control(
+            'wrapper_alignment',
+            [
+                'label' => __('Alignment', 'turbo-addons-elementor'),
+                'type'  => Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => __('Left', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => __('Center', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-text-align-center',
+                    ],
+                    'flex-end' => [
+                        'title' => __('Right', 'turbo-addons-elementor'),
+                        'icon'  => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'flex-start',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-post-like-wrapper' =>
+                        'justify-content: {{VALUE}};',
+                ],
+            ]
+        );
 
-/**
- * Background Control
- */
-$this->add_group_control(
-    Group_Control_Background::get_type(),
-    [
-        'name'     => 'wrapper_background',
-        'label'    => __('Background', 'turbo-addons-elementor'),
-        'types'    => ['classic', 'gradient'],
-        'selector' => '{{WRAPPER}} .trad-post-like-wrapper',
-    ]
-);
+        /**
+         * Background Control
+         */
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'     => 'wrapper_background',
+                'label'    => __('Background', 'turbo-addons-elementor'),
+                'types'    => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .trad-post-like-wrapper',
+            ]
+        );
 
-/**
- * Padding (Responsive)
- */
-$this->add_responsive_control(
-    'wrapper_padding',
-    [
-        'label' => __('Padding', 'turbo-addons-elementor'),
-        'type'  => Controls_Manager::DIMENSIONS,
-        'size_units' => ['px', 'em', '%'],
-        'selectors' => [
-            '{{WRAPPER}} .trad-post-like-wrapper' =>
-                'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-    ]
-);
+        /**
+         * Padding (Responsive)
+         */
+        $this->add_responsive_control(
+            'wrapper_padding',
+            [
+                'label' => __('Padding', 'turbo-addons-elementor'),
+                'type'  => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-post-like-wrapper' =>
+                        'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
 
-/**
- * Margin (Responsive)
- */
-$this->add_responsive_control(
-    'wrapper_margin',
-    [
-        'label' => __('Margin', 'turbo-addons-elementor'),
-        'type'  => Controls_Manager::DIMENSIONS,
-        'size_units' => ['px', 'em', '%'],
-        'selectors' => [
-            '{{WRAPPER}} .trad-post-like-wrapper' =>
-                'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-    ]
-);
+        /**
+         * Margin (Responsive)
+         */
+        $this->add_responsive_control(
+            'wrapper_margin',
+            [
+                'label' => __('Margin', 'turbo-addons-elementor'),
+                'type'  => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-post-like-wrapper' =>
+                        'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
 
-$this->end_controls_section();
-
-
-$this->start_controls_section(
-    'section_icon',
-    [
-        'label' => __('Icon', 'turbo-addons-elementor'),
-        'tab'   => Controls_Manager::TAB_STYLE,
-    ]
-);
-
-$this->add_control(
-    'icon_size',
-    [
-        'label' => __('Icon Size', 'turbo-addons-elementor'),
-        'type' => Controls_Manager::SLIDER,
-        'range' => [
-            'px' => [
-                'min' => 10,
-                'max' => 50,
-            ],
-        ],
-        'default' => [
-            'size' => 18,
-            'unit' => 'px',
-        ],
-        'selectors' => [
-            '{{WRAPPER}} .trad-like-icon-wrap i' =>
-                'font-size: {{SIZE}}{{UNIT}};',
-            '{{WRAPPER}} .trad-like-icon-wrap svg' =>
-                'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-        ],
-    ]
-);
+        $this->end_controls_section();
 
 
-$this->add_control(
-    'icon_color',
-    [
-        'label' => __('Color', 'turbo-addons-elementor'),
-        'type'  => Controls_Manager::COLOR,
-        'default' => '#9ca3af',
-        'selectors' => [
-            '{{WRAPPER}} .trad-like-icon-wrap i' =>
-                'color: {{VALUE}};',
-            '{{WRAPPER}} .trad-like-icon-wrap svg' =>
-                'fill: {{VALUE}};',
-        ],
-    ]
-);
+        $this->start_controls_section(
+            'section_icon',
+            [
+                'label' => __('Icon', 'turbo-addons-elementor'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
 
-$this->add_control(
-    'icon_active_color',
-    [
-        'label' => __('Active Color', 'turbo-addons-elementor'),
-        'type'  => Controls_Manager::COLOR,
-        'default' => '#6d5dfc',
-        'selectors' => [
-            '{{WRAPPER}} .trad-post-like-btn.active .trad-like-icon-wrap i' =>
-                'color: {{VALUE}};',
-            '{{WRAPPER}} .trad-post-like-btn.active .trad-like-icon-wrap svg' =>
-                'fill: {{VALUE}};',
-        ],
-    ]
-);
+        $this->add_control(
+            'icon_size',
+            [
+                'label' => __('Icon Size', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 50,
+                    ],
+                ],
+                'default' => [
+                    'size' => 18,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-like-icon-wrap i' =>
+                        'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .trad-like-icon-wrap svg' =>
+                        'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
 
 
-$this->end_controls_section();
+        $this->add_control(
+            'icon_color',
+            [
+                'label' => __('Color', 'turbo-addons-elementor'),
+                'type'  => Controls_Manager::COLOR,
+                'default' => '#9ca3af',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-like-icon-wrap i' =>
+                        'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-like-icon-wrap svg' =>
+                        'fill: {{VALUE}};',
+                ],
+            ]
+        );
 
-$this->start_controls_section(
-    'section_button_style',
-    [
-        'label' => __('Button', 'turbo-addons-elementor'),
-        'tab'   => Controls_Manager::TAB_STYLE,
-    ]
-);
+        $this->add_control(
+            'icon_active_color',
+            [
+                'label' => __('Active Color', 'turbo-addons-elementor'),
+                'type'  => Controls_Manager::COLOR,
+                'default' => '#6d5dfc',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-post-like-btn.active .trad-like-icon-wrap i' =>
+                        'color: {{VALUE}};',
+                    '{{WRAPPER}} .trad-post-like-btn.active .trad-like-icon-wrap svg' =>
+                        'fill: {{VALUE}};',
+                ],
+            ]
+        );
 
-$this->add_responsive_control(
-    'button_padding',
-    [
-        'label' => __('Button Padding', 'turbo-addons-elementor'),
-        'type' => Controls_Manager::DIMENSIONS,
-        'size_units' => ['px', '%', 'em'],
-        'selectors' => [
-            '{{WRAPPER}} .trad-post-like-btn' =>
-                'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-    ]
-);
 
-$this->add_group_control(
-    Group_Control_Border::get_type(),
-    [
-        'name' => 'button_border',
-        'selector' => '{{WRAPPER}} .trad-post-like-btn',
-    ]
-);
+        $this->end_controls_section();
 
-$this->add_responsive_control(
-    'button_radius',
-    [
-        'label' => __('Border Radius', 'turbo-addons-elementor'),
-        'type' => Controls_Manager::DIMENSIONS,
-        'size_units' => ['px', '%'],
-        'selectors' => [
-            '{{WRAPPER}} .trad-post-like-btn' =>
-                'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-    ]
-);
+        $this->start_controls_section(
+            'section_button_style',
+            [
+                'label' => __('Button', 'turbo-addons-elementor'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
 
-$this->end_controls_section();
+        $this->add_responsive_control(
+            'button_padding',
+            [
+                'label' => __('Button Padding', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-post-like-btn' =>
+                        'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
 
-$this->start_controls_section(
-    'section_spacing_style',
-    [
-        'label' => __('Content Spacing', 'turbo-addons-elementor'),
-        'tab'   => Controls_Manager::TAB_STYLE,
-    ]
-);
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'button_border',
+                'selector' => '{{WRAPPER}} .trad-post-like-btn',
+            ]
+        );
 
-$this->add_responsive_control(
-    'icon_counter_spacing',
-    [
-        'label' => __('Icon & Counter Spacing', 'turbo-addons-elementor'),
-        'type' => Controls_Manager::SLIDER,
-        'range' => [
-            'px' => [
-                'min' => 0,
-                'max' => 20,
-            ],
-        ],
-        'default' => [
-            'size' => 4,
-            'unit' => 'px',
-        ],
-        'selectors' => [
-            '{{WRAPPER}} .trad-post-like-btn .count' => 'margin-left: {{SIZE}}{{UNIT}};',
-        ],
-    ]
-);
+        $this->add_responsive_control(
+            'button_radius',
+            [
+                'label' => __('Border Radius', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-post-like-btn' =>
+                        'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
 
-$this->add_responsive_control(
-    'buttons_spacing',
-    [
-        'label' => __('Buttons Spacing', 'turbo-addons-elementor'),
-        'type' => Controls_Manager::SLIDER,
-        'range' => [
-            'px' => [
-                'min' => 0,
-                'max' => 40,
-            ],
-        ],
-        'default' => [
-            'size' => 12,
-            'unit' => 'px',
-        ],
-        'selectors' => [
-            '{{WRAPPER}} .trad-post-like-wrapper' => 'gap: {{SIZE}}{{UNIT}};',
-        ],
-    ]
-);
+        $this->end_controls_section();
 
-$this->end_controls_section();
+        $this->start_controls_section(
+            'section_spacing_style',
+            [
+                'label' => __('Content Spacing', 'turbo-addons-elementor'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
 
-$this->start_controls_section(
-    'section_counter_style',
-    [
-        'label' => __('Counter', 'turbo-addons-elementor'),
-        'tab'   => Controls_Manager::TAB_STYLE,
-    ]
-);
+        $this->add_responsive_control(
+            'icon_counter_spacing',
+            [
+                'label' => __('Icon & Counter Spacing', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 20,
+                    ],
+                ],
+                'default' => [
+                    'size' => 4,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-post-like-btn .count' => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
 
-$this->add_control(
-    'counter_color',
-    [
-        'label' => __('Counter Color', 'turbo-addons-elementor'),
-        'type' => Controls_Manager::COLOR,
-        'default' => '#9ca3af',
-        'selectors' => [
-            '{{WRAPPER}} .trad-post-like-btn .count' => 'color: {{VALUE}} !important;',
-        ],
-    ]
-);
+        $this->add_responsive_control(
+            'buttons_spacing',
+            [
+                'label' => __('Buttons Spacing', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 40,
+                    ],
+                ],
+                'default' => [
+                    'size' => 12,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .trad-post-like-wrapper' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
 
-/**
- * Counter Typography
- */
-$this->add_group_control(
-    Group_Control_Typography::get_type(),
-    [
-        'name'     => 'counter_typography',
-        'label'    => __('Typography', 'turbo-addons-elementor'),
-        'selector' => '{{WRAPPER}} .trad-post-like-btn .count',
-    ]
-);
+        $this->end_controls_section();
 
-$this->end_controls_section();
+        $this->start_controls_section(
+            'section_counter_style',
+            [
+                'label' => __('Counter', 'turbo-addons-elementor'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_control(
+            'counter_color',
+            [
+                'label' => __('Counter Color', 'turbo-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#9ca3af',
+                'selectors' => [
+                    '{{WRAPPER}} .trad-post-like-btn .count' => 'color: {{VALUE}} !important;',
+                ],
+            ]
+        );
+
+        /**
+         * Counter Typography
+         */
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name'     => 'counter_typography',
+                'label'    => __('Typography', 'turbo-addons-elementor'),
+                'selector' => '{{WRAPPER}} .trad-post-like-btn .count',
+            ]
+        );
+
+        $this->end_controls_section();
 
     }
 
     public function render() {
 
-        if (!is_single()) {
+
+        if ( ! is_single() ) {
             echo '<div class="trad-warning">⚠ Works only on Single Post</div>';
             return;
         }
@@ -412,67 +417,65 @@ $this->end_controls_section();
         $settings = $this->get_settings_for_display();
 
         $post_id = get_the_ID();
-        $likes   = (int) get_post_meta($post_id, '_post_like_count', true);
-        $unlikes = (int) get_post_meta($post_id, '_post_unlike_count', true);
+        $likes   = (int) get_post_meta( $post_id, '_post_like_count', true );
+        $unlikes = (int) get_post_meta( $post_id, '_post_unlike_count', true );
 
+        // ✅ NEW voter detection
         if ( is_user_logged_in() ) {
 
-            $user_key = 'user_' . get_current_user_id();
+            $voter_id = 'user_' . get_current_user_id();
+
+        } elseif ( isset( $_COOKIE['trad_voter_id'] ) ) {
+
+            $voter_id = sanitize_text_field( wp_unslash( $_COOKIE['trad_voter_id'] ) );
 
         } else {
 
-            $ip_address = '';
-
-            if ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
-                $ip_address = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-            }
-
-            $user_key = 'ip_' . $ip_address;
+            $voter_id = '';
         }
 
-        $vote_key  = 'trad_vote_' . md5( $user_key );
-        $user_vote = get_post_meta( $post_id, $vote_key, true );
+        $vote_key  = $voter_id ? 'trad_vote_' . md5( $voter_id ) : '';
+        $user_vote = $vote_key ? get_post_meta( $post_id, $vote_key, true ) : '';
 
         ?>
-<div class="trad-post-like-wrapper" data-post-id="<?php echo esc_attr($post_id); ?>">
+        <div class="trad-post-like-wrapper" data-post-id="<?php echo esc_attr($post_id); ?>">
 
-    <?php if (in_array($settings['button_visibility'], ['like','both'], true)) : ?>
-        <button
-            class="trad-post-like-btn trad-like-btn <?php echo ($user_vote === 'like') ? 'active' : ''; ?>"
-            aria-label="Like"
-        >
-        <span class="trad-like-icon-wrap">
-            <?php \Elementor\Icons_Manager::render_icon(
-                $settings['like_icon'],
-                ['aria-hidden' => 'true']
-            ); ?>
-        </span>
+            <?php if (in_array($settings['button_visibility'], ['like','both'], true)) : ?>
+                <button
+                    class="trad-post-like-btn trad-like-btn <?php echo ($user_vote === 'like') ? 'active' : ''; ?>"
+                    aria-label="Like"
+                >
+                <span class="trad-like-icon-wrap">
+                    <?php \Elementor\Icons_Manager::render_icon(
+                        $settings['like_icon'],
+                        ['aria-hidden' => 'true']
+                    ); ?>
+                </span>
 
-            <?php if ($settings['show_counter'] === 'yes') : ?>
-                <span class="count"><?php echo esc_html($likes); ?></span>
+                    <?php if ($settings['show_counter'] === 'yes') : ?>
+                        <span class="count"><?php echo esc_html($likes); ?></span>
+                    <?php endif; ?>
+                </button>
             <?php endif; ?>
-        </button>
-    <?php endif; ?>
 
-    <?php if (in_array($settings['button_visibility'], ['unlike','both'], true)) : ?>
-        <button
-            class="trad-post-like-btn trad-unlike-btn <?php echo ($user_vote === 'unlike') ? 'active' : ''; ?>"
-            aria-label="Unlike"
-        >
-        <span class="trad-like-icon-wrap">
-            <?php \Elementor\Icons_Manager::render_icon(
-                $settings['unlike_icon'],
-                ['aria-hidden' => 'true']
-            ); ?>
-        </span>
-            <?php if ($settings['show_counter'] === 'yes') : ?>
-                <span class="count"><?php echo esc_html($unlikes); ?></span>
+            <?php if (in_array($settings['button_visibility'], ['unlike','both'], true)) : ?>
+                <button
+                    class="trad-post-like-btn trad-unlike-btn <?php echo ($user_vote === 'unlike') ? 'active' : ''; ?>"
+                    aria-label="Unlike"
+                >
+                <span class="trad-like-icon-wrap">
+                    <?php \Elementor\Icons_Manager::render_icon(
+                        $settings['unlike_icon'],
+                        ['aria-hidden' => 'true']
+                    ); ?>
+                </span>
+                    <?php if ($settings['show_counter'] === 'yes') : ?>
+                        <span class="count"><?php echo esc_html($unlikes); ?></span>
+                    <?php endif; ?>
+                </button>
             <?php endif; ?>
-        </button>
-    <?php endif; ?>
 
-</div>
-
+        </div>
 
         <?php
     }

@@ -4,7 +4,7 @@ Tags: elementor addons, elementor widgets, elementor templates, header footer bu
 Requires at least: 3.0  
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.8.7
+Stable tag: 1.8.8
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -126,6 +126,8 @@ Turbo Addons includes **80+ (more are coming) highly customizable widgets** for 
    <li><a target="_blank" href="https://turbo-addons.com/news-ticker/"><strong>News Ticker</strong></a> Grab attention with scrolling headlines or breaking news updates—this free Elementor widget is perfect for announcements and blog highlights.</li>
 
    <li><a target="_blank" href="https://turbo-addons.com/elementor-audio-player/"><strong>Audio Player</strong></a>A customizable audio player widget for Elementor free. Supports play/pause/replay, volume control, start time, and full icon + style controls with more customizations options</li>
+
+   <li><a target="_blank" href="#"><strong>Post Like / Post Voting System</strong></a>Perfect for news sites, blogs, and online polls. Let readers quickly like or dislike posts to share their opinion and see how others feel, with instant vote updates and smooth user interaction.</li>
 
 </ul>
 
@@ -259,6 +261,11 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 **A:** Yes, Turbo Addons for Elementor is licensed under GPL v2 or later, allowing you to use it on unlimited websites.
 
 == Changelog ==
+
+### Version 1.8.8
+
+1. **Added**: Post Like Counter widget for user voting and engagement.
+2. **Tested**: Tested and verified for full compatibility with Elementor version 3.34.0.
 
 ### Version 1.8.7
 
