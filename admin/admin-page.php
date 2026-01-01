@@ -31,7 +31,7 @@ function turbo_addons_admin_page() {
                 </p>
                 <p style="font-size:18px;">
                     Upgrade to <strong>Turbo Addons Pro</strong> and unlock the full potential! 🚀  
-                    <a class="trad-dashboard-top-message-button" href="https://turbo-addons.com/elementor-addons-pricing/" target="_blank">
+                    <a class="trad-dashboard-top-message-button" href="https://turbo-addons.com/pricing/" target="_blank">
                         Upgrade Now
                     </a>
                 </p>
@@ -74,21 +74,13 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.7</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.8.8</h3>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Widget features and overall styling consistency .</h4>
-                                <p>The plugin widgets has been updated. Make sure to explore the new features and improvements for a better experience.</p>
-                            </div>
-                        </div>
-                        <hr>
-                        <div class="trad-updated-list">
-                            <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
-                            <div class="trad-updated-list-typography">
-                               <h4>Improved Stability</h4>
-                               <p>We’ve fixed PHP deprecated warnings to keep things running smoothly on modern PHP versions.</p>
+                                <h4>Added New Widget.</h4>
+                                <p>Post Like / Unlike Counter widget that lets users vote on posts and view real-time engagement results.</p>
                             </div>
                         </div>
                         <hr>
@@ -96,7 +88,7 @@ function turbo_addons_admin_page() {
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
                                 <h4>Updated</h4>
-                                <p>Tested and verified compatibility with PHP 8.1 and later versions.</p>
+                                <p>Tested and verified for full compatibility with Elementor version 3.34.0.</p>
                             </div>
                         </div>
                     </div>
@@ -387,7 +379,7 @@ function turbo_addons_admin_page() {
                     <div class="trad_dashboard_pro_tabs_cta">
 
                         <h3>Discover Our Lates Creation Enjoy Flat 50% Off for any package ( Limited Time ) <span class="trad_dashboard_copun"><code>TURBO50</code></span></h3>
-                        <a href="https://turbo-addons.com/deals/" target="blank"><button class="trad-dashboard-pro-tabs-top-btn">Upgrade Now</button></a>
+                        <a href="https://turbo-addons.com/pricing/" target="blank"><button class="trad-dashboard-pro-tabs-top-btn">Upgrade Now</button></a>
                      
                     </div>
                 </div>
