@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 // action for post read/view counter///
 if ( ! function_exists( 'trad_set_post_views' ) ) {
 	function trad_set_post_views( $postID ) {

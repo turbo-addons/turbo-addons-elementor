@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 add_action('wp_ajax_trad_post_vote', 'trad_handle_post_vote');
 add_action('wp_ajax_nopriv_trad_post_vote', 'trad_handle_post_vote');
 

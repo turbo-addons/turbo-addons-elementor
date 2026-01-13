@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 function trad_get_promotion_widgets_data() {
     $category = 'trad-premium-widgets';
     return [
