@@ -1,4 +1,8 @@
-
+<?php
+    if ( ! defined( 'ABSPATH' ) ) {
+        exit;
+    }
+?>
 
 <div class="trad-coupon-code-wrap trad-ccc-<?php echo esc_attr( $settings['trad_coupon_style'] ); ?>">
     <div class="trad-coupon-code-inner">

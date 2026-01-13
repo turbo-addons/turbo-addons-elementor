@@ -1,3 +1,8 @@
+<?php
+    if ( ! defined( 'ABSPATH' ) ) {
+        exit;
+    }
+?>
 <div class="trad-coupon-code-wrap trad-ccc-style-3" >
     <div class="trad-coupon-code-inner trad-get-code trad_copy_button_text"
         id="trad_copy_button" 

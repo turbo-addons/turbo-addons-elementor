@@ -1,3 +1,8 @@
+<?php
+    if ( ! defined( 'ABSPATH' ) ) {
+        exit;
+    }
+?>
 <div class="trad-single-testimonial-slider">
     <div class="trad-single-testimonial text-center trad-testimonial-style--default">
         <?php

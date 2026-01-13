@@ -1,3 +1,8 @@
+<?php
+    if ( ! defined( 'ABSPATH' ) ) {
+        exit;
+    }
+?>
 <div class="trad-banking-debit-wrapper">
   <div class="trad-banking-debit-card trad-banking-debit-card-animation-rotate">
     <div class="trad-banking-debit-face trad-banking-debit-front">
