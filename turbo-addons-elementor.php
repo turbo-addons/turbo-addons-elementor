@@ -251,7 +251,23 @@ final class TRAD_Turbo_Addons {
      * @return bool
      */
     private function is_turbo_addons_elementor_pro_active() {
-        return is_plugin_active( 'turbo-addons-elementor-pro/turbo-addons-elementor-pro.php' );
+        if ( ! function_exists( 'get_plugins' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+        
+        $active_plugins = get_option( 'active_plugins' );
+        $all_plugins = get_plugins();
+        
+        foreach ( $all_plugins as $plugin_file => $plugin_data ) {
+            if ( in_array( $plugin_file, $active_plugins ) ) {
+                // Check by plugin name instead of folder path
+                if ( isset( $plugin_data['Name'] ) && $plugin_data['Name'] === 'Turbo Addons Elementor Pro' ) {
+                    return true;
+                }
+            }
+        }
+        
+        return false;
     }
 
     /**
