@@ -86,3 +86,9 @@ i.notice-icon.dashicons-before.dashicons-smiley {
     margin-left: 3px !important;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
 }
+
+.trad-features {
+    font-size: 15px;
+    opacity: 0.95;
+    margin-bottom: 12px;
+}
