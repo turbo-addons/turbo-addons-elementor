@@ -237,8 +237,7 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 							}
 
 							if ( ! empty( $missing_plugins ) ) {
-								$missing_list = implode( ', ', array_map( 'esc_html', $missing_plugins ) );
-								$btn = '<span class="tmpl-missing-plugin"><i class="eicon-warning"></i> Missing Plugin: ' . $missing_list . '</span>';
+								$btn = '';
 							} else {
 								$btn = '<a href="#" data-parentsite="' . $parent_site . '" data-id="' . $product['id'] . '" class="insert-tmpl"><i class="eicon-file-download"></i> Insert</a>';
 							}
@@ -250,6 +249,15 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 									<?php echo wp_kses_post($template_type); ?>
 									<img src="<?php echo esc_url($product['thumb']); ?>">
 									<i class="eicon-zoom-in-bold"></i>
+									<?php if ( ! empty( $missing_plugins ) ) : ?>
+										<?php
+										$badges = '';
+										foreach ( $missing_plugins as $pname ) {
+											$badges .= '<span class="tmpl-plugin-badge">' . esc_html( $pname ) . '</span>';
+										}
+										echo wp_kses_post( '<div class="tmpl-missing-overlay"><i class="eicon-warning"></i><span class="tmpl-missing-label">Missing Plugin:</span><div class="tmpl-plugin-badges">' . $badges . '</div></div>' );
+										?>
+									<?php endif; ?>
 								</div>
 								<div class='lib-footer'>
 									<p class="lib-name"><?php echo esc_html($product['name']); ?></p>
