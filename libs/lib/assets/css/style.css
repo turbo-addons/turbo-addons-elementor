@@ -159,6 +159,24 @@ color: #ffffff;
 .trad-lib-wrap .product:hover .buy-tmpl,.trad-lib-wrap .product:hover .insert-tmpl{
   display:block;
 }
+.trad-lib-wrap .product .tmpl-missing-plugin {
+  display: none;
+  color: #c0392b;
+  font-size: 12px;
+  font-weight: 600;
+  align-items: center;
+  gap: 4px;
+}
+.trad-lib-wrap .product:hover .tmpl-missing-plugin {
+  display: flex;
+}
+.trad-lib-wrap .product .tmpl-missing-plugin i {
+  position: static;
+  opacity: 1;
+  color: #c0392b;
+  transform: none;
+  font-size: 13px;
+}
 
 /*Navigation*/
 
