@@ -327,6 +327,8 @@ final class TRAD_Turbo_Addons {
                 'counter',
                 'news-ticker',
                 'like-unlike',
+                'accordion-slider',
+                'modal-popup',
             ];
         }
 

@@ -60,6 +60,8 @@ class Helper {
                 'audio-player',
                 'advanced-accordion',
                 'like-unlike',
+                'accordion-slider',
+                'modal-popup',
             ];
         }
 
@@ -113,6 +115,8 @@ class Helper {
             'audio-player'             => 'Audio Player',
             'advanced-accordion'      => 'Advanced Accordion',
             'like-unlike'              => 'Post Like Counter',
+            'accordion-slider'         => 'Accordion Slider',
+            'modal-popup'              => 'Modal Popup',
         ];
 
         $widget_categories = [
@@ -167,6 +171,8 @@ class Helper {
                 'counter',
                 'news-ticker',
                 'audio-player',
+                'accordion-slider',
+                'modal-popup',
             ],
             'SOCIAL' => [
                 'most-top-bar',
