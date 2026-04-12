@@ -23,7 +23,7 @@ class TRAD_Modal_Popup_Widget extends Widget_Base {
 
 	protected function register_controls() {
 
-		// ── MODAL ─────────────────────────────────────────────────────────────
+		// ── MODAL ───-──────────────────────────────────────────────────────────
 		$this->start_controls_section( 'section_modal', [
 			'label' => esc_html__( 'Modal', 'turbo-addons-elementor' ),
 			'tab'   => Controls_Manager::TAB_CONTENT,
