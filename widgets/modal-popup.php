@@ -676,7 +676,18 @@ class TRAD_Modal_Popup_Widget extends Widget_Base {
 			<?php echo esc_attr( $close_opp_v ); ?>: auto;
 			<?php echo esc_attr( $close_opp_h ); ?>: auto;
 		}
+		.trad-mp__close-<?php echo esc_attr( $widget_id ); ?> i { 
+			color: <?php echo esc_attr( $close_color ); ?>; 
+			font-size: <?php echo esc_attr( $close_icon_sz ); ?>px;
+		}
+		.trad-mp__close-<?php echo esc_attr( $widget_id ); ?> svg { 
+			fill: <?php echo esc_attr( $close_color ); ?>; 
+			width: <?php echo esc_attr( $close_icon_sz ); ?>px;
+			height: <?php echo esc_attr( $close_icon_sz ); ?>px;
+		}
 		.trad-mp__close-<?php echo esc_attr( $widget_id ); ?>:hover { color: <?php echo esc_attr( $close_color_h ); ?>; background: <?php echo esc_attr( $close_bg_h ); ?>; }
+		.trad-mp__close-<?php echo esc_attr( $widget_id ); ?>:hover i { color: <?php echo esc_attr( $close_color_h ); ?>; }
+		.trad-mp__close-<?php echo esc_attr( $widget_id ); ?>:hover svg { fill: <?php echo esc_attr( $close_color_h ); ?>; }
 		</style>
 
 		<?php $auto_triggers = [ 'on_load', 'exit_intent', 'after_time' ]; ?>
