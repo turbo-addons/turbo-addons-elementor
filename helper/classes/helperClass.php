@@ -62,6 +62,7 @@ class Helper {
                 'like-unlike',
                 'accordion-slider',
                 'modal-popup',
+                '360-photo-viewer',
             ];
         }
 
@@ -117,6 +118,7 @@ class Helper {
             'like-unlike'              => 'Post Like Counter',
             'accordion-slider'         => 'Accordion Slider',
             'modal-popup'              => 'Modal Popup',
+            '360-photo-viewer'         => '360° Photo Viewer',
         ];
 
         $widget_categories = [
@@ -173,6 +175,7 @@ class Helper {
                 'audio-player',
                 'accordion-slider',
                 'modal-popup',
+                '360-photo-viewer',
             ],
             'SOCIAL' => [
                 'most-top-bar',

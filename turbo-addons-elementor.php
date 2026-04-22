@@ -329,6 +329,7 @@ final class TRAD_Turbo_Addons {
                 'like-unlike',
                 'accordion-slider',
                 'modal-popup',
+                '360-photo-viewer',
             ];
         }
 
