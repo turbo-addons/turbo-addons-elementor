@@ -330,6 +330,7 @@ final class TRAD_Turbo_Addons {
                 'accordion-slider',
                 'modal-popup',
                 '360-photo-viewer',
+                'metro-grid',
             ];
         }
 
