@@ -117,7 +117,9 @@
                     },
                     success: function(data, textStatus, XMLHttpRequest) {
                         // console.log('data', data);
-                        var xl_data = JSON.parse(data); 
+                        // Strip BOM and whitespace before parsing JSON
+                        var cleanData = data.replace(/^\uFEFF/, '').trim();
+                        var xl_data = JSON.parse(cleanData);
                         elementor.getPreviewView().addChildModel(xl_data, {silent: 0});
                         $('.trad-lib-content').removeClass('loading');
                         $('#elementor-editor-wrapper').find('.trad-lib-wrap').hide();

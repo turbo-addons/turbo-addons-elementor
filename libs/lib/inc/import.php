@@ -68,6 +68,12 @@ if (did_action('elementor/loaded')) {
 
 			$data = json_decode(wp_remote_retrieve_body($response), true);
 
+			// Strip BOM from remote response before decoding
+			$body = wp_remote_retrieve_body( $response );
+			$body = preg_replace( '/^\xEF\xBB\xBF/', '', $body ); // UTF-8 BOM
+			$body = trim( $body );
+			$data = json_decode( $body, true );
+
 			if (!isset($data['content'])) {
 				wp_send_json_error(array('message' => __('Invalid data received', 'turbo-addons-elementor')));
 				wp_die();
