@@ -52,27 +52,20 @@ class TRAD_Modal_Popup_Widget extends Widget_Base {
 			'default'      => 'yes',
 		] );
 
-		$this->add_responsive_control( 'modal_width', [
-			'label'      => esc_html__( 'Modal Width', 'turbo-addons-elementor' ),
-			'type'       => Controls_Manager::SLIDER,
-			'size_units' => [ 'px', '%', 'vw' ],
-			'range'      => [ 'px' => [ 'min' => 200, 'max' => 1400 ], '%' => [ 'min' => 10, 'max' => 100 ] ],
-			'default'    => [ 'size' => 600, 'unit' => 'px' ],
-		] );
 
-		$this->add_control( 'appear_effect', [
-			'label'   => esc_html__( 'Appear Effect', 'turbo-addons-elementor' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'fade',
-			'options' => [
-				'fade'       => esc_html__( 'Fade', 'turbo-addons-elementor' ),
-				'slide-up'   => esc_html__( 'Slide Up', 'turbo-addons-elementor' ),
-				'slide-down' => esc_html__( 'Slide Down', 'turbo-addons-elementor' ),
-				'zoom-in'    => esc_html__( 'Zoom In', 'turbo-addons-elementor' ),
-				'zoom-out'   => esc_html__( 'Zoom Out', 'turbo-addons-elementor' ),
-				'flip'       => esc_html__( 'Flip', 'turbo-addons-elementor' ),
-			],
-		] );
+		// $this->add_control( 'appear_effect', [
+		// 	'label'   => esc_html__( 'Appear Effect', 'turbo-addons-elementor' ),
+		// 	'type'    => Controls_Manager::SELECT,
+		// 	'default' => 'fade',
+		// 	'options' => [
+		// 		'fade'       => esc_html__( 'Fade', 'turbo-addons-elementor' ),
+		// 		'slide-up'   => esc_html__( 'Slide Up', 'turbo-addons-elementor' ),
+		// 		'slide-down' => esc_html__( 'Slide Down', 'turbo-addons-elementor' ),
+		// 		'zoom-in'    => esc_html__( 'Zoom In', 'turbo-addons-elementor' ),
+		// 		'zoom-out'   => esc_html__( 'Zoom Out', 'turbo-addons-elementor' ),
+		// 		'flip'       => esc_html__( 'Flip', 'turbo-addons-elementor' ),
+		// 	],
+		// ] );
 
 		$this->end_controls_section();
 
@@ -157,13 +150,7 @@ class TRAD_Modal_Popup_Widget extends Widget_Base {
 			'condition' => [ 'content_type' => 'iframe' ],
 		] );
 
-		$this->add_responsive_control( 'content_padding', [
-			'label'      => esc_html__( 'Content Padding', 'turbo-addons-elementor' ),
-			'type'       => Controls_Manager::DIMENSIONS,
-			'size_units' => [ 'px', 'em', 'rem' ],
-			'default'    => [ 'top' => '30', 'right' => '30', 'bottom' => '30', 'left' => '30', 'unit' => 'px' ],
-			'separator'  => 'before',
-		] );
+		
 
 		$this->end_controls_section();
 
@@ -334,6 +321,22 @@ class TRAD_Modal_Popup_Widget extends Widget_Base {
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
+		$this->add_responsive_control( 'modal_width', [
+			'label'      => esc_html__( 'Modal Width', 'turbo-addons-elementor' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px', '%', 'vw' ],
+			'range'      => [ 'px' => [ 'min' => 200, 'max' => 1400 ], '%' => [ 'min' => 10, 'max' => 100 ] ],
+			'default'    => [ 'size' => 600, 'unit' => 'px' ],
+		] );
+
+		$this->add_responsive_control( 'content_padding', [
+			'label'      => esc_html__( 'Content Padding', 'turbo-addons-elementor' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em', 'rem' ],
+			'default'    => [ 'top' => '30', 'right' => '30', 'bottom' => '30', 'left' => '30', 'unit' => 'px' ],
+			'separator'  => 'before',
+		] );
+
 		$this->add_group_control( Group_Control_Background::get_type(), [
 			'name'     => 'modal_bg',
 			'selector' => '{{WRAPPER}} .trad-mp__modal',
@@ -419,19 +422,55 @@ class TRAD_Modal_Popup_Widget extends Widget_Base {
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
-		$this->add_responsive_control( 'close_size', [
-			'label'      => esc_html__( 'Size', 'turbo-addons-elementor' ),
+		$this->add_responsive_control( 'close_width', [
+			'label'      => esc_html__( 'Width', 'turbo-addons-elementor' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
-			'range'      => [ 'px' => [ 'min' => 10, 'max' => 80 ] ],
-			'default'    => [ 'size' => 45 ],
+			'range'      => [ 'px' => [ 'min' => 10, 'max' => 150 ] ],
+			'default'    => [ 'size' => 45, 'unit' => 'px' ],
+			'selectors'  => [
+				'{{WRAPPER}} .trad-mp__close' => 'width: {{SIZE}}{{UNIT}} !important;',
+			],
+		] );
+
+		$this->add_responsive_control( 'close_height', [
+			'label'      => esc_html__( 'Height', 'turbo-addons-elementor' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [ 'px' => [ 'min' => 10, 'max' => 150 ] ],
+			'default'    => [ 'size' => 45, 'unit' => 'px' ],
+			'selectors'  => [
+				'{{WRAPPER}} .trad-mp__close' => 'height: {{SIZE}}{{UNIT}} !important;',
+			],
+		] );
+
+		$this->add_responsive_control( 'close_padding', [
+			'label'      => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em', '%' ],
+			'default'    => [
+				'top'      => '0',
+				'right'    => '0',
+				'bottom'   => '0',
+				'left'     => '0',
+				'unit'     => 'px',
+				'isLinked' => true,
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .trad-mp__close' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+			],
 		] );
 
 		$this->add_responsive_control( 'close_icon_size', [
-			'label'   => esc_html__( 'Icon Size', 'turbo-addons-elementor' ),
-			'type'    => Controls_Manager::SLIDER,
-			'range'   => [ 'px' => [ 'min' => 8, 'max' => 50 ] ],
-			'default' => [ 'size' => 28 ],
+			'label'      => esc_html__( 'Icon Size', 'turbo-addons-elementor' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [ 'px' => [ 'min' => 8, 'max' => 80 ] ],
+			'default'    => [ 'size' => 28, 'unit' => 'px' ],
+			'selectors'  => [
+				'{{WRAPPER}} .trad-mp__close i'   => 'font-size: {{SIZE}}{{UNIT}};',
+				'{{WRAPPER}} .trad-mp__close svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+			],
 		] );
 
 		$this->add_control( 'close_position_h', [
@@ -628,7 +667,8 @@ class TRAD_Modal_Popup_Widget extends Widget_Base {
 			: '30px';
 
 		// Close button styles
-		$close_size    = isset( $s['close_size']['size'] ) ? (int) $s['close_size']['size'] : 45;
+		$close_width   = isset( $s['close_width']['size'] ) ? (int) $s['close_width']['size'] : 45;
+		$close_height  = isset( $s['close_height']['size'] ) ? (int) $s['close_height']['size'] : 45;
 		$close_icon_sz = isset( $s['close_icon_size']['size'] ) ? (int) $s['close_icon_size']['size'] : 28;
 		$close_color   = ! empty( $s['close_color'] ) ? $s['close_color'] : '#ffffff';
 		$close_bg      = ! empty( $s['close_bg_color'] ) ? $s['close_bg_color'] : 'rgba(0,0,0,0.3)';
@@ -665,8 +705,8 @@ class TRAD_Modal_Popup_Widget extends Widget_Base {
 		#<?php echo esc_attr( $widget_id ); ?>-modal { width: <?php echo esc_attr( $modal_width . $modal_width_u ); ?>; max-width: 95vw; }
 		#<?php echo esc_attr( $widget_id ); ?>-modal .trad-mp__body { padding: <?php echo esc_attr( $content_padding_css ); ?>; }
 		.trad-mp__close-<?php echo esc_attr( $widget_id ); ?> {
-			width: <?php echo esc_attr( $close_size ); ?>px;
-			height: <?php echo esc_attr( $close_size ); ?>px;
+			width: <?php echo esc_attr( $close_width ); ?>px;
+			height: <?php echo esc_attr( $close_height ); ?>px;
 			font-size: <?php echo esc_attr( $close_icon_sz ); ?>px;
 			color: <?php echo esc_attr( $close_color ); ?>;
 			background: <?php echo esc_attr( $close_bg ); ?>;
