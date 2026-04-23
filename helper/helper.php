@@ -292,6 +292,7 @@ function trad_get_widget_lists() {
         'accordion-slider'            => 'accordion-slider.php',               // Accordion Slider Widget
         'modal-popup'                 => 'modal-popup.php',                    // Modal Popup Widget
         '360-photo-viewer'            => '360-photo-viewer.php',               // 360 Photo Viewer Widget
+        'metro-grid'                  => 'metro-grid.php',                     // Metro Grid Widget
     ];
 }
 
@@ -497,6 +498,10 @@ function trad_enqueue_scripts_styles() {
             'nonce'   => wp_create_nonce('trad_post_like_nonce'),
         ]
     );
+
+    //Metro Grid
+    wp_register_style( 'trad-metro-grid-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/metro-grid.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/metro-grid.css' ), 'all' );
+    wp_register_script( 'trad-metro-grid-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/metro-grid.js', ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 }
 
 //----------------------------------------------------------- placeholder image functions--------------------------///
