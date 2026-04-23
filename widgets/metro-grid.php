@@ -428,7 +428,7 @@ class TRAD_Metro_Grid extends Widget_Base {
             $attr_str .= ' ' . esc_attr( $key ) . '="' . esc_attr( $val ) . '"';
         }
         ?>
-        <div <?php echo $attr_str; ?>>
+        <div <?php echo wp_kses_post( $attr_str ); ?>>
             <div class="trad-metro-grid-container trad-metro-<?php echo esc_attr( $layout ); ?>">
                 <?php
                 if ( ! empty( $settings['grid_items'] ) ) {
@@ -500,7 +500,7 @@ class TRAD_Metro_Grid extends Widget_Base {
             <?php endif; ?>
 
             <?php if ( $on_click === 'link' && $link_url ) : ?>
-                <a href="<?php echo esc_url( $link_url ); ?>" <?php echo $link_ext; ?> <?php echo $link_nofollow; ?> class="trad-metro-grid-link"></a>
+                <a href="<?php echo esc_url( $link_url ); ?>" <?php echo esc_attr( $link_ext ) ? 'target="_blank"' : ''; ?> <?php echo esc_attr( $link_nofollow ) ? 'rel="nofollow"' : ''; ?> class="trad-metro-grid-link"></a>
             <?php endif; ?>
         </div>
         <?php
