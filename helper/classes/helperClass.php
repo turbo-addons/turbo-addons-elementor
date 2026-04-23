@@ -63,6 +63,7 @@ class Helper {
                 'accordion-slider',
                 'modal-popup',
                 '360-photo-viewer',
+                'metro-grid',
             ];
         }
 
@@ -119,6 +120,7 @@ class Helper {
             'accordion-slider'         => 'Accordion Slider',
             'modal-popup'              => 'Modal Popup',
             '360-photo-viewer'         => '360° Photo Viewer',
+            'metro-grid'               => 'Metro Grid',
         ];
 
         $widget_categories = [
@@ -176,6 +178,7 @@ class Helper {
                 'accordion-slider',
                 'modal-popup',
                 '360-photo-viewer',
+                'metro-grid',
             ],
             'SOCIAL' => [
                 'most-top-bar',
