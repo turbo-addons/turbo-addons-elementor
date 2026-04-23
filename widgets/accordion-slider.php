@@ -372,6 +372,13 @@ class TRAD_Accordion_Slider_Widget extends Widget_Base {
 			'selectors'  => [ '{{WRAPPER}} .trad-accordion-slider .project-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 		] );
 
+		$this->add_responsive_control( 'card_padding', [
+			'label'      => esc_html__( 'Padding', 'turbo-addons-elementor' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%', 'em' ],
+			'selectors'  => [ '{{WRAPPER}} .trad-accordion-slider .project-card__content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
 		$this->add_group_control( Group_Control_Border::get_type(), [
 			'name'     => 'card_border',
 			'label'    => esc_html__( 'Card Border', 'turbo-addons-elementor' ),
@@ -387,24 +394,6 @@ class TRAD_Accordion_Slider_Widget extends Widget_Base {
 			'condition' => [ 'show_arrows' => 'yes' ],
 		] );
 
-		$this->add_responsive_control( 'arrow_width', [
-			'label'      => esc_html__( 'Button Width (px)', 'turbo-addons-elementor' ),
-			'type'       => Controls_Manager::SLIDER,
-			'size_units' => [ 'px', 'em', 'rem' ],
-			'range'      => [ 'px' => [ 'min' => 20, 'max' => 200 ] ],
-			'default'    => [ 'size' => 40, 'unit' => 'px' ],
-			'selectors'  => [ '{{WRAPPER}} .trad-accordion-slider .nav-btn' => 'width: {{SIZE}}{{UNIT}};' ],
-		] );
-
-		$this->add_responsive_control( 'arrow_height', [
-			'label'      => esc_html__( 'Button Height (px)', 'turbo-addons-elementor' ),
-			'type'       => Controls_Manager::SLIDER,
-			'size_units' => [ 'px', 'em', 'rem' ],
-			'range'      => [ 'px' => [ 'min' => 20, 'max' => 200 ] ],
-			'default'    => [ 'size' => 40, 'unit' => 'px' ],
-			'selectors'  => [ '{{WRAPPER}} .trad-accordion-slider .nav-btn' => 'height: {{SIZE}}{{UNIT}};' ],
-		] );
-
 		$this->add_responsive_control( 'arrow_icon_size', [
 			'label'     => esc_html__( 'Icon Size (px)', 'turbo-addons-elementor' ),
 			'type'      => Controls_Manager::SLIDER,
@@ -414,6 +403,14 @@ class TRAD_Accordion_Slider_Widget extends Widget_Base {
 				'{{WRAPPER}} .trad-accordion-slider .nav-btn'     => 'font-size: {{SIZE}}{{UNIT}};',
 				'{{WRAPPER}} .trad-accordion-slider .nav-btn svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 			],
+		] );
+
+		$this->add_responsive_control( 'arrow_icon_padding', [
+			'label'      => esc_html__( 'Icon Padding', 'turbo-addons-elementor' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em', 'rem' ],
+			'default'    => [ 'top' => '10', 'right' => '10', 'bottom' => '10', 'left' => '10', 'unit' => 'px' ],
+			'selectors'  => [ '{{WRAPPER}} .trad-accordion-slider .nav-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 		] );
 
 		$this->add_control( 'arrow_border_radius', [
