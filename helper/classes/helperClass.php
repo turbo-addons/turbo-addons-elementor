@@ -62,7 +62,7 @@ class Helper {
                 'like-unlike',
                 'accordion-slider',
                 'modal-popup',
-                '360-photo-viewer',
+                // '360-photo-viewer',
                 'metro-grid',
             ];
         }
@@ -119,7 +119,7 @@ class Helper {
             'like-unlike'              => 'Post Like Counter',
             'accordion-slider'         => 'Accordion Slider',
             'modal-popup'              => 'Modal Popup',
-            '360-photo-viewer'         => '360° Photo Viewer',
+            // '360-photo-viewer'         => '360° Photo Viewer',
             'metro-grid'               => 'Metro Grid',
         ];
 
@@ -177,7 +177,7 @@ class Helper {
                 'audio-player',
                 'accordion-slider',
                 'modal-popup',
-                '360-photo-viewer',
+                // '360-photo-viewer',
                 'metro-grid',
             ],
             'SOCIAL' => [

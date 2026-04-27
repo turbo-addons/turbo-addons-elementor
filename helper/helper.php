@@ -291,7 +291,7 @@ function trad_get_widget_lists() {
         'like-unlike'                 => 'like-unlike.php',                   //Post Like Unlike Counter
         'accordion-slider'            => 'accordion-slider.php',               // Accordion Slider Widget
         'modal-popup'                 => 'modal-popup.php',                    // Modal Popup Widget
-        '360-photo-viewer'            => '360-photo-viewer.php',               // 360 Photo Viewer Widget
+        // '360-photo-viewer'            => '360-photo-viewer.php',               // 360 Photo Viewer Widget
         'metro-grid'                  => 'metro-grid.php',                     // Metro Grid Widget
     ];
 }
@@ -486,9 +486,9 @@ function trad_enqueue_scripts_styles() {
     wp_register_script( 'trad-modal-popup-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/modal-popup.js', ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     //360 Photo Viewer
-    wp_register_style( 'trad-360-photo-viewer-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/360-photo-viewer.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/360-photo-viewer.css' ), 'all' );
-    wp_register_script( 'aframe-js', 'https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-master.min.js', [], '1.5.0', true );
-    wp_register_script( 'trad-360-photo-viewer-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/360-photo-viewer.js', ['jquery', 'aframe-js'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+    // wp_register_style( 'trad-360-photo-viewer-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/360-photo-viewer.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/360-photo-viewer.css' ), 'all' );
+    // wp_register_script( 'aframe-js', 'https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-master.min.js', [], '1.5.0', true );
+    // wp_register_script( 'trad-360-photo-viewer-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/360-photo-viewer.js', ['jquery', 'aframe-js'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     wp_localize_script(
         'trad-post-like-script',
