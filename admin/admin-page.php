@@ -182,16 +182,16 @@ function turbo_addons_admin_page() {
                         <div class="trad-template-panel-header">
                             <div class="trad-template-panel-header-left">
                                 <span class="trad-live-dot"></span>
-                                <span class="trad-live-label"><?php esc_html_e( 'New', 'turbo-addons-elementor-pro' ); ?></span>
-                                <h3 class="trad-dashboard-sub-heading"><?php esc_html_e( 'Templates Added', 'turbo-addons-elementor-pro' ); ?></h3>
+                                <span class="trad-live-label"><?php esc_html_e( 'New', 'turbo-addons-elementor' ); ?></span>
+                                <h3 class="trad-dashboard-sub-heading"><?php esc_html_e( 'Templates Added', 'turbo-addons-elementor' ); ?></h3>
                             </div>
                             <a href="#trad-watch-guide-video" class="trad-how-to-btn trad-scroll-to-video">
                                 <span class="trad-how-to-ring">
                                     <span class="trad-how-to-play"></span>
                                 </span>
                                 <span class="trad-how-to-text">
-                                    <span class="trad-how-to-label"><?php esc_html_e( 'How to Use', 'turbo-addons-elementor-pro' ); ?></span>
-                                    <span class="trad-how-to-sub"><?php esc_html_e( 'Watch tutorial', 'turbo-addons-elementor-pro' ); ?></span>
+                                    <span class="trad-how-to-label"><?php esc_html_e( 'How to Use', 'turbo-addons-elementor' ); ?></span>
+                                    <span class="trad-how-to-sub"><?php esc_html_e( 'Watch tutorial', 'turbo-addons-elementor' ); ?></span>
                                 </span>
                             </a>
                         </div>
@@ -221,7 +221,7 @@ function turbo_addons_admin_page() {
                                     <?php foreach ( $trad_items as $idx => $tpl ) : ?>
                                     <div class="trad-tpl-slide <?php echo $idx === 0 ? 'active' : ''; ?>"
                                          data-index="<?php echo esc_attr( $idx ); ?>">
-                                        <img src="<?php echo $tpl['thumb']; ?>"
+                                        <img src="<?php echo esc_url( $tpl['thumb'] ); ?>"
                                              alt="<?php echo esc_attr( $tpl['title'] ); ?>"
                                              class="trad-tpl-slide-img">
                                         <?php if ( strtoupper( $tpl['batch'] ) === 'PRO' || $tpl['batch'] === 'on' ) : ?>
@@ -260,6 +260,7 @@ function turbo_addons_admin_page() {
                                 </h4>
                                 <p class="trad-tpl-desc" id="trad-tpl-desc">
                                     <?php echo esc_html( $trad_first_tpl['desc'] ?: sprintf(
+                                        /* translators: %s: template name */
                                         __( 'A brand-new "%s" template is now available. Import it in one click.', 'turbo-addons-elementor' ),
                                         $trad_first_tpl['title']
                                     ) ); ?>
@@ -271,7 +272,7 @@ function turbo_addons_admin_page() {
                                 </div>
                                 <?php endif; ?>
                                 <div class="trad-tpl-actions">
-                                    <a href="<?php echo $trad_first_tpl['link']; ?>" target="_blank" rel="noopener"
+                                    <a href="<?php echo esc_url( $trad_first_tpl['link'] ); ?>" target="_blank" rel="noopener"
                                        class="trad-tpl-btn trad-tpl-btn-preview" id="trad-tpl-preview-btn">
                                         <?php esc_html_e( 'Live Preview ⤴', 'turbo-addons-elementor' ); ?>
                                     </a>
@@ -432,7 +433,7 @@ function turbo_addons_admin_page() {
                                 <li>✅ <?php esc_html_e( 'Import ready-made templates', 'turbo-addons-elementor' ); ?></li>
                                 <li>✅ <?php esc_html_e( 'Customize with Elementor', 'turbo-addons-elementor' ); ?></li>
                             </ul>
-                            <a href="https://www.youtube.com/@turbo-addons" target="_blank" rel="noopener" class="trad-video-channel-btn">
+                            <a href="https://www.youtube.com/@TurboAddons" target="_blank" rel="noopener" class="trad-video-channel-btn">
                                 <?php esc_html_e( 'Visit Our YouTube Channel ⤴', 'turbo-addons-elementor' ); ?>
                             </a>
                         </div>
