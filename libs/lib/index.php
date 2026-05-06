@@ -270,12 +270,31 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 
 					echo '</div><div class="pagination-wrap"><ul>';
 
-					for ($i = 1; $i <= $total_pages; $i++) {
-						$active = ($current_page == $i) ? 'active' : '';
-						// $active_class = esc_attr($active);
+					// Calculate pagination range (10 pages at a time)
+					$pages_per_group = 10;
+					$current_group = ceil($current_page / $pages_per_group);
+					$start_page = (($current_group - 1) * $pages_per_group) + 1;
+					$end_page = min($start_page + $pages_per_group - 1, $total_pages);
 
+					// Previous button
+					if ($current_page > 1) {
+						echo '<li class="page-item prev-item">
+								<a class="page-link" href="#" data-page-number="' . esc_attr($current_page - 1) . '">Prev</a>
+							</li>';
+					}
+
+					// Page numbers (10 at a time)
+					for ($i = $start_page; $i <= $end_page; $i++) {
+						$active = ($current_page == $i) ? 'active' : '';
 						echo '<li class="page-item ' . esc_attr($active) . '">
 								<a class="page-link" href="#" data-page-number="' . esc_attr($i) . '">' . esc_html($i) . '</a>
+							</li>';
+					}
+
+					// Next button
+					if ($current_page < $total_pages) {
+						echo '<li class="page-item next-item">
+								<a class="page-link" href="#" data-page-number="' . esc_attr($current_page + 1) . '">Next</a>
 							</li>';
 					}
 
