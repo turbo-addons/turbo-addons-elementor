@@ -260,6 +260,8 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ### Version 1.8.15
 
+1. **Added Free widgets**: Metro Grid, WhatsApp chat, off canvas
+2. **Updated**: Upadated the plugin dashboard and tested up to 7.0
 
 
 
