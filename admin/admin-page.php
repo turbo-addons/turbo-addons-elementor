@@ -796,7 +796,7 @@ function turbo_addons_admin_page() {
                                 <?php esc_html_e( 'Explore All Features', 'turbo-addons-elementor' ); ?> &rarr;
                             </a>
                         </div>
-                        <p class="trad-pro-bottom-cta-note"><?php esc_html_e( '14-days money-back guarantee &nbsp;&#183;&nbsp; No credit card required to try', 'turbo-addons-elementor' ); ?></p>
+                        <p class="trad-pro-bottom-cta-note"><?php esc_html_e( '14-days money-back guarantee &nbsp;', 'turbo-addons-elementor' ); ?></p>
                     </div>
                 </div>
 
