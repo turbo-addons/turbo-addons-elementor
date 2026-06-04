@@ -87,7 +87,6 @@ final class TRAD_Turbo_Addons {
         }
         add_action( 'wp_enqueue_scripts', 'trad_enqueue_scripts_styles' );
         add_action( 'elementor/editor/after_enqueue_scripts', [$this, 'trad_after_enqueue_scripts_styles'] );
-        add_action( 'init', [ $this, 'trad_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
         add_action( 'elementor/editor/wp_head', [ $this, 'trad_editor_icon_enqueue_scripts' ] );
         // add_action( 'elementor/frontend/before_enqueue_styles', [$this, 'trad_add_turbo_icon'], 1 );
@@ -189,14 +188,6 @@ final class TRAD_Turbo_Addons {
         // Custom JS
         wp_register_script( 'trad-news-ticker-init', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/news-ticker.js', ['jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
     }
-    /**
-     * Load Text Domain for Translations
-     * @since 1.0.0
-     */
-    public function trad_load_textdomain() {
-        load_plugin_textdomain( 'turbo-addons-elementor', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-    }
-
     /**
      * Initialize the plugin
      * @since 1.0.0
