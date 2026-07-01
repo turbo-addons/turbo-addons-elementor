@@ -177,9 +177,27 @@ final class TRAD_Turbo_Addons {
 			'turbo-premium-promotion-script',
 			TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/admin/editor.min.js',
 			[ 'jquery'],
-			TRAD_TURBO_ADDONS_PLUGIN_PATH,
+			filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/js/admin/editor.min.js' ),
 			true
-		); 
+		);
+
+		// Pass OUR promotion widget names + pricing URL to the editor script so the
+		// upgrade-button override only applies to Turbo's own promotion widgets.
+		$promo_names = [];
+		if ( function_exists( 'trad_get_promotion_widgets_data' ) && function_exists( 'trad_get_expert_widgets_data' ) ) {
+			$all_promos  = array_merge( trad_get_promotion_widgets_data(), trad_get_expert_widgets_data() );
+			$promo_names = array_values( array_filter( array_map( function ( $w ) {
+				return isset( $w['name'] ) ? $w['name'] : null;
+			}, $all_promos ) ) );
+		}
+		wp_localize_script(
+			'turbo-premium-promotion-script',
+			'TurboPromoData',
+			[
+				'pricingUrl'   => 'https://turbo-addons.com/pricing/',
+				'widgetNames'  => $promo_names,
+			]
+		);
 	}
     public function trad_after_enqueue_scripts_styles() {
         wp_register_style('trad-ent-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/ticker/css/ent-style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/vendor/ticker/css/ent-style.css' ), 'all' );

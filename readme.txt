@@ -254,6 +254,9 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 ### Version 1.9.1
 
+1. **Update Widgets**: Now Dual Header widgets - style control more easy to manage.
+2. **Internal Links**: Remove all broken internal links and updated linkes added.
+
 
 ### Version 1.9.0
 
