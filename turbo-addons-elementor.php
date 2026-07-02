@@ -79,6 +79,7 @@ final class TRAD_Turbo_Addons {
         include_once plugin_dir_path(__FILE__) . 'helper/helper.php';
         include_once plugin_dir_path(__FILE__) . 'widgets/helper/helper.php';
         require_once plugin_dir_path(__FILE__) . 'helper/classes/helperClass.php';
+        require_once plugin_dir_path(__FILE__ ) . 'admin/all-pro-widgets-list-promotion.php';
         include_once plugin_dir_path(__FILE__) . 'helper/admin-info.php';
         if ( is_admin() ) {
 
