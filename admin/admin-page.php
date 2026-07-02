@@ -688,7 +688,13 @@ function turbo_addons_admin_page() {
                                     <svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
                                 </div>
                                 <h2><?php esc_html_e('Go Premium', 'turbo-addons-elementor'); ?></h2>
-                                <p><?php printf( __('Upgrade to our %s to unlock these premium features!', 'turbo-addons-elementor'), '<a href="https://turbo-addons.com/pricing/" target="_blank" class="pro-link">' . esc_html__('pro version', 'turbo-addons-elementor') . '</a>' ); ?></p>
+                                <p>
+                                    <?php esc_html_e( 'Upgrade to our', 'turbo-addons-elementor' ); ?>
+                                    <a href="<?php echo esc_url( 'https://turbo-addons.com/pricing/' ); ?>" target="_blank" class="pro-link">
+                                        <?php esc_html_e( 'Pro Version', 'turbo-addons-elementor' ); ?>
+                                    </a>
+                                    <?php esc_html_e( 'to unlock these premium features!', 'turbo-addons-elementor' ); ?>
+                                </p>
                             </div>
                         </div>
 
