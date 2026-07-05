@@ -1766,13 +1766,56 @@
 }
 
 .turbo-modal-content .pro-link {
-    color: #ff4d6d;
+    color: #f96401;
     text-decoration: none;
     font-weight: 500;
 }
 
 .turbo-modal-content .pro-link:hover {
     text-decoration: underline;
+}
+
+/* Modal Actions and Buttons */
+.turbo-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.turbo-modal-btn {
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-block;
+    border: none;
+    text-align: center;
+    min-width: 140px;
+}
+
+.turbo-modal-btn-preview {
+    background: #f0f0f0;
+    color: #23282d;
+    border: 1px solid #ddd;
+}
+
+.turbo-modal-btn-preview:hover {
+    background: #e8e8e8;
+    border-color: #999;
+}
+
+.turbo-modal-btn-upgrade {
+    background: #f96401;
+    color: #fff;
+}
+
+.turbo-modal-btn-upgrade:hover {
+    background: #f96401;
 }
 
 /* Custom clean-up formatting to remove the default checkbox artifact */

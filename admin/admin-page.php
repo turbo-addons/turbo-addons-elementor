@@ -685,16 +685,20 @@ function turbo_addons_admin_page() {
                             <div class="turbo-modal-content">
                                 <button class="turbo-modal-close" type="button">&times;</button>
                                 <div class="turbo-modal-icon">
-                                    <svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                    <svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#f96401" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
                                 </div>
-                                <h2><?php esc_html_e('Go Premium', 'turbo-addons-elementor'); ?></h2>
-                                <p>
+                                <h2 id="turbo-modal-widget-name"><?php esc_html_e('Go Premium', 'turbo-addons-elementor'); ?></h2>
+                                <p id="turbo-modal-widget-desc">
                                     <?php esc_html_e( 'Upgrade to our', 'turbo-addons-elementor' ); ?>
                                     <a href="<?php echo esc_url( 'https://turbo-addons.com/pricing/' ); ?>" target="_blank" class="pro-link">
                                         <?php esc_html_e( 'Pro Version', 'turbo-addons-elementor' ); ?>
                                     </a>
                                     <?php esc_html_e( 'to unlock these premium features!', 'turbo-addons-elementor' ); ?>
                                 </p>
+                                <div class="turbo-modal-actions">
+                                    <a id="turbo-modal-preview-btn" href="#" target="_blank" class="turbo-modal-btn turbo-modal-btn-preview"><?php esc_html_e('Preview Widget', 'turbo-addons-elementor'); ?></a>
+                                    <a href="<?php echo esc_url( 'https://turbo-addons.com/pricing/' ); ?>" target="_blank" class="turbo-modal-btn turbo-modal-btn-upgrade"><?php esc_html_e('Upgrade Now', 'turbo-addons-elementor'); ?></a>
+                                </div>
                             </div>
                         </div>
 
