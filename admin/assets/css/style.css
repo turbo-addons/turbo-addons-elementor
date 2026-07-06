@@ -487,8 +487,9 @@
 }
 
 .trad-widget-card.pro-promo-card {
-    border: 1px solid #e1dfe7;
-    border-left: 4px solid #f96401;
+    border: 1px solid #dde0ff;
+    border-left: 4px solid #2A34BF;
+    background: linear-gradient(135deg, #f8f9ff 0%, #f3f0ff 100%);
 }
 
 .trad-elements-tab-icon-text> {
@@ -1685,11 +1686,11 @@
     -webkit-transform: rotate(45deg);
     width: 65px;
     display: block;
-    background: #f96401;
+    background: linear-gradient(135deg, #2A34BF, #7b2ff7);
     position: absolute;
     top: 7px;
     right: -17px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(42,52,191,0.25);
 }
 
 /* Modal Popup Core Layout Styles */
@@ -1716,16 +1717,17 @@
 
 .turbo-modal-content {
     background: #fff;
-    padding: 40px 30px;
-    border-radius: 6px;
-    max-width: 450px;
+    padding: 0;
+    border-radius: 16px;
+    max-width: 460px;
     width: 100%;
     text-align: center;
     position: relative;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-    border: 2px solid #a389ff; /* Subtle tint border matching your view highlight */
+    box-shadow: 0 20px 60px rgba(42,52,191,0.2);
+    border: none;
     transform: translateY(-20px);
     transition: transform 0.3s ease;
+    overflow: hidden;
 }
 
 .turbo-modal-overlay.open .turbo-modal-content {
@@ -1734,62 +1736,101 @@
 
 .turbo-modal-close {
     position: absolute;
-    top: 15px;
-    right: 15px;
-    background: none;
+    top: 14px;
+    right: 16px;
+    background: rgba(255,255,255,0.2);
     border: none;
-    font-size: 24px;
+    font-size: 20px;
     cursor: pointer;
-    color: #999;
+    color: rgba(255,255,255,0.85);
     line-height: 1;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 2;
 }
 
 .turbo-modal-close:hover {
-    color: #f8dddd;
+    background: rgba(255,255,255,0.35);
+    color: #fff;
+}
+
+/* Modal gradient header */
+.turbo-modal-content::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(120deg, #1a0050 0%, #2A34BF 45%, #7b2ff7 80%, #c0186c 100%);
+    position: relative;
 }
 
 .turbo-modal-icon {
-    margin-bottom: 15px;
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.turbo-modal-icon svg {
+    stroke: #fff;
 }
 
 .turbo-modal-content h2 {
-    font-size: 28px;
-    margin: 0 0 10px 0;
-    font-weight: 700;
-    color: #23282d;
+    font-size: 22px;
+    margin: 20px 0 8px;
+    font-weight: 800;
+    color: #1a1a2e;
+    padding: 0 30px;
 }
 
 .turbo-modal-content p {
     font-size: 15px;
     color: #666;
     margin: 0;
+    padding: 0 30px;
+    line-height: 1.65;
 }
 
 .turbo-modal-content .pro-link {
-    color: #f96401;
+    color: #7b2ff7;
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .turbo-modal-content .pro-link:hover {
     text-decoration: underline;
+    color: #2A34BF;
 }
 
 /* Modal Actions and Buttons */
 .turbo-modal-actions {
     display: flex;
     gap: 12px;
-    margin-top: 25px;
+    margin: 24px 30px 30px;
     flex-wrap: wrap;
     justify-content: center;
 }
 
 .turbo-modal-btn {
-    padding: 10px 20px;
-    border-radius: 4px;
+    padding: 10px 22px;
+    border-radius: 50px;
     font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
+    font-weight: 700;
+    text-decoration: none !important;
     cursor: pointer;
     transition: all 0.2s ease;
     display: inline-block;
@@ -1799,23 +1840,27 @@
 }
 
 .turbo-modal-btn-preview {
-    background: #f0f0f0;
-    color: #23282d;
-    border: 1px solid #ddd;
+    background: #f4f4f8;
+    color: #444;
+    border: 1px solid #e0e0ee;
 }
 
 .turbo-modal-btn-preview:hover {
-    background: #e8e8e8;
-    border-color: #999;
+    background: #eeeeff;
+    border-color: #2A34BF;
+    color: #2A34BF;
 }
 
 .turbo-modal-btn-upgrade {
-    background: #f96401;
+    background: linear-gradient(135deg, #2A34BF, #7b2ff7);
     color: #fff;
+    box-shadow: 0 4px 16px rgba(123,47,247,0.35);
 }
 
 .turbo-modal-btn-upgrade:hover {
-    background: #f96401;
+    box-shadow: 0 6px 22px rgba(123,47,247,0.5);
+    opacity: 0.92;
+    color: #fff;
 }
 
 /* Custom clean-up formatting to remove the default checkbox artifact */
