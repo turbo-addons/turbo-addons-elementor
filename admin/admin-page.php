@@ -62,10 +62,12 @@ function turbo_addons_admin_page() {
             </div>
             
             <div class="trad-dashboard-top-banner-container-40">
-                <a href="https://wordpress.org/plugins/header-footer-builder-for-elementor/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:block; position:relative; z-index:1; width:100%;">
-                    <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/h_and_f_promotion.webp' ); ?>" alt="<?php echo esc_attr( 'turbo-logo' ); ?>">    
+                <img class="turbo-dashboard-banner-add" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/images/h_and_f_promotion.webp' ); ?>" alt="<?php echo esc_attr__( 'Header Footer Builder', 'turbo-addons-elementor' ); ?>">
+                <a href="https://wordpress.org/plugins/header-footer-builder-for-elementor/" target="_blank" rel="noopener noreferrer" class="trad-hf-download-btn">
+                    &#8659; <?php esc_html_e( 'Download Header Footer Builder', 'turbo-addons-elementor' ); ?>
                 </a>
             </div>
+
 
         </div>
     </div>
@@ -84,6 +86,7 @@ function turbo_addons_admin_page() {
                 <li class="trad-tab-link tab-link" data-tab="elements-tab"><a href="#"><?php esc_html_e('Elements', 'turbo-addons-elementor'); ?></a></li>
                 <li class="trad-tab-link tab-link" data-tab="extension-tab"><a href="#"><?php esc_html_e('Extension', 'turbo-addons-elementor'); ?></a></li>
                 <li class="trad-tab-link tab-link" data-tab="proelements-tab"><a href="#"><?php esc_html_e('Pro Elements', 'turbo-addons-elementor'); ?></a></li>
+                <li class="trad-tab-link tab-link" data-tab="templates-tab"><a href="#"><?php esc_html_e('Templates', 'turbo-addons-elementor'); ?></a></li>
                 <li class="trad-tab-link tab-link" data-tab="premium-tab"><a href="#"><?php esc_html_e('Go Premium', 'turbo-addons-elementor'); ?></a></li>
             </ul>
         </div> 
@@ -713,7 +716,82 @@ function turbo_addons_admin_page() {
                 </div>
             </div>
             
-            <!-- ======tab-5/// ========================================Premium tabs=========================
+            <!-- ======tab-5/// ========Templates Tab=========================
+             ====================================================================================================-->
+
+            <div id="templates-tab" class="trad-tab-content tab-content trad-dashboard-templates-tab <?php echo $current_tab === 'templates-tab' ? 'active' : ''; ?>">
+                <?php
+                $trad_tpl_data  = get_option( 'trad_turbo_addons_template_items', [] );
+                $trad_all_pages = ! empty( $trad_tpl_data['pages'] ) ? $trad_tpl_data['pages'] : [];
+
+                // Filter: only homepage templates (name contains 'home')
+                $trad_home_pages = array_values( array_filter( $trad_all_pages, function( $p ) {
+                    return isset( $p['name'] ) && stripos( $p['name'], 'home' ) !== false;
+                } ) );
+
+                // Split: pro first (6), then free (4)
+                $trad_pro_pages  = array_values( array_filter( $trad_home_pages, function( $p ) { return isset( $p['pro'] ) && $p['pro'] === 'on'; } ) );
+                $trad_free_pages = array_values( array_filter( $trad_home_pages, function( $p ) { return ! isset( $p['pro'] ) || $p['pro'] !== 'on'; } ) );
+                $trad_pages      = array_merge( array_slice( $trad_pro_pages, 0, 6 ), array_slice( $trad_free_pages, 0, 4 ) );
+                ?>
+
+                <div class="trad-tmpl-tab-header">
+                    <div>
+                        <h3 class="trad-tmpl-tab-title"><?php esc_html_e( 'Ready-Made Templates', 'turbo-addons-elementor' ); ?></h3>
+                        <p class="trad-tmpl-tab-desc"><?php esc_html_e( 'Import professionally designed templates in one click.', 'turbo-addons-elementor' ); ?></p>
+                    </div>
+                    <a href="<?php echo esc_url( 'https://youtu.be/Z5v6LXkcWLo?si=DzioULKgNHNfx5oo' ); ?>" target="_blank" rel="noopener" class="trad-how-to-btn">
+                        <span class="trad-how-to-ring">
+                            <span class="trad-how-to-play"></span>
+                        </span>
+                        <span class="trad-how-to-text">
+                            <span class="trad-how-to-label"><?php esc_html_e( 'How to Use', 'turbo-addons-elementor' ); ?></span>
+                            <span class="trad-how-to-sub"><?php esc_html_e( 'Watch tutorial', 'turbo-addons-elementor' ); ?></span>
+                        </span>
+                    </a>
+                </div>
+
+                <?php if ( ! empty( $trad_pages ) ) : ?>
+                <div class="trad-tmpl-grid">
+                    <?php foreach ( $trad_pages as $tpl ) :
+                        $is_pro   = isset( $tpl['pro'] ) && $tpl['pro'] === 'on';
+                        $name     = sanitize_text_field( $tpl['name']    ?? '' );
+                        $thumb    = esc_url( $tpl['thumb']   ?? '' );
+                        $preview  = esc_url( $tpl['preview'] ?? '#' );
+                    ?>
+                    <div class="trad-tmpl-card">
+                        <div class="trad-tmpl-card-img-wrap">
+                            <img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $name ); ?>" class="trad-tmpl-card-img" loading="lazy">
+                            <span class="trad-tmpl-badge <?php echo $is_pro ? 'trad-tmpl-badge--pro' : 'trad-tmpl-badge--free'; ?>">
+                                <?php echo $is_pro ? esc_html__( 'Pro', 'turbo-addons-elementor' ) : esc_html__( 'Free', 'turbo-addons-elementor' ); ?>
+                            </span>
+                            <div class="trad-tmpl-hover-overlay">
+                                <a href="<?php echo esc_url( $preview ); ?>" target="_blank" rel="noopener" class="trad-tmpl-preview-btn">
+                                    <?php esc_html_e( '&#128065; Preview', 'turbo-addons-elementor' ); ?>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="trad-tmpl-card-name"><?php echo esc_html( $name ); ?></p>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php else : ?>
+                <div class="trad-tmpl-empty">
+                    <p><?php esc_html_e( 'Templates are loading. Please refresh the page.', 'turbo-addons-elementor' ); ?></p>
+                </div>
+                <?php endif; ?>
+
+                <div class="trad-tmpl-footer-actions">
+                    <a href="https://turbo-addons.com/templates/" target="_blank" rel="noopener" class="trad-tmpl-footer-btn trad-tmpl-footer-btn--ghost">
+                        <?php esc_html_e( 'See More Templates', 'turbo-addons-elementor' ); ?> &rarr;
+                    </a>
+                    <a href="https://turbo-addons.com/pricing/" target="_blank" rel="noopener" class="trad-tmpl-footer-btn trad-tmpl-footer-btn--primary">
+                        &#9889; <?php esc_html_e( 'Upgrade Now', 'turbo-addons-elementor' ); ?>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ======tab-6/// ========================================Premium tabs=========================
              ====================================================================================================-->
 
             <div id="premium-tab" class="trad-tab-content tab-content trad-dashboard-premium-tab <?php echo $current_tab === 'premium-tab' ? 'active' : ''; ?>">
