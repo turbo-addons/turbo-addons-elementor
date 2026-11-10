@@ -276,6 +276,8 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 8. **Improvement**: Contact Form 7 widget shows a notice in the editor when Contact Form 7 is not active.
 9. **Improvement**: Asset version strings no longer expose the server path; updated FullCalendar (3.10.5), Typed.js (2.1.0) and canvas-confetti (1.9.4); jQuery 4 readiness fixes.
 10. **Bug Fix**: Filtering the template library by Pro/Free or category no longer replaces the saved template list, which made the dashboard show only Pro templates (free templates disappeared). The dashboard Templates tab now refreshes the full list every 12 hours.
+11. **Bug Fix**: The dashboard "Templates Added" slider now shows the latest templates from the API again (it fell back to the static banner because the API response could not be read) and marks Pro/Free templates correctly.
+12. **Improvement**: Dashboard: the "Unlock Premium Features" card now sits beside the review box, and its card slot shows Turbo Guard (Install / Activate / Upgrade button based on the plugin's state). Also fixed JavaScript errors on dashboard screens without the theme toggle or widget list.
 
 ### Version 1.9.5
 

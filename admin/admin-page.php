@@ -6,6 +6,38 @@ if (!defined('ABSPATH')) {
 
 require_once __DIR__ . '/templates-tab.php';
 
+/**
+ * Turbo Guard card button: not installed → Install, installed → Activate,
+ * active → Upgrade to Pro, Pro active → open its dashboard.
+ *
+ * @since 1.9.6
+ * @return array { url, label, external }
+ */
+function trad_turbo_guard_cta() {
+    $file     = 'turbo-guard/turbo-guard.php';
+    $pro_file = 'turbo-guard-pro-premium/turbo-guard-pro.php';
+    $page     = 'https://wp-turbo.com/turbo-guard/';
+    if ( ! function_exists( 'get_plugins' ) ) {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+    $installed = array_key_exists( $file, get_plugins() );
+    $active    = is_plugin_active( $file );
+
+    if ( $active && is_plugin_active( $pro_file ) ) {
+        return array( 'url' => admin_url( 'admin.php?page=turbo-guard' ), 'label' => __( 'Open Security Dashboard', 'turbo-addons-elementor' ), 'external' => false );
+    }
+    if ( $active ) {
+        return array( 'url' => $page, 'label' => __( 'Upgrade to Pro', 'turbo-addons-elementor' ), 'external' => true );
+    }
+    if ( $installed && current_user_can( 'activate_plugins' ) ) {
+        return array( 'url' => wp_nonce_url( self_admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $file ) ), 'activate-plugin_' . $file ), 'label' => __( 'Activate Turbo Guard', 'turbo-addons-elementor' ), 'external' => false );
+    }
+    if ( ! $installed && current_user_can( 'install_plugins' ) ) {
+        return array( 'url' => wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=turbo-guard' ), 'install-plugin_turbo-guard' ), 'label' => __( 'Install Turbo Guard — Free', 'turbo-addons-elementor' ), 'external' => false );
+    }
+    return array( 'url' => $page, 'label' => __( 'Learn More', 'turbo-addons-elementor' ), 'external' => true );
+}
+
 // Enqueue necessary styles and scripts
 function turbo_addons_admin_enqueue_styles_scripts() {
     trad_enqueue_templates_tab_assets();
@@ -31,7 +63,9 @@ function trad_ajax_fetch_latest_template() {
     if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
         wp_send_json_error( 'API unreachable' );
     }
-    $data = json_decode( wp_remote_retrieve_body( $response ), true );
+    // The API may print text before the JSON (e.g. a server path); start at the first { or [. @since 1.9.6
+    $trad_body = (string) wp_remote_retrieve_body( $response );
+    $data      = json_decode( substr( $trad_body, strcspn( $trad_body, '[{' ) ), true );
     if ( ! is_array( $data ) || empty( $data ) ) {
         wp_send_json_error( 'Invalid response' );
     }
@@ -151,7 +185,9 @@ function turbo_addons_admin_page() {
                         if ( empty( $trad_templates ) ) {
                             $trad_resp = wp_remote_get( $trad_api_url, [ 'timeout' => 8, 'sslverify' => true ] );
                             if ( ! is_wp_error( $trad_resp ) && 200 === wp_remote_retrieve_response_code( $trad_resp ) ) {
-                                $trad_decoded = json_decode( wp_remote_retrieve_body( $trad_resp ), true );
+                                // Skip any text printed before the JSON (otherwise the slider fell back to the static banner). @since 1.9.6
+                                $trad_body    = (string) wp_remote_retrieve_body( $trad_resp );
+                                $trad_decoded = json_decode( substr( $trad_body, strcspn( $trad_body, '[{' ) ), true );
                                 if ( is_array( $trad_decoded ) && ! empty( $trad_decoded ) ) {
                                     $trad_templates = isset( $trad_decoded[0] ) ? $trad_decoded : [ $trad_decoded ];
                                     $trad_first     = $trad_templates[0];
@@ -219,7 +255,7 @@ function turbo_addons_admin_page() {
                                         <img src="<?php echo esc_url( $tpl['thumb'] ); ?>"
                                              alt="<?php echo esc_attr( $tpl['title'] ); ?>"
                                              class="trad-tpl-slide-img">
-                                        <?php if ( strtoupper( $tpl['batch'] ) === 'PRO' || $tpl['batch'] === 'on' ) : ?>
+                                        <?php if ( strtoupper( $tpl['type'] ) === 'PRO' || strtoupper( $tpl['batch'] ) === 'PRO' || $tpl['batch'] === 'on' ) : // "type" holds PRO/FREE; "batch" is a batch number ?>
                                         <span class="trad-template-pro-badge">PRO</span>
                                         <?php endif; ?>
                                     </div>
@@ -300,23 +336,43 @@ function turbo_addons_admin_page() {
 
                 </div>
 
-                <!-- Section 2: Review CTA -->
-                <div class="trad-review-cta-wrap">
+                <!-- Section 2: Pro upsell (left) + Review CTA (right) @since 1.9.6 -->
+                <div class="trad-review-cta-wrap trad-review-cta-wrap--split">
                     <div class="trad-review-cta-blob trad-review-cta-blob-left"></div>
                     <div class="trad-review-cta-blob trad-review-cta-blob-right"></div>
-                    <div class="trad-review-cta-inner">
-                        <div class="trad-review-stars" aria-label="5 stars">
-                            <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                    <div class="trad-review-split">
+                        <div class="trad-review-pro">
+                            <span class="trad-review-pro-badge"><?php esc_html_e( 'Upgrade to Pro', 'turbo-addons-elementor' ); ?></span>
+                            <h3 class="trad-review-pro-title"><?php esc_html_e( 'Unlock Premium Features', 'turbo-addons-elementor' ); ?></h3>
+                            <p class="trad-review-pro-desc"><?php esc_html_e( 'More widgets, a WooCommerce builder and 170+ Pro templates for faster builds.', 'turbo-addons-elementor' ); ?></p>
+                            <div class="trad-feature-chips">
+                                <span class="trad-feature-chip">🛒 <?php esc_html_e( 'WooCommerce Builder', 'turbo-addons-elementor' ); ?></span>
+                                <span class="trad-feature-chip">🎠 <?php esc_html_e( '3D Carousel', 'turbo-addons-elementor' ); ?></span>
+                                <span class="trad-feature-chip">📄 <?php esc_html_e( 'PDF Flip Book', 'turbo-addons-elementor' ); ?></span>
+                                <span class="trad-feature-chip">🦸 <?php esc_html_e( 'Hero Slider', 'turbo-addons-elementor' ); ?></span>
+                                <span class="trad-feature-chip">🔍 <?php esc_html_e( 'Advanced Search', 'turbo-addons-elementor' ); ?></span>
+                                <span class="trad-feature-chip">💬 <?php esc_html_e( 'WhatsApp Chat', 'turbo-addons-elementor' ); ?></span>
+                                <span class="trad-feature-chip">🎯 <?php esc_html_e( 'Image Hotspot', 'turbo-addons-elementor' ); ?></span>
+                                <span class="trad-feature-chip">📊 <?php esc_html_e( 'Dynamic Table', 'turbo-addons-elementor' ); ?></span>
+                            </div>
+                            <a href="https://turbo-addons.com/pricing/" target="_blank" rel="noopener" class="trad-info-card-btn trad-info-card-btn--purple">
+                                <?php esc_html_e( 'Get Pro Now', 'turbo-addons-elementor' ); ?> →
+                            </a>
                         </div>
-                        <h3 class="trad-review-cta-title"><?php esc_html_e( 'Loving Turbo Addons?', 'turbo-addons-elementor' ); ?></h3>
-                        <p class="trad-review-cta-desc"><?php esc_html_e( "Your review helps thousands of WordPress users discover Turbo Addons. It takes 30 seconds and means the world to us.", 'turbo-addons-elementor' ); ?></p>
-                        <div class="trad-review-cta-actions">
-                            <a href="https://wordpress.org/plugins/turbo-addons-elementor/#reviews" target="_blank" rel="noopener" class="trad-review-btn trad-review-btn-primary">
-                                &#9733;&nbsp;<?php esc_html_e( 'Leave a Review', 'turbo-addons-elementor' ); ?>
-                            </a>
-                            <a href="https://turbo-addons.com/get-support/" target="_blank" rel="noopener" class="trad-review-btn trad-review-btn-ghost">
-                                <?php esc_html_e( 'Need Help?', 'turbo-addons-elementor' ); ?>
-                            </a>
+                        <div class="trad-review-cta-inner">
+                            <div class="trad-review-stars" aria-label="5 stars">
+                                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                            </div>
+                            <h3 class="trad-review-cta-title"><?php esc_html_e( 'Loving Turbo Addons?', 'turbo-addons-elementor' ); ?></h3>
+                            <p class="trad-review-cta-desc"><?php esc_html_e( "Your review helps thousands of WordPress users discover Turbo Addons. It takes 30 seconds and means the world to us.", 'turbo-addons-elementor' ); ?></p>
+                            <div class="trad-review-cta-actions">
+                                <a href="https://wordpress.org/plugins/turbo-addons-elementor/#reviews" target="_blank" rel="noopener" class="trad-review-btn trad-review-btn-primary">
+                                    &#9733;&nbsp;<?php esc_html_e( 'Leave a Review', 'turbo-addons-elementor' ); ?>
+                                </a>
+                                <a href="https://turbo-addons.com/get-support/" target="_blank" rel="noopener" class="trad-review-btn trad-review-btn-ghost">
+                                    <?php esc_html_e( 'Need Help?', 'turbo-addons-elementor' ); ?>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -331,7 +387,7 @@ function turbo_addons_admin_page() {
                         </div>
                         <div class="trad-info-card-body">
                             <h3 class="trad-info-card-title"><?php esc_html_e( 'Docs & Support', 'turbo-addons-elementor' ); ?></h3>
-                            <p class="trad-info-card-desc"><?php esc_html_e( 'Everything you need — step-by-step guides, widget references, and a dedicated support team ready to help.', 'turbo-addons-elementor' ); ?></p>
+                            <p class="trad-info-card-desc"><?php esc_html_e( 'Everything you need — step-by-step guides, widget references, video tutorials, and a dedicated support team ready to help.', 'turbo-addons-elementor' ); ?></p>
                             <ul class="trad-info-card-list">
                                 <li>✅ <?php esc_html_e( 'Full widget documentation', 'turbo-addons-elementor' ); ?></li>
                                 <li>✅ <?php esc_html_e( 'Video tutorials', 'turbo-addons-elementor' ); ?></li>
@@ -348,27 +404,26 @@ function turbo_addons_admin_page() {
                         </div>
                     </div>
 
-                    <!-- Card 2: Pro Upgrade -->
-                    <div class="trad-info-card trad-info-card--upgrade">
-                        <div class="trad-info-card-gradient-header">
-                            <span class="trad-info-card-badge"><?php esc_html_e( 'UPGRADE TO PRO', 'turbo-addons-elementor' ); ?></span>
-                            <h3 class="trad-info-card-title trad-info-card-title--light"><?php esc_html_e( 'Unlock Premium Features', 'turbo-addons-elementor' ); ?></h3>
-                        </div>
+                    <!-- Card 2: Turbo Guard (security) promo @since 1.9.6 -->
+                    <?php $trad_tg = trad_turbo_guard_cta(); ?>
+                    <div class="trad-info-card trad-info-card--guard">
                         <div class="trad-info-card-body">
-                            <div class="trad-feature-chips">
-                                <span class="trad-feature-chip">🛒 <?php esc_html_e( 'WooCommerce Builder', 'turbo-addons-elementor' ); ?></span>
-                                <span class="trad-feature-chip">🎠 <?php esc_html_e( '3D Carousel', 'turbo-addons-elementor' ); ?></span>
-                                <span class="trad-feature-chip">📄 <?php esc_html_e( 'PDF Flip Book', 'turbo-addons-elementor' ); ?></span>
-                                <span class="trad-feature-chip">🦸 <?php esc_html_e( 'Hero Slider', 'turbo-addons-elementor' ); ?></span>
-                                <span class="trad-feature-chip">🔍 <?php esc_html_e( 'Advanced Search', 'turbo-addons-elementor' ); ?></span>
-                                <span class="trad-feature-chip">💬 <?php esc_html_e( 'WhatsApp Chat', 'turbo-addons-elementor' ); ?></span>
-                                <span class="trad-feature-chip">🎯 <?php esc_html_e( 'Image Hotspot', 'turbo-addons-elementor' ); ?></span>
-                                <span class="trad-feature-chip">📊 <?php esc_html_e( 'Dynamic Table', 'turbo-addons-elementor' ); ?></span>
+                            <div class="trad-guard-eyebrow">
+                                <svg class="trad-guard-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>
+                                <?php esc_html_e( 'Turbo Guard · Free security plugin', 'turbo-addons-elementor' ); ?>
                             </div>
+                            <h3 class="trad-info-card-title trad-guard-title"><?php esc_html_e( 'Clean up malware and keep your site protected', 'turbo-addons-elementor' ); ?></h3>
+                            <p class="trad-info-card-desc trad-guard-desc"><?php esc_html_e( 'Find hidden malware, remove it in one click and block attacks before they reach your site.', 'turbo-addons-elementor' ); ?></p>
+                            <ul class="trad-guard-features">
+                                <li><strong><?php esc_html_e( 'Malware & backdoor scan', 'turbo-addons-elementor' ); ?></strong> <span><?php esc_html_e( 'files + database', 'turbo-addons-elementor' ); ?></span></li>
+                                <li><strong><?php esc_html_e( 'Japanese SEO spam cleanup', 'turbo-addons-elementor' ); ?></strong></li>
+                                <li><strong><?php esc_html_e( 'Firewall', 'turbo-addons-elementor' ); ?></strong> <span><?php esc_html_e( 'blocks bad bots & attacks', 'turbo-addons-elementor' ); ?></span></li>
+                                <li><strong><?php esc_html_e( 'Login protection', 'turbo-addons-elementor' ); ?></strong> <span><?php esc_html_e( 'brute-force + 2FA', 'turbo-addons-elementor' ); ?></span></li>
+                            </ul>
                         </div>
                         <div class="trad-info-card-footer">
-                            <a href="https://turbo-addons.com/pricing/" target="_blank" rel="noopener" class="trad-info-card-btn trad-info-card-btn--purple">
-                                <?php esc_html_e( 'Get Pro Now', 'turbo-addons-elementor' ); ?> →
+                            <a href="<?php echo esc_url( $trad_tg['url'] ); ?>"<?php echo $trad_tg['external'] ? ' target="_blank" rel="noopener"' : ''; ?> class="trad-info-card-btn trad-info-card-btn--guard">
+                                <?php echo esc_html( $trad_tg['label'] ); ?> →
                             </a>
                         </div>
                     </div>
@@ -380,7 +435,7 @@ function turbo_addons_admin_page() {
                             <p class="trad-info-card-desc"><?php esc_html_e( 'Free plugins built by the same team — trusted by thousands of WordPress users.', 'turbo-addons-elementor' ); ?></p>
                             <div class="trad-plugin-list">
                                 <a href="https://wordpress.org/plugins/header-footer-builder-for-elementor/" target="_blank" rel="noopener" class="trad-plugin-item">
-                                    <div class="trad-plugin-icon trad-plugin-icon--green">🧩</div>
+                                    <div class="trad-plugin-icon trad-plugin-icon--green"><img src="<?php echo esc_url( TRAD_TURBO_ADDONS_PLUGIN_URL . 'admin/assets/images/handficon.gif' ); ?>" alt="Header Footer Builder" class="trad-plugin-icon-img"></div>
                                     <div class="trad-plugin-info">
                                         <strong><?php esc_html_e( 'Header Footer Builder', 'turbo-addons-elementor' ); ?></strong>
                                         <span><?php esc_html_e( 'Custom headers & footers for Elementor', 'turbo-addons-elementor' ); ?></span>
@@ -388,7 +443,7 @@ function turbo_addons_admin_page() {
                                     <span class="trad-plugin-arrow">→</span>
                                 </a>
                                 <a href="https://wordpress.org/plugins/turbo-templates-library-for-elementor/" target="_blank" rel="noopener" class="trad-plugin-item">
-                                    <div class="trad-plugin-icon trad-plugin-icon--blue">🎨</div>
+                                    <div class="trad-plugin-icon trad-plugin-icon--blue"><img src="<?php echo esc_url( TRAD_TURBO_ADDONS_PLUGIN_URL . 'admin/assets/images/turbo-temlates-lib-plug-ic.webp' ); ?>" alt="Turbo Templates Library" class="trad-plugin-icon-img"></div>
                                     <div class="trad-plugin-info">
                                         <strong><?php esc_html_e( 'Turbo Templates Library', 'turbo-addons-elementor' ); ?></strong>
                                         <span><?php esc_html_e( '200+ ready-made Elementor templates', 'turbo-addons-elementor' ); ?></span>
@@ -396,7 +451,7 @@ function turbo_addons_admin_page() {
                                     <span class="trad-plugin-arrow">→</span>
                                 </a>
                                 <a href="https://wordpress.org/plugins/whitespace-fixer-for-xml-sitemap/" target="_blank" rel="noopener" class="trad-plugin-item">
-                                    <div class="trad-plugin-icon trad-plugin-icon--orange">🗺️</div>
+                                    <div class="trad-plugin-icon trad-plugin-icon--orange"><img src="<?php echo esc_url( TRAD_TURBO_ADDONS_PLUGIN_URL . 'admin/assets/images/trwhite_space_fix.webp' ); ?>" alt="Whitespace Fixer for XML Sitemap" class="trad-plugin-icon-img"></div>
                                     <div class="trad-plugin-info">
                                         <strong><?php esc_html_e( 'Whitespace Fixer for XML Sitemap', 'turbo-addons-elementor' ); ?></strong>
                                         <span><?php esc_html_e( 'Fix XML sitemap whitespace errors instantly', 'turbo-addons-elementor' ); ?></span>

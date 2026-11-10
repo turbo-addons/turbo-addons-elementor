@@ -35,6 +35,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const contentDetails = document.getElementById("turbo-addons-content-details");
     const sidebarMenu = document.getElementById("turbo-addons-sidebar-menu");
     const toggleInput = document.getElementById("turbo-dashboard-navbar-theme-input");
+    // The theme toggle markup is not on every Turbo Addons screen; stop instead of throwing.
+    if ( ! navbar || ! contentDetails || ! sidebarMenu || ! toggleInput ) {
+        return;
+    }
     const storedTheme = localStorage.getItem("dashboardNavbarTheme");
 
     // Function to set text color based on background color
@@ -135,6 +139,9 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', function () {
     const selectAllCheckbox = document.getElementById('select-all-widgets');
     const widgetCheckboxes = document.querySelectorAll('.widget-checkbox');
+    if ( ! selectAllCheckbox ) {
+        return; // Widgets tab not on this screen.
+    }
 
     // Function to update the "Select All" checkbox state
     function updateSelectAllCheckbox() {

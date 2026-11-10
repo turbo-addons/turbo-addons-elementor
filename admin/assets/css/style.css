@@ -1838,3 +1838,108 @@
 
 
 
+
+/* ============================================================
+   1.9.6 — Review section split + Turbo Guard card (same as Pro)
+   ============================================================ */
+.trad-review-cta-wrap--split { padding: 32px; display: block; }
+.trad-review-split {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+}
+.trad-review-split .trad-review-cta-inner { max-width: none; margin: 0 auto; }
+.trad-review-pro {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+}
+.trad-review-pro-badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #7b2ff7;
+    background: #f3ecff;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+.trad-review-pro-title {
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    color: #1a1a2e !important;
+    margin: 0 !important;
+    line-height: 1.25 !important;
+}
+.trad-review-pro-desc { font-size: 14px !important; color: #666 !important; margin: 0 !important; line-height: 1.6 !important; }
+.trad-review-pro .trad-feature-chips { margin: 2px 0 6px; }
+.trad-review-pro .trad-feature-chip { font-size: 13px; }
+@media (max-width: 960px) {
+    .trad-review-split { grid-template-columns: 1fr; }
+}
+
+/* Cards: one height, buttons at the bottom */
+.trad-info-cards-grid { align-items: stretch; }
+.trad-info-card-footer { margin-top: auto; }
+.trad-plugin-icon-img { width: 100%; border-radius: 8px; display: block; }
+
+.trad-info-card--guard { border-top: 3px solid #d84315; }
+.trad-guard-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #d84315;
+}
+.trad-guard-shield { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.trad-info-card-title.trad-guard-title {
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.2px;
+    margin-bottom: 8px !important;
+}
+.trad-info-card-desc.trad-guard-desc { font-size: 14px !important; line-height: 1.6 !important; margin-bottom: 14px !important; }
+.trad-guard-features {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.trad-guard-features li {
+    position: relative;
+    margin: 0 !important;
+    padding: 0 0 0 26px !important;
+    font-size: 14px !important;
+    line-height: 18px;
+    color: #1a1a2e;
+}
+.trad-guard-features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: #d84315 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 11.2 3.3 8l1-1 2.2 2.2 5.2-5.2 1 1z' fill='%23fff'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.trad-guard-features strong { font-weight: 700; }
+.trad-guard-features span { color: #777; font-size: 13px; }
+.trad-guard-features span::before { content: "— "; }
+.trad-info-card-btn--guard { background: #d84315; color: #fff !important; border-radius: 8px; }
+.trad-info-card-btn--guard:hover { background: #bf360c; opacity: 1; }
