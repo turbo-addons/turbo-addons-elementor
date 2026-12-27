@@ -1,7 +1,7 @@
 ﻿=== Turbo Addons Elementor ===
 Contributors: TurboAddons, siraji2017, sharifok, wpanik, rabiulalam01833
 Tags: elementor addons, elementor widgets, elementor templates, free elementor addons, elementor woocommerce
-Requires at least: 5.0
+Requires at least: 5.3.0
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.9.7
