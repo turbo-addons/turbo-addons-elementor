@@ -3,14 +3,14 @@
  * Plugin Name: Turbo Addons Elementor
  * Plugin URI: https://turbo-addons.com/
  * Description: Turbo-Addons is towards limitless Free Elementor Addons with 90+ Elementor Free & Pro Widgets, including WooCommerce widgets, for easy customization.
- * Version: 1.9.1
+ * Version: 1.9.7
  * Author: Turbo Addons
  * Author URI: https://wp-turbo.com/
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
  * Text Domain: turbo-addons-elementor
- * Elementor tested up to: 4.1.1
- * Elementor Pro tested up to: 4.1.1
+ * Elementor tested up to: 4.4.4
+ * Elementor Pro tested up to: 4.4.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // wp-pulse integration
-if ( ! class_exists( 'WPPulse_SDK' ) ) {
+if ( ! class_exists( 'WPPulse_SDK_V2' ) ) {
     require_once __DIR__ . '/wppulse/wppulse-plugin-analytics-engine-sdk.php';
 }
 
@@ -32,8 +32,8 @@ $trad_turbo_plugin_data = get_file_data( __FILE__, [
 $trad_turbo_plugin_slug = dirname( plugin_basename( __FILE__ ) );
 
 // Initialize SDK
-if ( class_exists( 'WPPulse_SDK' ) ) {
-    WPPulse_SDK::init( __FILE__, [
+if ( class_exists( 'WPPulse_SDK_V2' ) ) {
+    WPPulse_SDK_V2::init( __FILE__, [
         'name'     => $trad_turbo_plugin_data['Name'],
         'slug'     => $trad_turbo_plugin_slug,
         'version'  => $trad_turbo_plugin_data['Version'],
@@ -43,7 +43,7 @@ if ( class_exists( 'WPPulse_SDK' ) ) {
 
 // Define the free version's constant...
 if ( ! defined( 'TURBO_ADDONS_VERSION' ) ) {
-    define( 'TURBO_ADDONS_VERSION', '1.9.1' ); // Update the version as necessary
+    define( 'TURBO_ADDONS_VERSION', '1.9.7' ); // Update the version as necessary
 }
 
 /**
@@ -52,8 +52,8 @@ if ( ! defined( 'TURBO_ADDONS_VERSION' ) ) {
  */
 final class TRAD_Turbo_Addons {
 
-    const TRAD_TURBO_ADDONS_PLUGIN_VERSION = '1.9.1';
-    const TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION = '3.0.0';
+    const TRAD_TURBO_ADDONS_PLUGIN_VERSION = '1.9.7';
+    const TRAD_TURBO_ADDONS_MIN_ELEMENTOR_VERSION = '3.5.0'; // widgets use Widgets_Manager::register() + the elementor/widgets/register hook (3.5+)
     const TRAD_TURBO_ADDONS_MIN_PHP_VERSION = '7.4';
     private static $_instance = null;
 
@@ -77,8 +77,10 @@ final class TRAD_Turbo_Addons {
         $this->call_main_file();
         // Include the helper file
         include_once plugin_dir_path(__FILE__) . 'helper/helper.php';
+        include_once plugin_dir_path(__FILE__) . 'helper/dynamic-url.php';
         include_once plugin_dir_path(__FILE__) . 'widgets/helper/helper.php';
         require_once plugin_dir_path(__FILE__) . 'helper/classes/helperClass.php';
+        require_once plugin_dir_path(__FILE__ ) . 'admin/all-pro-widgets-list-promotion.php';
         include_once plugin_dir_path(__FILE__) . 'helper/admin-info.php';
         if ( is_admin() ) {
 
@@ -111,7 +113,7 @@ final class TRAD_Turbo_Addons {
     private function define_constants() {
         define( 'TRAD_TURBO_ADDONS_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TRAD_TURBO_ADDONS_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-        define( 'TRAD_TURBO_ADDONS_PLUGIN_VERSION', '1.9.1' );
+        define( 'TRAD_TURBO_ADDONS_PLUGIN_VERSION', '1.9.7' );
 
         // Include the necessary plugin management functions if not already included
         if ( ! function_exists( 'get_plugins' ) ) {
@@ -177,9 +179,27 @@ final class TRAD_Turbo_Addons {
 			'turbo-premium-promotion-script',
 			TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/admin/editor.min.js',
 			[ 'jquery'],
-			TRAD_TURBO_ADDONS_PLUGIN_PATH,
+			filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/js/admin/editor.min.js' ),
 			true
-		); 
+		);
+
+		// Pass OUR promotion widget names + pricing URL to the editor script so the
+		// upgrade-button override only applies to Turbo's own promotion widgets.
+		$promo_names = [];
+		if ( function_exists( 'trad_get_promotion_widgets_data' ) && function_exists( 'trad_get_expert_widgets_data' ) ) {
+			$all_promos  = array_merge( trad_get_promotion_widgets_data(), trad_get_expert_widgets_data() );
+			$promo_names = array_values( array_filter( array_map( function ( $w ) {
+				return isset( $w['name'] ) ? $w['name'] : null;
+			}, $all_promos ) ) );
+		}
+		wp_localize_script(
+			'turbo-premium-promotion-script',
+			'TurboPromoData',
+			[
+				'pricingUrl'   => 'https://turbo-addons.com/pricing/',
+				'widgetNames'  => $promo_names,
+			]
+		);
 	}
     public function trad_after_enqueue_scripts_styles() {
         wp_register_style('trad-ent-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/vendor/ticker/css/ent-style.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/vendor/ticker/css/ent-style.css' ), 'all' );
@@ -210,13 +230,17 @@ final class TRAD_Turbo_Addons {
 
         require_once plugin_dir_path(__FILE__) . 'includes/call-admin-ajax.php';
         require_once plugin_dir_path(__FILE__) . 'includes/ajax/trad-post-like-ajax.php';
+        require_once plugin_dir_path(__FILE__) . 'includes/dynamic-tags/turbo-dynamic-tags.php';
+        require_once plugin_dir_path(__FILE__) . 'includes/loop-grid/loop-grid-module.php';
         
         
         add_action( 'elementor/init', [ $this, 'trad_init_category' ] );
-        add_action( 'elementor/widgets/widgets_registered', [ $this, 'trad_init_widgets' ] );
+        add_action( 'elementor/widgets/register', [ $this, 'trad_init_widgets' ] );
 
         if (is_admin()) {
             include_once ABSPATH . 'wp-admin/includes/plugin.php';
+            // Recommend the free Turbo Guard security plugin (dismissible, Dashboard/Plugins/own page only).
+            require_once plugin_dir_path(__FILE__) . 'admin/class-trad-recommend-turbo-guard.php';
             if(did_action( 'elementor/loaded' )) {
                 // Ensure the plugin.php file is included to use is_plugin_active 
                 if ( ! $this->is_turbo_addons_elementor_pro_active() ) {
@@ -318,12 +342,23 @@ final class TRAD_Turbo_Addons {
                 'logo-carousel',
                 'counter',
                 'news-ticker',
+                'audio-player',
                 'like-unlike',
                 'accordion-slider',
                 'modal-popup',
                 // '360-photo-viewer',
                 'metro-grid',
+                'loop-grid',
             ];
+        } elseif ( ! in_array( 'loop-grid', $widgets, true ) && ! get_option( 'trad_loop_grid_introduced' ) ) {
+            // Loop Grid is new in 1.9.7: switch it on once for sites that already saved their widget list.
+            $widgets[] = 'loop-grid';
+            update_option( 'turbo_addons_widgets', $widgets );
+        }
+
+        // Remember it on every site (new installs too), so turning Loop Grid off later is respected.
+        if ( ! get_option( 'trad_loop_grid_introduced' ) ) {
+            update_option( 'trad_loop_grid_introduced', 1 );
         }
 
         // Include each widget based on the stored settings

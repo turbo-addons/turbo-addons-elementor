@@ -102,12 +102,6 @@ function trad_get_expert_widgets_data() {
             'icon' => 'eicon-slideshow trad-icon',
             'categories' => '["' . $category . '"]',
         ],
-        [
-            'name' => 'pricing-table-pro',
-            'title' => __('Pricing Table Pro', 'turbo-addons-elementor'),
-            'icon' => 'eicon-price-table trad-icon',
-            'categories' => '["' . $category . '"]',
-        ],
         // 1.6.5
         [
             'name' => 'hero-slider',
@@ -236,7 +230,46 @@ function trad_get_expert_widgets_data() {
             'icon' => 'eicon-product-title trad-icon',
             'categories' => '["' . $category . '"]',
         ],
-       
+
+        // ---- Newly synced pro widgets (previously missing from promotion list) ----
+        [
+            'name' => 'trad-flip-book',
+            'title' => __('PDF Flip Book', 'turbo-addons-elementor'),
+            'icon' => 'eicon-library-open trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'csv-data-table',
+            'title' => __('CSV Data Table', 'turbo-addons-elementor'),
+            'icon' => 'eicon-upload trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+
+        [
+            'name' => 'trad-advanced-search',
+            'title' => __('Advanced Search', 'turbo-addons-elementor'),
+            'icon' => 'eicon-search trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'trad-off-canvas',
+            'title' => __('Off-Canvas', 'turbo-addons-elementor'),
+            'icon' => 'eicon-sidebar trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'trad-whatsapp',
+            'title' => __('WhatsApp', 'turbo-addons-elementor'),
+            'icon' => 'eicon-commenting-o trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+        [
+            'name' => 'trad-hotspot',
+            'title' => __('Image Hotspot', 'turbo-addons-elementor'),
+            'icon' => 'eicon-image-hotspot trad-icon',
+            'categories' => '["' . $category . '"]',
+        ],
+
         // Add additional expert widgets here
     ];
 }
@@ -293,10 +326,14 @@ function trad_get_widget_lists() {
         'modal-popup'                 => 'modal-popup.php',                    // Modal Popup Widget
         // '360-photo-viewer'            => '360-photo-viewer.php',               // 360 Photo Viewer Widget
         'metro-grid'                  => 'metro-grid.php',                     // Metro Grid Widget
+        'loop-grid'                   => 'loop-grid.php',                      // Loop Grid Widget
     ];
 }
 
 function trad_enqueue_scripts_styles() {   
+
+    // Global widget base styles (link underline resets, etc.) — loaded on every frontend page.
+    wp_enqueue_style( 'trad-widgets-base', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/turbo-widgets-base.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/turbo-widgets-base.css' ), 'all' );
 
     // preview card
     wp_register_style( 'trad-preview-card-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/preview-card.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/preview-card.css' ), 'all' );
@@ -309,12 +346,12 @@ function trad_enqueue_scripts_styles() {
 
     //Text Animation
     wp_register_style( 'trad-animated-text-effect-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/text-animation.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/text-animation.css' ), 'all' );
-    wp_register_script( 'typed-js', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/typed.min.js', [], '2.0.12', true );
-    wp_register_script( 'trad-animated-text-effect-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/text-animation.js', [ 'jquery', 'typed-js' ], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+    wp_register_script( 'typed-js', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/typed.min.js', [], '2.1.0', true );
+    wp_register_script( 'trad-animated-text-effect-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/text-animation.js', [ 'jquery', 'typed-js' ], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     //Countdown-timer 
     wp_register_style( 'trad-countdown-timer-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/countdown-timer.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/countdown-timer.css' ), 'all' );
-    wp_register_script( 'trad-countdown-timer-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/countdown-timer.js', [], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+    wp_register_script( 'trad-countdown-timer-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/countdown-timer.js', [], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     //Social bar
     wp_register_style( 'trad-social-bar-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/social-bar.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/social-bar.css' ), 'all' );
@@ -324,7 +361,7 @@ function trad_enqueue_scripts_styles() {
 
     //Team slider
     wp_register_style( 'trad-team-slider-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/team-slider.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/team-slider.css' ), 'all' );
-    wp_register_script( 'trad-team-slider-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/team-slider.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+    wp_register_script( 'trad-team-slider-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/team-slider.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     //Dual Header
     wp_register_style( 'trad-dual-header-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/dual-header.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/dual-header.css' ), 'all' );
@@ -337,17 +374,19 @@ function trad_enqueue_scripts_styles() {
 
     //Owl Carousel
     wp_register_style( 'trad-owl-carousel-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/css/owl.carousel.min.css', [], '2.3.4', 'all' );
-    wp_register_script( 'trad-owl-carousel-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/js/owl.carousel.min.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
-    wp_register_style( 'owl-carousel-theme', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/css/owl.theme.default.min.css', [''], '2.3.4', 'all' );
+    wp_register_script( 'trad-owl-carousel-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/js/owl.carousel.min.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+    wp_register_style( 'owl-carousel-theme', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/vendor/owl/css/owl.theme.default.min.css', [], '2.3.4', 'all' );
 
     //Call to action
     wp_register_style( 'trad-call-to-action-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/call-to-action.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/call-to-action.css' ), 'all' );
 
     // Accordion
     wp_register_style( 'trad-accordion-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/trad_accordion.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/trad_accordion.css' ), 'all' );
-    // wp_register_script( 'trad-accordion-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/accordion.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+    // wp_register_script( 'trad-accordion-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/accordion.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
-    //Tooltip
+    //Tooltip — registered here too so the Tooltip widget gets its CSS even when the Tooltip extension is turned off
+    // (the extension registers the same handle; whichever runs first wins, same file).
+    wp_register_style( 'trad-tooltip-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/tooltip.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/tooltip.css' ), 'all' );
     // wp_enqueue_style( 'trad-tooltip-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/tooltip.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/tooltip.css' ), 'all' );
 
     //Floating Effects
@@ -361,7 +400,7 @@ function trad_enqueue_scripts_styles() {
 
     //Coupon code
     wp_register_style( 'trad-coupon-code-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/coupon-code.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/coupon-code.css' ), 'all' );
-    wp_register_script( 'trad-coupon-code-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/coupon-code.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+    wp_register_script( 'trad-coupon-code-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/coupon-code.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     //Single testimonial
     wp_register_style( 'trad-single-testimonial-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/single-testimonial.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/single-testimonial.css' ), 'all' );
@@ -381,13 +420,13 @@ function trad_enqueue_scripts_styles() {
 
     //Read More
     wp_register_style( 'trad-read-more-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/read-more.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/read-more.css' ), 'all' );
-    wp_register_script( 'trad-read-more-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/readMore.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_PATH, true );
+    wp_register_script( 'trad-read-more-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/readMore.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
     //Event Calender
     wp_register_style( 'trad-event-calender-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/event-calender.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/event-calender.css' ), 'all' );
-    wp_register_script('trad-moment-script',TRAD_TURBO_ADDONS_PLUGIN_URL. 'assets/css/vendor/calendar/moment.min.js', [], '2.29.1', true);
-    wp_register_script('trad-fullcalendar-script', TRAD_TURBO_ADDONS_PLUGIN_URL. 'assets/css/vendor/calendar/fullcalendar.min.js', ['jquery', 'moment'], '3.10.2', true);
-    wp_register_style('trad-fullcalendar-style',TRAD_TURBO_ADDONS_PLUGIN_URL. 'assets/css/vendor/calendar/fullcalendar.min.css', [], '3.10.2');
+    // moment: WordPress core handle 'moment' (2.30+) is used; the bundled 2.29.1 (CVE-2022-31129) was removed in 1.9.6.
+    wp_register_script('trad-fullcalendar-script', TRAD_TURBO_ADDONS_PLUGIN_URL. 'assets/css/vendor/calendar/fullcalendar.min.js', ['jquery', 'moment'], '3.10.5', true);
+    wp_register_style('trad-fullcalendar-style',TRAD_TURBO_ADDONS_PLUGIN_URL. 'assets/css/vendor/calendar/fullcalendar.min.css', [], '3.10.5');
 
     //Image Compare
     wp_register_style( 'trad-image-compare-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/image-compare.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/image-compare.css' ), 'all' );
@@ -399,6 +438,10 @@ function trad_enqueue_scripts_styles() {
     //Advance Search
     wp_enqueue_style( 'trad-advance-search-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/advance-search.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/advance-search.css' ), 'all' );
     wp_register_script( 'trad-advance-search-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/advance-search.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+    wp_localize_script( 'trad-advance-search-script', 'tradAdvanceSearch', [
+        'restUrl'   => esc_url_raw( rest_url( 'wp/v2/search' ) ),
+        'noResults' => __( 'No results found', 'turbo-addons-elementor' ),
+    ] );
 
     //Scroll To Top
     wp_register_style( 'trad-scroll-to-top-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/back-to-top.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/back-to-top.css' ), 'all' );
@@ -548,7 +591,33 @@ function trad_extension_register() {
         }
     }
 }
-add_action( 'elementor/init', 'trad_extension_register' );  
+add_action( 'elementor/init', 'trad_extension_register' );
+
+if ( ! function_exists( 'trad_get_template_content' ) ) {
+    /**
+     * Render an Elementor template chosen in a widget.
+     *
+     * Draft, private and trashed templates are shown only to users who may read them, so a
+     * widget cannot be used to expose unpublished content to visitors.
+     *
+     * @since 1.9.7
+     *
+     * @param int  $template_id Template ID.
+     * @param bool $with_css    Print the template CSS inline.
+     * @return string
+     */
+    function trad_get_template_content( $template_id, $with_css = false ) {
+        $template_id = absint( $template_id );
+        if ( ! $template_id || ! get_post( $template_id ) ) {
+            return '';
+        }
+        if ( 'publish' !== get_post_status( $template_id ) && ! current_user_can( 'read_post', $template_id ) ) {
+            return '';
+        }
+        return \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $template_id, $with_css );
+    }
+}
+  
 //----------------------------------------------------------- End Extensions Loader --------------------------///
 
 

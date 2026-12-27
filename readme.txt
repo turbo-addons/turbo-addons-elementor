@@ -2,9 +2,9 @@
 Contributors: TurboAddons, siraji2017, sharifok, wpanik, rabiulalam01833
 Tags: elementor addons, elementor widgets, elementor templates, free elementor addons, elementor woocommerce
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.1
+Stable tag: 1.9.7
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -29,8 +29,20 @@ Turbo Addons is your all-in-one free elementor addons to build stunning, fast, a
 *  Full design control with Elementors interface
 * Lightweight and performance-optimized
 * Compatible with both free and Pro Elementor
+* Elementor Pro-style dynamic content (text, image & URL tags) — free forever
 
 Whether you're a designer, developer, or business owner  Turbo Addons gives you everything you need to build better websites, all in one place.
+
+## Dynamic Content (Text, Image & URL) — An Elementor Pro Feature, Now Free
+
+Stop paying for Elementor Pro just to use dynamic tags. Turbo Addons brings the full dynamic-tags experience to the free Elementor editor with **47+ native dynamic tags** (35+ core tags + WooCommerce).
+
+* **Dynamic Text** — Post Title, Post Excerpt, Post Date, Post Time, Post Categories, Post Tags, Author Name, Author Bio, Archive Title, Site Name, Site Tagline, Admin Email, Current Year, Current Date/Time, Current User Name/Email, and more.
+* **Dynamic Images** — Site Logo, Featured Image, Author Avatar, and Current User Avatar.
+* **Dynamic URLs** — Home, Site, Current Page, Post, Author, Login, Logout, Register, Admin, plus WooCommerce Product, Shop, Cart, Checkout, My Account, Orders, Downloads, and Add to Cart URLs.
+* **WooCommerce** — Product Image and every key store URL, ready for your shop.
+
+Insert a dynamic tag into any compatible text, image, or link field and the content updates automatically — personalized, always-fresh pages without writing a single line of code.
 
 ## Our Latest Templates
 
@@ -252,7 +264,69 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
 
 == Changelog ==
 
+### Version 1.9.7
+
+1. **Bug Fix**: Template Library: images that WordPress refuses to import (for example SVG icons when SVG uploads are disabled) no longer turn into grey placeholders; the template keeps its original image.
+2. **Bug Fix**: Template Library: a template that contains a widget from a plugin that is not active (for example MetForm) no longer leaves the library spinning forever; the template is inserted without those parts and a message names the missing plugin.
+3. **Bug Fix**: Tooltip widget: the tooltip now appears on hover and respects its Position setting. Its stylesheet only loaded when the Tooltip extension was on (otherwise the tooltip text sat next to the target, always visible), and the tooltip element was missing the attributes the styles look for.
+4. **Bug Fix**: Icon Button: a Box Shadow on a rounded button showed square corners. The button's wrapper clipped the shadow; the button already clips its own hover effect, so the wrapper no longer does.
+5. **Bug Fix**: Audio Player: the widget is shown as enabled on the dashboard, but on sites that never saved the widget settings it was not loaded, so it did not appear in the Elementor panel. It now loads by default like the other widgets.
+6. **New Widget**: Loop Grid — design one card as a "Loop Item" template (Templates > Add New > Loop Item, or the "Create a Template" button in the widget) and repeat it for posts, pages, products, any custom post type, or categories/tags. Query by source, manual selection, current query (archives) or related posts; include/exclude by term, author or post; date range, order, offset, avoid duplicates and a Query ID hook. Columns per device, masonry, equal height, alternate templates and static items with column span; pagination with numbers, previous/next, load more and infinite scroll (page reload or AJAX); "nothing found" message. No Elementor Pro needed.
+7. **Improvement**: Dynamic tags now follow the Loop Grid item they are in (title, featured image, excerpt, author, product URL, etc.), and preview a real post while you edit a Loop Item. New tags: Post Content (short), Reading Time, Term Name, Term Description, Term Post Count, Term URL, Term Image and Product Price.
+8. **Improvement**: A dismissible suggestion to run a free malware scan with Turbo Guard (from the same team). It appears only on the Dashboard, Plugins screen and the Turbo Addons page, after 7 days of use, never while Turbo Guard is active, and never again once dismissed.
+9. **Security**: Preview Card, Metro Grid lightbox, Cookie Consent, News Ticker, Audio Player, Image Carousel and Logo Carousel: text and settings entered in the editor are now escaped correctly, so a user with limited rights cannot add scripts through them.
+10. **Security**: Advanced Accordion and Modal Popup no longer show draft or private Elementor templates to visitors. If you use an unpublished template in one of these widgets, publish it.
+11. **Bug Fix**: Preview Card: a description written as plain text (without a paragraph) was not visible.
+12. **Bug Fix**: "Open in new window" and "nofollow" now work correctly on links in Preview Card, Pricing Table, Data Table, Food Menu, Top Bar, Photo Stack, Event Calendar, Accordion Slider and Image Overlay Effects.
+13. **Bug Fix**: Advanced Search works when WordPress is installed in a subfolder or uses plain permalinks, shows special characters in titles correctly, supports several search boxes on one page and sends fewer requests while typing.
+14. **Bug Fix**: Coupon Code copy button now works on every page load; Countdown Timer no longer runs two timers or shows negative numbers; Counter can count to 0; Like/Unlike shows the visitor's own vote on cached pages.
+15. **Bug Fix**: Template Library: searching for special characters (for example "C++") no longer causes an error, and a failed request shows a message instead of loading forever.
+16. **Compatibility**: Tested with WordPress 7.2, PHP 8.5 and Elementor 4.4. Removed references to scripts and styles that did not exist, and replaced deprecated jQuery event shortcuts.
+
+### Version 1.9.6
+
+1. **Privacy**: Usage data (site URL, admin email, plugin version) is now sent only after an administrator opts in from the new admin notice. Nothing is shared without consent.
+2. **Security**: Template library actions now check the nonce and the user's permission; the Like/Unlike vote endpoint validates the post, vote and voter ID and limits repeated votes.
+3. **Template Library**: Pro templates can be inserted only with Turbo Addons Pro and an active license; fixed a case where a template could be inserted twice after switching documents; clearer error messages.
+4. **Compatibility**: Tested with WordPress 7.1, PHP 8.5 and Elementor 4.3. Replaced Elementor APIs deprecated since 3.1/3.5 (minimum Elementor version is now 3.5).
+5. **Bug Fix**: Fixed style controls that were declared twice in Preview Card and Image Icon Card (the hover border/background settings now work).
+6. **Bug Fix**: Scroll Navigation no longer throws errors when a linked section is not on the page; Modal Popup now works with several popups on one page.
+7. **Bug Fix**: Event Calendar works with several calendars on one page and uses WordPress's built-in Moment.js (the bundled 2.29.1 had a known vulnerability).
+8. **Improvement**: Contact Form 7 widget shows a notice in the editor when Contact Form 7 is not active.
+9. **Improvement**: Asset version strings no longer expose the server path; updated FullCalendar (3.10.5), Typed.js (2.1.0) and canvas-confetti (1.9.4); jQuery 4 readiness fixes.
+10. **Bug Fix**: Filtering the template library by Pro/Free or category no longer replaces the saved template list, which made the dashboard show only Pro templates (free templates disappeared). The dashboard Templates tab now refreshes the full list every 12 hours.
+11. **Bug Fix**: The dashboard "Templates Added" slider now shows the latest templates from the API again (it fell back to the static banner because the API response could not be read) and marks Pro/Free templates correctly.
+12. **Improvement**: Dashboard: the "Unlock Premium Features" card now sits beside the review box, and its card slot shows Turbo Guard (Install / Activate / Upgrade button based on the plugin's state). Also fixed JavaScript errors on dashboard screens without the theme toggle or widget list.
+
+### Version 1.9.5
+
+1. **updated**: Updated the template library API
+2. **Improvements**: Ensure the fast laod the template 
+
+### Version 1.9.4
+
+1. **Bug Fix**: Team Slider — fixed the dots/pagination display issue that could prevent the slider from rendering.
+2. **New Feature**: Added Elementor dynamic tags for text, image, and URL fields (Post, Author, Archive, Current User, Site Logo, Featured Image, and WooCommerce) — no Elementor Pro required.
+3. **New Feature**: Logo Carousel — added a Direction control (Left to Right / Right to Left).
+4. **Improvement**: Read More widget — updated with accurate word-count truncation, smooth expand/collapse animation, auto-hide button, icon position, and hover styling.
+
+### Version 1.9.3
+
+1. **New Feature**: Added native dynamic tags for Elementor — URL, text, and image tags (Site, Post, Author, Archive, Current User, Site Logo, Featured Image, and more) so widgets can use dynamic content without Elementor Pro.
+2. **New Feature**: Added WooCommerce dynamic tags — Product, Shop, Cart, Checkout, My Account, Orders, Downloads, Add to Cart URLs, and Product Image.
+3. **New Feature**: Added a hook-based dynamic URL system with support for tokens like `{home_url}`, `{post_url}`, `{cart_url}` directly inside any link field, extendable via filters.
+4. **Improvement**: Icon Button widget now supports native dynamic links alongside custom links.
+
+### Version 1.9.2
+
+1. **Bug Fixes**: Fixed known issues and improved reliability across widgets.
+2. **Compatibility**: Updated compatibility for the latest WordPress and Elementor versions.
+3. **Performance**: Enhanced plugin stability and loading performance.
+
 ### Version 1.9.1
+
+1. **Update Widgets**: Now Dual Header widgets - style control more easy to manage.
+2. **Internal Links**: Remove all broken internal links and updated linkes added.
 
 
 ### Version 1.9.0

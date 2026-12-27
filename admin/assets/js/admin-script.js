@@ -35,6 +35,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const contentDetails = document.getElementById("turbo-addons-content-details");
     const sidebarMenu = document.getElementById("turbo-addons-sidebar-menu");
     const toggleInput = document.getElementById("turbo-dashboard-navbar-theme-input");
+    // The theme toggle markup is not on every Turbo Addons screen; stop instead of throwing.
+    if ( ! navbar || ! contentDetails || ! sidebarMenu || ! toggleInput ) {
+        return;
+    }
     const storedTheme = localStorage.getItem("dashboardNavbarTheme");
 
     // Function to set text color based on background color
@@ -135,6 +139,9 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', function () {
     const selectAllCheckbox = document.getElementById('select-all-widgets');
     const widgetCheckboxes = document.querySelectorAll('.widget-checkbox');
+    if ( ! selectAllCheckbox ) {
+        return; // Widgets tab not on this screen.
+    }
 
     // Function to update the "Select All" checkbox state
     function updateSelectAllCheckbox() {
@@ -273,5 +280,101 @@ document.addEventListener('DOMContentLoaded', function () {
         var offset    = 80; // WP admin bar height
         var targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: targetTop, behavior: 'smooth' });
+    });
+});
+
+// ------------------------------ pro widgets promotion js-----------------------------
+
+// Preview URLs for each pro widget
+const TURBO_PRO_PREVIEW_URLS = {
+    '3D Carousel': 'https://turbo-addons.com/3d-carousel/',
+    '3D Flip Box': 'https://turbo-addons.com/3d-flip-box/',
+    'PDF Flip Book': 'https://turbo-addons.com/pdf-flip-book/',
+    'Testimonial Slider': 'https://turbo-addons.com/testimonial-slider/',
+    'Hero Slider': 'https://turbo-addons.com/hero-slider/',
+    'Image Auto Scroll': 'https://turbo-addons.com/image-vertical-scrolling/',
+    'Local Date': 'https://turbo-addons.com/local-date/',
+    'Post Date': 'https://turbo-addons.com/post-date/',
+    'Post Category': 'https://turbo-addons.com/elementor-post-category/',
+    'Post List': 'https://turbo-addons.com/post-category-list/',
+    'Advance Featured Card': 'https://turbo-addons.com/advance-featured-card/',
+    'Post Filter Tab': 'https://turbo-addons.com/post-filter-tab/',
+    'Icon List': 'https://turbo-addons.com/icon-list/',
+    'Woo Products Card': 'https://turbo-addons.com/woo-products-card/',
+    'WOO Product Pagination': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Category Card': 'https://turbo-addons.com/woo-category-card/',
+    'WOO Mini Cart': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Breadcrumb': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO BuyNow Button': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Add to Cart': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Description': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Image': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Meta': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Navigation': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Price': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Rating': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Related': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Short Description': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Stock': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Tabs': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'WOO Product Title': 'https://turbo-addons.com/product/apple-reveals-apple-watch-series-7-featuring-a-larger-more/',
+    'User Walkthrough': 'https://turbo-addons.com/user-walkthrough/',
+    'Text Gradient': 'https://turbo-addons.com/text-gradient/',
+    'CSV Data Table': 'https://turbo-addons.com/advanced-table/',
+    'Advanced Search': 'https://turbo-addons.com/smart-search-field-advanced-search-field-elementor/',
+    'Off-Canvas': 'https://turbo-addons.com/off-canvas/',
+    'WhatsApp': 'https://turbo-addons.com/whatsapp-chat/',
+    'Image Hotspot': 'https://turbo-addons.com/image-hotspot/'
+};
+
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('turbo-pro-modal');
+    if (!modal) return;
+
+    const closeBtn = modal.querySelector('.turbo-modal-close');
+    const modalTitle = document.getElementById('turbo-modal-widget-name');
+    const previewBtn = document.getElementById('turbo-modal-preview-btn');
+
+    // Find and intercept clicks on all Pro Promotional Cards
+    document.querySelectorAll('.pro-promo-card').forEach(function (card) {
+        card.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation(); // Stops any tab-switching framework events from triggering
+            
+            // Get the widget name from the card
+            const widgetName = card.getAttribute('data-widget-name');
+            
+            // Update modal title with widget name
+            if (modalTitle) {
+                modalTitle.textContent = widgetName;
+            }
+            
+            // Update preview button link
+            if (previewBtn) {
+                const previewUrl = TURBO_PRO_PREVIEW_URLS[widgetName] || 'https://turbo-addons.com/widgets/';
+                previewBtn.href = previewUrl;
+            }
+            
+            modal.classList.add('open');
+        });
+    });
+
+    // Close on X Button click
+    closeBtn.addEventListener('click', function () {
+        modal.classList.remove('open');
+    });
+
+    // Close when clicking outside content card on the backdrop
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+            modal.classList.remove('open');
+        }
+    });
+
+    // Escape Key compatibility
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+            modal.classList.remove('open');
+        }
     });
 });

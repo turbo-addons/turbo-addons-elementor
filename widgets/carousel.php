@@ -2491,7 +2491,7 @@ class Trad_Image_Carousel extends Widget_Base {
 
         <div class="<?php echo esc_attr( implode( ' ', array_filter( $wrapper_classes ) ) ); ?>"
             id="<?php echo esc_attr( 'trad-image-carousel-' . $widget_id ); ?>"
-            data-config='<?php echo wp_kses_post( wp_json_encode( $config ) ); ?>'>
+            data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
 
             <div class="swiper trad-main-swiper">
                 <div class="swiper-wrapper">
@@ -2589,4 +2589,4 @@ class Trad_Image_Carousel extends Widget_Base {
 }
 
 // Register the widget with Elementor.
-Plugin::instance()->widgets_manager->register_widget_type( new Trad_Image_Carousel() );
+Plugin::instance()->widgets_manager->register( new Trad_Image_Carousel() );

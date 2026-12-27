@@ -45,7 +45,7 @@ class Trad_Tooltip extends Widget_Base {
 		];
 	}
 
-    protected function _register_controls() {
+    protected function register_controls() {
         $this->start_controls_section(
             'tooltip_content',
             [
@@ -400,7 +400,8 @@ class Trad_Tooltip extends Widget_Base {
         ?>
         <div class="trad-tooltip-container" data-position="<?php echo esc_attr( $tooltip_position ); ?>">
             <span class="trad-tooltip-target"><?php echo wp_kses_post( $tooltip_target_html ); ?></span>
-            <span class="trad-tooltip">
+            <?php // The shared tooltip CSS shows/positions `.trad-tooltip[data-trigger][data-position]`, so the span needs both. ?>
+            <span class="trad-tooltip" data-trigger="hover" data-position="<?php echo esc_attr( $tooltip_position ); ?>">
                 <?php echo wp_kses_post($tooltip_text); ?> <!-- Ensure the tooltip text is escaped -->
             </span>
         </div>
@@ -408,4 +409,4 @@ class Trad_Tooltip extends Widget_Base {
     }
 }
 // Register the widget with Elementor.
-Plugin::instance()->widgets_manager->register_widget_type( new Trad_Tooltip() );
+Plugin::instance()->widgets_manager->register( new Trad_Tooltip() );

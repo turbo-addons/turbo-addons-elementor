@@ -1322,6 +1322,10 @@ class Trad_Contact_Form_7 extends Widget_Base {
 	 */
     protected function render() {
         if( ! class_exists( 'WPCF7_ContactForm' ) ) {
+            // Tell the editor why the widget is empty instead of rendering nothing.
+            if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+                echo '<div class="elementor-alert elementor-alert-warning">' . esc_html__( 'Please install and activate the Contact Form 7 plugin to use this widget.', 'turbo-addons-elementor' ) . '</div>';
+            }
             return;
         }        
 
@@ -1343,7 +1347,7 @@ class Trad_Contact_Form_7 extends Widget_Base {
                     </<?php Utils::print_validated_html_tag( $settings['trad_turbo_contact_form_title_tag'] ); ?>>
                 <?php } ?>
                         
-                <?php echo do_shortcode( '[contact-form-7 id="' . $settings['trad_turbo_contact_form_list'] . '" ]' ); ?>
+                <?php echo do_shortcode( '[contact-form-7 id="' . absint( $settings['trad_turbo_contact_form_list'] ) . '" ]' ); ?>
             </div>
             
             <?php
@@ -1353,4 +1357,4 @@ class Trad_Contact_Form_7 extends Widget_Base {
     
 }
 // Register the widget with Elementor.
-Plugin::instance()->widgets_manager->register_widget_type( new Trad_Contact_Form_7() );
+Plugin::instance()->widgets_manager->register( new Trad_Contact_Form_7() );

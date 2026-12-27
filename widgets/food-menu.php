@@ -390,7 +390,7 @@ class Trad_Food_Menu extends Widget_Base {
                     $link_close = '';
                     
                     if ( $is_link && !empty($link) ) {
-                        $link_open  = '<a href="' . $link . '"' . esc_attr($target) . esc_attr($rel) . '>';
+                        $link_open  = '<a href="' . $link . '"' . $target . $rel . '>'; // $target and $rel are fixed strings set above.
                         $link_close = '</a>';
                     }
 
@@ -407,4 +407,4 @@ class Trad_Food_Menu extends Widget_Base {
 
 }
 // Register the widget with Elementor.
-Plugin::instance()->widgets_manager->register_widget_type( new Trad_Food_Menu() );
+Plugin::instance()->widgets_manager->register( new Trad_Food_Menu() );

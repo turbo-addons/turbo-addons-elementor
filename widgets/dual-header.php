@@ -33,7 +33,7 @@ class TRAD_Dual_Header extends Widget_Base {
         return ['trad-dual-header-style'];
     }
 
-    protected function _register_controls() {
+    protected function register_controls() {
         // ----------------------------------header one------------------
         $this->start_controls_section(
                 'content_section_one',
@@ -47,6 +47,9 @@ class TRAD_Dual_Header extends Widget_Base {
                 [
                     'label' => esc_html__( 'Primary Header', 'turbo-addons-elementor' ),
                     'type' => Controls_Manager::TEXTAREA,
+                    'dynamic' => [
+                         'active' => true,
+                    ],
                     'default' => esc_html__( 'Dual Header', 'turbo-addons-elementor' ),
                 ]
         );
@@ -64,6 +67,9 @@ class TRAD_Dual_Header extends Widget_Base {
                 [
                     'label' => esc_html__( 'Secondary Header', 'turbo-addons-elementor' ),
                     'type' => Controls_Manager::TEXTAREA,
+                    'dynamic' => [
+                         'active' => true,
+                    ],
                     'default' => esc_html__( 'Magic', 'turbo-addons-elementor' ),
                 ]
         );
@@ -687,7 +693,12 @@ class TRAD_Dual_Header extends Widget_Base {
 ?>
 
     <div class="trad-dual-header-text-container <?php echo esc_attr( $layout_class . ' ' . $color_mode_class . ' ' . $secondary_color_mode_class . ' ' . $suffix_color_mode_class ); ?>">
-        <span class="trad-dual-header-primary"><?php echo esc_html( $primary_text ); ?></span> <span class="trad-dual-header-secondary"><?php echo esc_html( $secondary_text ); ?></span><?php if ( $suffix_text ) : ?> <span class="trad-dual-header-suffix"><?php echo esc_html( $suffix_text ); ?></span><?php endif; ?>
+        <?php
+        // The space between the parts sits inside the next span, so it is rendered at that span's font size.
+        // A bare space between the spans used the container's base size (16px), so with large headings
+        // "Decisions Built for" read as "Decisions Builtfor".
+        ?>
+        <span class="trad-dual-header-primary"><?php echo esc_html( $primary_text ); ?></span><span class="trad-dual-header-secondary"> <?php echo esc_html( $secondary_text ); ?></span><?php if ( $suffix_text ) : ?><span class="trad-dual-header-suffix"> <?php echo esc_html( $suffix_text ); ?></span><?php endif; ?>
     </div>
     <?php
 }
@@ -695,4 +706,4 @@ class TRAD_Dual_Header extends Widget_Base {
 }
 
 // Register widget
-Plugin::instance()->widgets_manager->register_widget_type( new TRAD_Dual_Header() );
+Plugin::instance()->widgets_manager->register( new TRAD_Dual_Header() );

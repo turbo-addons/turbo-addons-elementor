@@ -76,7 +76,7 @@
 				});
 
 				// Reset Subs on Document click
-				$( document ).mouseup(function (e) {
+				$( document ).on('mouseup', function (e) {
 					if ( ! subMenuFirst.is(e.target) && subMenuFirst.has(e.target).length === 0 ) {
 						subMenuFirst.not().removeClass('trad-sub-open');
 						subMenuAnimation( subMenuFirst.children('.trad-sub-menu'), false );
@@ -258,6 +258,6 @@
       };
   }
   // smartresize 
-  jQuery.fn[sr] = function(fn){  return fn ? this.bind('resize', debounce(fn)) : this.trigger(sr); };
+  jQuery.fn[sr] = function(fn){  return fn ? this.on('resize', debounce(fn)) : this.trigger(sr); };
 
 })(jQuery,'smartresize');

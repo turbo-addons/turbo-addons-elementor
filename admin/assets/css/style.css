@@ -10,22 +10,24 @@
 .trad-dashboard-top-message-button {
     display: inline-flex;
     align-items: center;
+    align-self: flex-start;
     gap: 6px;
     background: #ffffff;
     color: #3b1fa8 !important;
-    padding: 9px 22px;
+    padding: 8px 20px;
     border-radius: 50px;
     font-weight: 700;
     font-size: 13px;
+    line-height: 1;
     text-decoration: none !important;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
-    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    transition: transform 0.2s, box-shadow 0.2s, color 0.2s;
     white-space: nowrap;
-    margin-top: 4px;
+    margin-top: 6px;
 }
 .trad-dashboard-top-message-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
     color: #2A34BF !important;
 }
 
@@ -37,7 +39,6 @@
     display: flex;
     align-items: stretch;
     justify-content: space-between;
-    height: 100%;
     margin: 24px 0 28px;
 }
 
@@ -46,7 +47,7 @@
     display: flex;
     align-items: stretch;
     justify-content: space-between;
-    gap: 20px;
+    gap: 18px;
 }
 
 /* LEFT — gradient promo card */
@@ -54,14 +55,14 @@
     position: relative;
     overflow: hidden;
     width: 60%;
-    border-radius: 16px;
-    padding: 28px 32px;
+    border-radius: 14px;
+    padding: 22px 26px;
     background: linear-gradient(120deg, #1a0050 0%, #3b1fa8 45%, #7b2ff7 80%, #c0186c 100%);
-    box-shadow: 0 8px 32px rgba(59, 31, 168, 0.28);
+    box-shadow: 0 8px 28px rgba(59, 31, 168, 0.22);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 10px;
+    gap: 6px;
 }
 
 /* decorative blobs inside left card */
@@ -71,35 +72,21 @@
     position: absolute;
     border-radius: 50%;
     filter: blur(55px);
-    opacity: 0.35;
+    opacity: 0.32;
     pointer-events: none;
 }
 .trad-dashboard-top-banner-container-60::before {
-    width: 220px; height: 220px;
+    width: 200px; height: 200px;
     background: #ff6ef7;
-    top: -70px; left: -50px;
+    top: -80px; left: -40px;
 }
 .trad-dashboard-top-banner-container-60::after {
-    width: 180px; height: 180px;
+    width: 160px; height: 160px;
     background: #4af0ff;
-    bottom: -60px; right: 60px;
+    bottom: -70px; right: 40px;
 }
 
-/* override inline font-size on the <p> tags inside */
-.trad-dashboard-top-banner-container-60 p {
-    position: relative;
-    z-index: 1;
-    font-size: 16px !important;
-    color: rgba(255, 255, 255, 0.88) !important;
-    line-height: 1.65 !important;
-    margin: 0 !important;
-}
-.trad-dashboard-top-banner-container-60 p strong {
-    color: #ffffff !important;
-    font-weight: 700;
-}
-
-/* "PRO" eyebrow badge */
+/* eyebrow badge */
 .trad-top-banner-eyebrow {
     position: relative;
     z-index: 1;
@@ -109,68 +96,96 @@
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.35);
     color: #fff;
-    font-size: 16px;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    padding: 3px 12px;
+    padding: 4px 10px;
     border-radius: 20px;
     width: fit-content;
-    margin-bottom: 4px;
 }
 
-/* RIGHT — polished image card */
+/* title */
+.trad-top-banner-title {
+    position: relative;
+    z-index: 1;
+    margin: 2px 0 0;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+/* supporting text */
+.trad-top-banner-text {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13.5px;
+    line-height: 1.55;
+    max-width: 52ch;
+}
+
+/* RIGHT — image card */
 .trad-dashboard-top-banner-container-40 {
     position: relative;
-    overflow: hidden;
+    width: 40%;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+    border: 1px solid #e8e8f0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 40%;
-    border-radius: 16px;
-    padding: 24px;
-    background: linear-gradient(135deg, #0d0030 0%, #2a0060 50%, #5a0090 100%);
-    box-shadow: 0 8px 32px rgba(90, 0, 144, 0.3);
-    border: none;
-}
-
-/* shimmer ring decoration */
-.trad-dashboard-top-banner-container-40::before {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    border-radius: 18px;
-    background: linear-gradient(120deg, #7b2ff7, #c0186c, #18A6FF, #7b2ff7);
-    background-size: 300% 300%;
-    animation: trad-border-shimmer 4s linear infinite;
-    z-index: 0;
-}
-.trad-dashboard-top-banner-container-40::after {
-    content: '';
-    position: absolute;
-    inset: 2px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #0d0030 0%, #2a0060 50%, #5a0090 100%);
-    z-index: 0;
-}
-@keyframes trad-border-shimmer {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    gap: 12px;
+    padding: 18px 22px;
 }
 
 .turbo-dashboard-banner-add {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width:100%;
-    border-radius: 10px;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-    transition: transform 0.3s ease;
     display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
 }
-.trad-dashboard-top-banner-container-40 a:hover .turbo-dashboard-banner-add {
-    transform: scale(1.03);
+
+.trad-hf-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2A34BF, #7b2ff7);
+    color: #fff !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 50px;
+    text-decoration: none !important;
+    box-shadow: 0 4px 14px rgba(42,52,191,0.35);
+    transition: box-shadow 0.2s, transform 0.2s, opacity 0.2s;
+    white-space: nowrap;
+}
+.trad-hf-download-btn:hover {
+    box-shadow: 0 6px 18px rgba(42,52,191,0.5);
+    opacity: 0.94;
+    color: #fff !important;
+    transform: translateY(-2px);
+}
+
+/* responsive: stack the banner vertically on smaller screens */
+@media (max-width: 782px) {
+    .trad-dashboard-top-banner-container {
+        flex-direction: column;
+    }
+    .trad-dashboard-top-banner-container-60,
+    .trad-dashboard-top-banner-container-40 {
+        width: 100%;
+    }
+    .trad-top-banner-text {
+        max-width: none;
+    }
 }
 
 /* legacy / unused — kept for safety */
@@ -486,6 +501,12 @@
     border-left: 3px solid #306BE0;
 }
 
+.trad-widget-card.pro-promo-card {
+    border: 1px solid #dde0ff;
+    border-left: 4px solid #2A34BF;
+    background: linear-gradient(135deg, #f8f9ff 0%, #f3f0ff 100%);
+}
+
 .trad-elements-tab-icon-text> {
     display: flex;
     align-items: center;
@@ -671,8 +692,6 @@
 
 /* =====================Elements Tab sections style
 ==================================================================/// */
-
-
 
 
 
@@ -1045,10 +1064,6 @@
 
 
 
-
-
-
-
 /* ============================================================
    Latest Templates Slider — free plugin (trad- prefix)
    No overlap with pro plugin's taep- classes.
@@ -1090,120 +1105,27 @@
     letter-spacing: 0.5px;
 }
 
-.trad-how-to-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: linear-gradient(135deg, #1a0050 0%, #7b2ff7 60%, #c0186c 100%);
-    border-radius: 50px;
-    padding: 7px 20px 7px 7px;
-    text-decoration: none !important;
-    transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 4px 18px rgba(123, 47, 247, 0.35);
-    white-space: nowrap;
-    position: relative;
-    overflow: hidden;
-}
-
 /* shimmer sweep on hover */
-.trad-how-to-btn::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -75%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.18), transparent);
-    transform: skewX(-20deg);
-    transition: left 0.5s ease;
-}
-.trad-how-to-btn:hover::before {
-    left: 140%;
-}
-.trad-how-to-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(123, 47, 247, 0.5);
-}
+
 
 /* Pulsing ring wrapper — sized to match the play circle */
-.trad-how-to-ring {
-    position: relative;
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+
 /* Two pulse rings — sit behind the white circle */
-.trad-how-to-ring::before,
-.trad-how-to-ring::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.55);
-    animation: taep-ring-pulse 2s ease-out infinite;
-    pointer-events: none;
-}
-.trad-how-to-ring::after {
-    animation-delay: 0.8s;
-}
+
+
 @keyframes trad-ring-pulse {
     0%   { transform: scale(1);   opacity: 0.8; }
     100% { transform: scale(1.9); opacity: 0;   }
 }
 
 /* Play icon circle — sits on top of the rings */
-.trad-how-to-play {
-    position: relative;
-    z-index: 1;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-}
+
 /* Play triangle via CSS — no SVG sizing issues */
-.trad-how-to-play::after {
-    content: '';
-    display: block;
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 6px 0 6px 11px;
-    border-color: transparent transparent transparent #7b2ff7;
-    margin-left: 3px; /* optical center */
-}
+
 
 /* Text stack */
-.trad-how-to-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-.trad-how-to-label {
-    font-size: 16px;
-    font-weight: 700;
-    color: #ffffff;
-    line-height: 1.2;
-}
-.trad-how-to-sub {
-    font-size: 10px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.7);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    line-height: 1;
-}
-.trad-how-to-icon {
-    display: inline-flex;
-    align-items: center;
-    line-height: 1;
-}
+
+
 
 /* Slider card */
 .trad-tpl-slider-card {
@@ -1625,24 +1547,7 @@
 .trad_go_primium_explore_btn a {
     text-decoration: none !important;
 }
-.trad_go_primium_explore_btn button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 32px;
-    border: none;
-    border-radius: 50px;
-    background: linear-gradient(135deg, #2A34BF 0%, #7b2ff7 60%, #c0186c 100%);
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    cursor: pointer;
-    box-shadow: 0 4px 18px rgba(123, 47, 247, 0.35);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    position: relative;
-    overflow: hidden;
-}
+
 .trad_go_primium_explore_btn button::before {
     content: '';
     position: absolute;
@@ -1662,3 +1567,379 @@
 .trad_go_primium_explore_btn button:active {
     transform: translateY(0);
 }
+
+
+/* ---------------------------------//pro elements sections./---------------------- */
+.trad-widget-card.pro-promo-card {
+    position: relative;
+    overflow: hidden; /* Clips the ribbon to the boundaries of the card */
+    cursor: pointer !important;
+}
+
+.trad-widget-card.pro-promo-card * {
+    /* Ensures clicking elements inside the card still bubbles up to the card element */
+    pointer-events: none; 
+}
+
+/* Corner Diagonal Pro Ribbon Badge */
+.turbo-pro-ribbon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    overflow: hidden;
+}
+
+.turbo-pro-ribbon span {
+    font-size: 9px;
+    font-weight: bold;
+    color: #fff;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 18px;
+    transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+    width: 65px;
+    display: block;
+    background: linear-gradient(135deg, #2A34BF, #7b2ff7);
+    position: absolute;
+    top: 7px;
+    right: -17px;
+    box-shadow: 0 2px 4px rgba(42,52,191,0.25);
+}
+
+/* Modal Popup Core Layout Styles */
+.turbo-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.turbo-modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.turbo-modal-content {
+    background: #fff;
+    padding: 0;
+    border-radius: 16px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(42,52,191,0.2);
+    border: none;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+.turbo-modal-overlay.open .turbo-modal-content {
+    transform: translateY(0);
+}
+
+.turbo-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.85);
+    line-height: 1;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 2;
+}
+
+.turbo-modal-close:hover {
+    background: rgba(255,255,255,0.35);
+    color: #fff;
+}
+
+/* Modal gradient header */
+.turbo-modal-content::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(120deg, #1a0050 0%, #2A34BF 45%, #7b2ff7 80%, #c0186c 100%);
+    position: relative;
+}
+
+.turbo-modal-icon {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.turbo-modal-icon svg {
+    stroke: #fff;
+}
+
+.turbo-modal-content h2 {
+    font-size: 22px;
+    margin: 20px 0 8px;
+    font-weight: 800;
+    color: #1a1a2e;
+    padding: 0 30px;
+}
+
+.turbo-modal-content p {
+    font-size: 15px;
+    color: #666;
+    margin: 0;
+    padding: 0 30px;
+    line-height: 1.65;
+}
+
+.turbo-modal-content .pro-link {
+    color: #7b2ff7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.turbo-modal-content .pro-link:hover {
+    text-decoration: underline;
+    color: #2A34BF;
+}
+
+/* Modal Actions and Buttons */
+.turbo-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin: 24px 30px 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.turbo-modal-btn {
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-block;
+    border: none;
+    text-align: center;
+    min-width: 140px;
+}
+
+.turbo-modal-btn-preview {
+    background: #f4f4f8;
+    color: #444;
+    border: 1px solid #e0e0ee;
+}
+
+.turbo-modal-btn-preview:hover {
+    background: #eeeeff;
+    border-color: #2A34BF;
+    color: #2A34BF;
+}
+
+.turbo-modal-btn-upgrade {
+    background: linear-gradient(135deg, #2A34BF, #7b2ff7);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(123,47,247,0.35);
+}
+
+.turbo-modal-btn-upgrade:hover {
+    box-shadow: 0 6px 22px rgba(123,47,247,0.5);
+    opacity: 0.92;
+    color: #fff;
+}
+
+/* Custom clean-up formatting to remove the default checkbox artifact */
+.trad-widget-card.pro-promo-card input[type="checkbox"].trad-dashboard-toggle-switch {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    width: auto; /* inline structural sizing logic auto config */
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   Templates Tab (trad-tmpl- prefix)
+   ============================================================ */
+
+/* Header */
+
+
+/* Toolbar */
+
+
+
+
+/* Grid — 5 per row, 2 rows = 10 cards */
+
+
+/* Card */
+
+/* Image wrap — hover overlay lives here */
+
+
+/* Free / Pro badge */
+
+
+/* Hover overlay */
+
+
+
+/* Card name */
+
+
+/* Pagination */
+
+
+
+/* Empty state */
+
+
+/* Footer CTA */
+
+
+
+
+
+
+
+
+/* ============================================================
+   1.9.6 — Review section split + Turbo Guard card (same as Pro)
+   ============================================================ */
+.trad-review-cta-wrap--split { padding: 32px; display: block; }
+.trad-review-split {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+}
+.trad-review-split .trad-review-cta-inner { max-width: none; margin: 0 auto; }
+.trad-review-pro {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+}
+.trad-review-pro-badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #7b2ff7;
+    background: #f3ecff;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+.trad-review-pro-title {
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    color: #1a1a2e !important;
+    margin: 0 !important;
+    line-height: 1.25 !important;
+}
+.trad-review-pro-desc { font-size: 14px !important; color: #666 !important; margin: 0 !important; line-height: 1.6 !important; }
+.trad-review-pro .trad-feature-chips { margin: 2px 0 6px; }
+.trad-review-pro .trad-feature-chip { font-size: 13px; }
+@media (max-width: 960px) {
+    .trad-review-split { grid-template-columns: 1fr; }
+}
+
+/* Cards: one height, buttons at the bottom */
+.trad-info-cards-grid { align-items: stretch; }
+.trad-info-card-footer { margin-top: auto; }
+.trad-plugin-icon-img { width: 100%; border-radius: 8px; display: block; }
+
+.trad-info-card--guard { border-top: 3px solid #d84315; }
+.trad-guard-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #d84315;
+}
+.trad-guard-shield { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.trad-info-card-title.trad-guard-title {
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.2px;
+    margin-bottom: 8px !important;
+}
+.trad-info-card-desc.trad-guard-desc { font-size: 14px !important; line-height: 1.6 !important; margin-bottom: 14px !important; }
+.trad-guard-features {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.trad-guard-features li {
+    position: relative;
+    margin: 0 !important;
+    padding: 0 0 0 26px !important;
+    font-size: 14px !important;
+    line-height: 18px;
+    color: #1a1a2e;
+}
+.trad-guard-features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: #d84315 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 11.2 3.3 8l1-1 2.2 2.2 5.2-5.2 1 1z' fill='%23fff'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.trad-guard-features strong { font-weight: 700; }
+.trad-guard-features span { color: #777; font-size: 13px; }
+.trad-guard-features span::before { content: "— "; }
+.trad-info-card-btn--guard { background: #d84315; color: #fff !important; border-radius: 8px; }
+.trad-info-card-btn--guard:hover { background: #bf360c; opacity: 1; }

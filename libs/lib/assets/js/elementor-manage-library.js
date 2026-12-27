@@ -84,9 +84,13 @@
             
                                 main_wrap.find('.elementor-add-template-button').after("<div class='elementor-add-section-area-button trad-turbo-add-button trad-turbobtn' style='margin-left:5px; margin-right:5px;'></div>");
 
-            $('#elementor-editor-wrapper').append(wrapper_html);
-            $('#elementor-editor-wrapper').append('<div class="trad-turbo-lib-preview"><div>');
-            main_wrap.find('.trad-turbo-add-button').click(function(){
+            // The library modal lives in the editor (not the preview), so add it only once;
+            // document:loaded fires again every time another document is opened.
+            if ( ! $('#elementor-editor-wrapper').find('.trad-lib-wrap').length ) {
+                $('#elementor-editor-wrapper').append(wrapper_html);
+                $('#elementor-editor-wrapper').append('<div class="trad-turbo-lib-preview"><div>');
+            }
+            main_wrap.find('.trad-turbo-add-button').on('click', function(){
 
                 $('#elementor-editor-wrapper').find('.trad-lib-wrap').show();
                 var ajax_data = {
@@ -97,6 +101,14 @@
                 process_data(ajax_data);
 
             });
+
+            // Everything below binds document-level handlers: do it only once, otherwise
+            // re-opening a document would bind them again and one click would insert
+            // the template twice. (process_data is a hoisted function declaration.)
+            if ( TRAD_TURBO_LIB.handlersBound ) {
+                return;
+            }
+            TRAD_TURBO_LIB.handlersBound = true;
 
             $(document).on('click', '.insert-tmpl', function(e) {
 
@@ -117,10 +129,40 @@
                     },
                     success: function(data, textStatus, XMLHttpRequest) {
                         // console.log('data', data);
-                        var xl_data = JSON.parse(data); 
-                        elementor.getPreviewView().addChildModel(xl_data, {silent: 0});
+                        var xl_data, missing = {};
+                        try {
+                            // An error answer arrives as an object ({success:false}), a template as JSON text.
+                            xl_data = ( typeof data === 'string' ) ? JSON.parse(data) : data;
+                            if ( ! Array.isArray( xl_data ) ) {
+                                var info = ( xl_data && xl_data.data ) || {};
+                                throw new Error( info.error || info.message || '' );
+                            }
+                            // Widgets from plugins that are not active here (e.g. MetForm) make Elementor throw
+                            // "Element type not found" and the insert never finishes. Skip them and tell the user.
+                            var known = elementor.widgetsCache || ( elementor.config && elementor.config.widgets ) || {};
+                            var strip = function( els ) {
+                                return ( els || [] ).filter( function( el ) {
+                                    if ( el.elType === 'widget' && el.widgetType && ! known[ el.widgetType ] ) {
+                                        missing[ el.widgetType ] = true;
+                                        return false;
+                                    }
+                                    el.elements = strip( el.elements );
+                                    return true;
+                                } );
+                            };
+                            xl_data = strip( xl_data );
+                            elementor.getPreviewView().addChildModel(xl_data, {silent: 0});
+                        } catch ( err ) {
+                            $('.trad-lib-content').removeClass('loading');
+                            window.alert( 'Could not insert this template. ' + ( err && err.message ? err.message : '' ) );
+                            return;
+                        }
                         $('.trad-lib-content').removeClass('loading');
                         $('#elementor-editor-wrapper').find('.trad-lib-wrap').hide();
+                        var skipped = Object.keys( missing );
+                        if ( skipped.length ) {
+                            window.alert( 'Template inserted. Some parts need another plugin and were skipped: ' + skipped.join( ', ' ) + '. Install and activate that plugin, then insert the template again to get them.' );
+                        }
 
                         //Added Reset =================================
                         // Reset tab selection and set "Page" as active
@@ -132,7 +174,10 @@
 
                     },
                     error: function (jqXHR, exception) {
-                        // console.log(exception);
+                        $('.trad-lib-content').removeClass('loading');
+                        var res = jqXHR.responseJSON || {};
+                        var msg = ( res.data && ( res.data.error || res.data.message ) ) || 'Could not insert this template. Please try again.';
+                        window.alert( msg );
                     }, 
 
                   });
@@ -147,6 +192,7 @@
                     url: ajaxurl,
                     data: {
                       action: 'trad_turbo_addon_xl_tab_reload_template',
+                      nonce: trad_turbo_lib_params.nonce,
                     },
                     success: function(data, textStatus, XMLHttpRequest) {
                         $('.xl-loader').hide();
@@ -282,6 +328,10 @@
                         });
                     },
 
+                    error: function() {
+                        $('.trad-lib-content').removeClass('loading').html( $('<h3 class="no-found"></h3>').text('Could not load the templates. Please try again.') );
+                    },
+
                   });
             }
 
@@ -328,7 +378,7 @@
             });
 
 
-            $('#elementor-editor-wrapper').find('.trad-lib-close').click(function(){
+            $('#elementor-editor-wrapper').find('.trad-lib-close').on('click', function(){
                 $('#elementor-editor-wrapper').find('.trad-lib-wrap').hide();
                 $('.live-preview').html('');
                 $('.trad-lib-content').show();

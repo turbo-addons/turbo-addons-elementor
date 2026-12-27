@@ -1,8 +1,6 @@
 <?php
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
-use Elementor\Scheme_Color;
-use Elementor\Scheme_Typography;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Background;
@@ -223,8 +221,8 @@ class TRAD_image_Icon_Card extends Widget_Base {
                 'show_external'=> true,
                 'default'      => [
                     'url'        => '',
-                    'is_external'=> true,
-                    'nofollow'   => true,
+                    'is_external'=> false,
+                    'nofollow'   => false,
                 ],
                 'condition'    => [ 'show_read_more_button' => 'yes' ],
             ]
@@ -1028,16 +1026,6 @@ class TRAD_image_Icon_Card extends Widget_Base {
                 ],
             ]
         );
-        //------button shadow
-        $this->add_group_control(
-            \Elementor\Group_Control_Background::get_type(),
-            [
-                'name' => 'button_background',
-                'label' => esc_html__( 'Background', 'turbo-addons-elementor' ),
-                'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .trad-image-card-readmore-btn',
-            ]
-        );
 
         //button border
         $this->add_group_control(
@@ -1144,14 +1132,11 @@ class TRAD_image_Icon_Card extends Widget_Base {
 
                 //----------------Icon
                 if( 'yes' == $settings['icon_link_condition'] ) {
-                    $target = '_blank';
-                        if( !empty( $settings['link']['is_external'] ) && $settings['icon_link']['is_external'] == 'on' ) {
-                            $target = '_blank';
-                        }
-
-                        echo'<a href="'.esc_url( $settings['icon_link']['url'] ).'" target="'.esc_attr( $target ).'">';
-                    }
-                echo '<div class="trad-icon-image-card-icons ' . esc_attr($settings['image_icon_card_icon_position']) . '">';
+                    $target = ! empty( $settings['icon_link']['is_external'] ) ? '_blank' : '_self';
+                    echo '<a href="' . esc_url( $settings['icon_link']['url'] ) . '" target="' . esc_attr( $target ) . '">';
+                }
+                $icon_position_class = isset( $settings['image_icon_card_icon_position'] ) ? $settings['image_icon_card_icon_position'] : '';
+                echo '<div class="trad-icon-image-card-icons ' . esc_attr( $icon_position_class ) . '">';
                         if (!empty($settings['image_icon_card_icon'])) {
                             echo '<span>';
                                  \Elementor\Icons_Manager::render_icon($settings['image_icon_card_icon'], ['aria-hidden' => 'true']);
@@ -1239,4 +1224,4 @@ class TRAD_image_Icon_Card extends Widget_Base {
     }
 }
 
-Plugin::instance()->widgets_manager->register_widget_type(new TRAD_image_Icon_Card());
+Plugin::instance()->widgets_manager->register(new TRAD_image_Icon_Card());
